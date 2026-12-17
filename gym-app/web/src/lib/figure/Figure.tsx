@@ -24,11 +24,23 @@ function levels(primary: string | undefined, secondary: string[]): Record<Segmen
   return out;
 }
 
+/**
+ * Brightness encodes effort (TANQ palette): body darkest, secondary muscle a muted caramel, primary the
+ * brightest amber. "near" = lit side (3D-render light targets), "far" = limbs behind the body (shadow targets).
+ * Primary/secondary are the report's 3D light/shadow values. The body deliberately departs from the report
+ * (#67696c / #3b3d40 -> #6b6e73 / #4c4f54): the report's shadow grey is nearly invisible on --surface-2 (#1f2125).
+ * The ordering body < secondary < primary holds within each side; far primary (#c95b0a) is darker than
+ * near secondary (#b88661), so across sides depth wins over effort.
+ */
 const COLORS = {
-  near: { base: '#d9dbdf', primary: '#e76624', secondary: '#f0a77c' },
-  far: { base: '#8c9097', primary: '#a8501f', secondary: '#a87a5f' },
+  near: { base: '#6b6e73', primary: '#ffa64d', secondary: '#b88661' },
+  far: { base: '#4c4f54', primary: '#c95b0a', secondary: '#815940' },
 };
-const PROP = { dark: '#3a3e45', light: '#5c6169' };
+/**
+ * Equipment: neutral greys no brighter than the near body, so the body and the coloured muscles stay the
+ * brightest shapes; `edge` (the render background tone) outlines plates where they overlap the body.
+ */
+const PROP = { dark: '#3a3e45', light: '#55585e', bar: '#686d74', edge: '#2a2d32' };
 
 function Capsule({ a, b, w, color }: { a: Vec; b: Vec; w: number; color: string }) {
   return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={color} strokeWidth={w} strokeLinecap="round" />;
@@ -58,15 +70,15 @@ function Implement({ def, sk }: { def: AnimDef; sk: Skeleton }) {
         const cy = (r[1] + l[1]) / 2;
         return (
           <g>
-            <line x1={cx - 66} y1={cy} x2={cx + 66} y2={cy} stroke="#9aa0a8" strokeWidth={3} strokeLinecap="round" />
+            <line x1={cx - 66} y1={cy} x2={cx + 66} y2={cy} stroke={PROP.bar} strokeWidth={3} strokeLinecap="round" />
             {[-58, 58].map((dx) => <rect key={dx} x={cx + dx - 4} y={cy - 15} width={8} height={30} rx={2} fill={PROP.light} />)}
           </g>
         );
       }
       return (
         <g>
-          <circle cx={hands[0][0]} cy={hands[0][1]} r={17} fill={PROP.light} stroke="#2b2e33" strokeWidth={2} />
-          <circle cx={hands[0][0]} cy={hands[0][1]} r={3} fill="#9aa0a8" />
+          <circle cx={hands[0][0]} cy={hands[0][1]} r={17} fill={PROP.light} stroke={PROP.edge} strokeWidth={2} />
+          <circle cx={hands[0][0]} cy={hands[0][1]} r={3} fill={PROP.bar} />
         </g>
       );
     case 'dumbbell':
@@ -75,7 +87,7 @@ function Implement({ def, sk }: { def: AnimDef; sk: Skeleton }) {
           <g>
             {hands.map((h, i) => (
               <g key={i}>
-                <line x1={h[0] - 9} y1={h[1]} x2={h[0] + 9} y2={h[1]} stroke="#9aa0a8" strokeWidth={3} />
+                <line x1={h[0] - 9} y1={h[1]} x2={h[0] + 9} y2={h[1]} stroke={PROP.bar} strokeWidth={3} />
                 <rect x={h[0] - 12} y={h[1] - 6} width={5} height={12} rx={1.5} fill={PROP.light} />
                 <rect x={h[0] + 7} y={h[1] - 6} width={5} height={12} rx={1.5} fill={PROP.light} />
               </g>
@@ -83,7 +95,7 @@ function Implement({ def, sk }: { def: AnimDef; sk: Skeleton }) {
           </g>
         );
       }
-      return <circle cx={hands[0][0]} cy={hands[0][1]} r={8} fill={PROP.light} stroke="#2b2e33" strokeWidth={1.5} />;
+      return <circle cx={hands[0][0]} cy={hands[0][1]} r={8} fill={PROP.light} stroke={PROP.edge} strokeWidth={1.5} />;
     case 'kettlebell': {
       const c: Vec = def.view === 'front' ? [(hands[0][0] + hands[1][0]) / 2, (hands[0][1] + hands[1][1]) / 2] : hands[0];
       return (
@@ -102,7 +114,7 @@ function Implement({ def, sk }: { def: AnimDef; sk: Skeleton }) {
             const anchor: Vec = def.view === 'front' && i === 1 ? [2 * (sk.hip[0]) - a[0], a[1]] : a;
             return (
               <g key={i}>
-                <line x1={anchor[0]} y1={anchor[1]} x2={h[0]} y2={h[1]} stroke="#9aa0a8" strokeWidth={1.2} />
+                <line x1={anchor[0]} y1={anchor[1]} x2={h[0]} y2={h[1]} stroke={PROP.bar} strokeWidth={1.2} />
                 <circle cx={anchor[0]} cy={anchor[1]} r={4} fill={PROP.light} />
                 <rect x={h[0] - 5} y={h[1] - 2.5} width={10} height={5} rx={2} fill={PROP.light} />
               </g>
@@ -249,7 +261,7 @@ export function ExerciseFigure({ anim, primary, secondary = [], animate = false,
   const sk = solve({ ...pose, hip: [pose.hip[0], pose.hip[1] + dy] }, def.view);
   return (
     <svg viewBox="-8 -18 216 216" width={size} height={size} className={className} role="img" aria-label="Ilustracja ćwiczenia">
-      <line x1={8} y1={186} x2={192} y2={186} stroke="#2c2f35" strokeWidth={2} />
+      <line x1={8} y1={186} x2={192} y2={186} stroke="var(--border, #2e3136)" strokeWidth={2} />
       {def.props?.map((s, i) => <ShapeEl key={i} s={s} />)}
       <Body sk={sk} lv={lv} />
       <Implement def={def} sk={sk} />

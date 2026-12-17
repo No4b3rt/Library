@@ -53,7 +53,11 @@ const BASE: Region[] = [
 const ALL_MUSCLES = [...new Set([...Object.keys(FRONT), ...Object.keys(BACK)])];
 const CARDIO = ['quads', 'hamstrings', 'glutes', 'calves'];
 
-export const MAP_COLORS = { base: '#33363c', fill: '#26282d', primary: '#e76624', secondary: '#f0a77c' };
+/**
+ * fill = body silhouette, base = inactive muscle. Brightness encodes effort: body < idle < secondary < primary.
+ * Kept in sync with --muscle-* tokens in styles.css (hex here so the SVG also works outside the app's CSS).
+ */
+export const MAP_COLORS = { base: '#55585e', fill: '#3b3d41', primary: '#f98924', secondary: '#9a633b' };
 
 function Shape({ s, fill }: { s: Region; fill: string }) {
   if (s.k === 'e') return <ellipse cx={s.cx} cy={s.cy} rx={s.rx} ry={s.ry} transform={s.rot ? `rotate(${s.rot} ${s.cx} ${s.cy})` : undefined} fill={fill} />;
@@ -102,7 +106,7 @@ export function MuscleMap({ primary, secondary = [], size = 180, labels = true }
       <Body map={FRONT} color={color} x={0} />
       <Body map={BACK} color={color} x={110} />
       {labels && (
-        <g fontSize={8} fill="#8c9097" textAnchor="middle">
+        <g fontSize={8} fill="var(--text-muted, #8e9299)" textAnchor="middle">
           <text x={50} y={199}>Przód</text>
           <text x={160} y={199}>Tył</text>
         </g>

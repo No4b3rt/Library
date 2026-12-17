@@ -8,7 +8,7 @@ export function WorkoutStats({ w }: { w: Workout }) {
     <div className="stats-row">
       <div className="stat"><div className="label">Czas</div><div className="value">{fmtDuration(w.durationS)}</div></div>
       <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(w.volumeKg)}</div></div>
-      <div className="stat"><div className="label">Rekordy</div><div className="value row" style={{ gap: 4 }}>{w.prCount > 0 && <IconTrophy width={16} height={16} style={{ color: '#f2b33a' }} />}{w.prCount}</div></div>
+      <div className="stat"><div className="label">Rekordy</div><div className="value row" style={{ gap: 4 }}>{w.prCount > 0 && <IconTrophy width={16} height={16} style={{ color: 'var(--pr)' }} />}{w.prCount}</div></div>
     </div>
   );
 }

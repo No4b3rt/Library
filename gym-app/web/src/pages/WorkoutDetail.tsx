@@ -75,7 +75,7 @@ export function WorkoutDetail() {
 
       {prs.length > 0 && (
         <div className="card stack">
-          <h3 className="row"><IconTrophy width={18} height={18} style={{ color: '#f2b33a' }} /> Rekordy</h3>
+          <h3 className="row"><IconTrophy width={18} height={18} style={{ color: 'var(--pr)' }} /> Rekordy</h3>
           {prs.map((p, i) => (
             <div key={i} className="row between small" style={{ alignItems: 'flex-start' }}><span className="grow">{p.exercise} <span className="muted">· {recordLabels[p.kind]}</span></span><b style={{ whiteSpace: 'nowrap' }}>{p.text}</b></div>
           ))}
@@ -86,15 +86,15 @@ export function WorkoutDetail() {
         const labels = setLabels(e.sets.map((s) => s.type));
         return (
           <div key={i} className="card stack" style={{ gap: 6 }}>
-            <Link to={`/exercises/${e.exerciseId}`} className="ex-name" style={{ color: 'var(--accent)', fontWeight: 650 }}>{e.name}</Link>
+            <Link to={`/exercises/${e.exerciseId}`} className="ex-name" style={{ color: 'var(--accent-text)', fontWeight: 650 }}>{e.name}</Link>
             {e.notes && <p className="small muted" style={{ margin: 0 }}>{e.notes}</p>}
             {e.sets.map((s, j) => (
-              <div key={s.id} className="row between small">
-                <span className="row" style={{ gap: 12 }}>
+              <div key={s.id} className="row between small" style={{ alignItems: 'flex-start', gap: 8 }}>
+                <span className="row" style={{ gap: 12, flex: 'none' }}>
                   <span className={`set-type ${s.type}`} style={{ width: 26, height: 26, display: 'inline-grid', placeItems: 'center', fontSize: '.8rem' }}>{labels[j]}</span>
-                  <span style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtSet(e.type, s)}</span>
+                  <span style={{ fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{fmtSet(e.type, s)}</span>
                 </span>
-                <span className="row" style={{ gap: 4 }}>{s.records.map((r) => <span key={r} className="badge pr" title={recordLabels[r]}><IconTrophy width={12} height={12} />{shortRecord[r]}</span>)}</span>
+                <span className="row" style={{ gap: 4, flexWrap: 'wrap', justifyContent: 'flex-end', minWidth: 0 }}>{s.records.map((r) => <span key={r} className="badge pr" title={recordLabels[r]}><IconTrophy width={12} height={12} />{shortRecord[r]}</span>)}</span>
               </div>
             ))}
           </div>

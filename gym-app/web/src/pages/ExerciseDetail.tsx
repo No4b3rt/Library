@@ -133,7 +133,7 @@ export function ExerciseDetail() {
         <div className="card tight">
           {recordEntries.map(([kind, r]) => (
             <Link key={kind} to={`/workouts/${r.workoutId}`} className="list-item">
-              <IconTrophy width={20} height={20} style={{ color: '#f2b33a', flex: 'none' }} />
+              <IconTrophy width={20} height={20} style={{ color: 'var(--pr)', flex: 'none' }} />
               <div className="grow">
                 <div style={{ fontWeight: 600 }}>{recordLabels[kind]}</div>
                 <div className="small muted">{fmtDate(r.date)}</div>

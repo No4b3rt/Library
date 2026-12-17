@@ -214,10 +214,10 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
       <table className="sets-table">
         <thead>
           <tr>
-            <th style={{ width: 40 }}>Seria</th>
+            <th style={{ width: 48 }}>Seria</th>
             <th>Poprz.</th>
             {cols.map((c) => <th key={c.key}>{c.label}</th>)}
-            <th style={{ width: 40 }}><IconCheck width={14} height={14} /></th>
+            <th style={{ width: 52 }} aria-label="Zaliczona"><IconCheck width={14} height={14} /></th>
           </tr>
         </thead>
         <tbody>
@@ -350,7 +350,7 @@ function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void })
           <label htmlFor="w-notes">Opis / notatki</label>
           <textarea id="w-notes" className="input" placeholder="Jak poszło?" value={workout.notes} onChange={(e) => workoutActions.setNotes(e.target.value)} />
         </div>
-        {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}>{skipped} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.</p>}
+        {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}><span aria-hidden>⚠ </span>{skipped} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.</p>}
         {input.exercises.length === 0 && <p className="error" style={{ margin: 0 }}>Zalicz co najmniej jedną serię (✓), aby zapisać trening.</p>}
         {save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes('połączenia') ? ' — trening jest zachowany na telefonie, spróbuj ponownie.' : ''}</p>}
         <button className="btn primary block" disabled={save.isPending || input.exercises.length === 0}>{save.isPending ? 'Zapisywanie…' : editing ? 'Zapisz zmiany' : 'Zapisz trening'}</button>

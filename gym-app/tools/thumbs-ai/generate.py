@@ -90,6 +90,8 @@ def fal_run(key, model, payload, timeout=300):
             r = requests.post(f'{QUEUE}/{model}', headers=h, json=payload, timeout=60)
             if r.status_code in (400, 422):
                 raise RuntimeError(f'refused {r.status_code}: {r.text[:300]}')
+            if r.status_code in (401, 403):      # bad key or locked account (e.g. exhausted balance): no retry
+                raise RuntimeError(f'refused {r.status_code}: {r.text[:300]}')
             r.raise_for_status()
             j = r.json()
             t0 = time.time()

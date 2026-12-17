@@ -1,0 +1,15 @@
+# MakeHuman data (CC0, ~140 MB) is fetched by setup.ps1 / setup.sh - never commit it
+mh/
+# renders and scratch outputs
+out/
+# local-only references (Hevy screenshots etc.) - NEVER commit (public repo, third-party assets)
+ref/
+# Python deps installed for Blender's Python by tools/install_pydeps.py
+.pydeps/
+venv/
+.venv/
+__pycache__/
+*.pyc
+# machine-local Blender path written by setup
+.blender-path
+*.blend1

@@ -1,0 +1,537 @@
+"""v3 LOOK test (copy of v2/render_press.py): uses look_v3 + anatomy_style_v3 on the v2 body/staging.
+  B=${BLENDER:-blender}
+  $B -b -t 4 --python v3/render_look_test.py -- --ks 1 --res 540x675 --spp 32 --out out/v3/look/it1
+Extra options: --style 0 (v2 anatomy fields), --soften PX, --bg R,G,B.
+
+Seated dumbbell overhead press: integrated v2 render (anatomy + look + staging).
+
+Pipeline
+  body_v2.build(extra=look.face_targets())
+  -> anatomy.compute (rest mesh) -> disp applied along rest normals; groove/fib/fibw/gsd*/gstr and the
+     highlight fields hp/hs (primary: anterior + lateral deltoid, secondary: triceps + posterior deltoid)
+  -> look.head_masks, look.make_shorts, look.body_material (+ crisp sub-vertex grooves from gsd*)
+  -> staging.build_stage + setup_camera -> look.setup_render + setup_lights
+  -> staging.pose_press(k) (dumbbells follow the wrists) -> render -> look.composite_on_bg
+
+Run
+  B=${BLENDER:-blender}
+  $B -b -t 4 --python v2/render_press.py -- --mode stills --res 1080x1350 --spp 128 --out out/v2/press
+  $B -b -t 4 --python v2/render_press.py -- --mode frames --res 540x675 --spp 32 --nf 24 --out out/v2/press_frames
+Stills are framed per pose (--shared-cam keeps the motion camera). Options: --ss 2 (render 2x and Lanczos down), --ks 0,0.5,1 (stills mode k list), --cam '{"yaw":40}',
+         --params '{...}' (staging pose overrides), --tag NAME, --threads N, --blend (save the .blend).
+stills writes OUT/press_kNNN.png (composited) + OUT/raw/press_kNNN_raw.png (RGBA);
+frames writes OUT/fNNN.png (transparent RGBA) + OUT/comp/fNNN.png (composited).
+"""
+# --- r3d portable paths (inserted by tools/port_scratch.py) ------------------------------------------------
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+_R3D = _os.path.dirname(_os.path.abspath(__file__))
+while not _os.path.isfile(_os.path.join(_R3D, 'core', 'paths.py')) and _os.path.dirname(_R3D) != _R3D:
+    _R3D = _os.path.dirname(_R3D)
+if _R3D not in _sys.path:
+    _sys.path.insert(0, _R3D)
+import core.paths as _r3d_paths  # noqa: E402  (MH data dir, out/, ref/, Blender-local Pillow in .pydeps)
+# --- end r3d -------------------------------------------------------------------------------------------------
+import argparse
+import json
+import math
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+V2 = os.path.join(ROOT, 'v2')
+sys.path.insert(0, ROOT)
+sys.path.insert(0, V2)
+sys.path.insert(0, HERE)
+
+import bpy
+import numpy as np
+from mathutils import Vector
+
+import anatomy
+import anatomy_style_v3 as style
+import body_v2
+import look_v3 as look
+import staging
+
+# secondary tint: the same hue as the primary orange at ~75 % strength (a highlight, not peach skin)
+SEC_TINT = (1.16, 0.40, 0.16)
+ARGS = None
+# integration defaults chosen on test renders (more sculptural relief, softer groove lines, a more
+# frontal 3/4 camera like the reference so both delts read in the bottom pose)
+CAM_DEFAULTS = dict(yaw=42.0)
+# v3 look (it17): see look_v3.body_material for the meaning; gw/shoulder/shoulder_k/core_k go to crisp_grooves
+LOOK_DEFAULTS = dict(groove_k=0.42, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
+                     ao_dist=0.03, ao_min=0.45, stri_k=0.28, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.08,
+                     limb_rim_w=1.0)
+DISP_DEFAULT = 2.4
+# mid-thigh athletic shorts, loose hem standing off the thigh, few soft folds
+SHORTS = dict(hem=0.62, flare=0.006, fold_amp=0.0015, fold_scale=1.9, hip_crease=0.15, thickness=0.0025,
+              waist_front=0.024, snap_hem=True, offset=0.003)
+GSD_SMOOTH = 3          # Laplacian iterations on the groove sign fields (no staircase cracks)
+PRIM_EMIT = (0.004, 0.0005, 0.0)
+SEC_EMIT = (0.030, 0.008, 0.003)
+PRIMARY = {'shoulders'}                  # anterior + lateral deltoid
+SECONDARY = set()                        # hero: prime movers only; --secondary shoulders_rear,traps,serratus
+# re-keyed parts (anatomy key -> highlight key used here)
+REKEY = {'deltoid_posterior': 'shoulders_rear', 'serratus_anterior_1': 'serratus', 'serratus_anterior_2': 'serratus',
+         'serratus_anterior_3': 'serratus', 'serratus_anterior_4': 'serratus'}
+# corrective smooth (delta mush) after the Armature modifier: spheres around the shoulder and knee joints
+CSMOOTH = dict(iterations=10, scale=1.0, shoulder_r=(0.10, 0.19), knee_r=(0.075, 0.13), elbow_r=(0.05, 0.10), k0=0.70)
+
+
+# ------------------------------------------------------------------------------------------------ helpers
+def _log(*a):
+    print('[render_press]', *a, flush=True)
+
+
+def _rest(body):
+    me = body.data
+    n = len(me.vertices)
+    P = np.empty(n * 3)
+    N = np.empty(n * 3)
+    me.vertices.foreach_get('co', P)
+    me.vertices.foreach_get('normal', N)
+    return P.reshape(-1, 3), N.reshape(-1, 3)
+
+
+def _fade_along(P, a, b, t0, t1, floor, rmax):
+    """1 -> floor along the segment a->b between parameters t0 and t1 (only within rmax of the axis)."""
+    a, b = np.asarray(a), np.asarray(b)
+    ax = b - a
+    L2 = ax @ ax
+    t = (P - a) @ ax / L2
+    r = np.linalg.norm(P - a - np.outer(t, ax), axis=1)
+    x = np.clip((t - t0) / (t1 - t0), 0, 1)
+    f = 1 - (1 - floor) * x * x * (3 - 2 * x)
+    return np.where((r < rmax) & (t > -0.15) & (t < 1.25), f, 1.0)
+
+
+def shape_fields(r, P, N, rig):
+    """Post-process the anatomy fields: navel pit in the relief; groove strength fading into the
+    tendons toward the wrists (forearm bundles) and ankles (shin/calf, open into the Achilles)."""
+    B = rig.data.bones
+    # navel: small pit on the midline at the level just below the third tendinous intersection
+    front = N[:, 1] < -0.5
+    # (no raised rim: it read as a protruding knob) a deeper, wider pit whose floor sits ~2 mm below the
+    # centre, so the upper lip overhangs and shades it, the lower lip is a soft slope
+    d = np.hypot(P[:, 0] * 1.15, (P[:, 2] - 0.256) * 0.85)
+    pit = front * np.exp(-(d / 0.009) ** 2)
+    pit_low = front * np.exp(-(np.hypot(P[:, 0] * 1.4, P[:, 2] - 0.254) / 0.0055) ** 2)
+    r['disp'] = r['disp'] - 0.0055 * pit - 0.0025 * pit_low
+    g = r['gstr'].astype(np.float64)
+    for s in ('L', 'R'):
+        g *= _fade_along(P, B[f'lowerarm01.{s}'].head_local, B[f'wrist.{s}'].head_local, 0.45, 0.80, 0.2, 0.07)
+        g *= _fade_along(P, B[f'lowerleg01.{s}'].head_local, B[f'foot.{s}'].head_local, 0.55, 0.85, 0.25, 0.09)
+    r['gstr'] = g.astype(np.float32)
+
+
+# per-part relief scale (name prefix -> factor): leaner arms / lats, full relief on delts, pecs, abs, quads
+PART_DISP = (('extensor_digitorum_longus', 1.0), ('biceps', 0.75), ('brachialis', 0.75), ('triceps', 0.75), ('latissimus', 0.75), ('teres', 0.75),
+             ('brachioradialis', 0.8), ('extensor', 0.8), ('flexor', 0.8), ('pronator', 0.8), ('anconeus', 0.8),
+             ('palmaris', 0.8), ('abductor_pollicis', 0.8), ('infraspinatus', 0.8))
+
+
+def part_disp_scale(r, m):
+    """Per-vertex relief factor from PART_DISP (smoothed so tile borders do not step)."""
+    names = r['names']
+    lab = r['label']
+    fac = np.ones(len(names) + 1)
+    for i, nme in enumerate(names):
+        for pre, f in PART_DISP:
+            if nme.startswith(pre):
+                fac[i] = f
+                break
+    f = fac[np.where(lab >= 0, lab, len(names))]
+    return m.smooth(f.astype(np.float64), 4, 0.5)
+
+
+def muscle_attributes(body, rig, disp_scale=1.0, primary=PRIMARY, secondary=SECONDARY):
+    """anatomy.compute on the rest mesh, write every per-vertex field the look material reads,
+    apply the relief along the rest normals. Returns (anatomy result, number of gsd bits)."""
+    t = time.time()
+    r = anatomy.compute(body, rig)
+    _log('anatomy', round(time.time() - t, 1), 's')
+    # posterior deltoid is a synergist in the overhead press -> secondary, not primary
+    key_of = dict(r['key_of'])
+    key_of.update({k: v for k, v in REKEY.items() if k in key_of})
+    hp, hs = anatomy.highlight(dict(r, key_of=key_of), primary, secondary)
+    P, N = _rest(body)
+    m0 = anatomy.mesh_from_blender(body, rig)
+    if ARGS is None or ARGS.style:
+        style.restyle(r, m0, anatomy.ATLAS, head_z=rig.data.bones['head'].head_local.z - 0.035)
+        pds = style.part_disp_scale(r, m0)
+    else:
+        pds = part_disp_scale(r, m0)
+    shape_fields(r, P, N, rig)
+    co = P + N * ((r['disp'] * pds)[:, None] * disp_scale)
+    body.data.vertices.foreach_set('co', co.ravel())
+    body.data.update()
+    for k in ('groove', 'fib', 'fibw', 'gstr'):
+        look.write_attr(body, k, r[k])
+    nb = r['gsd'].shape[1]
+    # light smoothing of the sign fields: zero crossings do not stair-step on stretched triangles
+    m = m0
+    for b in range(nb):
+        f = m.smooth(r['gsd'][:, b].astype(np.float64), GSD_SMOOTH, 0.5).astype(np.float32)
+        look.write_attr(body, f'gsd{b}', f)
+    look.write_attr(body, 'hp', hp)
+    look.write_attr(body, 'hs', hs)
+    names = r['names']
+    S = r['s_all']
+    M = len(names)
+    cols = [i for i, nme in enumerate(names) if nme.startswith('deltoid')]
+    r['delt_in'] = np.max(np.concatenate([S[:, cols], S[:, [c + M for c in cols]]], 1), axis=1)
+    return r, nb
+
+
+def add_delt_bulge(body, r, amp=0.010, width=0.022):
+    """Pose-corrective shape key 'delt_bulge': the deltoid bellies pushed out along the rest normals
+    (0 at the muscle outline, full `amp` from `width` inside), driven by k in render_k. Overhead, linear
+    skinning stretches the deltoid into a flat sail between arm and clavicle; the bulge rounds it."""
+    if amp <= 0:
+        return None
+    P, N = _rest(body)
+    d = np.clip(r['delt_in'] / width, 0, 1)
+    w = d * d * (3 - 2 * d)
+    if body.data.shape_keys is None:
+        body.shape_key_add(name='Basis', from_mix=False)
+    sk = body.shape_key_add(name='delt_bulge', from_mix=False)
+    sk.data.foreach_set('co', (P + N * (w * amp)[:, None]).ravel())
+    sk.value = 0.0
+    _log('delt bulge on', int((w > 0.01).sum()), 'verts')
+    return sk
+
+
+AXILLA = dict(amp=0.010, r=0.045, center=(0.0, 0.0, 0.0))  # centre offset (x unused, y back, z up) from the auto axilla point
+
+
+def add_axilla_hollow(body, rig, cfg=None):
+    """Pose-corrective shape key 'axilla' (driven by k in render_k): overhead, linear skinning fills the
+    armpit with a smooth balloon between pec, lat and arm; this pushes the skin of the axilla inward along
+    the rest normals (soft ellipsoid around a point below/behind the gleno-humeral joint), so a hollow
+    appears between the anterior (pec) and posterior (lat) axillary folds."""
+    c = dict(AXILLA, **(cfg or {}))
+    if c['amp'] <= 0:
+        return None
+    P, N = _rest(body)
+    w = np.zeros(len(P))
+    # axilla centre = centroid of the skin shared between the arm and the trunk below the joint
+    gi = {g.name: g.index for g in body.vertex_groups}
+    for s, sx in (('L', 1.0), ('R', -1.0)):
+        h = np.array(rig.data.bones[f'upperarm01.{s}'].head_local)
+        ids = {gi[f'upperarm01.{s}'], gi[f'upperarm02.{s}']}
+        near = np.nonzero((np.linalg.norm(P - h, axis=1) < 0.14) & (P[:, 2] < h[2] - 0.03) & (P[:, 0] * sx < h[0] * sx))[0]
+        wa = np.array([sum(g.weight for g in body.data.vertices[int(i)].groups if g.group in ids) for i in near])
+        sel = near[(wa > 0.2) & (wa < 0.8)]
+        if len(sel) == 0:
+            continue
+        ctr = P[sel].mean(axis=0) + np.array([0.0, c['center'][1], c['center'][2]])
+        _log('axilla centre', s, np.round(ctr, 3), 'joint', np.round(h, 3))
+        d = (P - ctr) / np.array([1.0, 1.4, 0.8])
+        t = np.clip(np.linalg.norm(d, axis=1) / c['r'], 0, 1)
+        w = np.maximum(w, (1 - t * t) ** 2)
+    if body.data.shape_keys is None:
+        body.shape_key_add(name='Basis', from_mix=False)
+    sk = body.shape_key_add(name='axilla', from_mix=False)
+    sk.data.foreach_set('co', (P - N * (w * c['amp'])[:, None]).ravel())
+    sk.value = 0.0
+    _log('axilla hollow on', int((w > 0.01).sum()), 'verts')
+    return sk
+
+
+def add_corrective_smooth(body, rig, cfg=None):
+    """Delta-mush style Corrective Smooth after the Armature modifier, limited to a soft vertex group
+    around the gleno-humeral joints (deltoid, upper triceps, axilla) and the knees (popliteal crease).
+    Rest source ORCO = the relief-displaced rest mesh, so the muscle relief is preserved.
+    Returns the modifier (its factor is driven by k in render_k)."""
+    c = dict(CSMOOTH, **(cfg or {}))
+    P, _ = _rest(body)
+    w = np.zeros(len(P))
+
+    def sphere(center, r0, r1):
+        d = np.linalg.norm(P - np.asarray(center), axis=1)
+        t = np.clip((d - r0) / (r1 - r0), 0, 1)
+        return 1 - t * t * (3 - 2 * t)
+    for s in ('L', 'R'):
+        gh = rig.data.bones[f'upperarm01.{s}'].head_local
+        w = np.maximum(w, sphere(gh, *c['shoulder_r']))
+        kn = rig.data.bones[f'lowerleg01.{s}'].head_local
+        w = np.maximum(w, sphere(kn, *c['knee_r']))
+        if c.get('elbow_r'):
+            el = rig.data.bones[f'lowerarm01.{s}'].head_local
+            w = np.maximum(w, sphere(el, *c['elbow_r']))
+    # keep the head/face out of it
+    hz = rig.data.bones['head'].head_local.z
+    w *= np.clip((hz - 0.02 - P[:, 2]) / 0.04, 0, 1)
+    vg = body.vertex_groups.get('cs_mask') or body.vertex_groups.new(name='cs_mask')
+    nz = np.nonzero(w > 1e-3)[0]
+    for i in nz:
+        vg.add([int(i)], float(w[i]), 'REPLACE')
+    mod = body.modifiers.new('CorrSmooth', 'CORRECTIVE_SMOOTH')
+    mod.rest_source = 'ORCO'
+    mod.iterations = int(c['iterations'])
+    mod.scale = float(c['scale'])
+    mod.smooth_type = 'LENGTH_WEIGHTED'
+    mod.vertex_group = 'cs_mask'
+    mod.use_only_smooth = False
+    mod.use_pin_boundary = False
+    body['cs_k0'] = float(c['k0'])
+    _log('corrective smooth on', len(nz), 'verts')
+    return mod
+
+
+def crisp_grooves(mat, nbits, gw=0.0026, shoulder=0.010, shoulder_k=0.28, core_k=1.0):
+    """Replace the per-vertex 'groove' input of the look material by a sub-vertex groove built from the
+    anatomy colour-bit distance fields: narrow sharp core (gw) plus a soft wide shoulder that blends into
+    the muscle dome. groove = gstr * max_b(core_b + shoulder_k * wide_b), clipped to 1."""
+    nt = mat.node_tree
+    src = nt.nodes.get('attr_groove')
+    if src is None or nbits == 0:
+        return
+    g = look._G(nt)
+
+    def smooth01(x, w):  # 1 - smoothstep(0, w, x)
+        t = g.math('MINIMUM', g.math('DIVIDE', x, w), 1.0)
+        return g.math('SUBTRACT', 1.0, g.math('MULTIPLY', g.math('MULTIPLY', t, t),
+                                               g.math('SUBTRACT', 3.0, g.math('MULTIPLY', t, 2.0))))
+    best = None
+    for b in range(nbits):
+        a = g.math('ABSOLUTE', g.attr(f'gsd{b}'))
+        v = g.math('ADD', g.math('MULTIPLY', smooth01(a, gw), core_k), g.math('MULTIPLY', smooth01(a, shoulder), shoulder_k))
+        best = v if best is None else g.math('MAXIMUM', best, v)
+    grv = g.math('MINIMUM', g.math('MULTIPLY', best, g.attr('gstr')), 1.0)
+    for lk in list(nt.links):
+        if lk.from_node == src:
+            to = lk.to_socket
+            nt.links.remove(lk)
+            nt.links.new(grv, to)
+
+
+def tune_props():
+    """Prop materials: the reference's glossy black plates/pad and light-grey painted frame."""
+    def p(name, **kw):
+        m = bpy.data.materials.get(name)
+        if not m:
+            return
+        b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        for k, v in kw.items():
+            b.inputs[k].default_value = v
+    p('Bench_Steel', **{'Base Color': (0.62, 0.62, 0.62, 1), 'Roughness': 0.60})
+    p('Bench_Pad', **{'Base Color': (0.015, 0.015, 0.016, 1), 'Roughness': 0.50})
+    p('DB_Plate', **{'Base Color': (0.010, 0.010, 0.011, 1), 'Roughness': 0.45, 'Specular IOR Level': 0.3})
+
+
+def build_scene(args, W, H):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    t0 = time.time()
+    body, rig = body_v2.build(extra=look.face_targets())
+    _log('body', len(body.data.vertices), 'verts', round(time.time() - t0, 1), 's')
+    sec = set(filter(None, args.secondary.split(','))) if args.secondary is not None else SECONDARY
+    r, nb = muscle_attributes(body, rig, args.disp, PRIMARY, sec)
+    add_delt_bulge(body, r, args.bulge)
+    add_axilla_hollow(body, rig, json.loads(args.axilla))
+    hm = look.head_masks(body, rig)
+    hm['tdark'] = look.limb_darkening(body, json.loads(args.limb) if args.limb else None)
+    hm['limb'] = look.limb_mask(body)
+    for k, v in hm.items():
+        look.write_attr(body, k, v)
+    so, smask = look.make_shorts(body, rig, **SHORTS)
+    look.write_attr(body, 'shorts', smask)
+    lk = dict(LOOK_DEFAULTS, **json.loads(args.look))
+    look.SEC_TINT = tuple(lk.pop('sec_tint', SEC_TINT))
+    look.SEC_EMIT = tuple(lk.pop('sec_emit', SEC_EMIT))
+    look.PRIM_EMIT = tuple(lk.pop('prim_emit', PRIM_EMIT))
+    gk = {k: lk.pop(k) for k in ('gw', 'shoulder', 'shoulder_k', 'core_k') if k in lk}
+    mat = look.body_material(body=body, **lk)
+    crisp_grooves(mat, nb, **gk)
+    params = json.loads(args.params)
+    t = time.time()
+    stage = staging.build_stage(body, rig, params, **json.loads(args.stage))
+    if args.csmooth != 'off':
+        add_corrective_smooth(body, rig, json.loads(args.csmooth or '{}'))
+    _log('stage', round(time.time() - t, 1), 's pad_top', round(stage['pad_top'], 4))
+    cam = staging.setup_camera(W, H, stage, **dict(CAM_DEFAULTS, **json.loads(args.cam)))
+    _log('camera fill %.3f width %.3f dist %.2f' % (cam['fill'], cam['width_fill'], cam['distance']))
+    tune_props()
+    sc = look.setup_render(W, H, args.spp, threads=args.threads)
+    look.EXPOSURE = args.exposure
+    sc.view_settings.exposure = 0.0 if look.TONE_CURVE else args.exposure
+    pts = np.asarray(stage['subject_points'])
+    pts = pts[np.isfinite(pts).all(axis=1)]
+    center = Vector(((pts.min(axis=0) + pts.max(axis=0)) / 2).tolist())
+    look.setup_lights(center, cam)
+    sc.camera = cam
+    _log('scene built', round(time.time() - t0, 1), 's')
+    return body, rig, stage, cam
+
+
+def refit_camera(body, stage, cam, W, H, k):
+    """Stills: re-solve distance + lens shift for the pose at k alone (body + dumbbells + bench), keeping
+    the camera direction, so a standalone start-position still fills the frame like the lockout one."""
+    pts = [staging.evaluated_points(body, step=7)]
+    for s in ('L', 'R'):
+        pts.append(staging.evaluated_points(stage['dumbbells'][s], step=3))
+    pts.append(staging.evaluated_points(stage['bench'], step=1))
+    tmp = staging.setup_camera(W, H, dict(subject_points=np.concatenate(pts)),
+                               **dict(CAM_DEFAULTS, **json.loads(ARGS.cam)), name='FitCam')
+    cam.matrix_world = tmp.matrix_world.copy()
+    cam.data.shift_x, cam.data.shift_y = tmp.data.shift_x, tmp.data.shift_y
+    _log('refit k=%.2f fill %.3f' % (k, tmp['fill']))
+    cd = tmp.data
+    bpy.data.objects.remove(tmp)
+    bpy.data.cameras.remove(cd)
+    bpy.context.scene.camera = cam
+    bpy.context.view_layer.update()
+
+
+def render_k(body, rig, stage, k, raw, fit=None):
+    staging.pose_press(body, rig, k, stage['params'])
+    if body.data.shape_keys and 'delt_bulge' in body.data.shape_keys.key_blocks:
+        body.data.shape_keys.key_blocks['delt_bulge'].value = k
+    if body.data.shape_keys and 'axilla' in body.data.shape_keys.key_blocks:
+        body.data.shape_keys.key_blocks['axilla'].value = k * k
+    cs = body.modifiers.get('CorrSmooth')
+    if cs is not None:
+        k0 = body.get('cs_k0', 0.55)
+        cs.factor = k0 + (1 - k0) * k
+    bpy.context.view_layer.update()
+    if fit is not None:
+        refit_camera(body, stage, *fit, k)
+    try:
+        _log('contacts', json.dumps({a: (round(b, 4) if isinstance(b, float) else b)
+                                     for a, b in staging.check_contacts(body, rig, stage).items()}))
+    except Exception as e:  # diagnostics only
+        _log('check_contacts failed', e)
+    os.makedirs(os.path.dirname(raw), exist_ok=True)
+    bpy.context.scene.render.filepath = raw
+    t = time.time()
+    bpy.ops.render.render(write_still=True)
+    _log('rendered k=%.3f' % k, round(time.time() - t, 1), 's ->', raw)
+
+
+def contact_shadows(body, stage, W, H, depth=0.07):
+    """Faint contact shadows (pixel ellipses) under the soles and the bench floor feet at the current pose."""
+    sc = bpy.context.scene
+    cam = sc.camera
+    out = []
+
+    def add(pts, dep, ry_frac=0.22, pad=6.0):
+        u, v = staging._project(cam, np.asarray(pts, float), sc)
+        x, y = u * W, (1 - v) * H
+        rx = (x.max() - x.min()) / 2 + pad
+        out.append((float(x.mean()), float(y.max()), float(rx), float(max(rx * ry_frac, 3.0)), dep))
+    V = staging.evaluated_points(body, deform_only=True)
+    M = staging._masks(body)
+    for s in ('L', 'R'):
+        F = V[M['foot_' + s]]
+        low = F[F[:, 2] < F[:, 2].min() + 0.012]
+        if len(low):
+            low = low.copy()
+            low[:, 2] = 0.0
+            add(low, depth)
+    b = stage['bench']
+    hw, hl = b['pad_half']
+    inset = stage['bench_inset']
+    mw = np.array(b.matrix_world)
+    for sy in (-1, 1):
+        for sx in (-1, 1):
+            p = np.array([sx * 0.18, sy * (hl - inset), 0.0, 1.0])
+            q = (mw @ p)[:3]
+            seg = np.array([q + np.array([dx, dy, 0]) for dx in (-0.035, 0.035) for dy in (-0.025, 0.025)])
+            add(seg, depth * 0.9, ry_frac=0.35, pad=4.0)
+    return out
+
+
+def verify(png, has_secondary=False):
+    """Tone / highlight metrics on a composited still (logged; asserts are reported, not raised)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        import subprocess
+        code = ('import sys; sys.path.insert(0, %r); import render_press_verify as v; v.run(%r, %r)'
+                % (V2, png, has_secondary))
+        subprocess.run([_r3d_paths.system_python(), '-I', '-c', code])
+        return
+    import render_press_verify as v
+    v.run(png, has_secondary)
+
+
+def main():
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--device', default='auto', choices=('auto', 'cpu', 'gpu'), help='Cycles device, read by core/device.py')
+    ap.add_argument('--mode', default='stills', choices=('stills', 'frames'))
+    ap.add_argument('--res', default='1260x2000')
+    ap.add_argument('--spp', type=int, default=128)
+    ap.add_argument('--nf', type=int, default=24)
+    ap.add_argument('--ks', default='0,1')
+    ap.add_argument('--out', default=os.path.join(ROOT, 'out', 'v3', 'look', 'test'))
+    ap.add_argument('--ss', type=int, default=1)
+    ap.add_argument('--threads', type=int, default=0)
+    ap.add_argument('--cam', default='{}')
+    ap.add_argument('--params', default='{}')
+    ap.add_argument('--disp', type=float, default=DISP_DEFAULT)
+    ap.add_argument('--tag', default='press')
+    ap.add_argument('--secondary', default=None, help='comma list of secondary highlight keys ("" = none)')
+    ap.add_argument('--stage', default='{}', help='build_stage kwargs, e.g. {"bench_front":0.6}')
+    ap.add_argument('--exposure', type=float, default=0.6)
+    ap.add_argument('--style', type=int, default=1, help='1 = anatomy_style_v3 post-process, 0 = v2 fields')
+    ap.add_argument('--soften', type=float, default=None, help='composite soften sigma (delivery px)')
+    ap.add_argument('--bg', default='', help='background R,G,B (default look_v3.BG)')
+    ap.add_argument('--bulge', type=float, default=0.016, help='deltoid corrective bulge at k=1 (m)')
+    ap.add_argument('--axilla', default='{}', help='JSON overrides of AXILLA ({"amp":0} = off)')
+    ap.add_argument('--csmooth', default='', help='"off" or JSON overrides of CSMOOTH')
+    ap.add_argument('--blend', action='store_true')
+    ap.add_argument('--look', default='{}', help='body_material kwargs + gw/shoulder/shoulder_k/sec_tint')
+    ap.add_argument('--border', default='', help='x0,y0,x1,y1 render-border fractions (iteration crops)')
+    ap.add_argument('--shared-cam', action='store_true', help='stills: keep the motion camera (no per-still fit)')
+    ap.add_argument('--limb', default='', help='JSON overrides of look_v3.LIMB_DARK ({"lower":0} = off)')
+    ap.add_argument('--stylep', default='{}', help='JSON overrides of anatomy_style_v3 globals (DOME_EXP, SMOOTH_IT, ...)')
+    ap.add_argument('--lookp', default='{}', help='JSON overrides of look_v3 globals (PRIM_TINT, SKIN_SPEC, ...)')
+    args = ap.parse_args(argv)
+    for k, v in json.loads(args.stylep).items():
+        setattr(style, k, tuple(map(tuple, v)) if k.startswith('PART_DISP') or k.startswith('FIBW') else v)
+    for k, v in json.loads(args.lookp).items():
+        setattr(look, k, tuple(v) if isinstance(v, list) else v)
+    global ARGS
+    ARGS = args
+    W, H = (int(x) for x in args.res.lower().split('x'))
+    global BG_
+    BG_ = tuple(int(v) for v in args.bg.split(',')) if args.bg else look.BG
+    out = os.path.abspath(args.out)
+    os.makedirs(out, exist_ok=True)
+    body, rig, stage, cam = build_scene(args, W * args.ss, H * args.ss)
+    if args.border:
+        x0, y0, x1, y1 = (float(v) for v in args.border.split(','))
+        sc = bpy.context.scene
+        sc.render.use_border = True
+        sc.render.use_crop_to_border = True
+        sc.render.border_min_x, sc.render.border_max_x = x0, x1
+        sc.render.border_min_y, sc.render.border_max_y = 1 - y1, 1 - y0
+    if args.blend:
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, args.tag + '.blend'))
+    if args.mode == 'stills':
+        for k in (float(x) for x in args.ks.split(',')):
+            name = '%s_k%03d' % (args.tag, int(round(k * 100)))
+            raw = os.path.join(out, 'raw', name + '_raw.png')
+            render_k(body, rig, stage, k, raw, fit=None if args.shared_cam else (cam, W * args.ss, H * args.ss))
+            sh = [] if args.border else contact_shadows(body, stage, W * args.ss, H * args.ss)
+            look.composite_on_bg(raw, os.path.join(out, name + '.png'), bg=BG_, downscale=args.ss, shadows=sh, soften=args.soften)
+            verify(os.path.join(out, name + '.png'),
+                   bool(set(filter(None, args.secondary.split(','))) if args.secondary is not None else SECONDARY))
+    else:
+        nf = max(args.nf, 2)
+        for i in range(nf):
+            k = i / (nf - 1)
+            raw = os.path.join(out, 'f%03d.png' % i)
+            render_k(body, rig, stage, k, raw)
+            sh = contact_shadows(body, stage, W * args.ss, H * args.ss)
+            look.composite_on_bg(raw, os.path.join(out, 'comp', 'f%03d.png' % i), bg=BG_, downscale=args.ss, shadows=sh, soften=args.soften)
+    _log('done')
+
+
+if __name__ == '__main__':
+    main()

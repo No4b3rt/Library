@@ -1,4 +1,4 @@
-# Seria — dziennik treningowy (PWA)
+# TANQ — dziennik treningowy (PWA)
 
 Aplikacja do zapisywania treningów na siłowni: rutyny, aktywny trening z seriami i timerem przerwy,
 baza ćwiczeń, historia, rekordy (PR) i wykresy postępów. Działa w przeglądarce telefonu
@@ -70,7 +70,7 @@ Aplikacja to jeden proces Node, który serwuje API i zbudowany frontend.
 ```bash
 npm install
 npm run build
-DATABASE_URL=postgres://user:haslo@host:5432/seria COOKIE_SECURE=true PORT=3001 npm start
+DATABASE_URL=postgres://user:haslo@host:5432/tanq COOKIE_SECURE=true PORT=3001 npm start
 ```
 
 Migracje bazy i baza ćwiczeń wgrywają się automatycznie przy starcie.

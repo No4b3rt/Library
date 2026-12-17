@@ -86,7 +86,7 @@ export function Profile() {
       <PlanCard />
       <Settings />
       <button className="btn danger block" onClick={() => logout.mutate()}>Wyloguj się</button>
-      <p className="tiny muted center">Seria · wersja 0.1</p>
+      <p className="tiny muted center">TANQ · wersja 0.1</p>
     </div>
   );
 }

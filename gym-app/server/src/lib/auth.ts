@@ -5,7 +5,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import type { DB } from '../db/index.js';
 import { sessions } from '../db/schema.js';
 
-export const SESSION_COOKIE = 'seria_session';
+export const SESSION_COOKIE = 'tanq_session';
 const SESSION_DAYS = 60;
 
 export const hashPassword = (password: string) => bcrypt.hash(password, 10);

@@ -52,13 +52,17 @@ interface State {
   rest: RestTimer | null;
 }
 
-const KEY = 'seria.active.v1';
+const KEY = 'tanq.active.v1';
+const LEGACY_KEY = 'seria.active.v1';
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
 
 function load(): State {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as State;
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(LEGACY_KEY);
+    if (raw) {
+      localStorage.removeItem(LEGACY_KEY);
+      return JSON.parse(raw) as State;
+    }
   } catch {
     /* corrupted storage → start clean */
   }

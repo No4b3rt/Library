@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Seria — dziennik treningowy',
-        short_name: 'Seria',
+        name: 'TANQ — dziennik treningowy',
+        short_name: 'TANQ',
         description: 'Zapisuj treningi siłowe, rutyny i śledź postępy.',
         lang: 'pl',
         theme_color: '#17181b',

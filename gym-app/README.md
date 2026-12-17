@@ -13,8 +13,9 @@ własne konto na tej samej instancji.
   gotowy plan rutyn: układ FBW / góra-dół / push-pull-nogi, liczba ćwiczeń i serii dopasowana do czasu,
   zakresy powtórzeń i przerwy zależne od celu, pominięte ćwiczenia obciążające wskazane stawy.
   Ankietę można pominąć i wrócić do niej z ekranu Trening lub Profilu („Dopasuj plan ponownie”).
-- **Podpowiedź progresji** — gdy w poprzednim treningu we wszystkich seriach osiągniesz górę zakresu
-  (np. 10 z 6–10), apka podpowiada kolejny ciężar (+2,5 kg; hantle +2 kg) i wpisuje go jako podpowiedź.
+- **Podpowiedź progresji** — gdy w poprzednim treningu wszystkie serie robocze doszły do górnej granicy zakresu
+  (np. 10 przy 6–10), przy ćwiczeniu pojawia się zielona strzałka i „Czas dołożyć ciężaru”. Jak w Hevy: apka
+  wskazuje kierunek, a nowy ciężar wybierasz sam (kolumna „Poprz.” pokazuje ostatni wynik).
 - **Opisy i ilustracje ćwiczeń** — każde wbudowane ćwiczenie ma po polsku: kroki wykonania, najczęstsze błędy
   (z konsekwencją) i wskazówki. Miniatura z manekinem przy każdym ćwiczeniu, a w szczegółach animacja ruchu
   i mapa mięśni (przód/tył; główne na pomarańczowo, pomocnicze jaśniej). Podgląd „ⓘ” w wyborze ćwiczeń

@@ -12,11 +12,10 @@ import { columnsFor, setLabels } from '../components/SetsTable';
 import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { RestTimerBar } from '../components/RestTimer';
-import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconNote, IconPlus, IconSpark, IconSwap, IconTimer, IconTrash } from '../components/Icons';
+import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconNote, IconPlus, IconSwap, IconTimer, IconTrash } from '../components/Icons';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { MuscleMap } from '../lib/figure/MuscleMap';
 import { fillFor, suggestProgression } from '../lib/progression';
-import { fmtKg } from '../lib/format';
 
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 let justSaved = false;
@@ -149,7 +148,8 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
   const labels = setLabels(ex.sets.map((s) => s.type));
   const rest = ex.restSeconds ?? defaultRest;
 
-  const suggestion = ex.type === 'weight_reps' || ex.type === 'weighted_bodyweight' ? suggestProgression(ex.sets.map((s) => s.target), previous, ex.equipment) : null;
+  const suggestion = ex.type === 'weight_reps' || ex.type === 'weighted_bodyweight' ? suggestProgression(ex.sets.map((s) => s.target), previous) : null;
+  const [hintOpen, setHintOpen] = useState(false);
   /** What to show greyed-out (and fill on tick): routine target completed with last time's numbers. */
   const placeholderFor = (s: ActiveSet, i: number): SetValues | null => fillFor(s.target, previous[i], suggestion);
   const placeholderText = (p: SetValues | null, key: string) => {
@@ -188,6 +188,7 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
         <Link to={`/exercises/${ex.exerciseId}`} className="row grow" style={{ gap: 10, minWidth: 0 }}>
           <ExerciseThumb ex={ex} size={40} />
           <span className="ex-name ellipsis">{ex.name}</span>
+          {suggestion && <span className="up-badge" title="Czas dołożyć ciężaru" aria-label="Czas dołożyć ciężaru"><IconArrowUp width={14} height={14} /></span>}
         </Link>
         <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje ćwiczenia"><IconDots /></button>
       </div>
@@ -199,7 +200,15 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
         <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder="Notatka do ćwiczenia…" value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
       )}
       {suggestion && (
-        <p className="hint"><IconSpark width={15} height={15} /> Ostatnio górny zakres powtórzeń we wszystkich seriach — spróbuj {fmtKg(suggestion.weightKg)} (było {fmtKg(suggestion.from)}).</p>
+        <button className={`progress-hint${hintOpen ? ' open' : ''}`} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
+          <span className="row" style={{ gap: 6 }}><IconArrowUp width={16} height={16} /> Czas dołożyć ciężaru</span>
+          {hintOpen && (
+            <span className="progress-hint-more">
+              W ostatnim treningu wszystkie serie doszły do górnej granicy zakresu ({suggestion.repsMax} powt.). Zwiększ ciężar, a powtórzenia zacznij
+              {suggestion.repsMin ? ` od dolnej granicy zakresu (${suggestion.repsMin})` : ' od nowa'}.
+            </span>
+          )}
+        </button>
       )}
 
       <table className="sets-table">

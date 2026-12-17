@@ -1,17 +1,22 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { api, type Exercise, type ExerciseType } from '../lib/api';
+import { api, type Exercise, type ExerciseDetail, type ExerciseType } from '../lib/api';
 import { equipmentLabels, exerciseTypeLabels, muscleLabels } from '../lib/labels';
 import { Sheet } from './Sheet';
 
-export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise; onClose: () => void; onSaved?: (e: Exercise) => void }) {
+export function ExerciseForm({ initial, onClose, onSaved }: { initial?: ExerciseDetail; onClose: () => void; onSaved?: (e: Exercise) => void }) {
   const qc = useQueryClient();
   const [name, setName] = useState(initial?.name ?? '');
   const [muscleGroup, setMuscle] = useState(initial?.muscleGroup ?? 'chest');
   const [equipment, setEquipment] = useState(initial?.equipment ?? 'barbell');
   const [type, setType] = useState<ExerciseType>(initial?.type ?? 'weight_reps');
+  const [secondary, setSecondary] = useState<string[]>(initial?.secondaryMuscles ?? []);
+  const [description, setDescription] = useState(initial?.description ?? '');
   const save = useMutation({
-    mutationFn: () => (initial ? api.updateExercise(initial.id, { name, muscleGroup, equipment, type }) : api.createExercise({ name, muscleGroup, equipment, type })),
+    mutationFn: () => {
+      const body = { name, muscleGroup, equipment, type, secondaryMuscles: secondary.filter((m) => m !== muscleGroup), description };
+      return initial ? api.updateExercise(initial.id, body) : api.createExercise(body);
+    },
     onSuccess: (e) => {
       qc.invalidateQueries({ queryKey: ['exercises'] });
       onSaved?.(e);
@@ -32,6 +37,18 @@ export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise
           </select>
         </div>
         <div className="field">
+          <span className="label">Partie pomocnicze</span>
+          <div className="chip-wrap">
+            {Object.entries(muscleLabels).filter(([k]) => k !== muscleGroup && k !== 'full_body' && k !== 'cardio').map(([k, v]) => {
+              const on = secondary.includes(k);
+              return (
+                <button type="button" key={k} className={`chip${on ? ' active' : ''}`} aria-pressed={on}
+                  onClick={() => setSecondary((s) => (on ? s.filter((x) => x !== k) : [...s, k]))}>{v}</button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="field">
           <label htmlFor="ex-eq">Sprzęt</label>
           <select id="ex-eq" className="input" value={equipment} onChange={(e) => setEquipment(e.target.value)}>
             {Object.entries(equipmentLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -42,6 +59,11 @@ export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise
           <select id="ex-type" className="input" value={type} onChange={(e) => setType(e.target.value as ExerciseType)}>
             {Object.entries(exerciseTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
+        </div>
+        <div className="field">
+          <label htmlFor="ex-desc">Opis / jak wykonać (opcjonalnie)</label>
+          <textarea id="ex-desc" className="input" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={4000}
+            placeholder="Np. ustawienie, zakres ruchu, na co uważać" />
         </div>
         {save.error && <p className="error">{save.error.message}</p>}
         <button className="btn primary block" disabled={save.isPending || !name.trim()}>Zapisz</button>

@@ -1,4 +1,10 @@
 import type { ExerciseType } from './schema.js';
+import type { ExerciseContent } from './content/types.js';
+import { contentPart1 } from './content/part1.js';
+import { contentPart2 } from './content/part2.js';
+import { contentPart3 } from './content/part3.js';
+
+const content: Record<string, ExerciseContent> = { ...contentPart1, ...contentPart2, ...contentPart3 };
 
 export interface LibraryExercise {
   slug: string;
@@ -7,6 +13,7 @@ export interface LibraryExercise {
   secondaryMuscles: string[];
   equipment: string;
   type: ExerciseType;
+  content: ExerciseContent | null;
 }
 
 type Row = [slug: string, name: string, muscle: string, equipment: string, secondary?: string[], type?: ExerciseType];
@@ -104,6 +111,19 @@ const rows: Row[] = [
   ['kettlebell-swing', 'Swing kettlebell', 'glutes', 'kettlebell', ['hamstrings', 'full_body']],
   ['clean-and-press', 'Zarzut i wyciskanie', 'full_body', 'barbell'],
   ['burpee', 'Burpees', 'full_body', 'bodyweight', [], 'reps_only'],
+  // Bez sprzętu (trening w domu)
+  ['bodyweight-squat', 'Przysiad bez obciążenia', 'quads', 'bodyweight', ['glutes'], 'reps_only'],
+  ['reverse-lunge-bodyweight', 'Wykroki w tył bez obciążenia', 'quads', 'bodyweight', ['glutes'], 'reps_only'],
+  ['step-up-dumbbell', 'Wejścia na podwyższenie z hantlami', 'quads', 'dumbbell', ['glutes']],
+  ['single-leg-glute-bridge', 'Mostek biodrowy jednonóż', 'glutes', 'bodyweight', ['hamstrings'], 'reps_only'],
+  ['superman', 'Superman', 'lower_back', 'bodyweight', ['glutes'], 'reps_only'],
+  ['pike-push-up', 'Pompki w pozycji szczupaka', 'shoulders', 'bodyweight', ['triceps'], 'reps_only'],
+  ['diamond-push-up', 'Pompki diamentowe', 'triceps', 'bodyweight', ['chest'], 'reps_only'],
+  ['inverted-row', 'Wiosłowanie australijskie', 'back', 'bodyweight', ['biceps', 'lats'], 'reps_only'],
+  ['side-plank', 'Deska bokiem', 'abs', 'bodyweight', [], 'duration'],
+  ['mountain-climber', 'Wspinaczka górska (mountain climbers)', 'abs', 'bodyweight', ['full_body'], 'reps_only'],
+  ['calf-raise-bodyweight', 'Wspięcia na palce bez obciążenia', 'calves', 'bodyweight', [], 'reps_only'],
+  ['floor-press-dumbbell', 'Wyciskanie hantli leżąc na podłodze', 'chest', 'dumbbell', ['triceps']],
   // Cardio
   ['running', 'Bieganie', 'cardio', 'none', [], 'distance_duration'],
   ['treadmill', 'Bieżnia', 'cardio', 'machine', [], 'distance_duration'],
@@ -120,4 +140,5 @@ export const exerciseLibrary: LibraryExercise[] = rows.map(([slug, name, muscleG
   equipment,
   secondaryMuscles,
   type,
+  content: content[slug] ?? null,
 }));

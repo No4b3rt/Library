@@ -5,7 +5,9 @@ import { equipment, equipmentLabels, muscle, muscleLabels } from '../lib/labels'
 import { Sheet } from './Sheet';
 import { plural } from '../lib/format';
 import { ExerciseForm } from './ExerciseForm';
-import { IconPlus } from './Icons';
+import { IconInfo, IconPlus } from './Icons';
+import { ExerciseThumb } from './ExerciseThumb';
+import { ExercisePreview } from './ExercisePreview';
 
 const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 
@@ -45,7 +47,7 @@ export function ExerciseFilters({ query, setQuery, muscleFilter, setMuscle, equi
 export function ExerciseRow({ e, right }: { e: Exercise; right?: React.ReactNode }) {
   return (
     <>
-      <div className="avatar">{e.name.slice(0, 2).toUpperCase()}</div>
+      <ExerciseThumb ex={e} />
       <div className="grow">
         <div className="ellipsis" style={{ fontWeight: 600 }}>{e.name}</div>
         <div className="small muted ellipsis">{muscle(e.muscleGroup)} · {equipment(e.equipment)}{e.custom ? ' · własne' : ''}</div>
@@ -61,6 +63,7 @@ export function ExercisePicker({ title = 'Dodaj ćwiczenia', single, onClose, on
   const [equipmentFilter, setEquipment] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [creating, setCreating] = useState(false);
+  const [preview, setPreview] = useState<Exercise | null>(null);
   const { list, all, isLoading } = useFilteredExercises(query, muscleFilter, equipmentFilter);
 
   // recently used first when not searching
@@ -84,15 +87,23 @@ export function ExercisePicker({ title = 'Dodaj ćwiczenia', single, onClose, on
       </div>
       {isLoading && <p className="muted">Ładowanie…</p>}
       {sorted.map((e) => (
-        <button key={e.id} className={`pick-item${selected.includes(e.id) ? ' selected' : ''}`} onClick={() => toggle(e)}>
-          <ExerciseRow e={e} right={selected.includes(e.id) ? <span className="badge">{selected.indexOf(e.id) + 1}</span> : null} />
-        </button>
+        <div key={e.id} className="pick-row">
+          <button className={`pick-item${selected.includes(e.id) ? ' selected' : ''}`} onClick={() => toggle(e)} aria-pressed={single ? undefined : selected.includes(e.id)}>
+            <ExerciseRow e={e} right={selected.includes(e.id) ? <span className="badge">{selected.indexOf(e.id) + 1}</span> : null} />
+          </button>
+          <button className="icon-btn info-btn" aria-label={`Jak wykonać: ${e.name}`} onClick={() => setPreview(e)}><IconInfo /></button>
+        </div>
       ))}
       {!isLoading && sorted.length === 0 && <div className="empty">Brak ćwiczeń. Dodaj własne przyciskiem „Własne”.</div>}
       {!single && selected.length > 0 && (
         <div style={{ position: 'sticky', bottom: 0, paddingTop: 12, background: 'var(--surface-1)' }}>
           <button className="btn primary block" onClick={confirm}>Dodaj {selected.length} {plural(selected.length, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}</button>
         </div>
+      )}
+      {preview && (
+        <ExercisePreview e={preview} onClose={() => setPreview(null)}
+          addLabel={single ? 'Wybierz' : selected.includes(preview.id) ? 'Wybrane ✓' : 'Zaznacz'}
+          onAdd={() => { const p = preview; setPreview(null); if (single || !selected.includes(p.id)) toggle(p); }} />
       )}
       {creating && <ExerciseForm onClose={() => setCreating(false)} onSaved={(e) => (single ? onPick([e]) : setSelected((s) => [...s, e.id]))} />}
     </Sheet>

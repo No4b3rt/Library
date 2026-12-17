@@ -11,8 +11,24 @@ import {
   uniqueIndex,
 } from 'drizzle-orm/pg-core';
 
+import type { ExerciseContent } from './content/types.js';
+
 export type ExerciseType = 'weight_reps' | 'reps_only' | 'weighted_bodyweight' | 'duration' | 'distance_duration';
 export type SetType = 'normal' | 'warmup' | 'drop' | 'failure';
+
+export interface TrainingProfile {
+  goal: 'strength' | 'muscle' | 'fat_loss' | 'general';
+  experience: 'beginner' | 'intermediate' | 'advanced';
+  daysPerWeek: number;
+  sessionMinutes: number;
+  equipment: 'gym' | 'dumbbells' | 'bodyweight';
+  pullupBar: boolean;
+  limitations: ('knees' | 'lower_back' | 'shoulders')[];
+  priorities: string[];
+  /** set when the user finished or skipped onboarding */
+  completedAt: string;
+  skipped?: boolean;
+}
 
 export const users = pgTable(
   'users',
@@ -22,6 +38,8 @@ export const users = pgTable(
     passwordHash: text('password_hash').notNull(),
     displayName: text('display_name').notNull(),
     defaultRestSeconds: integer('default_rest_seconds').notNull().default(90),
+    /** Answers from the onboarding questionnaire; null until completed or skipped. */
+    profile: jsonb('profile').$type<TrainingProfile>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [uniqueIndex('users_email_idx').on(t.email)],
@@ -52,6 +70,10 @@ export const exercises = pgTable(
     secondaryMuscles: jsonb('secondary_muscles').$type<string[]>().notNull().default([]),
     equipment: text('equipment').notNull(),
     type: text('type').$type<ExerciseType>().notNull().default('weight_reps'),
+    /** How-to for built-in exercises: steps, common mistakes, tips. */
+    content: jsonb('content').$type<ExerciseContent>(),
+    /** Free-text description for custom exercises. */
+    description: text('description').notNull().default(''),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('exercises_user_idx').on(t.userId), uniqueIndex('exercises_slug_idx').on(t.slug)],
@@ -61,6 +83,8 @@ export interface RoutineSet {
   type: SetType;
   weightKg: number | null;
   reps: number | null;
+  /** upper end of a rep range ("8–12"); null for a single target */
+  repsMax?: number | null;
   durationS: number | null;
   distanceM: number | null;
 }
@@ -74,6 +98,8 @@ export const routines = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
     notes: text('notes').notNull().default(''),
+    /** Name of the generated plan this routine belongs to (null for hand-made routines). */
+    program: text('program'),
     position: integer('position').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),

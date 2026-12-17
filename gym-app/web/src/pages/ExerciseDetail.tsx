@@ -8,6 +8,8 @@ import { LineChart } from '../components/Charts';
 import { setLabels } from '../components/SetsTable';
 import { ExerciseForm } from '../components/ExerciseForm';
 import { ActionSheet, Confirm } from '../components/Sheet';
+import { ExerciseHero, MusclesSummary } from '../components/ExercisePreview';
+import { HowTo } from '../components/HowTo';
 import { IconBack, IconDots, IconEdit, IconTrash, IconTrophy } from '../components/Icons';
 
 type Metric = { key: keyof ExerciseSession; label: string; format: (v: number) => string };
@@ -45,7 +47,7 @@ export function ExerciseDetail() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({ queryKey: ['exercise', id], queryFn: () => api.exercise(id!) });
-  const [tab, setTab] = useState<'summary' | 'history' | 'records'>('summary');
+  const [tab, setTab] = useState<'summary' | 'history' | 'howto' | 'records'>('summary');
   const [metricIdx, setMetricIdx] = useState(0);
   const [range, setRange] = useState(2);
   const [menu, setMenu] = useState(false);
@@ -89,12 +91,26 @@ export function ExerciseDetail() {
       </div>
 
       <div className="tabs" role="tablist">
-        {([['summary', 'Podsumowanie'], ['history', 'Historia'], ['records', 'Rekordy']] as const).map(([k, l]) => (
+        {([['summary', 'Podsumowanie'], ['history', 'Historia'], ['howto', 'Jak wykonać'], ['records', 'Rekordy']] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
 
-      {sessions.length === 0 && <div className="card empty">Nie wykonano jeszcze tego ćwiczenia. Zapisz je w treningu, aby zobaczyć postępy.</div>}
+      {tab === 'summary' && (
+        <div className="card stack" style={{ gap: 14 }}>
+          <ExerciseHero e={ex} />
+          <MusclesSummary primary={ex.muscleGroup} secondary={ex.secondaryMuscles} equipmentKey={ex.equipment} />
+          {(ex.content || ex.description) && (
+            <button className="btn" onClick={() => setTab('howto')}>Jak wykonać — kroki i najczęstsze błędy</button>
+          )}
+        </div>
+      )}
+
+      {tab === 'howto' && (
+        <div className="card"><HowTo content={ex.content} description={ex.description} /></div>
+      )}
+
+      {sessions.length === 0 && tab !== 'howto' && <div className="card empty">Nie wykonano jeszcze tego ćwiczenia. Zapisz je w treningu, aby zobaczyć postępy.</div>}
 
       {tab === 'summary' && sessions.length > 0 && (
         <div className="card stack">

@@ -56,7 +56,9 @@ async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
       notes: workoutExercises.notes,
       supersetGroup: workoutExercises.supersetGroup,
       name: exercises.name,
+      slug: exercises.slug,
       muscleGroup: exercises.muscleGroup,
+      secondaryMuscles: exercises.secondaryMuscles,
       equipment: exercises.equipment,
       type: exercises.type,
     })
@@ -92,7 +94,9 @@ async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
         return {
           exerciseId: we.exerciseId,
           name: we.name,
+          slug: we.slug,
           muscleGroup: we.muscleGroup,
+          secondaryMuscles: we.secondaryMuscles,
           equipment: we.equipment,
           type: we.type,
           notes: we.notes,

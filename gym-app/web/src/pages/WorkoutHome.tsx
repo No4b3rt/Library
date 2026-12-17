@@ -6,7 +6,8 @@ import { useActiveWorkout, workoutActions } from '../lib/activeWorkout';
 import { useRoutines } from '../lib/hooks';
 import { plural } from '../lib/format';
 import { ActionSheet, Confirm } from '../components/Sheet';
-import { IconCopy, IconDots, IconEdit, IconPlus, IconTrash } from '../components/Icons';
+import { IconCopy, IconDots, IconEdit, IconPlus, IconSpark, IconTrash } from '../components/Icons';
+import { ExerciseThumb } from '../components/ExerciseThumb';
 
 function askNotifications() {
   if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
@@ -41,6 +42,7 @@ export function WorkoutHome() {
           <h2>Rutyny</h2>
           <Link to="/routines/new" className="btn ghost"><IconPlus width={18} height={18} /> Nowa rutyna</Link>
         </div>
+        <Link to="/plan" className="btn block"><IconSpark width={18} height={18} /> {routines?.some((r) => r.program) ? 'Dopasuj plan ponownie' : 'Ułóż plan dopasowany do mnie'}</Link>
         {isLoading && <p className="muted">Ładowanie…</p>}
         {error && <p className="error">{error.message}</p>}
         {routines?.length === 0 && (
@@ -80,9 +82,17 @@ function RoutineCard({ routine, onStart }: { routine: Routine; onStart: () => vo
   return (
     <div className="card stack">
       <div className="row between">
-        <Link to={`/routines/${routine.id}`} className="grow"><h3 className="ellipsis">{routine.name}</h3></Link>
+        <Link to={`/routines/${routine.id}`} className="grow" style={{ minWidth: 0 }}>
+          <h3 className="ellipsis">{routine.name}</h3>
+          {routine.program && <span className="tiny muted ellipsis" style={{ display: 'block' }}>Plan: {routine.program}</span>}
+        </Link>
         <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje rutyny"><IconDots /></button>
       </div>
+      {routine.exercises.length > 0 && (
+        <div className="thumbs" aria-hidden>
+          {routine.exercises.slice(0, 6).map((e, i) => <ExerciseThumb key={i} ex={e} size={36} />)}
+        </div>
+      )}
       <p className="small muted" style={{ margin: 0, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
         {summary || 'Brak ćwiczeń'}
       </p>

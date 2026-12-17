@@ -12,7 +12,11 @@ import { columnsFor, setLabels } from '../components/SetsTable';
 import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { RestTimerBar } from '../components/RestTimer';
-import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconClock, IconDots, IconNote, IconPlus, IconSwap, IconTrash } from '../components/Icons';
+import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconNote, IconPlus, IconSpark, IconSwap, IconTimer, IconTrash } from '../components/Icons';
+import { ExerciseThumb } from '../components/ExerciseThumb';
+import { MuscleMap } from '../lib/figure/MuscleMap';
+import { fillFor, suggestProgression } from '../lib/progression';
+import { fmtKg } from '../lib/format';
 
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 let justSaved = false;
@@ -62,6 +66,7 @@ export function ActiveWorkout() {
           <div className="stat"><div className="label">Czas</div><div className="value">{fmtClock(elapsed)}</div></div>
           <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(totals.volume)}</div></div>
           <div className="stat"><div className="label">Serie</div><div className="value">{totals.sets}</div></div>
+          <WorkoutMuscles workout={workout} />
         </div>
       </div>
 
@@ -116,6 +121,25 @@ export function ActiveWorkout() {
   );
 }
 
+/** Body map of what this session trains (like the little figure in the workout header). */
+function WorkoutMuscles({ workout }: { workout: AW }) {
+  const { primary, secondary } = useMemo(() => {
+    const count = new Map<string, number>();
+    const sec = new Set<string>();
+    for (const e of workout.exercises) {
+      count.set(e.muscleGroup, (count.get(e.muscleGroup) ?? 0) + 1);
+      e.secondaryMuscles?.forEach((m) => sec.add(m));
+    }
+    return { primary: [...count.keys()], secondary: [...sec].filter((m) => !count.has(m)) };
+  }, [workout.exercises]);
+  if (primary.length === 0) return null;
+  return (
+    <div className="workout-muscles" aria-label="Pracujące mięśnie">
+      <MuscleMap primary={primary} secondary={secondary} size={46} labels={false} />
+    </div>
+  );
+}
+
 function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { ex: ActiveExercise; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; onReplace: () => void }) {
   const [menu, setMenu] = useState(false);
   const [restMenu, setRestMenu] = useState(false);
@@ -125,12 +149,13 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
   const labels = setLabels(ex.sets.map((s) => s.type));
   const rest = ex.restSeconds ?? defaultRest;
 
-  /** What to show greyed-out: routine target first, else the same set from last time. */
-  const placeholderFor = (s: ActiveSet, i: number): SetValues | null => s.target ?? previous[i] ?? null;
+  const suggestion = ex.type === 'weight_reps' || ex.type === 'weighted_bodyweight' ? suggestProgression(ex.sets.map((s) => s.target), previous, ex.equipment) : null;
+  /** What to show greyed-out (and fill on tick): routine target completed with last time's numbers. */
+  const placeholderFor = (s: ActiveSet, i: number): SetValues | null => fillFor(s.target, previous[i], suggestion);
   const placeholderText = (p: SetValues | null, key: string) => {
     if (!p) return '';
     if (key === 'weight') return numToInput(p.weightKg);
-    if (key === 'reps') return numToInput(p.reps);
+    if (key === 'reps') return p.repsMax && p.reps !== null && p.repsMax > p.reps ? `${p.reps}-${p.repsMax}` : numToInput(p.reps);
     if (key === 'duration') return clockToInput(p.durationS);
     return p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
   };
@@ -141,7 +166,7 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
       const merged = { ...s };
       if (p) {
         merged.weight ||= numToInput(p.weightKg);
-        merged.reps ||= numToInput(p.reps);
+        merged.reps ||= numToInput(p.reps); // a rep range fills with its lower end or last time's reps
         merged.duration ||= clockToInput(p.durationS);
         merged.distance ||= p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
       }
@@ -159,16 +184,23 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
 
   return (
     <div className="exercise-card">
-      <div className="row between">
-        <Link to={`/exercises/${ex.exerciseId}`} className="ex-name ellipsis grow">{ex.name}</Link>
+      <div className="row between" style={{ gap: 10 }}>
+        <Link to={`/exercises/${ex.exerciseId}`} className="row grow" style={{ gap: 10, minWidth: 0 }}>
+          <ExerciseThumb ex={ex} size={40} />
+          <span className="ex-name ellipsis">{ex.name}</span>
+        </Link>
         <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje ćwiczenia"><IconDots /></button>
       </div>
+      <div className="chip-wrap" style={{ marginTop: 8 }}>
+        <button className="chip" onClick={() => setRestMenu(true)}><IconTimer width={14} height={14} /> Przerwa {rest ? fmtClock(rest) : 'wył.'}</button>
+        <button className={`chip${showNotes ? ' active' : ''}`} onClick={() => setShowNotes(!showNotes)}><IconNote width={14} height={14} /> Notatka</button>
+      </div>
       {showNotes && (
-        <textarea className="input" style={{ minHeight: 44, marginTop: 6 }} placeholder="Notatka do ćwiczenia…" value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
+        <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder="Notatka do ćwiczenia…" value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
       )}
-      <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setRestMenu(true)}>
-        <IconClock width={16} height={16} /> Przerwa: {rest ? fmtClock(rest) : 'wył.'}
-      </button>
+      {suggestion && (
+        <p className="hint"><IconSpark width={15} height={15} /> Ostatnio górny zakres powtórzeń we wszystkich seriach — spróbuj {fmtKg(suggestion.weightKg)} (było {fmtKg(suggestion.from)}).</p>
+      )}
 
       <table className="sets-table">
         <thead>

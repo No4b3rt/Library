@@ -5,7 +5,8 @@ import { fmtClock, fmtDuration, fmtNum, fmtShortDate, fmtVolume, plural } from '
 import { muscle } from '../lib/labels';
 import { toast, useMe } from '../lib/hooks';
 import { BarChart } from '../components/Charts';
-import { IconBack } from '../components/Icons';
+import { IconBack, IconSpark } from '../components/Icons';
+import { Link } from 'react-router';
 
 const WEEK_METRICS: { key: keyof Stats['weekly'][number]; label: string; format: (v: number) => string }[] = [
   { key: 'workouts', label: 'Treningi', format: (v) => fmtNum(v) },
@@ -82,6 +83,7 @@ export function Profile() {
         </>
       )}
 
+      <PlanCard />
       <Settings />
       <button className="btn danger block" onClick={() => logout.mutate()}>Wyloguj się</button>
       <p className="tiny muted center">Seria · wersja 0.1</p>
@@ -117,6 +119,27 @@ function Calendar({ days }: { days: string[] }) {
           return <div key={d} className={`day${set.has(d) ? ' on' : ''}${d === todayIso ? ' today' : ''}`} aria-label={set.has(d) ? `${i + 1} – trening` : undefined}>{i + 1}</div>;
         })}
       </div>
+    </div>
+  );
+}
+
+const GOAL_LABEL = { strength: 'Siła', muscle: 'Budowa mięśni', fat_loss: 'Redukcja i kondycja', general: 'Ogólna sprawność' } as const;
+const EQUIPMENT_LABEL = { gym: 'Siłownia', dumbbells: 'Dom: hantle', bodyweight: 'Dom: bez sprzętu' } as const;
+
+function PlanCard() {
+  const { data: me } = useMe();
+  const p = me?.profile;
+  return (
+    <div className="card stack">
+      <h2>Twój plan</h2>
+      {p && !p.skipped ? (
+        <p className="small muted" style={{ margin: 0 }}>
+          {GOAL_LABEL[p.goal]} · {p.daysPerWeek} {plural(p.daysPerWeek, 'dzień', 'dni', 'dni')} w tygodniu · {p.sessionMinutes} min · {EQUIPMENT_LABEL[p.equipment]}
+        </p>
+      ) : (
+        <p className="small muted" style={{ margin: 0 }}>Odpowiedz na kilka pytań, a ułożę rutyny dopasowane do Twojego celu, czasu i sprzętu.</p>
+      )}
+      <Link to="/plan" className="btn"><IconSpark width={18} height={18} /> {p && !p.skipped ? 'Dopasuj plan ponownie' : 'Ułóż plan'}</Link>
     </div>
   );
 }

@@ -20,7 +20,7 @@ const routineBody = z.object({
         notes: z.string().max(1000).default(''),
         supersetGroup: z.number().int().min(0).max(100).nullable().default(null),
         sets: z
-          .array(z.object({ type: z.enum(setTypes).default('normal'), weightKg: num, reps: num, durationS: num, distanceM: num }))
+          .array(z.object({ type: z.enum(setTypes).default('normal'), weightKg: num, reps: num, repsMax: num, durationS: num, distanceM: num }))
           .max(50),
       }),
     )
@@ -44,7 +44,9 @@ async function loadRoutines(db: DB, userId: string, routineId?: string) {
       supersetGroup: routineExercises.supersetGroup,
       sets: routineExercises.sets,
       name: exercises.name,
+      slug: exercises.slug,
       muscleGroup: exercises.muscleGroup,
+      secondaryMuscles: exercises.secondaryMuscles,
       equipment: exercises.equipment,
       type: exercises.type,
     })
@@ -56,6 +58,7 @@ async function loadRoutines(db: DB, userId: string, routineId?: string) {
     id: r.id,
     name: r.name,
     notes: r.notes,
+    program: r.program,
     createdAt: r.createdAt,
     updatedAt: r.updatedAt,
     exercises: items
@@ -63,6 +66,8 @@ async function loadRoutines(db: DB, userId: string, routineId?: string) {
       .map(({ routineId: _r, position: _p, ...rest }) => rest),
   }));
 }
+
+export { loadRoutines };
 
 export async function routineRoutes(app: FastifyInstance) {
   const { db } = app;

@@ -15,6 +15,7 @@ import { exerciseRoutes } from './routes/exercises.js';
 import { routineRoutes } from './routes/routines.js';
 import { workoutRoutes } from './routes/workouts.js';
 import { statsRoutes } from './routes/stats.js';
+import { onboardingRoutes } from './routes/onboarding.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -46,6 +47,7 @@ export async function seedExercises(db: DB) {
         secondaryMuscles: sql`excluded.secondary_muscles`,
         equipment: sql`excluded.equipment`,
         type: sql`excluded.type`,
+        content: sql`excluded.content`,
       },
     });
 }
@@ -78,6 +80,7 @@ export async function buildApp(opts: AppOptions) {
       await api.register(routineRoutes);
       await api.register(workoutRoutes);
       await api.register(statsRoutes);
+      await api.register(onboardingRoutes);
     },
     { prefix: '/api' },
   );

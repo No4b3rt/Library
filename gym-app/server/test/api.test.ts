@@ -129,5 +129,24 @@ test('routines, workouts, previous sets, history and stats', async () => {
   cookie = myCookie;
 
   assert.equal((await call('DELETE', `/api/workouts/${w1.body.id}`)).status, 200);
+
+  // exercise detail carries the how-to text
+  assert.ok((await call('GET', `/api/exercises/${bench.id}`)).body.exercise.content.steps.length >= 4);
+
+  // onboarding: preview, apply (creates a plan), re-apply replaces only generated routines
+  const answers = { goal: 'muscle', experience: 'beginner', daysPerWeek: 3, sessionMinutes: 45, equipment: 'dumbbells', limitations: ['knees'] };
+  const preview = await call('POST', '/api/onboarding/preview', answers);
+  assert.equal(preview.status, 200);
+  assert.equal(preview.body.routines.length, 3);
+  const applied = await call('POST', '/api/onboarding/apply', answers);
+  assert.equal(applied.status, 200, JSON.stringify(applied.body));
+  assert.equal(applied.body.user.profile.daysPerWeek, 3);
+  assert.equal(applied.body.routines.filter((r: { program: string | null }) => r.program).length, 3);
+  const handMade = applied.body.routines.filter((r: { program: string | null }) => !r.program).length;
+  const again = await call('POST', '/api/onboarding/apply', { ...answers, daysPerWeek: 2 });
+  assert.equal(again.body.routines.filter((r: { program: string | null }) => r.program).length, 2);
+  assert.equal(again.body.routines.filter((r: { program: string | null }) => !r.program).length, handMade);
+  const gen = again.body.routines.find((r: { program: string | null }) => r.program);
+  assert.ok(gen.exercises.every((e: { sets: { reps: number | null; repsMax?: number | null }[] }) => e.sets.every((s) => s.durationS != null || (s.reps! < s.repsMax!))));
   assert.equal((await call('POST', '/api/auth/logout')).status, 200);
 });

@@ -14,6 +14,10 @@ import { WorkoutDetail } from './pages/WorkoutDetail';
 import { Exercises } from './pages/Exercises';
 import { ExerciseDetail } from './pages/ExerciseDetail';
 import { Profile } from './pages/Profile';
+import { Onboarding } from './pages/Onboarding';
+import { lazy, Suspense, useEffect } from 'react';
+
+const FigureGallery = import.meta.env.DEV ? lazy(() => import('./dev/FigureGallery')) : null;
 
 function BottomNav() {
   const tabs = [
@@ -60,6 +64,9 @@ function Toast() {
 export function App() {
   const me = useMe();
   const location = useLocation();
+  // a new screen starts at the top (the router keeps the previous scroll position otherwise)
+  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+  if (FigureGallery && location.pathname === '/dev/figures') return <Suspense><FigureGallery /></Suspense>;
 
   if (me.isLoading) return <div className="auth center muted">Ładowanie…</div>;
   if (me.error) {
@@ -70,6 +77,12 @@ export function App() {
         <button className="btn" onClick={() => me.refetch()}>Spróbuj ponownie</button>
       </div>
     );
+  }
+
+  // first login: the questionnaire picks a plan (it can be skipped; profile is then marked as such)
+  if (!me.data!.profile || location.pathname === '/plan') {
+    if (location.pathname !== '/plan') return <Navigate to="/plan" replace />;
+    return <><Onboarding /><Toast /></>;
   }
 
   const inWorkout = location.pathname === '/workout';

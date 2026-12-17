@@ -14,10 +14,12 @@ const exerciseBody = z.object({
   secondaryMuscles: z.array(z.string().max(40)).max(10).default([]),
   equipment: z.string().min(1).max(40),
   type: z.enum(exerciseTypes).default('weight_reps'),
+  description: z.string().max(4000).default(''),
 });
 
 const toDto = (e: typeof exercises.$inferSelect) => ({
   id: e.id,
+  slug: e.slug,
   name: e.name,
   muscleGroup: e.muscleGroup,
   secondaryMuscles: e.secondaryMuscles,
@@ -26,11 +28,21 @@ const toDto = (e: typeof exercises.$inferSelect) => ({
   custom: e.userId !== null,
 });
 
+/** Detail view also carries the how-to text. */
+const toDetailDto = (e: typeof exercises.$inferSelect) => ({ ...toDto(e), content: e.content, description: e.description });
+
 export async function exerciseRoutes(app: FastifyInstance) {
   const { db } = app;
 
   app.get('/exercises', async (req) => {
-    const rows = await db.select().from(exercises).where(visibleExercises(req.userId)).orderBy(asc(exercises.name));
+    const rows = await db
+      .select({
+        id: exercises.id, slug: exercises.slug, userId: exercises.userId, name: exercises.name, muscleGroup: exercises.muscleGroup,
+        secondaryMuscles: exercises.secondaryMuscles, equipment: exercises.equipment, type: exercises.type,
+      })
+      .from(exercises)
+      .where(visibleExercises(req.userId))
+      .orderBy(asc(exercises.name));
     // how often the user performed each exercise → lets the client sort "recent / frequent" first
     const counts = await db
       .select({ exerciseId: workoutExercises.exerciseId, lastAt: workouts.startedAt })
@@ -46,13 +58,13 @@ export async function exerciseRoutes(app: FastifyInstance) {
         if (c.lastAt > u.lastAt) u.lastAt = c.lastAt;
       }
     }
-    return rows.map((e) => ({ ...toDto(e), timesPerformed: usage.get(e.id)?.count ?? 0, lastPerformedAt: usage.get(e.id)?.lastAt ?? null }));
+    return rows.map((e) => ({ ...toDto(e as typeof exercises.$inferSelect), timesPerformed: usage.get(e.id)?.count ?? 0, lastPerformedAt: usage.get(e.id)?.lastAt ?? null }));
   });
 
   app.post('/exercises', async (req) => {
     const body = parse(exerciseBody, req.body);
     const [row] = await db.insert(exercises).values({ ...body, userId: req.userId }).returning();
-    return toDto(row);
+    return toDetailDto(row);
   });
 
   app.put('/exercises/:id', async (req) => {
@@ -64,7 +76,7 @@ export async function exerciseRoutes(app: FastifyInstance) {
       .where(and(eq(exercises.id, id), eq(exercises.userId, req.userId)))
       .returning();
     if (!row) throw new HttpError(404, 'Nie znaleziono ćwiczenia (wbudowanych nie można edytować)');
-    return toDto(row);
+    return toDetailDto(row);
   });
 
   app.delete('/exercises/:id', async (req) => {
@@ -154,6 +166,6 @@ export async function exerciseRoutes(app: FastifyInstance) {
       }
     }
 
-    return { exercise: { ...toDto(exercise) }, records, sessions: sessions.reverse() };
+    return { exercise: toDetailDto(exercise), records, sessions: sessions.reverse() };
   });
 }

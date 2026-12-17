@@ -7,14 +7,26 @@ własne konto na tej samej instancji.
 
 ## Funkcje
 
+- **Ankieta przy pierwszym logowaniu i generator planu** — 7 pytań: cel (masa / siła / redukcja / sprawność),
+  doświadczenie, dni w tygodniu (2–6), czas na trening (30–90 min), sprzęt (siłownia / hantle w domu / bez sprzętu,
+  drążek), dolegliwości (kolana, dolny odcinek pleców, barki) i partie priorytetowe. Na tej podstawie powstaje
+  gotowy plan rutyn: układ FBW / góra-dół / push-pull-nogi, liczba ćwiczeń i serii dopasowana do czasu,
+  zakresy powtórzeń i przerwy zależne od celu, pominięte ćwiczenia obciążające wskazane stawy.
+  Ankietę można pominąć i wrócić do niej z ekranu Trening lub Profilu („Dopasuj plan ponownie”).
+- **Podpowiedź progresji** — gdy w poprzednim treningu we wszystkich seriach osiągniesz górę zakresu
+  (np. 10 z 6–10), apka podpowiada kolejny ciężar (+2,5 kg; hantle +2 kg) i wpisuje go jako podpowiedź.
+- **Opisy i ilustracje ćwiczeń** — każde wbudowane ćwiczenie ma po polsku: kroki wykonania, najczęstsze błędy
+  (z konsekwencją) i wskazówki. Miniatura z manekinem przy każdym ćwiczeniu, a w szczegółach animacja ruchu
+  i mapa mięśni (przód/tył; główne na pomarańczowo, pomocnicze jaśniej). Podgląd „ⓘ” w wyborze ćwiczeń
+  pozwala sprawdzić technikę bez wychodzenia z treningu. Własne ćwiczenia mają pole opisu i partie pomocnicze.
 - **Aktywny trening** — serie (kg × powtórzenia, czas, dystans), kolumna „Poprzednio” z ostatniego treningu,
   zaliczanie serii jednym kliknięciem (puste pola uzupełniają się celem z rutyny lub poprzednim wynikiem),
   typy serii (rozgrzewkowa, drop set, do upadku), notatki, zamiana i kolejność ćwiczeń, licznik czasu,
   objętości i serii. Trening zapisuje się na bieżąco w telefonie — przetrwa odświeżenie i brak zasięgu.
 - **Timer przerwy** — startuje po zaliczeniu serii, ±15 s, dźwięk + wibracja (+ powiadomienie, gdy apka jest w tle).
-- **Rutyny** — plany treningowe z docelowymi ciężarami/powtórzeniami i czasem przerwy per ćwiczenie;
+- **Rutyny** — plany treningowe z docelowymi ciężarami/powtórzeniami (także zakres, np. `8-12`) i czasem przerwy per ćwiczenie;
   start rutyny jednym kliknięciem, duplikowanie, „Zapisz trening jako rutynę”, „Powtórz trening”.
-- **Baza ćwiczeń** — 89 ćwiczeń po polsku (partie, sprzęt), wyszukiwarka bez polskich znaków, filtry, własne ćwiczenia.
+- **Baza ćwiczeń** — 101 ćwiczeń (w tym domowe bez sprzętu) po polsku (partie, sprzęt), wyszukiwarka bez polskich znaków, filtry, własne ćwiczenia.
 - **Historia i postępy** — lista treningów, edycja zapisanych treningów (także z datą wsteczną),
   rekordy (ciężar, szac. 1RM wg Epleya, objętość serii i treningu, powtórzenia, czas, dystans),
   wykresy dla ćwiczenia, tygodniowe statystyki, rozkład partii mięśniowych, kalendarz, seria tygodni.
@@ -82,12 +94,16 @@ gym-app/
 │   ├── src/db/schema.ts    tabele: users, sessions, exercises, routines, routine_exercises,
 │   │                       workouts, workout_exercises, workout_sets
 │   ├── src/db/exercise-library.ts   wbudowana baza ćwiczeń
+│   ├── src/db/content/     opisy ćwiczeń (kroki, błędy, wskazówki)
 │   ├── src/lib/records.ts  liczenie rekordów (PR) i 1RM
-│   ├── src/routes/         auth, me, exercises, routines, workouts, stats
+│   ├── src/lib/program.ts  generator planu z ankiety
+│   ├── src/routes/         auth, me, exercises, routines, workouts, stats, onboarding
 │   ├── drizzle/            migracje SQL (generowane: npm run db:generate -w server)
 │   └── test/               testy API
 └── web/                    PWA (React)
     ├── src/lib/activeWorkout.ts   stan aktywnego treningu (localStorage)
+    ├── src/lib/figure/     manekin SVG (pozy i animacje ćwiczeń) + mapa mięśni
+    ├── src/lib/progression.ts     podpowiedź progresji ciężaru
     ├── src/pages/          ekrany
     └── src/components/     wybór ćwiczeń, timer, wykresy, modale
 ```
@@ -103,6 +119,17 @@ gym-app/
 | GET / POST / PUT / DELETE | `/routines`, `/routines/:id` | rutyny |
 | GET / POST / PUT / DELETE | `/workouts`, `/workouts/:id` | treningi (stronicowanie `?before=`) |
 | GET | `/stats?weeks=12&tzOffset=…` | statystyki tygodniowe, partie, kalendarz |
+| POST | `/onboarding/preview`, `/onboarding/apply`, `/onboarding/skip` | podgląd i zapis planu z ankiety |
+
+### Ilustracje i licencje
+
+Ilustracje ćwiczeń są rysowane w kodzie (manekin SVG, `web/src/lib/figure`), więc nie zależą od cudzych zdjęć.
+Otwarte bazy ćwiczeń nie nadawały się do skopiowania: zdjęcia z free-exercise-db nie mają jasnej licencji
+(autorzy repozytorium sami to zaznaczają), a obrazki z wger są na CC-BY-SA (wymagają przypisania i tej samej licencji).
+Duże aplikacje (np. Hevy) kupują licencje na animacje 3D od komercyjnych dostawców — to opcja na później,
+podmiana dotyczy tylko komponentu `ExerciseFigure`.
+
+Podgląd wszystkich animacji w trybie deweloperskim: http://localhost:5173/dev/figures (mapa mięśni: `?map`).
 
 ## Plan: Strava, Whoop, znajomi
 

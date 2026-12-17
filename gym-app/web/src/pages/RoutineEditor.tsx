@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Exercise, type ExerciseType, type RoutineInput, type SetType } from '../lib/api';
-import { toSetValues, emptySet, type ActiveSet } from '../lib/activeWorkout';
+import { toSetValues, emptySet, repsToInput, type ActiveSet } from '../lib/activeWorkout';
+import { ExerciseThumb } from '../components/ExerciseThumb';
 import { clockToInput, fmtClock, numToInput } from '../lib/format';
 import { useMe } from '../lib/hooks';
 import { columnsFor, setLabels } from '../components/SetsTable';
@@ -15,6 +16,7 @@ interface DraftExercise {
   exerciseId: string;
   name: string;
   type: ExerciseType;
+  look: { slug: string | null; muscleGroup: string; secondaryMuscles: string[]; equipment: string };
   restSeconds: number | null;
   notes: string;
   sets: ActiveSet[];
@@ -48,12 +50,13 @@ export function RoutineEditor() {
       exerciseId: e.exerciseId,
       name: e.name,
       type: e.type,
+      look: { slug: e.slug, muscleGroup: e.muscleGroup, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment },
       restSeconds: e.restSeconds,
       notes: e.notes,
       sets: e.sets.map((s) => ({
         ...emptySet(null, s.type),
         weight: numToInput(s.weightKg),
-        reps: numToInput(s.reps),
+        reps: repsToInput(s.reps, s.repsMax),
         duration: clockToInput(s.durationS),
         distance: s.distanceM === null ? '' : numToInput(s.distanceM / 1000),
       })),
@@ -74,6 +77,7 @@ export function RoutineEditor() {
 
   const toDraft = (e: Exercise): DraftExercise => ({
     key: String(++keySeq), exerciseId: e.id, name: e.name, type: e.type, restSeconds: null, notes: '',
+    look: { slug: e.slug, muscleGroup: e.muscleGroup, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment },
     sets: [emptySet(), emptySet(), emptySet()],
   });
 
@@ -116,12 +120,14 @@ export function RoutineEditor() {
         return (
           <div key={ex.key} className="exercise-card">
             <div className="row between">
-              <span className="ex-name ellipsis grow">{ex.name}</span>
+              <span className="row grow" style={{ gap: 10, minWidth: 0 }}><ExerciseThumb ex={ex.look} size={40} /><span className="ex-name ellipsis">{ex.name}</span></span>
               <button className="icon-btn" onClick={() => setMenu(ex)} aria-label="Opcje"><IconDots /></button>
             </div>
-            <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setRestMenu(ex)}>
-              <IconClock width={16} height={16} /> Przerwa: {(ex.restSeconds ?? defaultRest) ? fmtClock(ex.restSeconds ?? defaultRest) : 'wył.'}{ex.restSeconds === null ? ' (domyślna)' : ''}
-            </button>
+            <div className="chip-wrap" style={{ margin: '8px 0 4px' }}>
+              <button className="chip" onClick={() => setRestMenu(ex)}>
+                <IconClock width={14} height={14} /> Przerwa {(ex.restSeconds ?? defaultRest) ? fmtClock(ex.restSeconds ?? defaultRest) : 'wył.'}{ex.restSeconds === null ? ' (domyślna)' : ''}
+              </button>
+            </div>
             <table className="sets-table">
               <thead><tr><th style={{ width: 40 }}>Seria</th>{cols.map((c) => <th key={c.key}>{c.label}</th>)}<th style={{ width: 40 }} /></tr></thead>
               <tbody>
@@ -130,7 +136,8 @@ export function RoutineEditor() {
                     <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions({ ex, set: s })}>{labels[i]}</button></td>
                     {cols.map((c) => (
                       <td key={c.key}>
-                        <input className="set-input" inputMode={c.inputMode} value={s[c.key]} placeholder={c.placeholder ?? '—'} aria-label={c.label}
+                        <input className="set-input" inputMode={c.key === 'reps' ? 'text' : c.inputMode} value={s[c.key]} placeholder={c.key === 'reps' ? '8-12' : c.placeholder ?? '—'}
+                          aria-label={c.key === 'reps' ? 'Powtórzenia lub zakres, np. 8-12' : c.label}
                           onChange={(e) => patchSet(ex.key, s.id, { [c.key]: e.target.value })} />
                       </td>
                     ))}
@@ -146,7 +153,7 @@ export function RoutineEditor() {
           </div>
         );
       })}
-      {exercises.length === 0 && <div className="empty">Dodaj ćwiczenia do rutyny. Ciężar i powtórzenia są opcjonalne — to cel, który zobaczysz podczas treningu.</div>}
+      {exercises.length === 0 && <div className="empty">Dodaj ćwiczenia do rutyny. Ciężar i powtórzenia są opcjonalne — to cel, który zobaczysz podczas treningu. Powtórzenia możesz podać jako zakres, np. 8-12.</div>}
       <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> Dodaj ćwiczenie</button>
 
       {picker && (
@@ -154,7 +161,7 @@ export function RoutineEditor() {
           single={Boolean(picker.replaceKey)}
           onClose={() => setPicker(null)}
           onPick={(list) => {
-            if (picker.replaceKey) patchEx(picker.replaceKey, (e) => ({ ...e, exerciseId: list[0].id, name: list[0].name, type: list[0].type }));
+            if (picker.replaceKey) patchEx(picker.replaceKey, (e) => ({ ...e, exerciseId: list[0].id, name: list[0].name, type: list[0].type, look: toDraft(list[0]).look }));
             else setExercises((cur) => [...cur, ...list.map(toDraft)]);
             setPicker(null);
           }}

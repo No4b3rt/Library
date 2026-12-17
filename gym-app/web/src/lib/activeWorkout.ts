@@ -21,6 +21,10 @@ export interface ActiveExercise {
   name: string;
   type: ExerciseType;
   muscleGroup: string;
+  /** look of the thumbnail; optional because workouts stored by older versions lack them */
+  slug?: string | null;
+  secondaryMuscles?: string[];
+  equipment?: string;
   restSeconds: number | null;
   notes: string;
   supersetGroup: number | null;
@@ -104,12 +108,19 @@ export const emptySet = (target: SetValues | null = null, type: SetType = 'norma
   target,
 });
 
-const fromExercise = (e: Pick<Exercise, 'id' | 'name' | 'type' | 'muscleGroup'>, restSeconds: number | null): ActiveExercise => ({
+const lookOf = (e: { slug: string | null; muscleGroup: string; secondaryMuscles: string[]; equipment: string }) => ({
+  slug: e.slug,
+  muscleGroup: e.muscleGroup,
+  secondaryMuscles: e.secondaryMuscles,
+  equipment: e.equipment,
+});
+
+const fromExercise = (e: Exercise, restSeconds: number | null): ActiveExercise => ({
   key: uid(),
   exerciseId: e.id,
   name: e.name,
   type: e.type,
-  muscleGroup: e.muscleGroup,
+  ...lookOf(e),
   restSeconds,
   notes: '',
   supersetGroup: null,
@@ -141,7 +152,7 @@ export const workoutActions = {
           exerciseId: e.exerciseId,
           name: e.name,
           type: e.type,
-          muscleGroup: e.muscleGroup,
+          ...lookOf(e),
           restSeconds: e.restSeconds,
           notes: e.notes,
           supersetGroup: e.supersetGroup,
@@ -167,7 +178,7 @@ export const workoutActions = {
           exerciseId: e.exerciseId,
           name: e.name,
           type: e.type,
-          muscleGroup: e.muscleGroup,
+          ...lookOf(e),
           restSeconds: null,
           notes: e.notes,
           supersetGroup: e.supersetGroup,
@@ -203,7 +214,7 @@ export const workoutActions = {
     update((w) => {
       const ex = w.exercises.find((x) => x.key === key);
       if (!ex) return;
-      Object.assign(ex, { exerciseId: e.id, name: e.name, type: e.type, muscleGroup: e.muscleGroup });
+      Object.assign(ex, { exerciseId: e.id, name: e.name, type: e.type, ...lookOf(e) });
       ex.sets = ex.sets.map((s) => ({ ...s, target: null }));
     });
   },
@@ -304,13 +315,28 @@ export function setHasData(type: ExerciseType, s: ActiveSet): boolean {
   }
 }
 
+/** "10" → 10; "8-12" / "8–12" → a rep range (templates only). */
+export function parseReps(input: string): { reps: number | null; repsMax: number | null } {
+  const m = input.trim().match(/^(\d+)\s*[-–—]\s*(\d+)$/);
+  if (m) {
+    const [a, b] = [Number(m[1]), Number(m[2])].sort((x, y) => x - y);
+    return a === b ? { reps: a, repsMax: null } : { reps: a, repsMax: b };
+  }
+  return { reps: parseNum(input), repsMax: null };
+}
+
+export const repsToInput = (reps: number | null, repsMax?: number | null) =>
+  reps !== null && repsMax && repsMax > reps ? `${reps}-${repsMax}` : numToInput(reps);
+
 export function toSetValues(type: ExerciseType, s: ActiveSet): SetValues {
+  const range = parseReps(s.reps);
   const weightKg = type === 'reps_only' || type === 'duration' || type === 'distance_duration' ? null : parseNum(s.weight);
   const km = parseNum(s.distance);
   return {
     type: s.type,
     weightKg,
-    reps: type === 'duration' || type === 'distance_duration' ? null : parseNum(s.reps),
+    reps: type === 'duration' || type === 'distance_duration' ? null : range.reps,
+    ...(range.repsMax !== null && type !== 'duration' && type !== 'distance_duration' ? { repsMax: range.repsMax } : {}),
     durationS: type === 'duration' || type === 'distance_duration' ? parseClock(s.duration) : null,
     distanceM: type === 'distance_duration' && km !== null ? Math.round(km * 1000) : null,
   };

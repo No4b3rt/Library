@@ -13,7 +13,7 @@ import { IconBack, IconCopy, IconDots, IconEdit, IconList, IconTrash, IconTrophy
 
 const toTemplate = (w: Workout) =>
   w.exercises.map((e) => ({
-    exerciseId: e.exerciseId, name: e.name, muscleGroup: e.muscleGroup, equipment: e.equipment, type: e.type,
+    exerciseId: e.exerciseId, slug: e.slug, name: e.name, muscleGroup: e.muscleGroup, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment, type: e.type,
     restSeconds: null, notes: e.notes, supersetGroup: e.supersetGroup,
     sets: e.sets.map(({ type, weightKg, reps, durationS, distanceM }) => ({ type, weightKg, reps, durationS, distanceM })),
   }));

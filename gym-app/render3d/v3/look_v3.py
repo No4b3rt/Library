@@ -385,10 +385,14 @@ def _rest_coords(g, dims):
 # ================================================================================================
 def body_material(name='LookBody', body=None, edge=0.0012, groove_k=0.42, stri_k=0.28, stri_spacing=0.0036,
                   rim_min=0.18, ao_dist=0.03, hair_thickness=0.0015, key_dir=None, rim_w=0.72, ao_min=0.45,
-                  lit_stri=0.55, cav_dist=0.008, cav_min=0.35, rim_linear=True, rim_gamma=1.0, limb_rim_min=0.08, limb_rim_w=1.0):
+                  lit_stri=0.55, cav_dist=0.008, cav_min=0.35, rim_linear=True, rim_gamma=1.0, limb_rim_min=0.08, limb_rim_w=1.0,
+                  dome_k=0.0, dome_bump=0.0, dome_dist=0.006, dome_gamma=1.0):
     """Skin material for the illustrative look (see module docstring for the attributes it reads).
     body: optional object; if given the material is appended to it and its rest bbox drives the
-    noise coordinates. Returns the material."""
+    noise coordinates. Returns the material.
+    dome_k / dome_bump / dome_dist / dome_gamma: big-form shading from the 'dome' attribute (0 outline ->
+    1 muscle top): colour x (1 - dome_k * (1 - dome)^dome_gamma) and a broad bump of strength dome_bump over
+    dome_dist metres (light-dependent: lit upper side, darker lower / outer side of each muscle)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     try:
@@ -482,7 +486,15 @@ def body_material(name='LookBody', body=None, edge=0.0012, groove_k=0.42, stri_k
     line = g.math('MULTIPLY', line, lit_fade)
 
     # ---- bump: grooves, striations, hair grain ---------------------------------------------------
+    dome = g.attr('dome')
+    dome = g.math('SUBTRACT', 1.0, g.math('MULTIPLY', g.math('SUBTRACT', 1.0, dome),
+                                          g.math('SUBTRACT', 1.0, g.math('MAXIMUM', hair, shorts))))
+    b0 = g.node('ShaderNodeBump')
+    b0.inputs['Strength'].default_value = dome_bump
+    b0.inputs['Distance'].default_value = dome_dist
+    g.link(dome, b0.inputs['Height'])
     b1 = g.node('ShaderNodeBump', invert=False)
+    g.link(b0.outputs['Normal'], b1.inputs['Normal'])
     b1.inputs['Strength'].default_value = 0.35
     b1.inputs['Distance'].default_value = 0.004
     g.link(g.math('MULTIPLY', groove, -1.0), b1.inputs['Height'])
@@ -521,7 +533,9 @@ def body_material(name='LookBody', body=None, edge=0.0012, groove_k=0.42, stri_k
     limb = g.attr('limb')
     rim = g.mr(g.math('POWER', ndv, rim_gamma), 0.0, g.mixf(limb, rim_w, limb_rim_w), g.mixf(limb, rim_min, limb_rim_min),
                1.0, 'LINEAR' if rim_linear else 'SMOOTHSTEP')
+    dm = g.math('SUBTRACT', 1.0, g.math('MULTIPLY', g.math('POWER', g.math('SUBTRACT', 1.0, dome), dome_gamma), dome_k))
     mult = g.math('MULTIPLY', g.math('MULTIPLY', gm, aom), g.math('MULTIPLY', sm, bm))
+    mult = g.math('MULTIPLY', mult, dm)
     rim_h = g.mixf(g.math('MAXIMUM', mp, ms), rim, g.math('MAXIMUM', rim, HL_RIM_MIN))
     mult_all = g.math('MULTIPLY', mult, rim_h)
     col = g.vmath('MULTIPLY', col, g.rgb(mult_all))

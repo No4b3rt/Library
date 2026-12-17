@@ -88,7 +88,8 @@ PARAM_DEFAULTS = dict()  # v3 staging: all pose defaults live in staging_v3.DEFA
 staging.DB_DIMS['handle_len'] = 0.115  # v3 hand breadth ~10.5 cm: the fist fills the gap
 # v3 look (look agent it17); gw/shoulder/shoulder_k/core_k go to crisp_grooves
 # PC it1 (Dec 2026, vs the user's Hevy screenshots): deeper grooves/cavities and striations (v3 read flat)
-LOOK_DEFAULTS = dict(groove_k=0.6, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
+# PC it2: big-form dome shading (dome_*): detail ~ Hevy's (tone_stats grad p50 13.5 vs 13.8)
+LOOK_DEFAULTS = dict(dome_k=0.75, dome_gamma=2.0, dome_bump=2.5, dome_dist=0.012, groove_k=0.6, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
                      ao_dist=0.03, ao_min=0.3, cav_min=0.25, stri_k=0.4, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.08,
                      limb_rim_w=1.0)
 DISP_DEFAULT = 2.0   # restyled (broad-dome) relief: p90 ~5.8 mm, below the 6.2 mm the body agent approved with v2 fields at 1.4
@@ -97,6 +98,17 @@ DOME_KNEE, DOME_ROOM = 0.0045, 0.0025
 # shorts: body agent's shorter mid-thigh hem + look agent's fold/crease/offset settings
 SHORTS = dict(hem=0.48, flare=0.004, fold_amp=0.0015, fold_scale=1.9, hip_crease=0.15, thickness=0.0025,
               waist_front=0.024, snap_hem=True, offset=0.003)
+# muscle 'dome' field for the look's big-form shading (PC it2): per-part weight (name prefix -> w, first match
+# wins, others DOME_W_OTHER). Big superficial muscles read as rounded domes in Hevy; small / flat ones barely.
+DOME_W = (('pectoralis', 1.0), ('deltoid', 1.0), ('latissimus', 0.9), ('rectus_abdominis', 0.8),
+          ('external_oblique', 0.7), ('serratus', 0.6), ('trapezius', 0.7), ('biceps_femoris', 0.8),
+          ('biceps', 1.0), ('triceps', 1.0), ('brachialis', 0.7), ('brachioradialis', 0.8),
+          ('rectus_femoris', 1.0), ('vastus', 1.0), ('sartorius', 0.4), ('adductors', 0.7), ('gracilis', 0.5),
+          ('gastrocnemius', 1.0), ('soleus', 0.6), ('tibialis', 0.6), ('gluteus', 0.8),
+          ('sternocleidomastoid', 0.2), ('extensor', 0.4), ('flexor', 0.4))
+DOME_W_OTHER = 0.5
+DOME_DEPTH_PCT = 92     # tile depth percentile that counts as the dome top (per part)
+DOME_SMOOTH = 4
 GSD_SMOOTH = 3          # Laplacian iterations on the groove sign fields (no staircase cracks)
 PRIM_EMIT = (0.004, 0.0005, 0.0)
 SEC_EMIT = (0.030, 0.008, 0.003)
@@ -166,6 +178,33 @@ PART_DISP = (('extensor_digitorum_longus', 0.9), ('biceps_femoris', 0.9),
              ('palmaris', 0.6), ('abductor_pollicis', 0.6), ('infraspinatus', 0.8),
              ('gastrocnemius', 0.8), ('soleus', 0.7), ('tibialis', 0.7), ('peroneus', 0.6),
              ('sternocleidomastoid', 0.6), ('adductors', 0.7), ('gracilis', 0.6), ('sartorius', 0.6))
+
+
+def dome_field(r, m):
+    """0..1 per vertex: 0 on a muscle's outline -> 1 at its thickest part (rounded sine profile), blended
+    toward 1 by the part's DOME_W weight, 1 on bare skin (label -1). The look shades it as a broad bump plus
+    a soft darkening toward each outline (Hevy's 'every muscle is a sphere' shading)."""
+    S = r['s_all']
+    n = S.shape[0]
+    top = np.argmax(S, axis=1)
+    s1 = S[np.arange(n), top]
+    S2 = np.array(S, copy=True)
+    S2[np.arange(n), top] = -1
+    s2 = S2.max(axis=1)
+    del S2
+    d = np.where(s1 > 0, np.minimum(s1, 0.5 * (s1 - s2)), 0.0)
+    lab = r['label']
+    names = r['names']
+    dome = np.ones(n)
+    for i, nme in enumerate(names):
+        sel = np.where(lab == i)[0]
+        if len(sel) < 8:
+            continue
+        w = next((f for pre, f in DOME_W if nme.startswith(pre)), DOME_W_OTHER)
+        dmax = max(np.percentile(d[sel], DOME_DEPTH_PCT), 0.003)
+        prof = np.sin(0.5 * np.pi * np.clip(d[sel] / dmax, 0, 1)) ** 0.8
+        dome[sel] = 1.0 - w * (1.0 - prof)
+    return np.clip(m.smooth(dome, DOME_SMOOTH, 0.5), 0, 1).astype(np.float32)
 
 
 def part_disp_scale(r, m, table=None):
@@ -245,6 +284,7 @@ def muscle_attributes(body, rig, disp_scale=1.0, primary=PRIMARY, secondary=SECO
         f = m.smooth(r['gsd'][:, b].astype(np.float64), GSD_SMOOTH, 0.5).astype(np.float32)
         look.write_attr(body, f'gsd{b}', f)
     look.write_attr(body, 'hp', hp)
+    look.write_attr(body, 'dome', dome_field(r, m0))
     look.write_attr(body, 'hs', hs)
     names = r['names']
     S = r['s_all']
@@ -577,7 +617,7 @@ def main():
     ap.add_argument('--tag', default='press')
     ap.add_argument('--secondary', default=None, help='comma list of secondary highlight keys ("" = none)')
     ap.add_argument('--stage', default='{}', help='build_stage kwargs, e.g. {"bench_front":0.6}')
-    ap.add_argument('--exposure', type=float, default=0.2)  # PC it1: 0.6 was too high-key (Hevy skin p50 ~184)
+    ap.add_argument('--exposure', type=float, default=0.55)  # PC it2 (with the dome shading; it1 0.2, v3 0.6)
     ap.add_argument('--style', type=int, default=1, help='1 = anatomy_style_v3 restyle, 0 = raw atlas fields')
     ap.add_argument('--soften', type=float, default=None, help='composite soften sigma (delivery px)')
     ap.add_argument('--bg', default='', help='background R,G,B (default look_v3.BG)')

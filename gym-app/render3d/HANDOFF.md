@@ -264,6 +264,14 @@ Measured (upper-body skin, sRGB luminance; grad = detail):
   larger with a 3/4 face, ours reads small and long; (4) arms thicker (biceps/triceps) and more pec volume;
   (5) Hevy's OHP highlight also covers the near-side serratus/upper pec edge - TANQ keeps its own mapping
   (shoulders primary, triceps secondary) unless the user asks otherwise.
+* **PC it2 (same day): big-form dome shading** - fixes open point (1). `render_press_v3.dome_field()` writes a
+  per-vertex `dome` attribute (0 on a muscle outline -> 1 at its thickest part, sine profile per atlas tile,
+  weighted per part by `DOME_W`, 1 on bare skin); `look_v3.body_material(dome_k, dome_gamma, dome_bump,
+  dome_dist)` darkens toward each outline (`1 - dome_k*(1-dome)^dome_gamma`) and adds a broad bump (lit
+  upper side, dark lower/outer side). Defaults `dome_k 0.75, dome_gamma 2, dome_bump 2.5, dome_dist 0.012`,
+  `--exposure 0.55`. tone_stats at lockout: p25/p50/p75/p95 127/172/205/231, grad p50 13.5 (Hevy
+  147/184/218/244, 13.8). Weak dome on the neck (SCM 0.2) and forearms (0.4): stronger read as dark ropes.
+  Still open: mid shadows a bit too dark (<110: 18 % vs 8.5 %), highlights compressed, head, arm thickness.
 * Other references give framing for later specs: triceps extension = standing, near-frontal, small in frame;
   lat pulldown = back 3/4 view with a full machine; incline press = incline bench, 3/4 from the feet side.
 

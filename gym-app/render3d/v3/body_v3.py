@@ -46,10 +46,11 @@ def default_targets():
         ('macrodetails/proportions/male-young-maxmuscle-minweight-idealproportions.target', 0.6),
         ('macrodetails/proportions/male-young-maxmuscle-averageweight-idealproportions.target', 0.4),
         # upper body width: lean 'men's physique' V-taper instead of an IFBB one
-        ('torso/torso-vshape-incr.target', 0.20),
-        ('torso/torso-muscle-pectoral-incr.target', 0.55),
-        ('torso/torso-muscle-dorsi-incr.target', 0.35),
-        ('measure/measure-shoulder-dist-decr.target', 0.8),
+        # PC it1: fuller chest / wider lats (v3 read thin and flat-chested next to Hevy)
+        ('torso/torso-vshape-incr.target', 0.40),
+        ('torso/torso-muscle-pectoral-incr.target', 1.0),
+        ('torso/torso-muscle-dorsi-incr.target', 0.6),
+        ('measure/measure-shoulder-dist-decr.target', 0.4),
         ('torso/torso-scale-horiz-decr.target', 0.20),
         ('stomach/stomach-tone-incr.target', 1.0),
         ('pelvis/pelvis-tone-incr.target', 0.5),

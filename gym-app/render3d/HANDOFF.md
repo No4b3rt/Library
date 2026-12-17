@@ -48,9 +48,11 @@ Linux/macOS equivalents: `./setup.sh`, `./render-sample.sh [--quick] [--v3] [--d
   4 CPUs) work; `--device auto` falls back to CPU, `--device gpu` fails as designed.
 * `setup.ps1` and `render-sample.ps1 -Quick` were run end to end under PowerShell 7.4 **on Linux** (git
   sparse path, Pillow, env check, stills + loop + encode) and produced the same outputs.
-* **Not yet tested on real Windows:** blender.exe discovery (Program Files / Steam / file association), the
-  codeload zip fallback (no git), pip bootstrap inside Windows Blender's Python, Windows PowerShell 5.1
-  quirks, GPU backends. If something fails, fix the script (not just the one-off run) and tell the user.
+* **Windows status (2026-12-17):** check_env and render-sample (quick, full v2, full v3) verified on the
+  user's Windows 10 PC (Windows PowerShell 5.1 called from Git Bash, OptiX on a GTX 1660 Ti), see section 8.
+  setup.ps1 had already been run there (`.blender-path`, `.pydeps`, `mh/` present). Not exercised yet: the
+  codeload zip fallback (no git) and blender.exe discovery via Steam / file association. If something fails,
+  fix the script (not just the one-off run) and tell the user.
 * Troubleshooting: re-run `setup.ps1` (idempotent); Pillow alone:
   `& (Get-Content .blender-path) -b --factory-startup --python tools\install_pydeps.py`; environment report:
   `& (Get-Content .blender-path) -b --factory-startup --python tools\check_env.py -- --device auto`.
@@ -226,6 +228,45 @@ rewrites paths automatically - it only applies to the old cloud layout).
   much brighter overall). See STYLE_SPEC.md for the numeric targets (it was written for v2; v3 deliberately
   softens the "grooves everywhere" parts of it).
 
+## 6b. PC iteration 1 (2026-12-17) - findings against the user's Hevy screenshots
+
+The user sent four Hevy screenshots (phone, ~930 px wide): seated DB overhead press, DB triceps extension,
+cable lat pulldown, incline DB press. Cropped subjects are in `ref/` (gitignored, NEVER commit):
+`hevy_seated_ohp_db.png` (= `hevy_crop.png`, 322x510), `hevy_triceps_ext_db.png`, `hevy_lat_pulldown.png`,
+`hevy_incline_press_db.png`. They are much smaller than the 660x1050 crop STYLE_SPEC was written against, so
+the old region-based tools (`v3/lookdiag/stats.py`, `v3/tools/look_cmp_v3.py`) no longer line up; use the new
+resolution-independent `v3/tools/tone_stats.py` (upper-body skin percentiles + gradient "detail" at a matched
+509 px subject height) and `v3/tools/zoom_band.py` (same body band side by side).
+
+Measured (upper-body skin, sRGB luminance; grad = detail):
+
+| | p25 | p50 | p75 | p95 | grad p50 |
+|---|---|---|---|---|---|
+| Hevy OHP | 147 | 184 | 218 | 244 | 13.8 |
+| v2 | 110 | 163 | 207 | 254 | 13.7 |
+| v3 before | 166 | 204 | 223 | 236 | 6.6 |
+| v3 it1 (now default) | 143 | 179 | 198 | 220 | 7.8 |
+
+* Hevy background is ~252-255, not 241 (STYLE_SPEC is outdated there; v3 already uses 252).
+* v2 has Hevy's amount of detail but is too dark and too bulky; v3 had the better pose/body but was washed out
+  and flat (half the detail). `--exposure` (not `--lookp EXPOSURE`, the CLI overwrites it) is the tone knob.
+* Things that did NOT raise detail much: `--disp` (relief is capped by `anatomy_style_v3.CEIL_KNEE` 7 mm),
+  `--style 0`, `--bodyver v2`, stronger grooves/striations, `MED`/`WEAK`, moving the key light. So the
+  flatness comes from the v3 look (material/lighting), not the anatomy fields: Hevy shades every big muscle
+  (pecs, delts, lats, quads) as a dome with a dark lower/outer falloff; v3 lights frontally and evenly.
+* Adopted as defaults (it1): `--exposure 0.2`; look `groove_k 0.6, ao_min 0.3, cav_min 0.25, stri_k 0.4`;
+  pec_flat off; body pectoral 1.0, v-shape 0.40, dorsi 0.6, shoulder-dist-decr 0.4; staging `top_out 0.15`
+  (arms open into a V like Hevy) and `gh_below_chin 0.30` (lower shoulders, visible neck). Old v3 stills are
+  kept locally in `out/v3_before_it1/`.
+* Still open (next): (1) big-form dome shading in `look_v3.body_material` (per-part falloff from the atlas
+  `s_all`/dome fields, or a matcap-like facing term per muscle) to reach grad ~12-14 while keeping p50 ~180;
+  (2) highlights p75/p95 too compressed (TONE_CURVE shoulder, 198/220 vs 218/244); (3) head: Hevy's is
+  larger with a 3/4 face, ours reads small and long; (4) arms thicker (biceps/triceps) and more pec volume;
+  (5) Hevy's OHP highlight also covers the near-side serratus/upper pec edge - TANQ keeps its own mapping
+  (shoulders primary, triceps secondary) unless the user asks otherwise.
+* Other references give framing for later specs: triceps extension = standing, near-frontal, small in frame;
+  lat pulldown = back 3/4 view with a full machine; incline press = incline bench, 3/4 from the feet side.
+
 ## 7. Next steps (in order)
 
 1. **Finish the v3 look** with the user: render on the PC (fast GPU iterations), compare with their Hevy
@@ -250,7 +291,22 @@ rewrites paths automatically - it only applies to the old cloud layout).
 5. **Commit outputs size-consciously**: WebM/MP4 small (CRF ~36 VP9 / ~23 H.264, 720x900 or smaller),
    WebP thumbnails; never commit PNG frame dumps (`out/` is ignored).
 
-## 8. Timing data (cloud, 4 CPUs, no GPU, Blender 5.3.1)
+## 8. Timing data
+
+### User's PC (verified 2026-12-17): Windows 10, GTX 1660 Ti 6 GB, driver 610.74, Blender 5.3.1, OptiX
+
+* Setup was already done on the PC (`.blender-path`, `.pydeps/py313`, `mh/`); `tools/check_env.py` -> RESULT OK,
+  `[device] mode=auto -> GPU OPTIX: NVIDIA GeForce GTX 1660 Ti`. `render-sample.ps1` works from Git Bash via
+  `powershell -NoProfile -ExecutionPolicy Bypass -File ...` (Windows PowerShell 5.1), no script fixes needed.
+* `render-sample -Quick` (v2): **122 s** total (stills ~4 s each, frames ~2.3 s each; the rest is scene build).
+* Full v2 sample: **590 s**; full v3 sample: **630-690 s**. Stills 1080x1350 `--ss 2` 128 spp: **~95-135 s**
+  each (cloud CPU: 7-10 min). Motion frames 720x900 48 spp: **~7.5 s** each (cloud: 25 s). Scene build
+  ~25-40 s per Blender process (v3 longer), it dominates short test renders.
+* The 1660 Ti has no RT cores, so OptiX gains nothing: CUDA was ~12 % faster on a 720x900 64 spp still
+  (7.0 s vs 8.0 s). Try `TANQ_GPU_BACKENDS=CUDA` for long batches.
+* Fast look iteration: one v3 still at 720x900 `--ss 1 --spp 64 --ks 1` = ~45 s per variant (incl. build).
+
+### Cloud (4 CPUs, no GPU, Blender 5.3.1)
 
 * 1080x1350, `--ss 2` (renders 2160x2700), 128 spp still: ~7-10 min each.
 * 720x900, 48 spp motion frame: ~25 s each (24 frames ~10 min). Scene build ~15-20 s per process.

@@ -67,7 +67,8 @@ DEFAULTS = dict(
     ua_bot=(0.90, 0.16, -0.42),   # v3: less forward, so the near dumbbell clears the face in the hero view
     fa_bot=(0.0, 0.0, 1.0),       # forearms vertical under the dumbbells
     # top: wrist offset from the shoulder joint (outward, forward) and arm extension ratio
-    top_out=0.090,        # v3: fists ~9 cm outside the gleno-humeral joints (~1.6 heads apart in the hero view)
+    top_out=0.150,        # PC it1: arms open into a 'V' (Hevy), head clear of the upper arms
+                          # (v3 had 0.090: fists ~9 cm outside the gleno-humeral joints)
     top_fwd=0.050,        # dumbbells slightly in front of the shoulders, head 'through the window'
     top_ext=0.985,        # soft elbows (~160 deg)
     elbow_pole=(1.0, 0.15, 0.0),  # elbows bend outward: arms frame the head as '( )'
@@ -78,7 +79,8 @@ DEFAULTS = dict(
     db_yaw=(-10.0, 0.0),         # v3: at lockout both handles stay parallel to the shoulder line, so the
     db_yaw_L=(-12.0, 0.0),       # plate faces read as round 3/4 discs in the hero camera (Hevy)     # far hand (character's left) in the hero camera           # (bottom, top) deg the outer plate ends are turned back (fists stay visible)
     preserve_volume=True,
-    gh_below_chin=0.12,   # v3: lockout girdle elevation is solved per body so the GH joints end this many head
+    gh_below_chin=0.30,   # PC it1 (was 0.12): lower shoulders, visible neck as in Hevy;
+                          # v3: lockout girdle elevation is solved per body so the GH joints end this many head
                           # heights below the chin (None = use clav_elev/shoulder_elev as given)
     # v3 corrective shape key for the top of the shoulder at lockout (see add_shoulder_corrective)
     shoulder_corrective=True,

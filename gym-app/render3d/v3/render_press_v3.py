@@ -87,8 +87,9 @@ CAM_DEFAULTS = dict(yaw=42.0, lens=95.0, cam_h=1.0, pitch=5.0)
 PARAM_DEFAULTS = dict()  # v3 staging: all pose defaults live in staging_v3.DEFAULTS
 staging.DB_DIMS['handle_len'] = 0.115  # v3 hand breadth ~10.5 cm: the fist fills the gap
 # v3 look (look agent it17); gw/shoulder/shoulder_k/core_k go to crisp_grooves
-LOOK_DEFAULTS = dict(groove_k=0.42, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
-                     ao_dist=0.03, ao_min=0.45, stri_k=0.28, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.08,
+# PC it1 (Dec 2026, vs the user's Hevy screenshots): deeper grooves/cavities and striations (v3 read flat)
+LOOK_DEFAULTS = dict(groove_k=0.6, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
+                     ao_dist=0.03, ao_min=0.3, cav_min=0.25, stri_k=0.4, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.08,
                      limb_rim_w=1.0)
 DISP_DEFAULT = 2.0   # restyled (broad-dome) relief: p90 ~5.8 mm, below the 6.2 mm the body agent approved with v2 fields at 1.4
 # soft ceiling of the outward relief (world metres, after all scales): form from grooves + shading, not volume
@@ -273,7 +274,7 @@ def add_delt_bulge(body, r, amp=0.010, width=0.022):
     return sk
 
 
-PEC_FLAT = dict(keep=0.4, extra=0.004, width=0.025)
+PEC_FLAT = dict(keep=1.0, extra=0.0, width=0.025)  # PC it1: off (Hevy keeps full pec domes at lockout)
 
 
 def add_pec_flat(body, r, cfg=None):
@@ -576,7 +577,7 @@ def main():
     ap.add_argument('--tag', default='press')
     ap.add_argument('--secondary', default=None, help='comma list of secondary highlight keys ("" = none)')
     ap.add_argument('--stage', default='{}', help='build_stage kwargs, e.g. {"bench_front":0.6}')
-    ap.add_argument('--exposure', type=float, default=0.6)
+    ap.add_argument('--exposure', type=float, default=0.2)  # PC it1: 0.6 was too high-key (Hevy skin p50 ~184)
     ap.add_argument('--style', type=int, default=1, help='1 = anatomy_style_v3 restyle, 0 = raw atlas fields')
     ap.add_argument('--soften', type=float, default=None, help='composite soften sigma (delivery px)')
     ap.add_argument('--bg', default='', help='background R,G,B (default look_v3.BG)')

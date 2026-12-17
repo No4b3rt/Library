@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api, type Exercise, type ExerciseType } from '../lib/api';
+import { equipmentLabels, exerciseTypeLabels, muscleLabels } from '../lib/labels';
+import { Sheet } from './Sheet';
+
+export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise; onClose: () => void; onSaved?: (e: Exercise) => void }) {
+  const qc = useQueryClient();
+  const [name, setName] = useState(initial?.name ?? '');
+  const [muscleGroup, setMuscle] = useState(initial?.muscleGroup ?? 'chest');
+  const [equipment, setEquipment] = useState(initial?.equipment ?? 'barbell');
+  const [type, setType] = useState<ExerciseType>(initial?.type ?? 'weight_reps');
+  const save = useMutation({
+    mutationFn: () => (initial ? api.updateExercise(initial.id, { name, muscleGroup, equipment, type }) : api.createExercise({ name, muscleGroup, equipment, type })),
+    onSuccess: (e) => {
+      qc.invalidateQueries({ queryKey: ['exercises'] });
+      onSaved?.(e);
+      onClose();
+    },
+  });
+  return (
+    <Sheet title={initial ? 'Edytuj ćwiczenie' : 'Nowe ćwiczenie'} onClose={onClose}>
+      <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+        <div className="field">
+          <label htmlFor="ex-name">Nazwa</label>
+          <input id="ex-name" className="input" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoFocus />
+        </div>
+        <div className="field">
+          <label htmlFor="ex-muscle">Główna partia</label>
+          <select id="ex-muscle" className="input" value={muscleGroup} onChange={(e) => setMuscle(e.target.value)}>
+            {Object.entries(muscleLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="ex-eq">Sprzęt</label>
+          <select id="ex-eq" className="input" value={equipment} onChange={(e) => setEquipment(e.target.value)}>
+            {Object.entries(equipmentLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="ex-type">Rodzaj zapisu</label>
+          <select id="ex-type" className="input" value={type} onChange={(e) => setType(e.target.value as ExerciseType)}>
+            {Object.entries(exerciseTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
+        {save.error && <p className="error">{save.error.message}</p>}
+        <button className="btn primary block" disabled={save.isPending || !name.trim()}>Zapisz</button>
+      </form>
+    </Sheet>
+  );
+}

@@ -1,0 +1,133 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createDb } from '../src/db/index.js';
+import { buildApp, seedExercises } from '../src/app.js';
+import { computeRecords, estimate1RM, type SetLike } from '../src/lib/records.js';
+
+let app: Awaited<ReturnType<typeof buildApp>>;
+let close: () => Promise<void>;
+let cookie = '';
+
+before(async () => {
+  const created = await createDb({ databaseUrl: process.env.TEST_DATABASE_URL, pgliteDir: 'memory://' });
+  close = created.close;
+  await seedExercises(created.db);
+  await seedExercises(created.db); // idempotent
+  app = await buildApp({ db: created.db });
+});
+after(async () => {
+  await app.close();
+  await close();
+});
+
+const call = async (method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', url: string, payload?: unknown) => {
+  const res = await app.inject({ method, url, payload: payload as object, headers: cookie ? { cookie } : {} });
+  return { status: res.statusCode, body: res.body ? res.json() : null, res };
+};
+
+test('records: first session sets no record, later improvements do', () => {
+  const s = (id: string, workoutId: string, weightKg: number, reps: number, type: SetLike['type'] = 'normal'): SetLike => ({
+    id, workoutId, exerciseId: 'bench', exerciseType: 'weight_reps', type, weightKg, reps, durationS: null, distanceM: null, completed: true,
+  });
+  const recs = computeRecords([
+    s('a1', 'w1', 60, 10), s('a2', 'w1', 70, 5),
+    s('b0', 'w2', 100, 1, 'warmup'), s('b1', 'w2', 72.5, 5), s('b2', 'w2', 75, 3),
+    s('c1', 'w3', 60, 12),
+  ]);
+  assert.equal(recs.get('a1'), undefined);
+  assert.equal(recs.get('a2'), undefined);
+  assert.equal(recs.get('b0'), undefined, 'warm-up never counts');
+  assert.deepEqual(recs.get('b1'), ['e1rm']); // 72.5×5 → e1RM 84.6 beats 75×3 (82.5)
+  assert.deepEqual(recs.get('b2'), ['weight']);
+  assert.deepEqual(recs.get('c1')?.sort(), ['reps', 'set_volume']);
+  assert.ok(Math.abs(estimate1RM(100, 5) - 116.67) < 0.01);
+});
+
+test('auth: register, me, login, wrong password', async () => {
+  assert.equal((await call('GET', '/api/workouts')).status, 401);
+  const reg = await call('POST', '/api/auth/register', { email: 'Ala@Example.com', password: 'tajnehaslo', displayName: 'Ala' });
+  assert.equal(reg.status, 200);
+  assert.equal(reg.body.email, 'ala@example.com');
+  cookie = String(reg.res.headers['set-cookie']).split(';')[0];
+  assert.equal((await call('GET', '/api/auth/me')).body.displayName, 'Ala');
+  assert.equal((await call('POST', '/api/auth/register', { email: 'ala@example.com', password: 'tajnehaslo', displayName: 'X' })).status, 409);
+  assert.equal((await call('POST', '/api/auth/login', { email: 'ala@example.com', password: 'zlehaslo1' })).status, 401);
+  assert.equal((await call('POST', '/api/auth/login', { email: 'ala@example.com', password: 'tajnehaslo' })).status, 200);
+});
+
+test('routines, workouts, previous sets, history and stats', async () => {
+  const exercises = (await call('GET', '/api/exercises')).body as { id: string; name: string }[];
+  assert.ok(exercises.length > 70);
+  const bench = exercises.find((e) => e.name === 'Wyciskanie sztangi leżąc')!;
+  const squat = exercises.find((e) => e.name === 'Przysiad ze sztangą')!;
+
+  const custom = await call('POST', '/api/exercises', { name: 'Moje ćwiczenie', muscleGroup: 'chest', equipment: 'machine' });
+  assert.equal(custom.status, 200);
+  assert.equal(custom.body.custom, true);
+
+  const routine = await call('POST', '/api/routines', {
+    name: 'Push A',
+    exercises: [{ exerciseId: bench.id, restSeconds: 120, sets: [{ weightKg: 60, reps: 8 }, { weightKg: 60, reps: 8 }] }],
+  });
+  assert.equal(routine.status, 200);
+  assert.equal(routine.body.exercises[0].sets.length, 2);
+  const updated = await call('PUT', `/api/routines/${routine.body.id}`, { ...routine.body, name: 'Push B', exercises: [{ exerciseId: squat.id, sets: [] }] });
+  assert.equal(updated.body.name, 'Push B');
+  assert.equal(updated.body.exercises[0].name, 'Przysiad ze sztangą');
+
+  const day = (n: number) => new Date(Date.UTC(2026, 11, 1 + n, 17)).toISOString();
+  const end = (n: number) => new Date(Date.UTC(2026, 11, 1 + n, 18)).toISOString();
+  const w1 = await call('POST', '/api/workouts', {
+    name: 'Klatka', startedAt: day(0), endedAt: end(0),
+    exercises: [{ exerciseId: bench.id, sets: [{ type: 'warmup', weightKg: 40, reps: 10 }, { weightKg: 60, reps: 8 }, { weightKg: 60, reps: 8 }] }],
+  });
+  assert.equal(w1.status, 200, JSON.stringify(w1.body));
+  assert.equal(w1.body.volumeKg, 960);
+  assert.equal(w1.body.prCount, 0);
+  assert.equal(w1.body.durationS, 3600);
+
+  const w2 = await call('POST', '/api/workouts', {
+    name: 'Klatka 2', startedAt: day(3), endedAt: end(3),
+    exercises: [{ exerciseId: bench.id, sets: [{ weightKg: 65, reps: 8 }] }, { exerciseId: squat.id, sets: [{ weightKg: 100, reps: 5 }] }],
+  });
+  assert.equal(w2.body.prCount, 3); // weight, e1rm, set_volume on bench; squat is first time
+
+  const prev = await call('GET', `/api/exercises/previous?ids=${bench.id},${squat.id}`);
+  assert.equal(prev.body[bench.id][0].weightKg, 65);
+  assert.equal(prev.body[squat.id][0].reps, 5);
+
+  const hist = await call('GET', `/api/exercises/${bench.id}`);
+  assert.equal(hist.body.sessions.length, 2);
+  assert.equal(hist.body.records.weight.value, 65);
+  assert.equal(hist.body.records.session_volume.value, 960);
+
+  const list = await call('GET', '/api/workouts?limit=1');
+  assert.equal(list.body.items.length, 1);
+  assert.equal(list.body.items[0].name, 'Klatka 2');
+  assert.ok(list.body.nextBefore);
+  const page2 = await call('GET', `/api/workouts?limit=1&before=${encodeURIComponent(list.body.nextBefore)}`);
+  assert.equal(page2.body.items[0].name, 'Klatka');
+  assert.equal(page2.body.nextBefore, null);
+
+  const edited = await call('PUT', `/api/workouts/${w1.body.id}`, { ...w1.body, name: 'Klatka (edyt.)', exercises: [{ exerciseId: bench.id, sets: [{ weightKg: 70, reps: 8 }] }] });
+  assert.equal(edited.body.name, 'Klatka (edyt.)');
+  assert.equal((await call('GET', `/api/workouts/${w2.body.id}`)).body.prCount, 0, 'w2 no longer beats w1');
+
+  const stats = await call('GET', '/api/stats?weeks=4&tzOffset=-60');
+  assert.equal(stats.body.totals.workouts, 2);
+  assert.equal(stats.body.days.length, 2);
+  assert.ok(stats.body.muscles.length >= 0);
+
+  // another user cannot see or touch these
+  const myCookie = cookie;
+  const other = await call('POST', '/api/auth/register', { email: 'ola@example.com', password: 'tajnehaslo', displayName: 'Ola' });
+  cookie = String(other.res.headers['set-cookie']).split(';')[0];
+  assert.equal((await call('GET', `/api/workouts/${w1.body.id}`)).status, 404);
+  assert.equal((await call('DELETE', `/api/routines/${routine.body.id}`)).status, 404);
+  assert.equal((await call('POST', '/api/workouts', { name: 'x', startedAt: day(0), endedAt: end(0), exercises: [{ exerciseId: custom.body.id, sets: [] }] })).status, 400);
+  assert.equal((await call('GET', '/api/workouts')).body.items.length, 0);
+  cookie = myCookie;
+
+  assert.equal((await call('DELETE', `/api/workouts/${w1.body.id}`)).status, 200);
+  assert.equal((await call('POST', '/api/auth/logout')).status, 200);
+});

@@ -1,0 +1,185 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, type Exercise, type ExerciseType, type RoutineInput, type SetType } from '../lib/api';
+import { toSetValues, emptySet, type ActiveSet } from '../lib/activeWorkout';
+import { clockToInput, fmtClock, numToInput } from '../lib/format';
+import { useMe } from '../lib/hooks';
+import { columnsFor, setLabels } from '../components/SetsTable';
+import { ExercisePicker } from '../components/ExercisePicker';
+import { ActionSheet } from '../components/Sheet';
+import { IconArrowDown, IconArrowUp, IconBack, IconClock, IconClose, IconDots, IconPlus, IconSwap, IconTrash } from '../components/Icons';
+
+interface DraftExercise {
+  key: string;
+  exerciseId: string;
+  name: string;
+  type: ExerciseType;
+  restSeconds: number | null;
+  notes: string;
+  sets: ActiveSet[];
+}
+
+const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
+let keySeq = 0;
+
+export function RoutineEditor() {
+  const { id } = useParams();
+  const isNew = !id || id === 'new';
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const { data: me } = useMe();
+  const existing = useQuery({ queryKey: ['routine', id], queryFn: () => api.routine(id!), enabled: !isNew });
+  const [name, setName] = useState('');
+  const [notes, setNotes] = useState('');
+  const [exercises, setExercises] = useState<DraftExercise[]>([]);
+  const [picker, setPicker] = useState<null | { replaceKey?: string }>(null);
+  const [menu, setMenu] = useState<DraftExercise | null>(null);
+  const [restMenu, setRestMenu] = useState<DraftExercise | null>(null);
+  const [setOptions, setSetOptions] = useState<{ ex: DraftExercise; set: ActiveSet } | null>(null);
+
+  useEffect(() => {
+    const r = existing.data;
+    if (!r) return;
+    setName(r.name);
+    setNotes(r.notes);
+    setExercises(r.exercises.map((e) => ({
+      key: String(++keySeq),
+      exerciseId: e.exerciseId,
+      name: e.name,
+      type: e.type,
+      restSeconds: e.restSeconds,
+      notes: e.notes,
+      sets: e.sets.map((s) => ({
+        ...emptySet(null, s.type),
+        weight: numToInput(s.weightKg),
+        reps: numToInput(s.reps),
+        duration: clockToInput(s.durationS),
+        distance: s.distanceM === null ? '' : numToInput(s.distanceM / 1000),
+      })),
+    })));
+  }, [existing.data]);
+
+  const patchEx = (key: string, fn: (e: DraftExercise) => DraftExercise) => setExercises((list) => list.map((e) => (e.key === key ? fn(e) : e)));
+  const patchSet = (key: string, setId: string, patch: Partial<ActiveSet>) =>
+    patchEx(key, (e) => ({ ...e, sets: e.sets.map((s) => (s.id === setId ? { ...s, ...patch } : s)) }));
+  const move = (key: string, d: number) => setExercises((list) => {
+    const i = list.findIndex((e) => e.key === key);
+    const j = i + d;
+    if (j < 0 || j >= list.length) return list;
+    const copy = [...list];
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+    return copy;
+  });
+
+  const toDraft = (e: Exercise): DraftExercise => ({
+    key: String(++keySeq), exerciseId: e.id, name: e.name, type: e.type, restSeconds: null, notes: '',
+    sets: [emptySet(), emptySet(), emptySet()],
+  });
+
+  const save = useMutation({
+    mutationFn: () => {
+      const body: RoutineInput = {
+        name: name.trim(),
+        notes,
+        exercises: exercises.map((e) => ({ exerciseId: e.exerciseId, restSeconds: e.restSeconds, notes: e.notes, supersetGroup: null, sets: e.sets.map((s) => toSetValues(e.type, s)) })),
+      };
+      return isNew ? api.createRoutine(body) : api.updateRoutine(id!, body);
+    },
+    onSuccess: (r) => {
+      qc.invalidateQueries({ queryKey: ['routines'] });
+      qc.setQueryData(['routine', r.id], r);
+      navigate('/', { replace: true });
+    },
+  });
+
+  if (!isNew && existing.isLoading) return <div className="page muted">Ładowanie…</div>;
+  if (existing.error) return <div className="page error">{existing.error.message}</div>;
+  const defaultRest = me?.defaultRestSeconds ?? 90;
+
+  return (
+    <div className="page">
+      <div className="page-header">
+        <div className="title">
+          <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Wróć"><IconBack /></button>
+          <h2>{isNew ? 'Nowa rutyna' : 'Edytuj rutynę'}</h2>
+        </div>
+        <button className="btn primary sm" disabled={!name.trim() || save.isPending} onClick={() => save.mutate()}>Zapisz</button>
+      </div>
+      {save.error && <p className="error">{save.error.message}</p>}
+      <input className="input" placeholder="Nazwa rutyny, np. Push A" value={name} onChange={(e) => setName(e.target.value)} autoFocus={isNew} />
+      <textarea className="input" placeholder="Notatki (opcjonalnie)" value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: 50 }} />
+
+      {exercises.map((ex) => {
+        const cols = columnsFor(ex.type);
+        const labels = setLabels(ex.sets.map((s) => s.type));
+        return (
+          <div key={ex.key} className="exercise-card">
+            <div className="row between">
+              <span className="ex-name ellipsis grow">{ex.name}</span>
+              <button className="icon-btn" onClick={() => setMenu(ex)} aria-label="Opcje"><IconDots /></button>
+            </div>
+            <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setRestMenu(ex)}>
+              <IconClock width={16} height={16} /> Przerwa: {(ex.restSeconds ?? defaultRest) ? fmtClock(ex.restSeconds ?? defaultRest) : 'wył.'}{ex.restSeconds === null ? ' (domyślna)' : ''}
+            </button>
+            <table className="sets-table">
+              <thead><tr><th style={{ width: 40 }}>Seria</th>{cols.map((c) => <th key={c.key}>{c.label}</th>)}<th style={{ width: 40 }} /></tr></thead>
+              <tbody>
+                {ex.sets.map((s, i) => (
+                  <tr key={s.id}>
+                    <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions({ ex, set: s })}>{labels[i]}</button></td>
+                    {cols.map((c) => (
+                      <td key={c.key}>
+                        <input className="set-input" inputMode={c.inputMode} value={s[c.key]} placeholder={c.placeholder ?? '—'} aria-label={c.label}
+                          onChange={(e) => patchSet(ex.key, s.id, { [c.key]: e.target.value })} />
+                      </td>
+                    ))}
+                    <td><button className="icon-btn" style={{ width: 32, height: 32 }} aria-label="Usuń serię" onClick={() => patchEx(ex.key, (e) => ({ ...e, sets: e.sets.filter((x) => x.id !== s.id) }))}><IconClose width={16} height={16} /></button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <button className="btn block sm" style={{ marginTop: 6 }} onClick={() => patchEx(ex.key, (e) => {
+              const last = e.sets.at(-1);
+              return { ...e, sets: [...e.sets, last ? { ...last, id: emptySet().id, type: last.type === 'warmup' ? 'normal' : last.type } : emptySet()] };
+            })}><IconPlus width={16} height={16} /> Dodaj serię</button>
+          </div>
+        );
+      })}
+      {exercises.length === 0 && <div className="empty">Dodaj ćwiczenia do rutyny. Ciężar i powtórzenia są opcjonalne — to cel, który zobaczysz podczas treningu.</div>}
+      <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> Dodaj ćwiczenie</button>
+
+      {picker && (
+        <ExercisePicker
+          single={Boolean(picker.replaceKey)}
+          onClose={() => setPicker(null)}
+          onPick={(list) => {
+            if (picker.replaceKey) patchEx(picker.replaceKey, (e) => ({ ...e, exerciseId: list[0].id, name: list[0].name, type: list[0].type }));
+            else setExercises((cur) => [...cur, ...list.map(toDraft)]);
+            setPicker(null);
+          }}
+        />
+      )}
+      {menu && (
+        <ActionSheet title={menu.name} onClose={() => setMenu(null)} actions={[
+          { label: 'Zamień ćwiczenie', icon: <IconSwap />, onClick: () => setPicker({ replaceKey: menu.key }) },
+          { label: 'Przesuń w górę', icon: <IconArrowUp />, onClick: () => move(menu.key, -1) },
+          { label: 'Przesuń w dół', icon: <IconArrowDown />, onClick: () => move(menu.key, 1) },
+          { label: 'Usuń z rutyny', icon: <IconTrash />, danger: true, onClick: () => setExercises((l) => l.filter((e) => e.key !== menu.key)) },
+        ]} />
+      )}
+      {restMenu && (
+        <ActionSheet title="Czas przerwy" onClose={() => setRestMenu(null)} actions={[
+          { label: `Domyślna (${fmtClock(defaultRest)})`, onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: null })) },
+          ...REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : 'Wyłączona', onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: sec })) })),
+        ]} />
+      )}
+      {setOptions && (
+        <ActionSheet title="Typ serii" onClose={() => setSetOptions(null)} actions={([['normal', 'Zwykła'], ['warmup', 'Rozgrzewkowa (W)'], ['drop', 'Drop set (D)'], ['failure', 'Do upadku (F)']] as [SetType, string][]).map(([t, l]) => ({
+          label: `${setOptions.set.type === t ? '✓ ' : ''}${l}`,
+          onClick: () => patchSet(setOptions.ex.key, setOptions.set.id, { type: t }),
+        }))} />
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,120 @@
+# Seria — dziennik treningowy (PWA)
+
+Aplikacja do zapisywania treningów na siłowni: rutyny, aktywny trening z seriami i timerem przerwy,
+baza ćwiczeń, historia, rekordy (PR) i wykresy postępów. Działa w przeglądarce telefonu
+i instaluje się jak zwykła apka (PWA). Dane trzymane są na serwerze, więc każdy znajomy może mieć
+własne konto na tej samej instancji.
+
+## Funkcje
+
+- **Aktywny trening** — serie (kg × powtórzenia, czas, dystans), kolumna „Poprzednio” z ostatniego treningu,
+  zaliczanie serii jednym kliknięciem (puste pola uzupełniają się celem z rutyny lub poprzednim wynikiem),
+  typy serii (rozgrzewkowa, drop set, do upadku), notatki, zamiana i kolejność ćwiczeń, licznik czasu,
+  objętości i serii. Trening zapisuje się na bieżąco w telefonie — przetrwa odświeżenie i brak zasięgu.
+- **Timer przerwy** — startuje po zaliczeniu serii, ±15 s, dźwięk + wibracja (+ powiadomienie, gdy apka jest w tle).
+- **Rutyny** — plany treningowe z docelowymi ciężarami/powtórzeniami i czasem przerwy per ćwiczenie;
+  start rutyny jednym kliknięciem, duplikowanie, „Zapisz trening jako rutynę”, „Powtórz trening”.
+- **Baza ćwiczeń** — 89 ćwiczeń po polsku (partie, sprzęt), wyszukiwarka bez polskich znaków, filtry, własne ćwiczenia.
+- **Historia i postępy** — lista treningów, edycja zapisanych treningów (także z datą wsteczną),
+  rekordy (ciężar, szac. 1RM wg Epleya, objętość serii i treningu, powtórzenia, czas, dystans),
+  wykresy dla ćwiczenia, tygodniowe statystyki, rozkład partii mięśniowych, kalendarz, seria tygodni.
+
+## Stos technologiczny
+
+| Warstwa | Technologia | Dlaczego |
+|---|---|---|
+| Frontend | React 19 + Vite + TypeScript, PWA (`vite-plugin-pwa`) | jedna aplikacja na iPhone'a, Androida i komputer, bez sklepów |
+| Backend | Node.js + Fastify + Drizzle ORM | lekki, szybki; własny serwer jest potrzebny do OAuth Stravy i Whoop (sekrety nie mogą trafić do przeglądarki) |
+| Baza | PostgreSQL (produkcja) / PGlite (lokalnie) | Postgres jest dostępny u każdego hostingu; PGlite to Postgres w procesie Node — lokalnie nic nie trzeba instalować |
+| Logowanie | e-mail + hasło (bcrypt), sesja w ciasteczku `httpOnly` | konta dla znajomych, sesje można unieważnić |
+
+## Uruchomienie lokalne
+
+Wymagany Node.js 22+.
+
+```bash
+cd gym-app
+npm install
+npm run dev
+```
+
+- aplikacja: http://localhost:5173 (API na porcie 3001, Vite przekierowuje `/api`)
+- na telefonie w tej samej sieci Wi-Fi: `http://<IP-komputera>:5173`
+- dane lokalne lądują w `server/data/pglite` (usuń katalog, żeby zacząć od zera)
+
+Testy i sprawdzanie typów:
+
+```bash
+npm test            # testy API (PGlite w pamięci)
+TEST_DATABASE_URL=postgres://... npm test   # te same testy na prawdziwym PostgreSQL
+npm run typecheck
+```
+
+## Wdrożenie na serwer (żeby udostępnić znajomym)
+
+Aplikacja to jeden proces Node, który serwuje API i zbudowany frontend.
+
+```bash
+npm install
+npm run build
+DATABASE_URL=postgres://user:haslo@host:5432/seria COOKIE_SECURE=true PORT=3001 npm start
+```
+
+Migracje bazy i baza ćwiczeń wgrywają się automatycznie przy starcie.
+
+Najprostsza ścieżka: **Render** albo **Railway** (usługa „Web Service” z Node) + baza PostgreSQL
+(np. **Neon** lub baza wbudowana w hosting).
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Zmienne: `DATABASE_URL`, `COOKIE_SECURE=true`
+
+Hosting musi dawać **HTTPS** — bez niego telefon nie zainstaluje PWA ani nie uruchomi trybu offline.
+
+### Instalacja na telefonie
+- **iPhone (Safari)**: Udostępnij → „Do ekranu początkowego”.
+- **Android (Chrome)**: menu ⋮ → „Zainstaluj aplikację”.
+
+## Struktura
+
+```
+gym-app/
+├── server/                 API (Fastify)
+│   ├── src/db/schema.ts    tabele: users, sessions, exercises, routines, routine_exercises,
+│   │                       workouts, workout_exercises, workout_sets
+│   ├── src/db/exercise-library.ts   wbudowana baza ćwiczeń
+│   ├── src/lib/records.ts  liczenie rekordów (PR) i 1RM
+│   ├── src/routes/         auth, me, exercises, routines, workouts, stats
+│   ├── drizzle/            migracje SQL (generowane: npm run db:generate -w server)
+│   └── test/               testy API
+└── web/                    PWA (React)
+    ├── src/lib/activeWorkout.ts   stan aktywnego treningu (localStorage)
+    ├── src/pages/          ekrany
+    └── src/components/     wybór ćwiczeń, timer, wykresy, modale
+```
+
+### API (wszystko pod `/api`, poza `auth` wymaga zalogowania)
+
+| Metoda | Ścieżka | Opis |
+|---|---|---|
+| POST | `/auth/register`, `/auth/login`, `/auth/logout` | konto i sesja |
+| GET / PATCH | `/auth/me`, `/me` | profil, domyślny czas przerwy |
+| GET / POST / PUT / DELETE | `/exercises`, `/exercises/:id` | baza ćwiczeń; `GET /exercises/:id` = historia, wykresy, rekordy |
+| GET | `/exercises/previous?ids=…` | serie z ostatniego treningu (kolumna „Poprzednio”) |
+| GET / POST / PUT / DELETE | `/routines`, `/routines/:id` | rutyny |
+| GET / POST / PUT / DELETE | `/workouts`, `/workouts/:id` | treningi (stronicowanie `?before=`) |
+| GET | `/stats?weeks=12&tzOffset=…` | statystyki tygodniowe, partie, kalendarz |
+
+## Plan: Strava, Whoop, znajomi
+
+Architektura jest pod to przygotowana (własny backend, konta użytkowników); te funkcje nie są jeszcze zrobione.
+
+1. **Tabela `integrations`** (`user_id`, `provider`, tokeny OAuth zaszyfrowane, `expires_at`, `external_user_id`)
+   + endpointy `GET /api/integrations/:provider/connect` i `/callback` (OAuth 2.0, sekrety tylko na serwerze).
+2. **Strava** — po zapisaniu treningu serwer tworzy aktywność typu „Weight Training”
+   (nazwa, czas startu, czas trwania, opis z listą ćwiczeń i serii). Wymaga aplikacji w panelu Strava API
+   i zakresu `activity:write`.
+3. **Whoop** — odczyt regeneracji, obciążenia (strain) i snu przez Whoop Developer API (OAuth 2.0)
+   i pokazanie ich przy treningu/na profilu; opcjonalnie webhooki Whoop do automatycznej synchronizacji.
+4. **Znajomi** — obserwowanie, feed treningów znajomych, polubienia/komentarze, publiczny link do treningu.
+
+Inne pomysły: superserie w interfejsie, kg/lbs, import CSV, limit prób logowania (rate limiting), reset hasła e-mailem.

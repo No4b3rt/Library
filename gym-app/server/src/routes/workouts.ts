@@ -1,0 +1,191 @@
+import type { FastifyInstance } from 'fastify';
+import { z } from 'zod';
+import { and, asc, desc, eq, inArray, lt } from 'drizzle-orm';
+import { exercises, workoutExercises, workouts, workoutSets } from '../db/schema.js';
+import { HttpError, parse, uuidParam } from '../lib/http.js';
+import { assertExercisesVisible, loadUserSets } from '../lib/queries.js';
+import { computeRecords, setVolume, type RecordKind } from '../lib/records.js';
+import type { DB } from '../db/index.js';
+
+const num = z.number().finite().min(0).max(100000).nullable().default(null);
+const setTypes = ['normal', 'warmup', 'drop', 'failure'] as const;
+
+const workoutBody = z
+  .object({
+    name: z.string().trim().min(1).max(80),
+    notes: z.string().max(4000).default(''),
+    routineId: z.uuid().nullable().default(null),
+    startedAt: z.coerce.date(),
+    endedAt: z.coerce.date(),
+    exercises: z
+      .array(
+        z.object({
+          exerciseId: z.uuid(),
+          notes: z.string().max(1000).default(''),
+          supersetGroup: z.number().int().min(0).max(100).nullable().default(null),
+          sets: z
+            .array(
+              z.object({
+                type: z.enum(setTypes).default('normal'),
+                weightKg: num,
+                reps: num.transform((v) => (v === null ? null : Math.round(v))),
+                durationS: num.transform((v) => (v === null ? null : Math.round(v))),
+                distanceM: num,
+                rpe: z.number().min(1).max(10).nullable().default(null),
+                completed: z.boolean().default(true),
+              }),
+            )
+            .max(100),
+        }),
+      )
+      .min(1, 'trening musi zawierać co najmniej jedno ćwiczenie')
+      .max(60),
+  })
+  .refine((w) => w.endedAt >= w.startedAt, { message: 'koniec przed startem', path: ['endedAt'] });
+
+type WorkoutRow = typeof workouts.$inferSelect;
+
+async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
+  if (rows.length === 0) return [];
+  const ids = rows.map((w) => w.id);
+  const wes = await db
+    .select({
+      id: workoutExercises.id,
+      workoutId: workoutExercises.workoutId,
+      exerciseId: workoutExercises.exerciseId,
+      notes: workoutExercises.notes,
+      supersetGroup: workoutExercises.supersetGroup,
+      name: exercises.name,
+      muscleGroup: exercises.muscleGroup,
+      equipment: exercises.equipment,
+      type: exercises.type,
+    })
+    .from(workoutExercises)
+    .innerJoin(exercises, eq(workoutExercises.exerciseId, exercises.id))
+    .where(inArray(workoutExercises.workoutId, ids))
+    .orderBy(asc(workoutExercises.position));
+  const sets = wes.length
+    ? await db.select().from(workoutSets).where(inArray(workoutSets.workoutExerciseId, wes.map((w) => w.id))).orderBy(asc(workoutSets.position))
+    : [];
+
+  const history = await loadUserSets(db, userId, [...new Set(wes.map((w) => w.exerciseId))]);
+  const records = computeRecords(history);
+
+  return rows.map((w) => {
+    let volumeKg = 0;
+    let setCount = 0;
+    let prCount = 0;
+    const exs = wes
+      .filter((we) => we.workoutId === w.id)
+      .map((we) => {
+        const exSets = sets
+          .filter((s) => s.workoutExerciseId === we.id)
+          .map((s) => {
+            const rec: RecordKind[] = records.get(s.id) ?? [];
+            if (s.completed) {
+              setCount++;
+              if (s.type !== 'warmup') volumeKg += setVolume({ exerciseType: we.type, ...s });
+            }
+            prCount += rec.length;
+            return { id: s.id, type: s.type, weightKg: s.weightKg, reps: s.reps, durationS: s.durationS, distanceM: s.distanceM, rpe: s.rpe, completed: s.completed, records: rec };
+          });
+        return {
+          exerciseId: we.exerciseId,
+          name: we.name,
+          muscleGroup: we.muscleGroup,
+          equipment: we.equipment,
+          type: we.type,
+          notes: we.notes,
+          supersetGroup: we.supersetGroup,
+          sets: exSets,
+        };
+      });
+    return {
+      id: w.id,
+      name: w.name,
+      notes: w.notes,
+      routineId: w.routineId,
+      startedAt: w.startedAt,
+      endedAt: w.endedAt,
+      durationS: Math.round((w.endedAt.getTime() - w.startedAt.getTime()) / 1000),
+      volumeKg: Math.round(volumeKg * 10) / 10,
+      setCount,
+      prCount,
+      exercises: exs,
+    };
+  });
+}
+
+export async function workoutRoutes(app: FastifyInstance) {
+  const { db } = app;
+
+  app.get('/workouts', async (req) => {
+    const q = parse(z.object({ before: z.coerce.date().optional(), limit: z.coerce.number().int().min(1).max(100).default(20) }), req.query);
+    const rows = await db
+      .select()
+      .from(workouts)
+      .where(q.before ? and(eq(workouts.userId, req.userId), lt(workouts.startedAt, q.before)) : eq(workouts.userId, req.userId))
+      .orderBy(desc(workouts.startedAt))
+      .limit(q.limit + 1);
+    const hasMore = rows.length > q.limit;
+    const items = await buildWorkouts(db, req.userId, rows.slice(0, q.limit));
+    return { items, nextBefore: hasMore ? items.at(-1)!.startedAt : null };
+  });
+
+  app.get('/workouts/:id', async (req) => {
+    const { id } = parse(uuidParam, req.params);
+    const rows = await db.select().from(workouts).where(and(eq(workouts.id, id), eq(workouts.userId, req.userId))).limit(1);
+    if (rows.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
+    return (await buildWorkouts(db, req.userId, rows))[0];
+  });
+
+  const save = async (userId: string, body: z.infer<typeof workoutBody>, id?: string) => {
+    await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
+    return db.transaction(async (tx) => {
+      const values = { name: body.name, notes: body.notes, routineId: body.routineId, startedAt: body.startedAt, endedAt: body.endedAt };
+      let workoutId = id;
+      if (workoutId) {
+        const updated = await tx
+          .update(workouts)
+          .set(values)
+          .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+          .returning({ id: workouts.id });
+        if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
+        await tx.delete(workoutExercises).where(eq(workoutExercises.workoutId, workoutId));
+      } else {
+        const [created] = await tx.insert(workouts).values({ ...values, userId }).returning({ id: workouts.id });
+        workoutId = created.id;
+      }
+      const inserted = await tx
+        .insert(workoutExercises)
+        .values(body.exercises.map((e, position) => ({ workoutId: workoutId!, exerciseId: e.exerciseId, notes: e.notes, supersetGroup: e.supersetGroup, position })))
+        .returning({ id: workoutExercises.id, position: workoutExercises.position });
+      const setRows = inserted.flatMap((we) => body.exercises[we.position].sets.map((s, position) => ({ ...s, position, workoutExerciseId: we.id })));
+      if (setRows.length > 0) await tx.insert(workoutSets).values(setRows);
+      return workoutId;
+    });
+  };
+
+  const loadOne = async (userId: string, id: string) => {
+    const rows = await db.select().from(workouts).where(eq(workouts.id, id)).limit(1);
+    return (await buildWorkouts(db, userId, rows))[0];
+  };
+
+  app.post('/workouts', async (req) => {
+    const id = await save(req.userId, parse(workoutBody, req.body));
+    return loadOne(req.userId, id);
+  });
+
+  app.put('/workouts/:id', async (req) => {
+    const { id } = parse(uuidParam, req.params);
+    await save(req.userId, parse(workoutBody, req.body), id);
+    return loadOne(req.userId, id);
+  });
+
+  app.delete('/workouts/:id', async (req) => {
+    const { id } = parse(uuidParam, req.params);
+    const rows = await db.delete(workouts).where(and(eq(workouts.id, id), eq(workouts.userId, req.userId))).returning({ id: workouts.id });
+    if (rows.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
+    return { ok: true };
+  });
+}

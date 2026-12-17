@@ -1,0 +1,96 @@
+import { NavLink, Navigate, Route, Routes, useLocation, Link } from 'react-router';
+import { ApiError } from './lib/api';
+import { useActiveWorkout } from './lib/activeWorkout';
+import { useMe, useNow, useToast } from './lib/hooks';
+import { fmtClock } from './lib/format';
+import { RestTimerWatcher } from './components/RestTimer';
+import { IconDumbbell, IconHistory, IconList, IconUser } from './components/Icons';
+import { Login } from './pages/Login';
+import { WorkoutHome } from './pages/WorkoutHome';
+import { ActiveWorkout } from './pages/ActiveWorkout';
+import { RoutineEditor } from './pages/RoutineEditor';
+import { History } from './pages/History';
+import { WorkoutDetail } from './pages/WorkoutDetail';
+import { Exercises } from './pages/Exercises';
+import { ExerciseDetail } from './pages/ExerciseDetail';
+import { Profile } from './pages/Profile';
+
+function BottomNav() {
+  const tabs = [
+    { to: '/', label: 'Trening', icon: <IconDumbbell />, end: true },
+    { to: '/history', label: 'Historia', icon: <IconHistory /> },
+    { to: '/exercises', label: 'Ćwiczenia', icon: <IconList /> },
+    { to: '/profile', label: 'Profil', icon: <IconUser /> },
+  ];
+  return (
+    <nav className="bottom-nav">
+      <div className="inner">
+        {tabs.map((t) => (
+          <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => (isActive ? 'active' : '')}>
+            {t.icon}
+            {t.label}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function ResumeBanner() {
+  const w = useActiveWorkout();
+  const now = useNow(1000);
+  if (!w) return null;
+  return (
+    <div className="resume">
+      <div className="inner">
+        <Link to="/workout">
+          <span className="ellipsis">{w.editingWorkoutId ? 'Edycja: ' : ''}{w.name}</span>
+          <span>{w.editingWorkoutId ? 'Wróć' : fmtClock((now - new Date(w.startedAt).getTime()) / 1000)} ›</span>
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Toast() {
+  const msg = useToast();
+  return msg ? <div className="toast" role="status">{msg}</div> : null;
+}
+
+export function App() {
+  const me = useMe();
+  const location = useLocation();
+
+  if (me.isLoading) return <div className="auth center muted">Ładowanie…</div>;
+  if (me.error) {
+    if (me.error instanceof ApiError && me.error.status === 401) return <><Login /><Toast /></>;
+    return (
+      <div className="auth center">
+        <p className="error">{me.error.message}</p>
+        <button className="btn" onClick={() => me.refetch()}>Spróbuj ponownie</button>
+      </div>
+    );
+  }
+
+  const inWorkout = location.pathname === '/workout';
+  return (
+    <div className="app" style={inWorkout ? { paddingBottom: 0 } : undefined}>
+      <Routes>
+        <Route path="/" element={<WorkoutHome />} />
+        <Route path="/workout" element={<ActiveWorkout />} />
+        <Route path="/routines/:id" element={<RoutineEditor />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/workouts/:id" element={<WorkoutDetail />} />
+        <Route path="/exercises" element={<Exercises />} />
+        <Route path="/exercises/:id" element={<ExerciseDetail />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      {!inWorkout && <div style={{ height: 64 }} />}
+      {!inWorkout && <ResumeBanner />}
+      {!inWorkout && <BottomNav />}
+      <RestTimerWatcher />
+      <Toast />
+    </div>
+  );
+}

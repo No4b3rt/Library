@@ -1,0 +1,319 @@
+import { useMemo, useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, type SetType, type SetValues } from '../lib/api';
+import {
+  setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
+  type ActiveExercise, type ActiveSet, type ActiveWorkout as AW,
+} from '../lib/activeWorkout';
+import { clockToInput, fmtClock, fmtDuration, fmtSet, fmtVolume, numToInput } from '../lib/format';
+import { toast, useMe, useNow } from '../lib/hooks';
+import { columnsFor, setLabels } from '../components/SetsTable';
+import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
+import { ExercisePicker } from '../components/ExercisePicker';
+import { RestTimerBar } from '../components/RestTimer';
+import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconClock, IconDots, IconNote, IconPlus, IconSwap, IconTrash } from '../components/Icons';
+
+const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
+let justSaved = false;
+
+export function liveTotals(w: AW) {
+  let volume = 0;
+  let sets = 0;
+  for (const e of w.exercises) {
+    for (const s of e.sets) {
+      if (!s.completed) continue;
+      sets++;
+      const v = toSetValues(e.type, s);
+      if (s.type !== 'warmup' && (e.type === 'weight_reps' || e.type === 'weighted_bodyweight')) volume += (v.weightKg ?? 0) * (v.reps ?? 0);
+    }
+  }
+  return { volume, sets };
+}
+
+export function ActiveWorkout() {
+  const workout = useActiveWorkout();
+  const { data: me } = useMe();
+  const now = useNow(1000);
+  const [picker, setPicker] = useState<null | { replaceKey?: string }>(null);
+  const [finishing, setFinishing] = useState(false);
+  const [discarding, setDiscarding] = useState(false);
+  const ids = useMemo(() => [...new Set(workout?.exercises.map((e) => e.exerciseId) ?? [])].sort(), [workout?.exercises]);
+  const previous = useQuery({ queryKey: ['previous', ids], queryFn: () => api.previous(ids), enabled: ids.length > 0, staleTime: Infinity });
+
+  if (!workout) return justSaved ? null : <Navigate to="/" replace />;
+  justSaved = false;
+  const defaultRest = me?.defaultRestSeconds ?? 90;
+  const editing = Boolean(workout.editingWorkoutId);
+  const elapsed = editing
+    ? (new Date(workout.editingEndedAt!).getTime() - new Date(workout.startedAt).getTime()) / 1000
+    : (now - new Date(workout.startedAt).getTime()) / 1000;
+  const totals = liveTotals(workout);
+
+  return (
+    <div style={{ paddingBottom: 90 }}>
+      <div className="workout-top">
+        <div className="row between">
+          <Link to="/" className="icon-btn" aria-label="Wróć (trening trwa dalej)"><IconBack /></Link>
+          <input className="input plain grow" style={{ fontWeight: 700, fontSize: '1.1rem' }} value={workout.name} onChange={(e) => workoutActions.rename(e.target.value)} aria-label="Nazwa treningu" />
+          <button className="btn primary sm" onClick={() => setFinishing(true)}>{editing ? 'Zapisz' : 'Zakończ'}</button>
+        </div>
+        <div className="metrics">
+          <div className="stat"><div className="label">Czas</div><div className="value">{fmtClock(elapsed)}</div></div>
+          <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(totals.volume)}</div></div>
+          <div className="stat"><div className="label">Serie</div><div className="value">{totals.sets}</div></div>
+        </div>
+      </div>
+
+      <div className="page" style={{ paddingTop: 12 }}>
+        {workout.exercises.length === 0 && (
+          <div className="empty">
+            <h2 style={{ color: 'var(--text-primary)' }}>Zacznij trening</h2>
+            <p>Dodaj pierwsze ćwiczenie, aby zapisywać serie.</p>
+          </div>
+        )}
+        {workout.exercises.map((ex, i) => (
+          <ExerciseCard
+            key={ex.key}
+            ex={ex}
+            first={i === 0}
+            last={i === workout.exercises.length - 1}
+            previous={previous.data?.[ex.exerciseId] ?? []}
+            defaultRest={defaultRest}
+            onReplace={() => setPicker({ replaceKey: ex.key })}
+          />
+        ))}
+        <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> Dodaj ćwiczenie</button>
+        <button className="btn danger block" onClick={() => setDiscarding(true)}>{editing ? 'Anuluj edycję' : 'Odrzuć trening'}</button>
+      </div>
+
+      <RestTimerBar />
+
+      {picker && (
+        <ExercisePicker
+          single={Boolean(picker.replaceKey)}
+          title={picker.replaceKey ? 'Zamień ćwiczenie' : 'Dodaj ćwiczenia'}
+          onClose={() => setPicker(null)}
+          onPick={(list) => {
+            if (picker.replaceKey) workoutActions.replaceExercise(picker.replaceKey, list[0]);
+            else workoutActions.addExercises(list, defaultRest);
+            setPicker(null);
+          }}
+        />
+      )}
+      {discarding && (
+        <Confirm
+          title={editing ? 'Anulować edycję?' : 'Odrzucić trening?'}
+          message={editing ? 'Zmiany nie zostaną zapisane.' : 'Wszystkie wpisane serie zostaną usunięte.'}
+          confirmLabel={editing ? 'Anuluj edycję' : 'Odrzuć trening'}
+          danger
+          onConfirm={workoutActions.discard}
+          onClose={() => setDiscarding(false)}
+        />
+      )}
+      {finishing && <FinishSheet workout={workout} onClose={() => setFinishing(false)} />}
+    </div>
+  );
+}
+
+function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { ex: ActiveExercise; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; onReplace: () => void }) {
+  const [menu, setMenu] = useState(false);
+  const [restMenu, setRestMenu] = useState(false);
+  const [setOptions, setSetOptions] = useState<ActiveSet | null>(null);
+  const [showNotes, setShowNotes] = useState(ex.notes !== '');
+  const cols = columnsFor(ex.type);
+  const labels = setLabels(ex.sets.map((s) => s.type));
+  const rest = ex.restSeconds ?? defaultRest;
+
+  /** What to show greyed-out: routine target first, else the same set from last time. */
+  const placeholderFor = (s: ActiveSet, i: number): SetValues | null => s.target ?? previous[i] ?? null;
+  const placeholderText = (p: SetValues | null, key: string) => {
+    if (!p) return '';
+    if (key === 'weight') return numToInput(p.weightKg);
+    if (key === 'reps') return numToInput(p.reps);
+    if (key === 'duration') return clockToInput(p.durationS);
+    return p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
+  };
+
+  const onCheck = (s: ActiveSet, i: number) => {
+    const p = placeholderFor(s, i);
+    if (!s.completed) {
+      const merged = { ...s };
+      if (p) {
+        merged.weight ||= numToInput(p.weightKg);
+        merged.reps ||= numToInput(p.reps);
+        merged.duration ||= clockToInput(p.durationS);
+        merged.distance ||= p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
+      }
+      if (!setHasData(ex.type, merged)) {
+        toast(ex.type === 'duration' ? 'Wpisz czas serii' : ex.type === 'distance_duration' ? 'Wpisz dystans lub czas' : 'Wpisz liczbę powtórzeń');
+        return;
+      }
+    }
+    const completed = workoutActions.toggleSet(ex.key, s.id, p);
+    if (completed) {
+      navigator.vibrate?.(30);
+      workoutActions.startRest(rest);
+    }
+  };
+
+  return (
+    <div className="exercise-card">
+      <div className="row between">
+        <Link to={`/exercises/${ex.exerciseId}`} className="ex-name ellipsis grow">{ex.name}</Link>
+        <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje ćwiczenia"><IconDots /></button>
+      </div>
+      {showNotes && (
+        <textarea className="input" style={{ minHeight: 44, marginTop: 6 }} placeholder="Notatka do ćwiczenia…" value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
+      )}
+      <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setRestMenu(true)}>
+        <IconClock width={16} height={16} /> Przerwa: {rest ? fmtClock(rest) : 'wył.'}
+      </button>
+
+      <table className="sets-table">
+        <thead>
+          <tr>
+            <th style={{ width: 40 }}>Seria</th>
+            <th>Poprz.</th>
+            {cols.map((c) => <th key={c.key}>{c.label}</th>)}
+            <th style={{ width: 40 }}><IconCheck width={14} height={14} /></th>
+          </tr>
+        </thead>
+        <tbody>
+          {ex.sets.map((s, i) => {
+            const prev = previous[i];
+            const ph = placeholderFor(s, i);
+            return (
+              <tr key={s.id} className={s.completed ? 'done' : ''}>
+                <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions(s)} aria-label={`Seria ${labels[i]} – opcje`}>{labels[i]}</button></td>
+                <td>
+                  {prev ? (
+                    <span className="prev clickable" title="Wpisz wartości z poprzedniego treningu" onClick={() => workoutActions.updateSet(ex.key, s.id, {
+                      weight: numToInput(prev.weightKg), reps: numToInput(prev.reps), duration: clockToInput(prev.durationS), distance: prev.distanceM === null ? '' : numToInput(prev.distanceM / 1000),
+                    })}>{fmtSet(ex.type, prev)}</span>
+                  ) : <span className="prev">—</span>}
+                </td>
+                {cols.map((c) => (
+                  <td key={c.key}>
+                    <input
+                      className="set-input"
+                      inputMode={c.inputMode}
+                      value={s[c.key]}
+                      placeholder={placeholderText(ph, c.key) || c.placeholder || '0'}
+                      onChange={(e) => workoutActions.updateSet(ex.key, s.id, { [c.key]: e.target.value })}
+                      onFocus={(e) => e.target.select()}
+                      aria-label={c.label}
+                    />
+                  </td>
+                ))}
+                <td><button className={`check${s.completed ? ' on' : ''}`} onClick={() => onCheck(s, i)} aria-label={s.completed ? 'Odznacz serię' : 'Zalicz serię'}><IconCheck width={18} height={18} /></button></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <button className="btn block sm" style={{ marginTop: 6 }} onClick={() => workoutActions.addSet(ex.key)}><IconPlus width={16} height={16} /> Dodaj serię</button>
+
+      {menu && (
+        <ActionSheet
+          title={ex.name}
+          onClose={() => setMenu(false)}
+          actions={[
+            { label: showNotes ? 'Ukryj notatkę' : 'Dodaj notatkę', icon: <IconNote />, onClick: () => setShowNotes(!showNotes) },
+            { label: 'Zamień ćwiczenie', icon: <IconSwap />, onClick: onReplace },
+            ...(!first ? [{ label: 'Przesuń w górę', icon: <IconArrowUp />, onClick: () => workoutActions.moveExercise(ex.key, -1) }] : []),
+            ...(!last ? [{ label: 'Przesuń w dół', icon: <IconArrowDown />, onClick: () => workoutActions.moveExercise(ex.key, 1) }] : []),
+            { label: 'Usuń ćwiczenie', icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeExercise(ex.key) },
+          ]}
+        />
+      )}
+      {restMenu && (
+        <ActionSheet
+          title="Czas przerwy"
+          onClose={() => setRestMenu(false)}
+          actions={REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : 'Wyłączona', onClick: () => workoutActions.setRestSeconds(ex.key, sec) }))}
+        />
+      )}
+      {setOptions && (
+        <ActionSheet
+          title="Typ serii"
+          onClose={() => setSetOptions(null)}
+          actions={[
+            ...([['normal', 'Zwykła'], ['warmup', 'Rozgrzewkowa (W)'], ['drop', 'Drop set (D)'], ['failure', 'Do upadku (F)']] as [SetType, string][]).map(([t, l]) => ({
+              label: `${setOptions.type === t ? '✓ ' : ''}${l}`,
+              onClick: () => workoutActions.updateSet(ex.key, setOptions.id, { type: t }),
+            })),
+            { label: 'Usuń serię', icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeSet(ex.key, setOptions.id) },
+          ]}
+        />
+      )}
+    </div>
+  );
+}
+
+const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void }) {
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const editing = workout.editingWorkoutId;
+  const initialEnd = editing ? new Date(workout.editingEndedAt!) : new Date();
+  const [start, setStart] = useState(toLocalInput(new Date(workout.startedAt)));
+  const [minutes, setMinutes] = useState(String(Math.max(1, Math.round((initialEnd.getTime() - new Date(workout.startedAt).getTime()) / 60000))));
+
+  const input = useMemo(() => {
+    const startedAt = new Date(start);
+    const w = { ...workout, startedAt: startedAt.toISOString() };
+    return toWorkoutInput(w, new Date(startedAt.getTime() + Math.max(1, Number(minutes) || 1) * 60000));
+  }, [workout, start, minutes]);
+
+  const skipped = workout.exercises.reduce((n, e) => n + e.sets.filter((s) => !s.completed && setHasData(e.type, s)).length, 0);
+  const totals = liveTotals(workout);
+
+  const save = useMutation({
+    mutationFn: () => (editing ? api.updateWorkout(editing, input) : api.createWorkout(input)),
+    onSuccess: (saved) => {
+      ['workouts', 'stats', 'exercises', 'previous', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+      qc.setQueryData(['workout', saved.id], saved);
+      // the router navigates in a transition, so this screen may still render once with no workout:
+      // the flag stops it from redirecting to the start page in the meantime
+      justSaved = true;
+      navigate(`/workouts/${saved.id}${editing ? '' : '?done=1'}`, { replace: true });
+      workoutActions.discard();
+    },
+  });
+
+  return (
+    <Sheet title={editing ? 'Zapisz zmiany' : 'Zakończ trening'} onClose={onClose}>
+      <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+        <div className="stats-row">
+          <div className="stat"><div className="label">Czas</div><div className="value">{fmtDuration(Number(minutes) * 60)}</div></div>
+          <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(totals.volume)}</div></div>
+          <div className="stat"><div className="label">Serie</div><div className="value">{totals.sets}</div></div>
+        </div>
+        <div className="field">
+          <label htmlFor="w-name">Nazwa treningu</label>
+          <input id="w-name" className="input" value={workout.name} onChange={(e) => workoutActions.rename(e.target.value)} />
+        </div>
+        <div className="row">
+          <div className="field grow">
+            <label htmlFor="w-start">Początek</label>
+            <input id="w-start" className="input" type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} />
+          </div>
+          <div className="field" style={{ width: 110 }}>
+            <label htmlFor="w-min">Czas (min)</label>
+            <input id="w-min" className="input" inputMode="numeric" value={minutes} onChange={(e) => setMinutes(e.target.value.replace(/\D/g, ''))} />
+          </div>
+        </div>
+        <div className="field">
+          <label htmlFor="w-notes">Opis / notatki</label>
+          <textarea id="w-notes" className="input" placeholder="Jak poszło?" value={workout.notes} onChange={(e) => workoutActions.setNotes(e.target.value)} />
+        </div>
+        {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}>{skipped} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.</p>}
+        {input.exercises.length === 0 && <p className="error" style={{ margin: 0 }}>Zalicz co najmniej jedną serię (✓), aby zapisać trening.</p>}
+        {save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes('połączenia') ? ' — trening jest zachowany na telefonie, spróbuj ponownie.' : ''}</p>}
+        <button className="btn primary block" disabled={save.isPending || input.exercises.length === 0}>{save.isPending ? 'Zapisywanie…' : editing ? 'Zapisz zmiany' : 'Zapisz trening'}</button>
+      </form>
+    </Sheet>
+  );
+}

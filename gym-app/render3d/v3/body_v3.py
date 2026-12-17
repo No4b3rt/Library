@@ -61,10 +61,16 @@ def default_targets():
         # arm segments: longer upper arm, bigger hands / wrists
         ('measure/measure-upperarm-length-incr.target', 0.8),
         ('measure/measure-wrist-circ-incr.target', 0.4),
-        # head: slightly larger, ears pinned back
-        ('head/head-scale-horiz-incr.target', 0.10),
+        # PC it3: bigger head, less long face (Hevy's head is larger relative to the body)
+        ('head/head-scale-horiz-incr.target', 0.80),
+        ('head/head-scale-depth-incr.target', 0.60),
+        ('head/head-scale-vert-incr.target', 0.40),
+        ('head/head-square.target', 0.30),
     ]
-    t += _lr('upperarm-shoulder-muscle-incr', 0.6) + _lr('upperarm-muscle-incr', 0.8) + \
+    # PC it3: thicker arms (Hevy): more arm muscle + upper/lower arm girth
+    t += _lr('upperarm-scale-horiz-incr', 0.8) + _lr('upperarm-scale-depth-incr', 0.8) + \
+        _lr('lowerarm-scale-horiz-incr', 0.4) + _lr('lowerarm-scale-depth-incr', 0.3)
+    t += _lr('upperarm-shoulder-muscle-incr', 0.8) + _lr('upperarm-muscle-incr', 1.0) + \
         _lr('lowerarm-muscle-incr', 1.0) + _lr('upperleg-muscle-incr', 0.5) + _lr('lowerleg-muscle-incr', 0.6) + \
         _lr('hand-scale-incr', 0.6)
     t += [(f'ears/{s}-ear-wing-decr.target', 0.6) for s in ('l', 'r')]

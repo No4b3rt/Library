@@ -89,8 +89,9 @@ staging.DB_DIMS['handle_len'] = 0.115  # v3 hand breadth ~10.5 cm: the fist fill
 # v3 look (look agent it17); gw/shoulder/shoulder_k/core_k go to crisp_grooves
 # PC it1 (Dec 2026, vs the user's Hevy screenshots): deeper grooves/cavities and striations (v3 read flat)
 # PC it2: big-form dome shading (dome_*): detail ~ Hevy's (tone_stats grad p50 13.5 vs 13.8)
-LOOK_DEFAULTS = dict(dome_k=0.75, dome_gamma=2.0, dome_bump=2.5, dome_dist=0.012, groove_k=0.6, rim_w=0.72, rim_min=0.18, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
-                     ao_dist=0.03, ao_min=0.3, cav_min=0.25, stri_k=0.4, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.08,
+# PC it3: smoother dome (DOME_SMOOTH 16) with a stronger bump (no facet stairs on stretched triangles), lighter rims
+LOOK_DEFAULTS = dict(dome_k=0.75, dome_gamma=2.0, dome_bump=6.0, dome_dist=0.012, groove_k=0.6, rim_w=0.72, rim_min=0.32, gw=0.0018, shoulder=0.020, shoulder_k=0.45, core_k=0.6,
+                     ao_dist=0.03, ao_min=0.3, cav_min=0.25, stri_k=0.4, stri_spacing=0.0036, lit_stri=0.55, limb_rim_min=0.22,
                      limb_rim_w=1.0)
 DISP_DEFAULT = 2.0   # restyled (broad-dome) relief: p90 ~5.8 mm, below the 6.2 mm the body agent approved with v2 fields at 1.4
 # soft ceiling of the outward relief (world metres, after all scales): form from grooves + shading, not volume
@@ -108,7 +109,7 @@ DOME_W = (('pectoralis', 1.0), ('deltoid', 1.0), ('latissimus', 0.9), ('rectus_a
           ('sternocleidomastoid', 0.2), ('extensor', 0.4), ('flexor', 0.4))
 DOME_W_OTHER = 0.5
 DOME_DEPTH_PCT = 92     # tile depth percentile that counts as the dome top (per part)
-DOME_SMOOTH = 4
+DOME_SMOOTH = 16       # PC it3 (it2: 4 -> bump facet stairs on the bent thigh)
 GSD_SMOOTH = 3          # Laplacian iterations on the groove sign fields (no staircase cracks)
 PRIM_EMIT = (0.004, 0.0005, 0.0)
 SEC_EMIT = (0.030, 0.008, 0.003)
@@ -624,6 +625,7 @@ def main():
     ap.add_argument('--limb', default='', help='JSON overrides of look_v3.LIMB_DARK')
     ap.add_argument('--stylep', default='{}', help='JSON overrides of anatomy_style_v3 globals')
     ap.add_argument('--lookp', default='{}', help='JSON overrides of look_v3 globals')
+    ap.add_argument('--rpp', default='{}', help='JSON overrides of this module\'s globals (DOME_SMOOTH, DOME_W ...)')
     ap.add_argument('--bulge', type=float, default=0.016, help='deltoid corrective bulge at k=1 (m)')
     ap.add_argument('--axilla', default='{}', help='JSON overrides of AXILLA ({"amp":0} = off)')
     ap.add_argument('--csmooth', default='', help='"off" or JSON overrides of CSMOOTH')
@@ -640,6 +642,8 @@ def main():
     BODY = args.bodyver if body_v3 is not None else 'v2'
     for k, v in json.loads(args.stylep).items():
         setattr(style, k, tuple(map(tuple, v)) if k.startswith('PART_DISP') or k.startswith('FIBW') else v)
+    for k, v in json.loads(args.rpp).items():
+        globals()[k] = tuple(map(tuple, v)) if k == 'DOME_W' else v
     for k, v in json.loads(args.lookp).items():
         setattr(look, k, tuple(v) if isinstance(v, list) else v)
     BG_ = tuple(int(v) for v in args.bg.split(',')) if args.bg else look.BG

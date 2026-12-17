@@ -272,6 +272,22 @@ Measured (upper-body skin, sRGB luminance; grad = detail):
   `--exposure 0.55`. tone_stats at lockout: p25/p50/p75/p95 127/172/205/231, grad p50 13.5 (Hevy
   147/184/218/244, 13.8). Weak dome on the neck (SCM 0.2) and forearms (0.4): stronger read as dark ropes.
   Still open: mid shadows a bit too dark (<110: 18 % vs 8.5 %), highlights compressed, head, arm thickness.
+* **PC it3 (same day)** - fixes of it2's leftovers, all now defaults:
+  * Facet stairs on the bent far thigh (bottom pose) came from the dome bump: the attribute is linear per
+    triangle, so its bump gradient jumps at every edge of the stretched thigh triangles. `DOME_SMOOTH` 4 -> 16
+    with `dome_bump` 2.5 -> 6.0 removes them and keeps the volume (25 iterations without a stronger bump lost
+    half the detail). New CLI `--rpp JSON` overrides render_press_v3 globals (`DOME_SMOOTH`, `DOME_W` ...).
+  * Shadows: `TONE_CURVE` toe/mids lifted ((0.1,0.13),(0.3,0.36),(0.6,0.64),(0.9,0.82),...) and lighter
+    silhouette rims (`rim_min` 0.18 -> 0.32, `limb_rim_min` 0.08 -> 0.22). `ao_min`/`cav_min` changes did
+    nothing measurable. Most remaining <110 pixels are silhouette rims, abs grooves and the hair.
+  * Head: `head-scale-horiz/depth/vert-incr` 0.8/0.6/0.4 + `head-square` 0.3; `head_yaw`/`head_yaw_top`
+    20/16 -> 10/10 (3/4 face like Hevy instead of a profile).
+  * Arms: `upperarm-scale-horiz/depth-incr` 0.8, `lowerarm-scale-horiz/depth-incr` 0.4/0.3,
+    `upperarm-muscle-incr` 1.0, `upperarm-shoulder-muscle-incr` 0.8.
+  * tone_stats at lockout (720x900 test): p25/p50/p75/p95 138/184/209/233, <110 16 %, grad p50 11.9 (Hevy
+    147/184/218/244, 8.5 %, 13.8). Bottom pose: p25 103 (was 96).
+  * Still open: face reads flat/pale (Hevy has darker brow/eye sockets), highlights still compressed
+    (p75/p95), fine striation moire on the thigh at small sizes, the bottom pose is darker than the top.
 * Other references give framing for later specs: triceps extension = standing, near-frontal, small in frame;
   lat pulldown = back 3/4 view with a full machine; incline press = incline bench, 3/4 from the feet side.
 

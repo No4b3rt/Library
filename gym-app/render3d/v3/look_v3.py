@@ -59,7 +59,8 @@ STRI_LO = 0.25
 # Blender applies the view curve to linear values clamped to 0..1 and BEFORE the view exposure, so:
 # view exposure stays 0, the exposure gain goes into the light energies (EXPOSURE), lights are divided by
 # HEADROOM and the curve is stored with x = v / HEADROOM (scene values up to HEADROOM roll off smoothly).
-TONE_CURVE = ((0.1, 0.1), (0.3, 0.3), (0.6, 0.59), (0.9, 0.80), (1.2, 0.895), (1.5, 0.935))
+# PC it3: lifted toe / mids (shadows were darker than Hevy's: skin p25 125 vs 147)
+TONE_CURVE = ((0.1, 0.13), (0.3, 0.36), (0.6, 0.64), (0.9, 0.82), (1.2, 0.90), (1.5, 0.94))
 HEADROOM = 1.5
 EXPOSURE = 0.6      # stops, applied as light gain
 HL_BORDER = 0.35      # darker red rim just inside the highlight outline

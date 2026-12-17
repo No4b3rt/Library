@@ -227,8 +227,9 @@ tr.done .set-input { background: transparent; }
 .tabs button.active { background: var(--surface-3); color: var(--text-primary); }
 
 .auth { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 24px; max-width: 420px; margin: 0 auto; gap: 20px; }
-.logo { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; font-weight: 800; }
-.logo img { width: 44px; height: 44px; }
+.logo { display: flex; align-items: center; margin: 0; line-height: 1; }
+/* wordmark (viewBox 1443×387) — height follows the width */
+.logo img { display: block; width: min(180px, 52vw); height: auto; }
 .toast { position: fixed; left: 50%; top: calc(16px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 100; background: var(--surface-3); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.5); font-size: .9rem; max-width: 90vw; }
 
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -268,7 +269,8 @@ textarea.input { resize: vertical; min-height: 80px; font: inherit; }
 
 /* onboarding */
 .onboarding h1 { margin: 4px 0 8px; }
-.brand-mark { color: var(--accent-text); font-weight: 800; letter-spacing: .02em; font-size: 1.1rem; margin-bottom: 8px; }
+.brand-mark { margin-bottom: 12px; line-height: 0; }
+.brand-mark img { display: block; width: 96px; height: auto; }
 .progress-track { height: 6px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width .25s ease; }
 .options { display: grid; gap: 10px; }

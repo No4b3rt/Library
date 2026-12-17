@@ -119,7 +119,7 @@ export function Onboarding() {
     return (
       <div className="auth onboarding">
         <div>
-          <div className="brand-mark">TANQ</div>
+          <div className="brand-mark"><img src="/tanq-wordmark.svg" alt="TANQ" width={1443} height={387} /></div>
           <h1>Cześć{me ? `, ${me.displayName}` : ''}!</h1>
           <p className="muted">Odpowiedz na 7 krótkich pytań (ok. minuty), a ułożę plan treningowy dopasowany do Twojego celu, doświadczenia, czasu i sprzętu. Plan możesz potem dowolnie zmieniać.</p>
         </div>

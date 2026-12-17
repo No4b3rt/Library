@@ -14,7 +14,7 @@ export function Login() {
   });
   return (
     <div className="auth">
-      <div className="logo"><img src="/icon.svg" alt="" /> TANQ</div>
+      <h1 className="logo"><img src="/tanq-wordmark.svg" alt="TANQ" width={1443} height={387} /></h1>
       <p className="muted" style={{ margin: 0 }}>Dziennik treningowy: zapisuj serie, buduj rutyny, bij rekordy.</p>
       <div className="tabs">
         <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Logowanie</button>

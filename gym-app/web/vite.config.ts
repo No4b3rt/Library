@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+      includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'tanq-wordmark.svg'],
       manifest: {
         name: 'TANQ — dziennik treningowy',
         short_name: 'TANQ',

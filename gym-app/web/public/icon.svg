@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0f1012"/>
-  <g fill="#f98924">
-    <rect x="96" y="176" width="44" height="160" rx="12"/>
-    <rect x="372" y="176" width="44" height="160" rx="12"/>
-    <rect x="148" y="140" width="52" height="232" rx="14"/>
-    <rect x="312" y="140" width="52" height="232" rx="14"/>
-    <rect x="200" y="236" width="112" height="40" rx="8"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t"><title id="t">TANQ</title><rect width="512" height="512" rx="112" fill="#0f1012"/><g fill="#f98924" transform="translate(-980.44 61.72) scale(1.00611)"><path d="M1293.8 295.8A174 174 0 1 1 1345.5 227.1L1264.8 166.3A80 80 0 1 0 1213 234.9Z"/><path d="M1216 142.1 1357.4 248.6 1317.7 301.3 1176.3 194.8ZM1365.3 223.2 1379.6 234 1309.8 326.7 1295.4 315.9ZM1387.6 240.1 1402 250.9 1332.2 343.5 1317.8 332.7ZM1406.4 261.7 1438.3 285.8 1375.7 368.8 1343.8 344.8Z"/></g></svg>

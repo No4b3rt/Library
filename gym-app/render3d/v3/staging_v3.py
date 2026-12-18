@@ -141,10 +141,13 @@ def _principled(name, base, rough, spec=0.5, metal=0.0, coat=0.0, coat_rough=0.1
     return m
 
 
+BENCH_STEEL = (0.66, 0.66, 0.66)   # frame albedo; the dark "fal" look uses a mid-dark grey
+
+
 def bench_materials():
     return dict(
         pad=_principled('Bench_Pad', (0.015, 0.015, 0.016), 0.50, spec=0.5),
-        steel=_principled('Bench_Steel', (0.66, 0.66, 0.66), 0.60, spec=0.5),
+        steel=_principled('Bench_Steel', tuple(BENCH_STEEL), 0.60, spec=0.5),
         cap=_principled('Bench_Cap', (0.03, 0.03, 0.03), 0.6, spec=0.4),
     )
 

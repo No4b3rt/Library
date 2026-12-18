@@ -450,7 +450,7 @@ def tune_props():
         for k, v in kw.items():
             b.inputs[k].default_value = v
     # v3: light-grey matte painted frame (look agent), matte deep-black pad / plates (look + staging agents agree)
-    p('Bench_Steel', **{'Base Color': (0.62, 0.62, 0.62, 1), 'Roughness': 0.60})
+    p('Bench_Steel', **{'Base Color': (*staging.BENCH_STEEL, 1), 'Roughness': 0.60})
     p('Bench_Pad', **{'Base Color': (0.015, 0.015, 0.016, 1), 'Roughness': 0.50})
     p('DB_Plate', **{'Base Color': (0.010, 0.010, 0.011, 1), 'Roughness': 0.45, 'Specular IOR Level': 0.3})
 
@@ -625,6 +625,7 @@ def main():
     ap.add_argument('--limb', default='', help='JSON overrides of look_v3.LIMB_DARK')
     ap.add_argument('--stylep', default='{}', help='JSON overrides of anatomy_style_v3 globals')
     ap.add_argument('--lookp', default='{}', help='JSON overrides of look_v3 globals')
+    ap.add_argument('--stagep', default='{}', help='JSON overrides of staging_v3 globals (BENCH_STEEL ...)')
     ap.add_argument('--rpp', default='{}', help='JSON overrides of this module\'s globals (DOME_SMOOTH, DOME_W ...)')
     ap.add_argument('--bulge', type=float, default=0.016, help='deltoid corrective bulge at k=1 (m)')
     ap.add_argument('--axilla', default='{}', help='JSON overrides of AXILLA ({"amp":0} = off)')
@@ -636,6 +637,8 @@ def main():
     ap.add_argument('--look', default='{}', help='body_material kwargs + gw/shoulder/shoulder_k/sec_tint')
     ap.add_argument('--border', default='', help='x0,y0,x1,y1 render-border fractions (iteration crops)')
     ap.add_argument('--shared-cam', action='store_true', help='stills: keep the motion camera (no per-still fit)')
+    ap.add_argument('--post', default='', help='python file with post(scene, body, rig, stage, cam, W, H, args), '
+                    'run once after the scene is built (look experiments, e.g. an external preset)')
     args = ap.parse_args(argv)
     global ARGS, BODY, BG_
     ARGS = args
@@ -646,6 +649,8 @@ def main():
         globals()[k] = tuple(map(tuple, v)) if k == 'DOME_W' else v
     for k, v in json.loads(args.lookp).items():
         setattr(look, k, tuple(v) if isinstance(v, list) else v)
+    for k, v in json.loads(args.stagep).items():
+        setattr(staging, k, tuple(v) if isinstance(v, list) else v)
     BG_ = tuple(int(v) for v in args.bg.split(',')) if args.bg else look.BG
     for f in FALLBACKS:
         _log('FALLBACK', f)
@@ -654,6 +659,9 @@ def main():
     out = os.path.abspath(args.out)
     os.makedirs(out, exist_ok=True)
     body, rig, stage, cam = build_scene(args, W * args.ss, H * args.ss)
+    if args.post:
+        import runpy
+        runpy.run_path(args.post)['post'](bpy.context.scene, body, rig, stage, cam, W * args.ss, H * args.ss, args)
     if args.border:
         x0, y0, x1, y1 = (float(v) for v in args.border.split(','))
         sc = bpy.context.scene

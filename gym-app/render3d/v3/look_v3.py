@@ -79,6 +79,8 @@ SKIN_ROUGH = 0.55
 BROW_OPACITY = 0.45
 HAIR_EDGE_SKIN = 0.55   # hair fade zone: skin x this before the dark cap
 HAIR_BUMP = 0.15
+HAIRLINE_DROP = 0.0    # m the front/side hairline is lowered (fuller short hair, "fal" look); 0 = v3 crew cut
+HAIR_FADE_SCALE = 1.0  # x the hairline fade widths (< 1 = crisper, darker hair edge)
 SOFTEN_PX = 0.6        # composite_on_bg gaussian sigma (delivery px) on the subject only
 
 # light energies (W) for setup_lights(); overridable via env LOOK_LIGHTS="key=80,cam=60"
@@ -689,6 +691,11 @@ def head_masks(body, rig):
     # v3: soft front hairline (6 mm), 15-18 mm clipper fade at the temples/sides, ~20-35 mm at the nape
     WD = [0.0060, 0.0060, 0.0070, 0.0100, 0.0140, 0.0160, 0.0170, 0.0170, 0.0170, 0.0170, 0.0170,
           0.0170, 0.0170, 0.0170, 0.0170, 0.0180, 0.0190, 0.0210, 0.0240, 0.0300, 0.0340, 0.0350]
+    if HAIRLINE_DROP:
+        # lower the front and side line (fading out toward the back, sideburns/ears untouched below z 0.03)
+        ZH = [z - HAIRLINE_DROP * float(np.interp(t, [0, 60, 110, 150], [1.0, 1.0, 0.6, 0.0])) * (1.0 if z > 0.03 else 0.0)
+              for t, z in zip(TH, ZH)]
+    WD = [w * HAIR_FADE_SCALE for w in WD]
     # signed distance to the hairline curve in the (arc length, height) chart, so steep parts of the
     # line (sideburns) get the same soft edge as the flat ones
     R = 0.075

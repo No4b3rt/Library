@@ -7,6 +7,8 @@ import { fmtDate, fmtSet, fmtTime } from '../lib/format';
 import { recordLabels } from '../lib/labels';
 import { toast } from '../lib/hooks';
 import { t } from '../lib/i18n';
+import { supersetColor, supersetInfo } from '../lib/superset';
+import type { CSSProperties } from 'react';
 import { setLabels } from '../components/SetsTable';
 import { WorkoutStats } from '../components/WorkoutCard';
 import { ActionSheet, Confirm } from '../components/Sheet';
@@ -85,8 +87,10 @@ export function WorkoutDetail() {
 
       {w.exercises.map((e, i) => {
         const labels = setLabels(e.sets.map((s) => s.type));
+        const ss = supersetInfo(w.exercises, i);
         return (
-          <div key={i} className="card stack" style={{ gap: 6 }}>
+          <div key={i} className={`card stack${ss ? ' superset' : ''}`} style={{ gap: 6, ...(ss ? { '--ss': supersetColor(ss.group) } : {}) } as CSSProperties}>
+            {ss && <div className="superset-tag" style={{ marginBottom: 0 }}>{t('Superseria {n}', { n: ss.group })}</div>}
             <Link to={`/exercises/${e.exerciseId}`} className="ex-name" style={{ color: 'var(--accent-text)', fontWeight: 650 }}>{e.name}</Link>
             {e.notes && <p className="small muted" style={{ margin: 0 }}>{e.notes}</p>}
             {e.sets.map((s, j) => (

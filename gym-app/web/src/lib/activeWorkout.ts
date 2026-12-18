@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { Exercise, ExerciseType, Routine, RoutineExercise, SetType, SetValues, Workout, WorkoutInput } from './api';
 import { clockToInput, numToInput, parseClock, parseNum } from './format';
 import { t } from './i18n';
+import { linkWithNext, normalizeSupersets, unlink } from './superset';
 
 /** Inputs are kept as strings while editing ("62,5", "1:30"); parsed on save. */
 export interface ActiveSet {
@@ -224,7 +225,11 @@ export const workoutActions = {
     });
   },
 
-  removeExercise: (key: string) => update((w) => void (w.exercises = w.exercises.filter((x) => x.key !== key))),
+  removeExercise: (key: string) => update((w) => void (w.exercises = normalizeSupersets(w.exercises.filter((x) => x.key !== key)))),
+
+  /** Joins the exercise with the next one into a superset (done back to back, rest after the last one). */
+  linkSuperset: (key: string) => update((w) => void (w.exercises = linkWithNext(w.exercises, w.exercises.findIndex((x) => x.key === key)))),
+  unlinkSuperset: (key: string) => update((w) => void (w.exercises = unlink(w.exercises, w.exercises.findIndex((x) => x.key === key)))),
 
   moveExercise(key: string, delta: -1 | 1) {
     update((w) => {
@@ -232,6 +237,7 @@ export const workoutActions = {
       const j = i + delta;
       if (i < 0 || j < 0 || j >= w.exercises.length) return;
       [w.exercises[i], w.exercises[j]] = [w.exercises[j], w.exercises[i]];
+      w.exercises = normalizeSupersets(w.exercises);
     });
   },
 

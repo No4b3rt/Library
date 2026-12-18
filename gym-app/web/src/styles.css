@@ -152,6 +152,9 @@ textarea.input { resize: vertical; min-height: 70px; }
 .workout-top { position: sticky; top: 0; z-index: 10; background: rgba(15, 16, 18, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top)); }
 .workout-top .metrics { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 8px; margin-top: 8px; }
 .exercise-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 12px 8px; }
+.exercise-card.superset, .card.superset { border-left: 4px solid var(--ss); }
+.superset-tag { display: inline-flex; align-items: center; gap: 5px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ss); margin-bottom: 6px; }
+.superset-tag::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ss); }
 .exercise-card .ex-name { color: var(--accent-text); font-weight: 650; font-size: 1.02rem; }
 .sets-table { width: 100%; border-collapse: separate; border-spacing: 0 4px; margin-top: 6px; }
 .sets-table th { font-size: .7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; text-align: center; padding: 0 2px; }

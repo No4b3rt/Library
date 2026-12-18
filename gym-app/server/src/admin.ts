@@ -7,7 +7,7 @@ import { z } from 'zod';
 import type { DB } from './db/index.js';
 import type { PGlite } from '@electric-sql/pglite';
 import type { Config } from './config.js';
-import { exercises, routines, sessions, users } from './db/schema.js';
+import { exercises, routineExercises, routines, sessions, users } from './db/schema.js';
 import { routineBody, saveRoutine } from './routes/routines.js';
 import { saveWorkout, workoutBody } from './routes/workouts.js';
 import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
@@ -151,6 +151,47 @@ export async function buildAdminApp(opts: AdminOptions) {
     }
     const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) }, stara);
     return { ok: true, id, login: u.email, cwiczenia: cw.length };
+  });
+
+  /**
+   * Superseria w istniejącej rutynie konta: { email, rutyna: nazwa, slugi?: [slug, slug, …] }.
+   * Ćwiczenia o podanych slugach (sąsiednie w rutynie, co najmniej 2) dostają wspólną nową grupę; reszta rutyny
+   * bez zmian. slugi: [] rozłącza wszystkie superserie, a bez slugi tylko pokazuje rutynę (kolejność, slug, grupa).
+   */
+  app.post('/superseria', async (req) => {
+    const wejscie = parse(
+      emailBody.extend({ rutyna: z.string().trim().min(1).max(80), slugi: z.array(z.string().min(1).max(80)).max(60).optional() }),
+      req.body,
+    );
+    const u = await userByEmail(wejscie.email);
+    const r = await db.select({ id: routines.id }).from(routines).where(and(eq(routines.userId, u.id), eq(routines.name, wejscie.rutyna)));
+    if (r.length !== 1) throw new HttpError(r.length ? 409 : 404, r.length ? `Kilka rutyn o nazwie „${wejscie.rutyna}”` : `Nie ma rutyny „${wejscie.rutyna}”`);
+    const pokaz = () =>
+      db
+        .select({ id: routineExercises.id, position: routineExercises.position, slug: exercises.slug, supersetGroup: routineExercises.supersetGroup })
+        .from(routineExercises)
+        .innerJoin(exercises, eq(routineExercises.exerciseId, exercises.id))
+        .where(eq(routineExercises.routineId, r[0].id))
+        .orderBy(routineExercises.position);
+    let lista = await pokaz();
+    if (wejscie.slugi) {
+      if (wejscie.slugi.length === 0) {
+        await db.update(routineExercises).set({ supersetGroup: null }).where(eq(routineExercises.routineId, r[0].id));
+      } else {
+        if (wejscie.slugi.length < 2) throw new HttpError(400, 'Superseria to co najmniej 2 ćwiczenia');
+        const idx = wejscie.slugi.map((s) => lista.findIndex((e) => e.slug === s));
+        const brak = wejscie.slugi.filter((_, i) => idx[i] < 0);
+        if (brak.length) throw new HttpError(400, `Nie ma w tej rutynie: ${brak.join(', ')}`);
+        const pos = [...idx].sort((a, b) => a - b);
+        if (new Set(pos).size !== pos.length || pos.some((p, i) => i > 0 && p !== pos[i - 1] + 1)) {
+          throw new HttpError(400, 'Ćwiczenia superserii muszą stać w rutynie jedno po drugim');
+        }
+        const grupa = Math.max(0, ...lista.map((e) => e.supersetGroup ?? 0)) + 1;
+        await db.update(routineExercises).set({ supersetGroup: grupa }).where(inArray(routineExercises.id, pos.map((p) => lista[p].id)));
+      }
+      lista = await pokaz();
+    }
+    return { ok: true, rutyna: wejscie.rutyna, cwiczenia: lista.map((e) => ({ slug: e.slug, superseria: e.supersetGroup })) };
   });
 
   /**

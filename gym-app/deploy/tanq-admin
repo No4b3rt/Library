@@ -5,6 +5,8 @@
 #   tanq-admin imie <login> <imię>              zmienia wyświetlane imię konta
 #   tanq-admin rutyna <login> <plik.json> [stara nazwa]  dodaje rutynę z pliku (z 3. argumentem nadpisuje tę rutynę)
 #   tanq-admin trening <login> <plik.json>      dodaje kontu zakończony trening z przeszłości (np. z Hevy)
+#   tanq-admin superseria <login> <rutyna> [slug slug …]  łączy sąsiednie ćwiczenia rutyny w superserię
+#                                               (bez slugów: pokazuje rutynę, '-' zamiast slugów: rozłącza wszystkie)
 #   tanq-admin zaproszenie [notatka | json]     link z zaproszeniem (ważny 72 h), np. tanq-admin zaproszenie 'dla Kasi'
 #   tanq-admin reset-hasla <login | json>       jednorazowy link do ustawienia nowego hasła (30 min)
 #   tanq-admin wyloguj <login | json>           wylogowuje konto na wszystkich urządzeniach
@@ -15,11 +17,11 @@ set -euo pipefail
 SOCK=$(sed -n 's/^ADMIN_SOCKET=//p' /etc/tanq/tanq.env 2>/dev/null | tail -n1 | tr -d "\"'\r" || true)
 SOCK=${SOCK:-/run/tanq/admin.sock}
 
-uzycie() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+uzycie() { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [ "$(id -u)" = 0 ] || { echo 'Uruchom jako root (sudo tanq-admin …).'; exit 1; }
 [ $# -ge 1 ] || uzycie
 TRASA=$1; ARG=${2:-}; ARG2=${3:-}
-[ $# -le 2 ] || { [[ $TRASA =~ ^(konto|imie|rutyna|trening)$ ]] && [ $# -le 3 ]; } || { [ "$TRASA" = rutyna ] && [ $# -le 4 ]; } || uzycie
+[ $# -le 2 ] || { [[ $TRASA =~ ^(konto|imie|rutyna|trening)$ ]] && [ $# -le 3 ]; } || { [ "$TRASA" = rutyna ] && [ $# -le 4 ]; } || [ "$TRASA" = superseria ] || uzycie
 [ -S "$SOCK" ] || { echo "Brak gniazda $SOCK — TANQ nie działa albo ADMIN_SOCKET jest wyłączony (systemctl status tanq)."; exit 1; }
 
 # JSON z argumentu: gotowy obiekt {...} albo skrót (pojedyncza wartość pod kluczem $1)
@@ -64,6 +66,11 @@ case "$TRASA" in
     CIALO=$(/usr/bin/node -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));const o={email:process.argv[2],[process.argv[1]]:r};if(process.argv[4])o.zastap=process.argv[4];process.stdout.write(JSON.stringify(o))' "$TRASA" "$ARG" "$ARG2" "${4:-}") \
       || { echo 'Plik nie jest poprawnym JSON-em.'; exit 2; }
     wyslij POST "$TRASA" "$CIALO" ;;
+  superseria)
+    [ -n "$ARG" ] && [ -n "$ARG2" ] || { echo "Podaj login i nazwę rutyny, np. tanq-admin superseria jan 'Upper' slug-a slug-b"; exit 2; }
+    shift 3
+    CIALO=$(/usr/bin/node -e 'const [e,r,...s]=process.argv.slice(1);const o={email:e,rutyna:r};if(s.length)o.slugi=s[0]==="-"?[]:s;process.stdout.write(JSON.stringify(o))' "$ARG" "$ARG2" "$@")
+    wyslij POST superseria "$CIALO" ;;
   zaproszenie) wyslij POST zaproszenie "$(json notatka "$ARG")" ;;
   nowe-haslo|reset-hasla|wyloguj)
     CIALO=$(json email "$ARG"); wymagaj_email "$CIALO"; wyslij POST "$TRASA" "$CIALO" ;;

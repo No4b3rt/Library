@@ -7,10 +7,12 @@ import { ExerciseThumb } from '../components/ExerciseThumb';
 import { clockToInput, fmtClock, numToInput } from '../lib/format';
 import { useMe } from '../lib/hooks';
 import { t } from '../lib/i18n';
+import { linkWithNext, normalizeSupersets, supersetColor, supersetInfo, unlink } from '../lib/superset';
+import type { CSSProperties } from 'react';
 import { columnsFor, setLabels } from '../components/SetsTable';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { ActionSheet } from '../components/Sheet';
-import { IconArrowDown, IconArrowUp, IconBack, IconClock, IconClose, IconDots, IconPlus, IconSwap, IconTrash } from '../components/Icons';
+import { IconArrowDown, IconArrowUp, IconBack, IconClock, IconClose, IconDots, IconLink, IconPlus, IconSwap, IconTrash } from '../components/Icons';
 
 interface DraftExercise {
   key: string;
@@ -20,6 +22,7 @@ interface DraftExercise {
   look: { slug: string | null; muscleGroup: string; secondaryMuscles: string[]; equipment: string };
   restSeconds: number | null;
   notes: string;
+  supersetGroup: number | null;
   sets: ActiveSet[];
 }
 
@@ -54,6 +57,7 @@ export function RoutineEditor() {
       look: { slug: e.slug, muscleGroup: e.muscleGroup, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment },
       restSeconds: e.restSeconds,
       notes: e.notes,
+      supersetGroup: e.supersetGroup,
       sets: e.sets.map((s) => ({
         ...emptySet(null, s.type),
         weight: numToInput(s.weightKg),
@@ -73,11 +77,11 @@ export function RoutineEditor() {
     if (j < 0 || j >= list.length) return list;
     const copy = [...list];
     [copy[i], copy[j]] = [copy[j], copy[i]];
-    return copy;
+    return normalizeSupersets(copy);
   });
 
   const toDraft = (e: Exercise): DraftExercise => ({
-    key: String(++keySeq), exerciseId: e.id, name: e.name, type: e.type, restSeconds: null, notes: '',
+    key: String(++keySeq), exerciseId: e.id, name: e.name, type: e.type, restSeconds: null, notes: '', supersetGroup: null,
     look: { slug: e.slug, muscleGroup: e.muscleGroup, secondaryMuscles: e.secondaryMuscles, equipment: e.equipment },
     sets: [emptySet(), emptySet(), emptySet()],
   });
@@ -87,7 +91,7 @@ export function RoutineEditor() {
       const body: RoutineInput = {
         name: name.trim(),
         notes,
-        exercises: exercises.map((e) => ({ exerciseId: e.exerciseId, restSeconds: e.restSeconds, notes: e.notes, supersetGroup: null, sets: e.sets.map((s) => toSetValues(e.type, s)) })),
+        exercises: exercises.map((e) => ({ exerciseId: e.exerciseId, restSeconds: e.restSeconds, notes: e.notes, supersetGroup: e.supersetGroup, sets: e.sets.map((s) => toSetValues(e.type, s)) })),
       };
       return isNew ? api.createRoutine(body) : api.updateRoutine(id!, body);
     },
@@ -115,11 +119,13 @@ export function RoutineEditor() {
       <input className="input" placeholder={t('Nazwa rutyny, np. Push A')} value={name} onChange={(e) => setName(e.target.value)} autoFocus={isNew} />
       <textarea className="input" placeholder={t('Notatki (opcjonalnie)')} value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: 50 }} />
 
-      {exercises.map((ex) => {
+      {exercises.map((ex, idx) => {
+        const ss = supersetInfo(exercises, idx);
         const cols = columnsFor(ex.type);
         const labels = setLabels(ex.sets.map((s) => s.type));
         return (
-          <div key={ex.key} className="exercise-card">
+          <div key={ex.key} className={`exercise-card${ss ? ' superset' : ''}`} style={ss ? ({ '--ss': supersetColor(ss.group) } as CSSProperties) : undefined}>
+            {ss && <div className="superset-tag">{t('Superseria {n}', { n: ss.group })} · {ss.index + 1}/{ss.size}</div>}
             <div className="row between">
               <span className="row grow" style={{ gap: 10, minWidth: 0 }}><ExerciseThumb ex={ex.look} size={40} /><span className="ex-name ellipsis">{ex.name}</span></span>
               <button className="icon-btn" onClick={() => setMenu(ex)} aria-label={t('Opcje')}><IconDots /></button>
@@ -171,9 +177,17 @@ export function RoutineEditor() {
       {menu && (
         <ActionSheet title={menu.name} onClose={() => setMenu(null)} actions={[
           { label: t('Zamień ćwiczenie'), icon: <IconSwap />, onClick: () => setPicker({ replaceKey: menu.key }) },
+          ...(() => {
+            const i = exercises.findIndex((e) => e.key === menu.key);
+            const ss = supersetInfo(exercises, i);
+            return [
+              ...(i < exercises.length - 1 && !(ss && !ss.last) ? [{ label: t('Połącz z następnym w superserię'), icon: <IconLink />, onClick: () => setExercises((l) => linkWithNext(l, i)) }] : []),
+              ...(ss ? [{ label: t('Odłącz od superserii'), icon: <IconLink />, onClick: () => setExercises((l) => unlink(l, i)) }] : []),
+            ];
+          })(),
           { label: t('Przesuń w górę'), icon: <IconArrowUp />, onClick: () => move(menu.key, -1) },
           { label: t('Przesuń w dół'), icon: <IconArrowDown />, onClick: () => move(menu.key, 1) },
-          { label: t('Usuń z rutyny'), icon: <IconTrash />, danger: true, onClick: () => setExercises((l) => l.filter((e) => e.key !== menu.key)) },
+          { label: t('Usuń z rutyny'), icon: <IconTrash />, danger: true, onClick: () => setExercises((l) => normalizeSupersets(l.filter((e) => e.key !== menu.key))) },
         ]} />
       )}
       {restMenu && (

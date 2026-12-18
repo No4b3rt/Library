@@ -108,6 +108,11 @@ export const slownik: Record<string, string> = {
   // components/Sheet.tsx
   'Zamknij': 'Close',
   'Anuluj': 'Cancel',
+  'Superseria': 'Superset',
+  'Superseria {n}': 'Superset {n}',
+  'Połącz z następnym w superserię': 'Superset with next exercise',
+  'Odłącz od superserii': 'Remove from superset',
+  'Superseria: przejdź do następnego ćwiczenia': 'Superset: go to the next exercise',
 };
 
 /** Wzory dla tekstów ze zmienną częścią (np. komunikaty serwera): [wyrażenie, zamiana z $1…]. */

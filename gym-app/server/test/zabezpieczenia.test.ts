@@ -596,6 +596,18 @@ test('admin creates an account with a generated password and can issue a new one
   assert.equal(rs[0].exercises[0].sets[0].repsMax, 12);
   assert.equal(rs[0].exercises[1].supersetGroup, 1);
 
+  // superseria w istniejącej rutynie: podgląd, połączenie sąsiednich, odrzucenie niesąsiednich, rozłączenie
+  const ss = (slugi?: string[]) => admin.inject({ method: 'POST', url: '/superseria', payload: { email: login, rutyna: rs[0].name, ...(slugi ? { slugi } : {}) } });
+  assert.deepEqual((await ss()).json().cwiczenia.map((e: { superseria: number | null }) => e.superseria), [null, 1, null]);
+  assert.equal((await ss(['incline-chest-press-machine', 'v-up'])).statusCode, 400, 'niesąsiednie');
+  assert.equal((await ss(['v-up', 'nie-ma'])).statusCode, 400);
+  const pol = await ss(['v-up', 'overhead-triceps-extension']);
+  assert.equal(pol.statusCode, 200, pol.body);
+  assert.deepEqual(pol.json().cwiczenia.map((e: { superseria: number | null }) => e.superseria), [null, 2, 2]);
+  assert.equal((await c2.call('GET', '/api/routines')).body[0].exercises[2].supersetGroup, 2);
+  assert.deepEqual((await ss([])).json().cwiczenia.map((e: { superseria: number | null }) => e.superseria), [null, null, null]);
+  assert.equal((await admin.inject({ method: 'POST', url: '/superseria', payload: { email: login, rutyna: 'Nie ma takiej' } })).statusCode, 404);
+
   // nadpisanie istniejącej rutyny po nazwie (ta sama rutyna, nowa nazwa i treść)
   const zast = await admin.inject({
     method: 'POST',

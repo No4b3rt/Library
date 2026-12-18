@@ -1,12 +1,13 @@
 import { NavLink, Navigate, Route, Routes, useLocation, Link } from 'react-router';
 import { ApiError } from './lib/api';
-import { useActiveWorkout } from './lib/activeWorkout';
+import { useActiveWorkout, workoutActions } from './lib/activeWorkout';
 import { useMe, useNow, useToast } from './lib/hooks';
 import { useLinkStartowy } from './lib/linki';
 import { fmtClock } from './lib/format';
 import { t } from './lib/i18n';
 import { RestTimerWatcher } from './components/RestTimer';
-import { IconDumbbell, IconHistory, IconList, IconUser } from './components/Icons';
+import { IconClose, IconDumbbell, IconHistory, IconList, IconUser } from './components/Icons';
+import { Confirm } from './components/Sheet';
 import { Login } from './pages/Login';
 import { WorkoutHome } from './pages/WorkoutHome';
 import { ActiveWorkout } from './pages/ActiveWorkout';
@@ -17,7 +18,7 @@ import { Exercises } from './pages/Exercises';
 import { ExerciseDetail } from './pages/ExerciseDetail';
 import { Profile } from './pages/Profile';
 import { Onboarding } from './pages/Onboarding';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 
 const FigureGallery = import.meta.env.DEV ? lazy(() => import('./dev/FigureGallery')) : null;
 
@@ -45,16 +46,33 @@ function BottomNav() {
 function ResumeBanner() {
   const w = useActiveWorkout();
   const now = useNow(1000);
+  const [odrzucanie, setOdrzucanie] = useState(false);
   if (!w) return null;
+  const edycja = !!w.editingWorkoutId;
   return (
+    <>
     <div className="resume">
       <div className="inner">
         <Link to="/workout">
-          <span className="ellipsis">{w.editingWorkoutId ? t('Edycja: ') : ''}{w.name}</span>
-          <span>{w.editingWorkoutId ? t('Wróć') : fmtClock((now - new Date(w.startedAt).getTime()) / 1000)} ›</span>
+          <span className="ellipsis">{edycja ? t('Edycja: ') : ''}{w.name}</span>
+          <span>{edycja ? t('Wróć') : fmtClock((now - new Date(w.startedAt).getTime()) / 1000)} ›</span>
         </Link>
+        <button className="resume-odrzuc" aria-label={edycja ? t('Anuluj edycję') : t('Odrzuć trening')} title={edycja ? t('Anuluj edycję') : t('Odrzuć trening')} onClick={() => setOdrzucanie(true)}>
+          <IconClose width={20} height={20} />
+        </button>
       </div>
     </div>
+      {odrzucanie && (
+        <Confirm
+          title={edycja ? t('Anulować edycję?') : t('Odrzucić trening?')}
+          message={edycja ? t('Zmiany nie zostaną zapisane.') : t('Wszystkie wpisane serie zostaną usunięte.')}
+          confirmLabel={edycja ? t('Anuluj edycję') : t('Odrzuć trening')}
+          danger
+          onConfirm={() => { setOdrzucanie(false); workoutActions.discard(); }}
+          onClose={() => setOdrzucanie(false)}
+        />
+      )}
+    </>
   );
 }
 

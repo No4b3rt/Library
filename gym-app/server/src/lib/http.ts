@@ -1,7 +1,12 @@
 import { z } from 'zod';
 
+/** Błąd z komunikatem, który wolno pokazać użytkownikowi. retryAfter (s) → nagłówek Retry-After. */
 export class HttpError extends Error {
-  constructor(public statusCode: number, message: string) {
+  constructor(
+    public statusCode: number,
+    message: string,
+    public retryAfter?: number,
+  ) {
     super(message);
   }
 }

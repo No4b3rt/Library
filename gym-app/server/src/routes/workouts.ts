@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { BIG_BODY } from '../lib/limity.js';
 import { z } from 'zod';
 import { and, asc, desc, eq, inArray, lt } from 'drizzle-orm';
 import { exercises, workoutExercises, workouts, workoutSets } from '../db/schema.js';
@@ -175,12 +176,12 @@ export async function workoutRoutes(app: FastifyInstance) {
     return (await buildWorkouts(db, userId, rows))[0];
   };
 
-  app.post('/workouts', async (req) => {
+  app.post('/workouts', BIG_BODY, async (req) => {
     const id = await save(req.userId, parse(workoutBody, req.body));
     return loadOne(req.userId, id);
   });
 
-  app.put('/workouts/:id', async (req) => {
+  app.put('/workouts/:id', BIG_BODY, async (req) => {
     const { id } = parse(uuidParam, req.params);
     await save(req.userId, parse(workoutBody, req.body), id);
     return loadOne(req.userId, id);

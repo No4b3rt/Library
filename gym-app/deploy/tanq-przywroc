@@ -1,0 +1,97 @@
+#!/bin/bash
+# Odtworzenie bazy TANQ z kopii. NA SERWERZE: /usr/local/sbin/tanq-przywroc (root:root 755).
+#   tanq-przywroc <plik.tar.gz.age> --klucz <plik z kluczem PRYWATNYM age>   kopia zaszyfrowana (tanq-kopia, przed wdrożeniem)
+#   tanq-przywroc <plik.tgz|plik.tar.gz>                                     zrzut jawny (np. tanq-admin / POST /kopia)
+# Zatrzymuje TANQ, odsuwa obecny katalog bazy (/var/lib/tanq/pglite → pglite.przed-przywroceniem-<czas>), rozpakowuje
+# zrzut (gzip tar zawartości katalogu danych PGlite, z dumpDataDir) do nowego katalogu, uruchamia TANQ i sprawdza
+# /api/health. Gdy TANQ nie wstanie, wraca do odsuniętego katalogu.
+# Uwaga: hasła działają tylko z tym samym PASSWORD_PEPPER w /etc/tanq/tanq.env, co w chwili zrobienia kopii.
+# Klucz prywatny wgraj na serwer tylko na czas odtworzenia i od razu usuń (shred -u).
+set -Eeuo pipefail
+umask 077
+DANE=/var/lib/tanq
+DB=$DANE/pglite
+LOG=/var/log/tanq-przywracanie.log
+ZDROWIE=http://127.0.0.1:8093/api/health
+
+log() { echo "$(date '+%F %T') $*" >> "$LOG"; echo "$*"; }
+koniec() { log "BŁĄD: $*"; exit 1; }
+trap 'log "BŁĄD: tanq-przywroc przerwany (linia $LINENO)"' ERR
+uzycie() { echo 'Użycie: tanq-przywroc <plik .tar.gz.age|.tgz> [--klucz <klucz age>]'; exit 2; }
+
+[ "$(id -u)" = 0 ] || { echo 'Uruchom jako root.'; exit 1; }
+PLIK=''; KLUCZ=''
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --klucz) [ $# -ge 2 ] || uzycie; KLUCZ=$2; shift 2 ;;
+    -h|--help) uzycie ;;
+    -*) uzycie ;;
+    *) [ -z "$PLIK" ] || uzycie; PLIK=$1; shift ;;
+  esac
+done
+[ -n "$PLIK" ] || uzycie
+[ -f "$PLIK" ] || koniec "nie ma pliku $PLIK"
+
+# wspólna blokada z kopią i wdrożeniem (tanq-aktualizuj, który już ją trzyma, ustawia TANQ_BLOKADA_MAM=1)
+if [ "${TANQ_BLOKADA_MAM:-}" != 1 ]; then
+  ( umask 077; : >> /run/tanq-operacje.lock ); chmod 600 /run/tanq-operacje.lock   # tylko root może trzymać blokadę
+  exec 9>>/run/tanq-operacje.lock
+  flock -w 600 9 || koniec 'trwa inna operacja TANQ (kopia albo wdrożenie) od ponad 10 min'
+fi
+
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+case "$PLIK" in
+  *.age)
+    [ -n "$KLUCZ" ] || koniec 'kopia jest zaszyfrowana — podaj --klucz <plik z kluczem prywatnym age>'
+    [ -f "$KLUCZ" ] || koniec "nie ma pliku klucza $KLUCZ"
+    age -d -i "$KLUCZ" -o "$T/kopia.tgz" "$PLIK" || koniec 'nie udało się odszyfrować kopii (zły klucz?)'
+    ;;
+  *.tgz|*.tar.gz) cp -- "$PLIK" "$T/kopia.tgz" ;;
+  *) koniec 'nieznany rodzaj pliku (oczekuję .tar.gz.age, .tgz albo .tar.gz)' ;;
+esac
+
+# kontrola zrzutu przed zatrzymaniem usługi
+gzip -t "$T/kopia.tgz" 2>/dev/null || koniec 'plik nie jest poprawnym archiwum gzip'
+tar -tzf "$T/kopia.tgz" > "$T/lista" 2>/dev/null || koniec 'plik nie jest poprawnym archiwum tar'
+grep -Eq '^/?PG_VERSION$' "$T/lista" || koniec 'to nie jest zrzut katalogu PGlite (brak PG_VERSION)'
+if grep -Eq '(^|/)\.\.(/|$)' "$T/lista"; then koniec 'podejrzane ścieżki (..) w archiwum'; fi
+log "przywracam z $(basename "$PLIK") ($(wc -l < "$T/lista") pozycji)"
+
+# zatrzymanie i pewność, że nikt nie trzyma bazy
+systemctl stop tanq || true
+for _ in $(seq 1 30); do systemctl is-active -q tanq || break; sleep 1; done
+systemctl is-active -q tanq && koniec 'usługa tanq nie chce się zatrzymać'
+TRZYMA=$(find /proc/[0-9]*/cwd /proc/[0-9]*/fd -maxdepth 1 \( -lname "$DB" -o -lname "$DB/*" \) 2>/dev/null || true)
+if [ -n "$TRZYMA" ]; then
+  koniec "jakiś proces nadal używa $DB — nic nie zmieniam (usługa zatrzymana: systemctl start tanq)"
+fi
+rm -f "$DB.lock"   # blokada PGlite po zatrzymanej usłudze
+
+CZAS=$(date +%Y%m%d-%H%M%S)
+STARE=''
+if [ -e "$DB" ]; then STARE=$DB.przed-przywroceniem-$CZAS; mv -T "$DB" "$STARE"; fi
+cofnij() {
+  log "BŁĄD: $* — wracam do poprzedniej bazy"
+  systemctl stop tanq || true
+  if [ -e "$DB" ]; then mv -T "$DB" "$DB.nieudane-$CZAS"; fi
+  if [ -n "$STARE" ]; then mv -T "$STARE" "$DB"; fi
+  rm -f "$DB.lock"
+  systemctl start tanq || true
+  exit 1
+}
+
+install -d -m 700 -o tanq -g tanq "$DB"
+# rozpakowuje użytkownik tanq (nie root): archiwum nie zapisze niczego poza katalogiem bazy
+if ! runuser -u tanq -- tar -xz --no-same-owner --no-same-permissions -C "$DB" -f - < "$T/kopia.tgz" 2>> "$T/tar"; then
+  cofnij "rozpakowanie nie przeszło: $(grep -v 'Removing leading' "$T/tar" | head -c 300 || true)"
+fi
+chown -R tanq:tanq "$DB"
+find "$DB" -type d -exec chmod 700 {} +
+find "$DB" -type f -exec chmod 600 {} +
+[ -f "$DB/PG_VERSION" ] || cofnij 'po rozpakowaniu brak PG_VERSION'
+
+systemctl start tanq || true
+OK=0
+for _ in $(seq 1 60); do sleep 1; o=$(curl -fsS -m 3 "$ZDROWIE" 2>/dev/null) || continue; [[ $o == *'"ok":true'* ]] && { OK=1; break; }; done
+[ $OK = 1 ] || cofnij 'TANQ nie wstał na przywróconej bazie'
+log "OK: baza przywrócona z $(basename "$PLIK")${STARE:+; poprzednia odsunięta do $STARE (usuń ręcznie, gdy wszystko działa)}"

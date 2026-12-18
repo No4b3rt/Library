@@ -1,29 +1,23 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { createDb } from '../src/db/index.js';
-import { buildApp, seedExercises } from '../src/app.js';
+import { seedExercises } from '../src/app.js';
 import { computeRecords, estimate1RM, type SetLike } from '../src/lib/records.js';
+import { Client, newApp } from './pomocnik.js';
 
-let app: Awaited<ReturnType<typeof buildApp>>;
-let close: () => Promise<void>;
-let cookie = '';
+let ctx: Awaited<ReturnType<typeof newApp>>;
+let client: Client;
 
 before(async () => {
-  const created = await createDb({ databaseUrl: process.env.TEST_DATABASE_URL, pgliteDir: 'memory://' });
-  close = created.close;
-  await seedExercises(created.db);
-  await seedExercises(created.db); // idempotent
-  app = await buildApp({ db: created.db });
+  ctx = await newApp();
+  await seedExercises(ctx.db); // idempotent
+  client = new Client(ctx.app);
 });
 after(async () => {
-  await app.close();
-  await close();
+  await ctx.app.close();
+  await ctx.handle.close();
 });
 
-const call = async (method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', url: string, payload?: unknown) => {
-  const res = await app.inject({ method, url, payload: payload as object, headers: cookie ? { cookie } : {} });
-  return { status: res.statusCode, body: res.body ? res.json() : null, res };
-};
+const call = (method: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH', url: string, payload?: unknown) => client.call(method, url, payload);
 
 test('records: first session sets no record, later improvements do', () => {
   const s = (id: string, workoutId: string, weightKg: number, reps: number, type: SetLike['type'] = 'normal'): SetLike => ({
@@ -45,14 +39,22 @@ test('records: first session sets no record, later improvements do', () => {
 
 test('auth: register, me, login, wrong password', async () => {
   assert.equal((await call('GET', '/api/workouts')).status, 401);
-  const reg = await call('POST', '/api/auth/register', { email: 'Ala@Example.com', password: 'tajnehaslo', displayName: 'Ala' });
-  assert.equal(reg.status, 200);
+  const reg = await client.register({ email: 'Ala@Example.com', password: 'tajnehaslo', displayName: 'Ala' });
+  assert.equal(reg.status, 200, JSON.stringify(reg.body));
   assert.equal(reg.body.email, 'ala@example.com');
-  cookie = String(reg.res.headers['set-cookie']).split(';')[0];
-  assert.equal((await call('GET', '/api/auth/me')).body.displayName, 'Ala');
-  assert.equal((await call('POST', '/api/auth/register', { email: 'ala@example.com', password: 'tajnehaslo', displayName: 'X' })).status, 409);
-  assert.equal((await call('POST', '/api/auth/login', { email: 'ala@example.com', password: 'zlehaslo1' })).status, 401);
-  assert.equal((await call('POST', '/api/auth/login', { email: 'ala@example.com', password: 'tajnehaslo' })).status, 200);
+  const me = await call('GET', '/api/auth/me');
+  assert.equal(me.body.displayName, 'Ala');
+  assert.deepEqual(Object.keys(me.body.bezpieczenstwo).sort(), ['nieudaneProby', 'noweUrzadzenia']);
+  const myCookie = client.cookie;
+  const dup = await new Client(ctx.app).register({ email: 'ala@example.com', password: 'tajnehaslo', displayName: 'X' });
+  assert.equal(dup.status, 400);
+  assert.equal(dup.body.error, 'Nie można utworzyć konta z tymi danymi');
+  const wrong = await new Client(ctx.app).login('ala@example.com', 'zlehaslo1');
+  assert.equal(wrong.status, 401);
+  assert.equal(wrong.body.error, 'Nieprawidłowy e-mail lub hasło');
+  assert.equal((await client.login('ala@example.com', 'tajnehaslo')).status, 200);
+  assert.notEqual(client.cookie, myCookie, 'nowa sesja przy każdym logowaniu');
+  assert.equal((await call('GET', '/api/auth/me')).status, 200);
 });
 
 test('routines, workouts, previous sets, history and stats', async () => {
@@ -119,14 +121,14 @@ test('routines, workouts, previous sets, history and stats', async () => {
   assert.ok(stats.body.muscles.length >= 0);
 
   // another user cannot see or touch these
-  const myCookie = cookie;
-  const other = await call('POST', '/api/auth/register', { email: 'ola@example.com', password: 'tajnehaslo', displayName: 'Ola' });
-  cookie = String(other.res.headers['set-cookie']).split(';')[0];
+  const me = client;
+  client = new Client(ctx.app);
+  assert.equal((await client.register({ email: 'ola@example.com', password: 'tajnehaslo', displayName: 'Ola' })).status, 200);
   assert.equal((await call('GET', `/api/workouts/${w1.body.id}`)).status, 404);
   assert.equal((await call('DELETE', `/api/routines/${routine.body.id}`)).status, 404);
   assert.equal((await call('POST', '/api/workouts', { name: 'x', startedAt: day(0), endedAt: end(0), exercises: [{ exerciseId: custom.body.id, sets: [] }] })).status, 400);
   assert.equal((await call('GET', '/api/workouts')).body.items.length, 0);
-  cookie = myCookie;
+  client = me;
 
   assert.equal((await call('DELETE', `/api/workouts/${w1.body.id}`)).status, 200);
 
@@ -149,4 +151,6 @@ test('routines, workouts, previous sets, history and stats', async () => {
   const gen = again.body.routines.find((r: { program: string | null }) => r.program);
   assert.ok(gen.exercises.every((e: { sets: { reps: number | null; repsMax?: number | null }[] }) => e.sets.every((s) => s.durationS != null || (s.reps! < s.repsMax!))));
   assert.equal((await call('POST', '/api/auth/logout')).status, 200);
+  assert.equal(client.cookie, '', 'ciasteczko usunięte');
+  assert.equal((await call('GET', '/api/workouts')).status, 401);
 });

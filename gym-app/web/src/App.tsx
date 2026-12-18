@@ -2,6 +2,7 @@ import { NavLink, Navigate, Route, Routes, useLocation, Link } from 'react-route
 import { ApiError } from './lib/api';
 import { useActiveWorkout } from './lib/activeWorkout';
 import { useMe, useNow, useToast } from './lib/hooks';
+import { useLinkStartowy } from './lib/linki';
 import { fmtClock } from './lib/format';
 import { RestTimerWatcher } from './components/RestTimer';
 import { IconDumbbell, IconHistory, IconList, IconUser } from './components/Icons';
@@ -63,10 +64,14 @@ function Toast() {
 
 export function App() {
   const me = useMe();
+  const link = useLinkStartowy();
   const location = useLocation();
   // a new screen starts at the top (the router keeps the previous scroll position otherwise)
   useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
   if (FigureGallery && location.pathname === '/dev/figures') return <Suspense><FigureGallery /></Suspense>;
+
+  // an invite / password-reset link from the admin opens its form even when someone is signed in here
+  if (link) return <><Login key={`${link.typ}:${link.token}`} link={link} /><Toast /></>;
 
   if (me.isLoading) return <div className="auth center muted">Ładowanie…</div>;
   if (me.error) {

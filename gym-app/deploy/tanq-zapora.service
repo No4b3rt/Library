@@ -1,0 +1,15 @@
+# Na serwerze: /etc/systemd/system/tanq-zapora.service. tanq.service wymaga tej jednostki (Requires=):
+# zatrzymanie zapory zatrzymuje też TANQ.
+[Unit]
+Description=TANQ: zapora (kto na serwerze może łączyć się z TANQ i dokąd TANQ może się łączyć)
+After=ufw.service orbita-zapora.service network.target
+Before=tanq.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/tanq-zapora
+ExecStop=/usr/local/sbin/tanq-zapora --usun
+
+[Install]
+WantedBy=multi-user.target

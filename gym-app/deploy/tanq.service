@@ -1,0 +1,80 @@
+# TANQ — dziennik treningowy (Fastify + PGlite). Na serwerze: /etc/systemd/system/tanq.service (instaluje deploy/instaluj.sh).
+# Kod: /opt/tanq/app → /opt/tanq/releases/<sha7> (root:root, tylko do odczytu). Dane: /var/lib/tanq (tanq, 0700).
+# Ustawienia: /etc/tanq/tanq.env (root:tanq 0640). Nasłuch tylko 127.0.0.1:8093, z internetu wyłącznie przez tunel Cloudflare.
+[Unit]
+Description=TANQ (dziennik treningowy)
+After=network-online.target tanq-zapora.service
+Wants=network-online.target
+# bez zapory (tanq-zapora) usługa nie wstaje — lepiej przerwa niż aplikacja bez ograniczeń sieci
+Requires=tanq-zapora.service
+StartLimitIntervalSec=300
+StartLimitBurst=20
+
+[Service]
+User=tanq
+Group=tanq
+WorkingDirectory=/opt/tanq/app/server
+EnvironmentFile=/etc/tanq/tanq.env
+Environment=NODE_ENV=production
+# blokada PGlite (pglite.lock z PID) po nieczystym końcu (twardy restart serwera, SIGKILL): PID mógł już dostać inny
+# proces i usługa nie wstałaby nigdy. systemd i tak pilnuje jednej kopii usługi, a nic innego nie otwiera tej bazy
+# (tanq-przywroc najpierw zatrzymuje usługę).
+ExecStartPre=-/bin/rm -f /var/lib/tanq/pglite.lock
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning dist/index.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+# /run/tanq: gniazdo administracyjne (admin.sock), widoczne tylko dla tanq i roota
+RuntimeDirectory=tanq
+RuntimeDirectoryMode=0700
+
+# izolacja (jak drop-in MagShift izolacja.conf, plus ProtectProc, puste uprawnienia, UMask 0077)
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tanq
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+# dodatkowo: tylko natywne wywołania systemowe x86-64, własne IPC i klucze, ruch IP wyłącznie po loopback
+# (drugi zamek obok iptables z tanq-zapora). Bez MemoryDenyWriteExecute i SystemCallFilter (JIT Node/WASM PGlite).
+SystemCallArchitectures=native
+PrivateIPC=yes
+RemoveIPC=yes
+KeyringMode=private
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+# cudze dane i sekrety na tym samym serwerze (systemd nie rozwija gwiazdek, więc pełna lista; „-” = brak ścieżki to nie błąd)
+InaccessiblePaths=-/var/lib/magshift -/var/lib/magshift-test -/etc/magshift -/var/lib/magshift-kopie
+InaccessiblePaths=-/var/lib/orbita -/var/lib/orbita-piotr -/var/lib/orbita-eksport -/var/lib/orbita-eksport-piotr
+InaccessiblePaths=-/var/lib/orbita-kopie -/var/lib/orbita-kopie-piotr -/etc/orbita -/etc/orbita-piotr -/etc/orbita-brama.env
+InaccessiblePaths=-/etc/cloudflared -/root -/var/lib/tanq-kopie -/var/lib/tanq-build
+InaccessiblePaths=-/var/log/magshift-wdrozenia.log -/var/log/magshift-kopie.log -/var/log/orbita-kopie.log
+# bez lokalnego resolvera DNS przez gniazda unix (varlink systemd-resolved, D-Bus, nscd): TANQ nie rozwiązuje nazw,
+# a zapytania DNS byłyby kanałem wyprowadzania danych mimo zapory (UDP na loopback blokuje tanq-zapora)
+InaccessiblePaths=-/run/systemd/resolve -/run/dbus -/run/nscd
+
+# zasoby: przy braku pamięci earlyoom/jądro ubija najpierw TANQ, nie MagShift
+OOMScoreAdjust=500
+MemoryHigh=350M
+TasksMax=64
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=200
+
+[Install]
+WantedBy=multi-user.target

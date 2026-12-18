@@ -41,9 +41,23 @@ export const users = pgTable(
     /** Answers from the onboarding questionnaire; null until completed or skipped. */
     profile: jsonb('profile').$type<TrainingProfile>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    /** błędne hasła z rzędu (zerowane po udanym logowaniu) */
+    failedLogins: integer('failed_logins').notNull().default(0),
+    /** konto zablokowane do tej chwili (null = nie) */
+    lockUntil: timestamp('lock_until', { withTimezone: true }),
+    /** ile blokad z rzędu — każda kolejna 2× dłuższa */
+    lockCount: integer('lock_count').notNull().default(0),
   },
   (t) => [uniqueIndex('users_email_idx').on(t.email)],
 );
+
+/** Klucz publiczny urządzenia (ECDSA P-256) przypięty do sesji. */
+export interface DeviceKey {
+  kty: 'EC';
+  crv: 'P-256';
+  x: string;
+  y: string;
+}
 
 export const sessions = pgTable(
   'sessions',
@@ -54,8 +68,49 @@ export const sessions = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    /** JWK klucza urządzenia; sesja bez klucza nie przechodzi kontroli podpisu */
+    deviceKey: jsonb('device_key').$type<DeviceKey>(),
+    /** User-Agent (≤ 120 znaków) */
+    userAgent: text('user_agent'),
+    lastSeen: timestamp('last_seen', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('sessions_user_idx').on(t.userId)],
+  (t) => [index('sessions_user_idx').on(t.userId), index('sessions_expires_idx').on(t.expiresAt)],
+);
+
+/** Zaproszenia od admina (w bazie tylko SHA-256 tokenu). */
+export const invites = pgTable('invites', {
+  hash: text('hash').primaryKey(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  usedAt: timestamp('used_at', { withTimezone: true }),
+  note: text('note').notNull().default(''),
+});
+
+/** Jednorazowe linki do ustawienia nowego hasła (w bazie tylko SHA-256 tokenu). */
+export const passwordResets = pgTable(
+  'password_resets',
+  {
+    hash: text('hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    usedAt: timestamp('used_at', { withTimezone: true }),
+  },
+  (t) => [index('password_resets_user_idx').on(t.userId)],
+);
+
+/** Dziennik zdarzeń bezpieczeństwa — bez haseł, tokenów i adresów IP; czyszczony po 365 dniach. */
+export const dziennik = pgTable(
+  'dziennik',
+  {
+    id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
+    kiedy: timestamp('kiedy', { withTimezone: true }).notNull().defaultNow(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    akcja: text('akcja').notNull(),
+    szczegoly: text('szczegoly').notNull().default(''),
+  },
+  (t) => [index('dziennik_kiedy_idx').on(t.kiedy), index('dziennik_user_idx').on(t.userId)],
 );
 
 /** userId = null → built-in exercise visible to everyone. */

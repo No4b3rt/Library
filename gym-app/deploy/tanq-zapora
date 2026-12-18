@@ -1,0 +1,122 @@
+#!/bin/bash
+# Zapora wokół TANQ (łańcuch iptables/ip6tables „TANQ”, wpięty na początek OUTPUT). NA SERWERZE: /usr/local/sbin/tanq-zapora.
+#  • z portem 8093 (TANQ, tylko 127.0.0.1) łączy się wyłącznie root (cloudflared); reszta dostaje odmowę (tcp-reset),
+#  • użytkownik tanq nie wychodzi poza ten komputer, nie otwiera nowych połączeń TCP na loopback i nie wysyła tam
+#    nic poza TCP (UDP/ICMP — m.in. zapytań DNS do 127.0.0.53, przez które dane mogłyby wyjść na zewnątrz), IPv4 i IPv6;
+#    odpowiedzi do cloudflared działają, bo na TCP blokowane są tylko pakiety SYN (nowe połączenia),
+#  • użytkownik tanq-build (budowa: npm, GitHub) ma internet, ale nie łączy się z lokalnymi aplikacjami
+#    (porty 80, 8081, 8090–8093 na 127.0.0.1 i ::1).
+# Łańcuch orbity (ORBITA) zostaje nietknięty: oba łańcuchy tylko odrzucają albo oddają decyzję dalej (RETURN).
+#   tanq-zapora          zakłada reguły (można wiele razy) i sprawdza je; gdy kontrola nie przejdzie, zdejmuje je (kod 1)
+#   tanq-zapora --usun   zdejmuje je
+set -euo pipefail
+PORT=8093
+PORTY_BUDOWY=80,8081,8090:8093
+PORT_TESTOWY=18093
+
+[ "$(id -u)" = 0 ] || { echo 'Uruchom jako root.'; exit 1; }
+ipt() { iptables -w 10 "$@"; }
+ip6t() { ip6tables -w 10 "$@"; }
+
+zdejmij() {
+  local t
+  for t in ipt ip6t; do
+    while $t -D OUTPUT -j TANQ 2>/dev/null; do :; done
+    $t -F TANQ 2>/dev/null || true
+    $t -X TANQ 2>/dev/null || true
+  done
+}
+if [ "${1:-}" = --usun ]; then zdejmij; echo 'Zapora TANQ zdjęta.'; exit 0; fi
+[ $# = 0 ] || { echo 'Użycie: tanq-zapora [--usun]'; exit 2; }
+
+TANQ_UID=$(id -u tanq) || { echo 'Brak użytkownika tanq (najpierw deploy/instaluj.sh).'; exit 1; }
+BUDOWA_UID=$(id -u tanq-build) || { echo 'Brak użytkownika tanq-build (najpierw deploy/instaluj.sh).'; exit 1; }
+
+zaloz() {
+  local t
+  zdejmij
+  for t in ipt ip6t; do
+    $t -N TANQ
+    # 8093: nowe połączenia tylko od roota (cloudflared i kontrole po wdrożeniu)
+    $t -A TANQ -o lo -p tcp --syn --dport "$PORT" -m owner --uid-owner 0 -j RETURN
+    $t -A TANQ -o lo -p tcp --syn --dport "$PORT" -j REJECT --reject-with tcp-reset
+    # tanq: nic poza loopback, a na loopback żadnych nowych połączeń TCP (tylko odpowiedzi na przychodzące)
+    $t -A TANQ ! -o lo -m owner --uid-owner "$TANQ_UID" -j REJECT
+    $t -A TANQ -o lo -p tcp --syn -m owner --uid-owner "$TANQ_UID" -j REJECT --reject-with tcp-reset
+    # …i na loopback nic poza TCP (UDP, ICMP): bez lokalnego resolvera DNS (127.0.0.53) i innych usług UDP
+    $t -A TANQ -o lo ! -p tcp -m owner --uid-owner "$TANQ_UID" -j REJECT
+    # tanq-build: internet tak, lokalne aplikacje (MagShift, test, orbita, TANQ) nie
+    $t -A TANQ -o lo -p tcp --syn -m owner --uid-owner "$BUDOWA_UID" -m multiport --dports "$PORTY_BUDOWY" -j REJECT --reject-with tcp-reset
+    $t -I OUTPUT 1 -j TANQ
+  done
+}
+
+# ── kontrola ─────────────────────────────────────────────────────────────────────────────────────
+LISTENER_PID=
+T=$(mktemp -d); trap 'rm -rf "$T"; [ -z "$LISTENER_PID" ] || kill "$LISTENER_PID" 2>/dev/null || true' EXIT
+# łączy się jako użytkownik ($1) z adresem ($2); kod 0 = połączenie i odpowiedź HTTP
+polacz() { local u=$1 url=$2; if [ "$u" = root ]; then curl -s -m 4 -o /dev/null "$url"; else runuser -u "$u" -- curl -s -m 4 -o /dev/null "$url"; fi; }
+# zapytanie DNS (UDP) o „localhost” do lokalnego resolvera jako użytkownik ($1); kod 0 = przyszła odpowiedź
+dns_jako() {
+  local skrypt='const s=require("dgram").createSocket("udp4");const q=Buffer.from("123401000001000000000000096c6f63616c686f73740000010001","hex");
+    s.on("message",()=>process.exit(0));s.on("error",()=>process.exit(1));s.send(q,53,"127.0.0.53",(e)=>{if(e)process.exit(1)});setTimeout(()=>process.exit(1),3000);'
+  if [ "$1" = root ]; then /usr/bin/node -e "$skrypt"; else runuser -u "$1" -- /usr/bin/node -e "$skrypt"; fi
+}
+ok_jesli_dziala() { if polacz "$2" "$3"; then echo "  ok: $1"; else echo "  BŁĄD: $1"; ZLE=1; fi; }
+ok_jesli_nie() { if polacz "$2" "$3"; then echo "  BŁĄD: $1"; ZLE=1; else echo "  ok: $1"; fi; }
+
+# chwilowy serwer testowy (root): na 8093 tylko gdy TANQ nie działa, oraz na porcie pomocniczym (IPv4 i IPv6)
+sluchaj() {
+  /usr/bin/node -e '
+    const net = require("net");
+    for (const [h, p] of JSON.parse(process.argv[1])) {
+      net.createServer(s => s.end("HTTP/1.0 200 OK\r\nContent-Length: 2\r\n\r\nok")).on("error", () => {}).listen(p, h);
+    }
+    setTimeout(() => process.exit(0), 40000);' "$1" &
+  LISTENER_PID=$!
+}
+
+kontrola() {
+  ZLE=0
+  local adresy='[["127.0.0.1",'$PORT_TESTOWY'],["::1",'$PORT_TESTOWY']]' url8093 v6=0
+  if systemctl is-active -q tanq; then
+    url8093="http://127.0.0.1:$PORT/api/health"
+  else
+    url8093="http://127.0.0.1:$PORT/"
+    if [ -n "$(ss -Hltn "sport = :$PORT")" ]; then echo "  BŁĄD: port $PORT zajęty, a usługa tanq nie działa"; return 1; fi
+    adresy='[["127.0.0.1",'$PORT'],["127.0.0.1",'$PORT_TESTOWY'],["::1",'$PORT_TESTOWY']]'
+  fi
+  if [ -n "$(ss -Hltn "sport = :$PORT_TESTOWY")" ]; then echo "  BŁĄD: port pomocniczy $PORT_TESTOWY zajęty"; return 1; fi
+  sluchaj "$adresy"
+  for _ in $(seq 1 50); do curl -s -m 1 -o /dev/null "http://127.0.0.1:$PORT_TESTOWY/" && break; sleep 0.2; done
+  curl -s -m 2 -o /dev/null "http://[::1]:$PORT_TESTOWY/" && v6=1
+
+  ok_jesli_dziala "root łączy się z 127.0.0.1:$PORT" root "$url8093"
+  ok_jesli_nie "inny użytkownik (nobody) nie łączy się z 127.0.0.1:$PORT" nobody "$url8093"
+  ok_jesli_nie "tanq nie otwiera połączeń na loopback (127.0.0.1:$PORT_TESTOWY)" tanq "http://127.0.0.1:$PORT_TESTOWY/"
+  if [ $v6 = 1 ]; then ok_jesli_nie "tanq nie otwiera połączeń na loopback (::1)" tanq "http://[::1]:$PORT_TESTOWY/"; else echo '  uwaga: IPv6 na loopback niedostępne, pomijam kontrolę ::1'; fi
+  ok_jesli_nie 'tanq nie wychodzi do internetu' tanq 'https://1.1.1.1/'
+  if dns_jako root 2>/dev/null; then
+    if dns_jako tanq 2>/dev/null; then echo '  BŁĄD: tanq wysyła zapytania DNS (UDP) do 127.0.0.53'; ZLE=1; else echo '  ok: tanq nie wysyła zapytań DNS (UDP) do 127.0.0.53'; fi
+  else
+    echo '  uwaga: brak lokalnego resolvera na 127.0.0.53 — pomijam kontrolę UDP'
+  fi
+  ok_jesli_nie "tanq-build nie łączy się z 127.0.0.1:$PORT" tanq-build "$url8093"
+  ok_jesli_nie 'tanq-build nie łączy się z MagShift ([::1]:80)' tanq-build 'http://[::1]:80/'
+  ok_jesli_nie 'tanq-build nie łączy się z 127.0.0.1:80' tanq-build 'http://127.0.0.1:80/'
+  ok_jesli_nie 'tanq-build nie łączy się z orbitą (127.0.0.1:8090)' tanq-build 'http://127.0.0.1:8090/'
+  ok_jesli_dziala "tanq-build łączy się z innymi portami lokalnymi (127.0.0.1:$PORT_TESTOWY)" tanq-build "http://127.0.0.1:$PORT_TESTOWY/"
+  # dostęp tanq-build do internetu nie zależy od tej zapory — tylko ostrzeżenie
+  runuser -u tanq-build -- curl -s -m 8 -o /dev/null https://registry.npmjs.org/ || echo '  uwaga: tanq-build nie dociera do registry.npmjs.org (sieć?) — budowa się nie uda'
+  kill "$LISTENER_PID" 2>/dev/null || true; wait "$LISTENER_PID" 2>/dev/null || true; LISTENER_PID=
+  return $ZLE
+}
+
+zaloz
+echo "Zapora TANQ założona (port $PORT, użytkownicy tanq=$TANQ_UID, tanq-build=$BUDOWA_UID). Kontrola:"
+if ! kontrola; then
+  zdejmij
+  echo 'Zapora TANQ nie przeszła kontroli — reguły zdjęte.'
+  exit 1
+fi
+echo 'Zapora TANQ działa.'

@@ -1,0 +1,14 @@
+# Na serwerze: /etc/systemd/system/tanq-kopia.service (uruchamia timer o 3:35, jako root).
+[Unit]
+Description=TANQ: codzienna zaszyfrowana kopia bazy na Dysk Google
+After=network-online.target tanq.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/sbin/tanq-kopia
+PrivateTmp=yes
+Environment=HOME=/root
+TimeoutStartSec=30min
+Nice=10
+IOSchedulingClass=idle

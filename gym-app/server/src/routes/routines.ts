@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { BIG_BODY } from '../lib/limity.js';
 import { z } from 'zod';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import { exercises, routineExercises, routines } from '../db/schema.js';
@@ -104,12 +105,12 @@ export async function routineRoutes(app: FastifyInstance) {
     });
   };
 
-  app.post('/routines', async (req) => {
+  app.post('/routines', BIG_BODY, async (req) => {
     const id = await save(req.userId, parse(routineBody, req.body));
     return (await loadRoutines(db, req.userId, id))[0];
   });
 
-  app.put('/routines/:id', async (req) => {
+  app.put('/routines/:id', BIG_BODY, async (req) => {
     const { id } = parse(uuidParam, req.params);
     await save(req.userId, parse(routineBody, req.body), id);
     return (await loadRoutines(db, req.userId, id))[0];

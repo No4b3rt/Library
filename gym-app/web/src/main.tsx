@@ -2,7 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ApiError } from './lib/api';
+import { ApiError, onDeviceKeyChanged, onSessionExpired, type Me } from './lib/api';
+import { zapamietajUzytkownika } from './lib/pamiec';
+import './lib/linki'; // reads and removes #zaproszenie= / #reset= before anything else runs
 import { App } from './App';
 import './styles.css';
 
@@ -16,13 +18,23 @@ const queryClient = new QueryClient({
   },
 });
 
-// a 401 anywhere (session expired) → back to the login screen
+// a 401 anywhere (session expired, logged out from another device) → back to the login screen;
+// api.ts has already removed the offline copies of this account's data
+onSessionExpired(() => {
+  queryClient.setQueryData(['me'], undefined);
+  queryClient.invalidateQueries({ queryKey: ['me'] });
+});
+
+// a login in another tab / the installed app took over the shared session: refresh who is signed in and all data
+onDeviceKeyChanged(() => {
+  queryClient.invalidateQueries();
+});
+
+// the signed-in user is remembered so the app still opens offline (it is cleared on logout and on a 401)
 queryClient.getQueryCache().subscribe((e) => {
-  const err = e.query.state.error;
-  if (e.type === 'updated' && err instanceof ApiError && err.status === 401 && e.query.queryKey[0] !== 'me') {
-    queryClient.setQueryData(['me'], undefined);
-    queryClient.invalidateQueries({ queryKey: ['me'] });
-  }
+  if (e.type !== 'updated' || e.query.queryKey[0] !== 'me' || e.action.type !== 'success') return;
+  const u = e.query.state.data as Me | undefined;
+  if (u?.id) zapamietajUzytkownika(u);
 });
 
 createRoot(document.getElementById('root')!).render(

@@ -1,0 +1,154 @@
+#!/bin/bash
+# Wpina TANQ w istniejący tunel Cloudflare (ten sam co MagShift i orbita). NA SERWERZE: /usr/local/sbin/tanq-tunel.
+#   tanq-tunel          dodaje regułę „tanq.magshift.men → http://127.0.0.1:8093” przed regułą końcową (catch-all)
+#                       w /etc/cloudflared/config.yml — tylko jeśli jej nie ma
+#   tanq-tunel --usun   zdejmuje tę regułę
+# Kopia ustawień: /etc/cloudflared/config.yml.przed-tanq. Nowe ustawienia są sprawdzane (cloudflared tunnel ingress
+# validate / rule) PRZED restartem. Przed zmianą sprawdzamy, które z MagShift, orbity i testu odpowiadają; po restarcie
+# (60 s) muszą odpowiadać te same (plus TANQ) — gdy coś nie odpowiada albo restart cloudflared się nie uda, wraca stara
+# konfiguracja. Gdy żadna z nich nie odpowiada już przed zmianą, nic nie zmieniamy. Na czas zmiany trzymamy blokadę
+# wdrożeń MagShift.
+# Inne pliki *.przed-* w /etc/cloudflared nie są ruszane.
+set -euo pipefail
+CONF=/etc/cloudflared/config.yml
+KOPIA=$CONF.przed-tanq
+NOWY=/etc/cloudflared/.config.yml.tanq-nowy
+HOSTNAME_TANQ=tanq.magshift.men
+USLUGA=http://127.0.0.1:8093
+CERT=/root/.cloudflared/cert.pem
+INNE=(magshift.men orbita.magshift.men test.magshift.men)
+
+[ "$(id -u)" = 0 ] || { echo 'Uruchom jako root.'; exit 1; }
+TRYB=dodaj
+case "${1:-}" in '') ;; --usun) TRYB=usun ;; *) echo 'Użycie: tanq-tunel [--usun]'; exit 2 ;; esac
+[ -f "$CONF" ] || { echo "Brak $CONF."; exit 1; }
+command -v cloudflared >/dev/null || { echo 'Brak programu cloudflared.'; exit 1; }
+systemctl cat cloudflared.service >/dev/null 2>&1 || { echo 'Brak usługi cloudflared.service.'; exit 1; }
+trap 'rm -f "$NOWY"' EXIT
+
+# blokada wdrożeń MagShift: w trakcie zmiany tunelu MagShift się nie restartuje (i odwrotnie)
+exec 8>/run/magshift-aktualizuj.lock
+flock -w 300 8 || { echo 'Trwa wdrożenie MagShift (ponad 5 min) — spróbuj później.'; exit 1; }
+
+WZOR="^[[:space:]]*-[[:space:]]*hostname:[[:space:]]*[\"']?tanq\\.magshift\\.men[\"']?[[:space:]]*$"
+ma_regule() { grep -Eq "$WZOR" "$1"; }
+usluga_dla() { # plik-konfiguracji host → linia „service: …” z odpowiedzi cloudflared
+  cloudflared tunnel --config "$1" ingress rule "https://$2" 2>/dev/null | grep -i 'service:' | tr -d ' \t' || true
+}
+
+if [ $TRYB = dodaj ]; then
+  if ma_regule "$CONF"; then echo "Reguła dla $HOSTNAME_TANQ już jest w $CONF — nic nie zmieniam."; exit 0; fi
+  o=$(curl -fsS -m 5 "$USLUGA/api/health" 2>/dev/null) || o=''
+  [[ $o == *'"ok":true'* ]] || { echo "TANQ nie odpowiada na $USLUGA/api/health — najpierw deploy/instaluj.sh."; exit 1; }
+  cp -p "$CONF" "$NOWY"
+  # nowa pozycja tuż przed regułą końcową (pierwsza pozycja listy ingress zaczynająca się od „- service:”)
+  if ! awk -v h="$HOSTNAME_TANQ" -v s="$USLUGA" '
+      /^ingress:/ { w = 1 }
+      w && !gotowe && /^[[:space:]]*-[[:space:]]*service:/ {
+        match($0, /^[[:space:]]*/); wc = substr($0, 1, RLENGTH)
+        print wc "- hostname: " h; print wc "  service: " s; gotowe = 1
+      }
+      { print }
+      END { if (!gotowe) exit 3 }' "$CONF" > "$NOWY"; then
+    echo "Nie znalazłem reguły końcowej („- service: …”) w sekcji ingress — nic nie zmieniam."; exit 1
+  fi
+else
+  if ! ma_regule "$CONF"; then echo "Reguły dla $HOSTNAME_TANQ nie ma w $CONF — nic nie zmieniam."; exit 0; fi
+  cp -p "$CONF" "$NOWY"
+  # usuwa pozycję listy „- hostname: tanq…” razem z jej dalszymi (głębiej wciętymi) liniami
+  WZOR="$WZOR" awk '
+    function wciecie(l) { match(l, /^[[:space:]]*/); return RLENGTH }
+    pomijam && $0 !~ /^[[:space:]]*$/ && wciecie($0) > wp && $0 !~ /^[[:space:]]*-/ { next }
+    { pomijam = 0 }
+    $0 ~ ENVIRON["WZOR"] { pomijam = 1; wp = wciecie($0); next }
+    { print }' "$CONF" > "$NOWY"
+fi
+
+# sprawdzenie nowych ustawień, zanim cokolwiek zostanie zrestartowane
+cloudflared tunnel --config "$NOWY" ingress validate || { echo 'cloudflared odrzuca nowe ustawienia — nic nie zmieniam.'; exit 1; }
+REG=$(cloudflared tunnel --config "$NOWY" ingress rule "https://$HOSTNAME_TANQ" 2>&1 || true)
+if [ $TRYB = dodaj ]; then
+  [[ $REG == *"$USLUGA"* ]] || { echo "Nowe ustawienia nie kierują $HOSTNAME_TANQ do $USLUGA — nic nie zmieniam."; echo "$REG"; exit 1; }
+else
+  [[ $REG != *"$USLUGA"* ]] || { echo "Reguła TANQ nadal działa w nowych ustawieniach — nic nie zmieniam."; exit 1; }
+fi
+for h in "${INNE[@]}"; do
+  [ "$(usluga_dla "$CONF" "$h")" = "$(usluga_dla "$NOWY" "$h")" ] || { echo "Zmiana przestawiłaby $h — nic nie zmieniam."; exit 1; }
+done
+
+kod() { local c; c=$(curl -sS -o /dev/null -m 8 -w '%{http_code}' "$1" 2>/dev/null) || true; echo "${c:-000}"; }
+adres_kontroli() {
+  case $1 in
+    magshift.men) echo https://magshift.men/api/zdrowie ;;
+    orbita.magshift.men) echo https://orbita.magshift.men/api/stan ;;
+    *) echo "https://$1/" ;;
+  esac
+}
+# punkt odniesienia: po zmianie wymagamy tylko tego, co działało przed nią (np. zatrzymana instancja testowa nie blokuje)
+SPRAWDZANE=()
+for h in "${INNE[@]}"; do
+  c=$(kod "$(adres_kontroli "$h")")
+  if [[ $c =~ ^[234][0-9][0-9]$ ]]; then SPRAWDZANE+=("$h")
+  else echo "uwaga: $h nie odpowiada już teraz ($c) — po zmianie nie będę jej sprawdzać."; fi
+done
+if [ ${#SPRAWDZANE[@]} = 0 ]; then
+  echo "Żadna z ${INNE[*]} nie odpowiada już teraz (sieć? tunel?) — nic nie zmieniam."; exit 1
+fi
+
+cp -p "$CONF" "$KOPIA"
+mv -f "$NOWY" "$CONF"
+echo "Ustawienia tunelu zmienione (kopia: $KOPIA)."
+
+# DNS: rekord tanq.magshift.men → tunel (tylko gdy jest certyfikat konta Cloudflare; inaczej ręcznie w panelu)
+SPRAWDZ_TANQ=0
+if [ $TRYB = dodaj ]; then
+  ID=$(sed -n 's/^tunnel:[[:space:]]*//p' "$CONF" | head -n1 | tr -d "\"' \r")
+  if [ -f "$CERT" ] && [[ $ID =~ ^[A-Za-z0-9._-]+$ ]]; then
+    cloudflared tunnel --origincert "$CERT" route dns "$ID" "$HOSTNAME_TANQ" \
+      || echo "uwaga: nie udało się dodać rekordu DNS (może już istnieje) — sprawdź w panelu Cloudflare."
+  elif [ ! -f "$CERT" ]; then
+    echo "uwaga: brak $CERT — rekord DNS dodaj w panelu Cloudflare: CNAME tanq → <id tunelu>.cfargotunnel.com (proxy włączone)."
+  fi
+  if getent hosts "$HOSTNAME_TANQ" >/dev/null 2>&1; then SPRAWDZ_TANQ=1
+  else echo "uwaga: $HOSTNAME_TANQ jeszcze nie ma w DNS — pomijam kontrolę TANQ przez internet (sprawdź później: curl https://$HOSTNAME_TANQ/api/health)."; fi
+fi
+
+wszystko_dziala() {
+  ZLE=()
+  local c o h
+  for h in "${SPRAWDZANE[@]}"; do
+    c=$(kod "$(adres_kontroli "$h")"); [[ $c =~ ^[234][0-9][0-9]$ ]] || ZLE+=("$h ($c)")
+  done
+  if [ $SPRAWDZ_TANQ = 1 ]; then
+    o=$(curl -fsS -m 8 "https://$HOSTNAME_TANQ/api/health" 2>/dev/null) || o=''
+    [[ $o == *'"ok":true'* ]] || ZLE+=("$HOSTNAME_TANQ")
+  fi
+  [ ${#ZLE[@]} = 0 ]
+}
+czekaj() { for _ in $(seq 1 30); do sleep 2; wszystko_dziala && return 0; done; return 1; }
+
+# restart w warunku: gdy się nie uda (np. cloudflared nie połączy się z Cloudflare w czasie startu), set -e nie
+# przerywa skryptu, tylko idziemy tą samą drogą co przy nieudanej kontroli — powrót do starych ustawień
+ZLE=()
+if systemctl restart cloudflared; then
+  if czekaj; then
+    if [ $SPRAWDZ_TANQ = 1 ]; then echo "Tunel działa: ${SPRAWDZANE[*]} $HOSTNAME_TANQ."; else echo "Tunel działa: ${SPRAWDZANE[*]}."; fi
+    [ $TRYB = dodaj ] || echo "Reguła zdjęta. Rekord DNS $HOSTNAME_TANQ (jeśli był) usuń w panelu Cloudflare."
+    exit 0
+  fi
+  echo "Po zmianie nie odpowiada: ${ZLE[*]} — przywracam poprzednie ustawienia tunelu."
+else
+  echo 'Restart cloudflared z nowymi ustawieniami się nie udał — przywracam poprzednie ustawienia tunelu.'
+fi
+if ! cp -p "$KOPIA" "$CONF"; then
+  echo "UWAGA: nie udało się przywrócić $CONF z $KOPIA — zrób to ręcznie i: systemctl restart cloudflared"; exit 1
+fi
+SPRAWDZ_TANQ=0
+if ! systemctl restart cloudflared; then
+  echo "UWAGA: cloudflared nie wstaje nawet na poprzednich ustawieniach ($CONF przywrócony) — sprawdź: journalctl -u cloudflared"
+elif czekaj; then
+  echo 'Poprzednie ustawienia przywrócone, tunel działa.'
+else
+  echo "UWAGA: nadal nie odpowiada: ${ZLE[*]} — sprawdź: journalctl -u cloudflared"
+fi
+exit 1

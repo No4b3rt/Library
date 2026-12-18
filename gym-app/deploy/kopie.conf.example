@@ -1,0 +1,5 @@
+# /etc/tanq/kopie.conf — ustawienia kopii TANQ (root:root 0600). Prawdziwych wartości nie wrzucaj do repozytorium.
+# KOPIE_CEL: zdalny folder rclone (nazwa zdalnego z `rclone listremotes`, dwukropek, folder), np. <zdalny>:TANQ-kopie
+KOPIE_CEL=zdalny:TANQ-kopie
+# ODBIORCA: plik z kluczem PUBLICZNYM age właściciela (linia age1…). Klucz prywatny jest tylko u właściciela.
+ODBIORCA=/etc/tanq/kopie-odbiorca.age

@@ -1,0 +1,86 @@
+#!/bin/bash
+# Codzienna kopia TANQ (timer o 3:35 czasu polskiego, jako root). Wzór: magshift-kopia.
+# NA SERWERZE działa KOPIA tego pliku: /usr/local/sbin/tanq-kopia (root:root 755), poza repozytorium.
+#
+# Zrzut bazy przez gniazdo administracyjne (POST /kopia → dumpDataDir, gzip tar katalogu danych PGlite) idzie
+# strumieniem jednocześnie do:
+#   • age -R <klucz publiczny właściciela> → /var/lib/tanq-kopie/codzienne/tanq-RRRR-MM-DD.tar.gz.age
+#   • kopia-sprawdz.js (jako użytkownik tanq): ładuje zrzut do PGlite w pamięci i liczy wiersze — gdy się nie da,
+#     kopia jest odrzucana.
+# Potem rclone wysyła ją na Dysk Google (KOPIE_CEL z /etc/tanq/kopie.conf), gdzie trzymamy 30 dni; lokalnie 7 ostatnich.
+# Klucz do otwierania kopii jest tylko u właściciela. Pieprzu haseł (PASSWORD_PEPPER) w kopii NIE ma.
+# Odczyt: age -d -i klucz.txt tanq-RRRR-MM-DD.tar.gz.age > tanq.tgz ; odtworzenie: tanq-przywroc (README).
+D=/var/lib/tanq-kopie/codzienne
+T=''
+PLIK=''
+main() {
+  set -Eeuo pipefail
+  umask 077
+  cd /
+  local KONF=/etc/tanq/kopie.conf LOG=/var/log/tanq-kopie.log
+  local SOCK=/run/tanq/admin.sock APP SPRAWDZ
+  # prawdziwa ścieżka wydania (nie dowiązanie /opt/tanq/app): ta wersja kopii jest sprawdzana tym samym kodem,
+  # nawet gdy w trakcie wdrożenie przełączy dowiązanie (kopia-sprawdz sam też rozwija dowiązania w argv[1])
+  APP=$(readlink -f /opt/tanq/app || true); SPRAWDZ=$APP/server/dist/kopia-sprawdz.js
+  log() { echo "$(date '+%F %T') $*" >> "$LOG"; [ ! -t 1 ] || echo "$*"; }
+  # main wołane wprost (nie „main || exit”), więc set -e i ta pułapka działają w całym main; jawne „return 1”
+  # (z własnym wpisem w logu) nie dublują wpisu — pułapka milczy poza funkcjami
+  trap '[ -z "${FUNCNAME[0]:-}" ] || log "BŁĄD kopii (linia $LINENO)"' ERR
+  [ "$(id -u)" = 0 ] || { echo 'Uruchom jako root.'; return 1; }
+
+  [ -f "$KONF" ] || { log "BŁĄD: brak $KONF — kopia NIE powstała"; return 1; }
+  local CEL ODB
+  CEL=$(sed -n 's/^KOPIE_CEL=//p' "$KONF" | tail -n1 | tr -d "\"'\r" || true)
+  ODB=$(sed -n 's/^ODBIORCA=//p' "$KONF" | tail -n1 | tr -d "\"'\r" || true)
+  # szyfrowanie (age): serwer ma tylko klucz publiczny; bez niego kopia nie powstaje wcale (nie zostawiamy jawnej)
+  [ -n "$ODB" ] && [ -s "$ODB" ] || { log "BŁĄD: brak klucza do szyfrowania kopii (ODBIORCA=$ODB) — kopia NIE powstała"; return 1; }
+  [ -n "$CEL" ] || { log "BŁĄD: brak KOPIE_CEL w $KONF — kopia NIE powstała"; return 1; }
+  if grep -Eq '^DATABASE_URL=.+' /etc/tanq/tanq.env 2>/dev/null; then log 'BŁĄD: baza zewnętrzna (DATABASE_URL) — tej kopii nie robi TANQ'; return 1; fi
+
+  # ta sama blokada co wdrożenie i przywracanie (czekamy do 10 min); plik tylko dla roota — inaczej każde konto
+  # mogłoby go otworzyć i trzymać flock, blokując kopie i wdrożenia
+  ( umask 077; : >> /run/tanq-operacje.lock ); chmod 600 /run/tanq-operacje.lock
+  exec 9>>/run/tanq-operacje.lock
+  flock -w 600 9 || { log 'BŁĄD: trwa inna operacja TANQ od ponad 10 min — kopia NIE powstała'; return 1; }
+
+  systemctl is-active -q tanq && [ -S "$SOCK" ] || { log 'BŁĄD: usługa tanq nie działa — kopia NIE powstała'; return 1; }
+  [ -f "$SPRAWDZ" ] || { log "BŁĄD: brak $SPRAWDZ — kopia NIE powstała"; return 1; }
+
+  mkdir -p -m 700 "$D"
+  PLIK="tanq-$(date +%F).tar.gz.age"
+  [ ! -e "$D/$PLIK" ] || PLIK="tanq-$(date +%F_%H%M%S).tar.gz.age"
+  T=$(mktemp -d); trap 'rm -rf "$T"; rm -f "$D/.tmp-$PLIK"' EXIT
+  mkfifo "$T/do-age"
+
+  # jeden strumień → szyfrowanie i sprawdzenie równolegle; oba muszą się udać
+  age -R "$ODB" -o "$D/.tmp-$PLIK" < "$T/do-age" &
+  local PA=$! OK=1
+  if ! curl -fsS -m 1200 --unix-socket "$SOCK" -X POST http://x/kopia 2>> "$T/blad" \
+       | tee "$T/do-age" \
+       | runuser -u tanq -- /usr/bin/node --disable-warning=ExperimentalWarning "$SPRAWDZ" > "$T/wynik" 2>> "$T/blad"; then OK=0; fi
+  wait "$PA" || OK=0
+  # kopia-sprawdz musi wypisać liczby wierszy (pusty wynik = sprawdzenie się nie odbyło)
+  grep -q '"users"' "$T/wynik" || { OK=0; echo 'kopia-sprawdz nie wypisał liczby wierszy' >> "$T/blad"; }
+  if [ $OK = 0 ] || [ ! -s "$D/.tmp-$PLIK" ]; then
+    log "BŁĄD: zrzut, sprawdzenie albo szyfrowanie nie przeszło — kopia NIE powstała: $(tr '\n' ' ' < "$T/blad" | cut -c1-400)"
+    return 1
+  fi
+  mv "$D/.tmp-$PLIK" "$D/$PLIK" || { log "BŁĄD: nie udało się zapisać $D/$PLIK — kopia NIE powstała"; return 1; }
+  ls -1t "$D"/tanq-*.tar.gz.age 2>/dev/null | tail -n +8 | xargs -r rm --      # lokalnie 7 ostatnich
+
+  local PG LICZBY
+  PG=$(/usr/bin/node -p 'require(process.argv[1]).version' "$APP/node_modules/@electric-sql/pglite/package.json" 2>/dev/null \
+       || /usr/bin/node -p 'require(process.argv[1]).version' "$APP/server/node_modules/@electric-sql/pglite/package.json" 2>/dev/null || echo '?')
+  LICZBY=$(tr '\n\t' '  ' < "$T/wynik" | tr -s ' ' | cut -c1-300)
+
+  if ! rclone copy "$D/$PLIK" "$CEL" >> "$LOG" 2>&1; then
+    log "BŁĄD: wysyłka na Dysk ($CEL) nie przeszła — kopia jest TYLKO lokalnie: $D/$PLIK"
+    return 1
+  fi
+  local STARE=0
+  rclone delete "$CEL" --min-age 30d --include 'tanq-*.tar.gz.age' >> "$LOG" 2>&1 || STARE=1
+  log "OK: $PLIK ($(du -h "$D/$PLIK" | cut -f1), zaszyfrowana) → $CEL; ${LICZBY:-brak liczb}; pglite $PG"
+  if [ $STARE = 1 ]; then log "BŁĄD: nie udało się usunąć z $CEL kopii starszych niż 30 dni (nowa kopia jest wysłana)"; return 1; fi
+  return 0
+}
+main "$@"

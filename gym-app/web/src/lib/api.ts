@@ -1,3 +1,6 @@
+import { nowaPara, przeladujPare, sign as signRequest, zapiszPare, type DeviceKey } from './urzadzenie';
+import { usunPamiecOffline, zapomnijUzytkownika } from './pamiec';
+
 export type ExerciseType = 'weight_reps' | 'reps_only' | 'weighted_bodyweight' | 'duration' | 'distance_duration';
 export type SetType = 'normal' | 'warmup' | 'drop' | 'failure';
 export type RecordKind = 'weight' | 'e1rm' | 'set_volume' | 'reps' | 'duration' | 'distance';
@@ -199,34 +202,175 @@ export interface Stats {
 
 export type ExerciseInput = Pick<ExerciseDetail, 'name' | 'muscleGroup' | 'equipment' | 'type' | 'secondaryMuscles' | 'description'>;
 
+export interface Bezpieczenstwo {
+  /** failed login attempts on this account the user has not been told about yet */
+  nieudaneProby: number;
+  noweUrzadzenia: { kiedy: string; urzadzenie: string }[];
+}
+
+/** GET /api/auth/me */
+export type Me = User & { bezpieczenstwo?: Bezpieczenstwo };
+
+export interface Sesja {
+  /** short id (not the token) */
+  id: string;
+  urzadzenie: string;
+  utworzona: string;
+  ostatnio: string;
+  biezaca: boolean;
+}
+
+export type TrybRejestracji = 'zaproszenia' | 'otwarta';
+
 export class ApiError extends Error {
-  constructor(public status: number, message: string) {
+  constructor(public status: number, message: string, public retryAfterS: number | null = null) {
     super(message);
   }
 }
 
+/** "Retry-After: 120" or an HTTP date → seconds */
+function parseRetryAfter(h: string | null): number | null {
+  if (!h) return null;
+  const n = Number(h);
+  if (Number.isFinite(n)) return Math.max(0, Math.ceil(n));
+  const d = Date.parse(h);
+  return Number.isNaN(d) ? null : Math.max(0, Math.ceil((d - Date.now()) / 1000));
+}
+
+export function fmtCzekanie(s: number): string {
+  if (s < 60) return `${Math.max(1, s)} s`;
+  if (s < 3600) return `${Math.ceil(s / 60)} min`;
+  const h = Math.floor(s / 3600);
+  const m = Math.ceil((s % 3600) / 60);
+  return m ? `${h} h ${m} min` : `${h} h`;
+}
+
+/** server clock − device clock, learned from X-Czas (the signature timestamp must be within ±30 min of the server) */
+let clockOffset = 0;
+/** bumped on every successful login / register / reset: a 401 of a request sent before it is stale */
+let sessionGen = 0;
+
+/** responses the service worker may serve from its cache — their X-Czas is old, so the clock is not learned from them */
+const swCached = (pathname: string) => pathname === '/api/exercises' || pathname.startsWith('/api/routines');
+/** routes that work without a session: their 401 means bad credentials, not an expired session */
+const OPEN_ROUTES = new Set(['/api/health', '/api/auth/rejestracja', '/api/auth/login', '/api/auth/register', '/api/auth/reset', '/api/auth/logout']);
+/** calls that check the password again: their 401 is a session loss only when the server says "Nie zalogowano" */
+const PASSWORD_CALLS = new Set(['POST /api/auth/haslo', 'DELETE /api/me']);
+const isSessionLoss = (method: string, pathname: string, error: unknown) =>
+  !OPEN_ROUTES.has(pathname) && (!PASSWORD_CALLS.has(`${method} ${pathname}`) || error === 'Nie zalogowano');
+
+const expiredListeners = new Set<() => void>();
+/** called when the server says the session is gone (401 on a call other than /api/auth/me) */
+export function onSessionExpired(l: () => void) {
+  expiredListeners.add(l);
+  return () => expiredListeners.delete(l);
+}
+
+const keyChangedListeners = new Set<() => void>();
+/** called when another tab / the installed app logged in and this tab picked up its device key (the account may differ) */
+export function onDeviceKeyChanged(l: () => void) {
+  keyChangedListeners.add(l);
+  return () => keyChangedListeners.delete(l);
+}
+
+async function sessionLost(pathname: string) {
+  // whatever was cached for offline use belongs to a session that no longer exists
+  await usunPamiecOffline();
+  zapomnijUzytkownika();
+  if (pathname !== '/api/auth/me') expiredListeners.forEach((l) => l());
+}
+
+async function send(method: string, path: string, body: unknown): Promise<Response> {
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const ts = Math.round(Date.now() + clockOffset);
+  try {
+    const sig = await signRequest(ts, method, path);
+    if (sig) headers['X-Podpis'] = `${ts}.${sig}`;
+  } catch {
+    /* no key → the server answers 401 where a session is needed */
+  }
+  const sentAt = Date.now();
+  const res = await fetch(path, {
+    method,
+    credentials: 'same-origin',
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+  const serverNow = Number(res.headers.get('X-Czas'));
+  if (serverNow > 0 && !(method === 'GET' && swCached(new URL(path, location.origin).pathname))) {
+    clockOffset = serverNow - (sentAt + Date.now()) / 2;
+  }
+  return res;
+}
+
 async function request<T>(method: string, url: string, body?: unknown): Promise<T> {
+  // what is signed must equal req.url on the server: pathname + query, starting with /api/
+  const u = new URL(`/api${url}`, location.origin);
+  const path = u.pathname + u.search;
+  const gen = sessionGen;
   let res: Response;
   try {
-    res = await fetch(`/api${url}`, {
-      method,
-      credentials: 'same-origin',
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
+    const offsetBefore = clockOffset;
+    res = await send(method, path, body);
+    // the device clock was off and this was the first answer that told us — sign again with the corrected time
+    if (res.status === 401 && !OPEN_ROUTES.has(u.pathname) && Math.abs(clockOffset - offsetBefore) > 60_000) {
+      res = await send(method, path, body);
+    }
+    // another tab or the installed app logged in since: the shared cookie now belongs to its key — sign again with it
+    if (res.status === 401 && !OPEN_ROUTES.has(u.pathname) && gen === sessionGen && (await przeladujPare())) {
+      res = await send(method, path, body);
+      if (res.ok) keyChangedListeners.forEach((l) => l());
+    }
   } catch {
     throw new ApiError(0, 'Brak połączenia z serwerem');
   }
-  const data = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
-  if (!res.ok) throw new ApiError(res.status, data?.error ?? `Błąd ${res.status}`);
+  const data = res.headers.get('content-type')?.includes('application/json') ? await res.json().catch(() => null) : null;
+  if (!res.ok) {
+    if (res.status === 401 && gen === sessionGen && isSessionLoss(method, u.pathname, data?.error)) await sessionLost(u.pathname);
+    const msg: string = typeof data?.error === 'string' ? data.error : `Błąd ${res.status}`;
+    if (res.status === 429) {
+      const wait = parseRetryAfter(res.headers.get('Retry-After'));
+      // the server usually says when to come back already ("… Spróbuj za 15 min.")
+      if (/spróbuj/i.test(msg)) throw new ApiError(429, msg, wait);
+      const base = typeof data?.error === 'string' ? data.error.replace(/\.?\s*$/, '.') : 'Za dużo prób.';
+      throw new ApiError(429, wait !== null ? `${base} Spróbuj ponownie za ${fmtCzekanie(wait)}.` : `${base} Spróbuj ponownie za chwilę.`, wait);
+    }
+    throw new ApiError(res.status, msg);
+  }
   return data as T;
 }
 
+/** login / register / reset: a fresh device key, kept only when the server accepted it */
+async function withNewDeviceKey<T>(fn: (deviceKey: DeviceKey) => Promise<T>): Promise<T> {
+  let fresh: Awaited<ReturnType<typeof nowaPara>>;
+  try {
+    fresh = await nowaPara();
+  } catch (e) {
+    throw new ApiError(0, e instanceof Error ? e.message : 'Nie udało się utworzyć klucza urządzenia.');
+  }
+  const result = await fn(fresh.deviceKey);
+  await zapiszPare(fresh.para);
+  sessionGen++;
+  return result;
+}
+
 export const api = {
-  me: () => request<User>('GET', '/auth/me'),
-  login: (email: string, password: string) => request<User>('POST', '/auth/login', { email, password }),
-  register: (email: string, password: string, displayName: string) => request<User>('POST', '/auth/register', { email, password, displayName }),
+  me: () => request<Me>('GET', '/auth/me'),
+  rejestracja: () => request<{ tryb: TrybRejestracji }>('GET', '/auth/rejestracja'),
+  login: (email: string, password: string) =>
+    withNewDeviceKey((deviceKey) => request<Me>('POST', '/auth/login', { email, password, deviceKey })),
+  register: (email: string, password: string, displayName: string, invite?: string) =>
+    withNewDeviceKey((deviceKey) => request<Me>('POST', '/auth/register', { email, password, displayName, deviceKey, ...(invite ? { invite } : {}) })),
+  reset: (token: string, password: string) =>
+    withNewDeviceKey((deviceKey) => request<Me>('POST', '/auth/reset', { token, password, deviceKey })),
   logout: () => request<{ ok: true }>('POST', '/auth/logout'),
+  changePassword: (current: string, next: string) => request<{ ok: true; usuniete?: number }>('POST', '/auth/haslo', { current, new: next }),
+  logoutOthers: () => request<{ usuniete: number }>('POST', '/auth/wyloguj-inne'),
+  securitySeen: () => request<{ ok: true }>('POST', '/auth/bezpieczenstwo/przeczytane'),
+  sessions: () => request<Sesja[]>('GET', '/auth/sesje'),
+  deleteSession: (id: string) => request<unknown>('DELETE', `/auth/sesje/${encodeURIComponent(id)}`),
+  deleteAccount: (password: string) => request<unknown>('DELETE', '/me', { password }),
   updateMe: (patch: Partial<Pick<User, 'displayName' | 'defaultRestSeconds'>>) => request<User>('PATCH', '/me', patch),
 
   exercises: () => request<Exercise[]>('GET', '/exercises'),

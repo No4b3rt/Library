@@ -1,0 +1,2 @@
+# /etc/tanq/wdrozenie.conf — z której gałęzi repozytorium tanq-aktualizuj wdraża TANQ (root:root 0644).
+GALAZ=main

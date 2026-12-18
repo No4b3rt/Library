@@ -1,0 +1,331 @@
+#!/bin/bash
+# Automatyczne wdrożenie TANQ (timer co 2 minuty, jako root). Wzór: magshift-aktualizuj.
+# NA SERWERZE działa KOPIA tego pliku: /usr/local/sbin/tanq-aktualizuj (root:root 755), poza repozytorium —
+# push na GitHub nie podmienia tego, co uruchamia root. Zmiana tego pliku wymaga ponownego deploy/instaluj.sh.
+#
+# Nowy commit na gałęzi z /etc/tanq/wdrozenie.conf, ze zmianami w aplikacji (gym-app/server, gym-app/web,
+# gym-app/package*.json) → budowa i testy w piaskownicy systemd-run jako tanq-build (limity CPU/RAM, bez dostępu
+# do danych) → wydanie /opt/tanq/releases/<sha7> (root:root, tylko do odczytu) → zaszyfrowana kopia bazy →
+# przełączenie /opt/tanq/app → restart → kontrola /api/health (wersja). Gdy nie wstanie: powrót do poprzedniego
+# wydania (i bazy sprzed wdrożenia, jeśli zmieniły się migracje) oraz zapamiętanie złego commita.
+#
+#   tanq-aktualizuj                  normalny przebieg (timer)
+#   tanq-aktualizuj --sprawdz        tylko pokazuje, co by wdrożył (niczego nie buduje ani nie zmienia)
+#   tanq-aktualizuj --ponow          zapomina zły commit i próbuje jeszcze raz
+#   tanq-aktualizuj --zmiana-pglite  wdraża mimo zmiany wersji @electric-sql/pglite (dopiero po ręcznym
+#                                    przeniesieniu danych — patrz README)
+#   (--budowa: tryb wewnętrzny, uruchamiany przez systemd-run w piaskownicy jako tanq-build)
+
+REPO=https://github.com/No4b3rt/Library.git
+B=/var/lib/tanq-build
+SRC=$B/src
+PROD=$B/prod
+
+# ── budowa (w piaskownicy, jako tanq-build) ─────────────────────────────────────────────────────
+budowa() {
+  set -euo pipefail
+  [ "$(id -un)" = tanq-build ] || { echo 'Tryb --budowa tylko jako tanq-build.'; exit 1; }
+  umask 022
+  etap() { echo "$1" > "$B/etap"; echo "== $(date '+%F %T') $1"; }
+  cd "$SRC/gym-app"
+  etap lockfile
+  # bez binariów dla Linuksa npm ci --ignore-scripts zbuduje paczkę, która nie działa na serwerze
+  grep -q '"node_modules/@esbuild/linux-x64"' package-lock.json || { echo 'package-lock.json nie ma @esbuild/linux-x64'; exit 10; }
+  local para rodzina wymagany
+  for para in '@rolldown/binding-|@rolldown/binding-linux-x64-gnu' '@typescript/typescript-|@typescript/typescript-linux-x64' \
+              'lightningcss-|lightningcss-linux-x64-gnu' '@rollup/rollup-|@rollup/rollup-linux-x64-gnu'; do
+    rodzina=${para%%|*}; wymagany=${para#*|}
+    if grep -q "\"node_modules/$rodzina" package-lock.json && ! grep -q "\"node_modules/$wymagany\"" package-lock.json; then
+      echo "package-lock.json ma $rodzina…, ale nie ma $wymagany"; exit 10
+    fi
+  done
+  etap zaleznosci
+  npm ci --ignore-scripts --no-audit --no-fund
+  etap budowa
+  npm run build
+  etap testy
+  npm test
+  etap produkcja
+  rm -rf "$PROD"; mkdir -p "$PROD/server" "$PROD/web"
+  cp package.json package-lock.json "$PROD/"
+  cp server/package.json "$PROD/server/"; cp web/package.json "$PROD/web/"
+  (cd "$PROD" && npm ci --omit=dev --ignore-scripts --no-audit --no-fund --workspace server --include-workspace-root)
+  etap gotowe
+}
+if [ "${1:-}" = --budowa ]; then budowa; exit 0; fi
+
+# ── wdrożenie (root) ─────────────────────────────────────────────────────────────────────────────
+TMPK=''
+krotki() { if [ -n "$1" ]; then echo "${1:0:7}"; else echo "${2:-brak}"; fi; }
+main() {
+  set -Eeuo pipefail
+  umask 022
+  cd /
+  local TRYB=normalny
+  case "${1:-}" in
+    '') ;;
+    --sprawdz) TRYB=sprawdz ;;
+    --ponow) TRYB=ponow ;;
+    --zmiana-pglite) TRYB=pglite ;;
+    *) echo 'Użycie: tanq-aktualizuj [--sprawdz|--ponow|--zmiana-pglite]'; return 2 ;;
+  esac
+  [ "$(id -u)" = 0 ] || { echo 'Uruchom jako root.'; return 1; }
+
+  local RELS=/opt/tanq/releases APP=/opt/tanq/app ENVF=/etc/tanq/tanq.env KONF=/etc/tanq/wdrozenie.conf
+  local STAN=/var/lib/tanq-kopie KPRZED=/var/lib/tanq-kopie/przed-wdrozeniem
+  local LOG=/var/log/tanq-wdrozenia.log LOGB=/var/log/tanq-budowa.log SOCK=/run/tanq/admin.sock
+  local ZDROWIE=http://127.0.0.1:8093/api/health
+  trap 'rm -rf "${TMPK:-}"' EXIT
+
+  log() { echo "$(date '+%F %T') $*" >> "$LOG"; if [ -t 1 ] || [ "$TRYB" = sprawdz ]; then echo "$*"; fi; }
+  # ten sam powód pominięcia zapisujemy tylko raz (timer co 2 min nie zaśmieca logu)
+  pomin() { local n=${NEW:-} w="${NEW:-?} $*"; if [ "$TRYB" = sprawdz ] || [ "$(cat /run/tanq-aktualizuj.pominiete 2>/dev/null)" != "$w" ]; then log "pomijam ${n:0:7}: $*"; [ "$TRYB" = sprawdz ] || echo "$w" > /run/tanq-aktualizuj.pominiete; fi; }
+  # git jako tanq-build POZA piaskownicą: bez konfiguracji globalnej ($B/.gitconfig zapisuje piaskownica budowy),
+  # bez hooków i fsmonitora; .git klonu jest dla budowy tylko do odczytu (ReadOnlyPaths niżej)
+  gb() { runuser -u tanq-build -- env -i HOME=/nonexistent PATH=/usr/bin:/bin LANG=C.UTF-8 GIT_TERMINAL_PROMPT=0 \
+           GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+           git -c core.hooksPath=/dev/null -c core.fsmonitor=false -c protocol.file.allow=never -c advice.detachedHead=false "$@"; }
+  zapisz() { [ "$TRYB" = sprawdz ] || echo "$2" > "$STAN/$1"; }
+  # main wołane wprost (nie „main || exit”), więc set -e i ta pułapka działają w całym main; jawne „return 1”
+  # (z własnym wpisem w logu) nie dublują wpisu — pułapka milczy poza funkcjami
+  trap '[ -z "${FUNCNAME[0]:-}" ] || log "BŁĄD: tanq-aktualizuj przerwany (linia $LINENO)"' ERR
+
+  # wspólna blokada kopii, wdrożeń i przywracania — plik tylko dla roota (inaczej każde konto mogłoby trzymać flock)
+  ( umask 077; : >> /run/tanq-operacje.lock ); chmod 600 /run/tanq-operacje.lock
+  exec 9>>/run/tanq-operacje.lock
+  if ! flock -n 9; then
+    if [ "$TRYB" = sprawdz ]; then echo 'Trwa inna operacja TANQ (kopia, wdrożenie albo przywracanie).'; else pomin 'trwa inna operacja TANQ (kopia, wdrożenie albo przywracanie)'; fi
+    return 0
+  fi
+
+  local GALAZ
+  GALAZ=$(sed -n 's/^GALAZ=//p' "$KONF" 2>/dev/null | tail -n1 | tr -d "\"' \r" || true)
+  [[ $GALAZ =~ ^[A-Za-z0-9][A-Za-z0-9._/-]{0,99}$ ]] || { log "BŁĄD: zła albo brak GALAZ w $KONF"; return 1; }
+
+  # tani test: czy na gałęzi jest coś nowego (bez pobierania)
+  local NEW='' OSTATNI ZLY OBECNY='' OBECNY_REL=''
+  NEW=$(gb ls-remote --exit-code "$REPO" "refs/heads/$GALAZ" 2>/dev/null | cut -f1 | head -n1) || true
+  if ! [[ $NEW =~ ^[0-9a-f]{40}$ ]]; then NEW=''; pomin "GitHub nie odpowiada albo brak gałęzi $GALAZ"; return 0; fi
+  OSTATNI=$(cat "$STAN/ostatni" 2>/dev/null || true)
+  ZLY=$(cat "$STAN/zly-commit" 2>/dev/null || true)
+  if [ -L "$APP" ]; then OBECNY_REL=$(readlink -f "$APP"); OBECNY=$(head -n1 "$OBECNY_REL/WYDANIE" 2>/dev/null || true); fi
+
+  case $TRYB in
+    normalny) [ "$NEW" = "$OSTATNI" ] && return 0; [ "$NEW" = "$ZLY" ] && return 0 ;;
+    ponow) rm -f "$STAN/zly-commit" "$STAN/proby"; ZLY='' ;;
+    sprawdz) echo "Gałąź $GALAZ: ${NEW:0:7}. Działa: $(krotki "$OBECNY" 'brak wdrożenia'). Zły commit: $(krotki "$ZLY")." ;;
+  esac
+  if [ "$NEW" = "$OBECNY" ]; then zapisz ostatni "$NEW"; [ "$TRYB" = sprawdz ] && echo 'Działa już najnowsza wersja.'; return 0; fi
+  if [ "$TRYB" = sprawdz ] && [ "$NEW" = "$ZLY" ]; then echo 'Ten commit jest oznaczony jako zły (tanq-aktualizuj --ponow, żeby spróbować ponownie).'; fi
+
+  # źródła: klon tylko gym-app, głębokość 50, właściciel tanq-build
+  # (wywoływane w „if”, więc set -e tu nie działa — każdy krok sprawdzany jawnie)
+  pobierz() {
+    if [ ! -d "$SRC/.git" ]; then
+      rm -rf "$SRC" || return 1
+      gb clone -q --depth 50 --no-tags --single-branch --branch "$GALAZ" --filter=blob:none --sparse "$REPO" "$SRC" || return 1
+      gb -C "$SRC" sparse-checkout set gym-app || return 1
+    fi
+    gb -C "$SRC" fetch -q --depth 50 --no-tags origin "+refs/heads/$GALAZ:refs/remotes/origin/$GALAZ" || return 1
+    gb -C "$SRC" cat-file -e "$NEW^{commit}" || return 1
+    gb -C "$SRC" checkout -q --force --detach "$NEW" || return 1
+    gb -C "$SRC" clean -q -ffdx || return 1
+  }
+  if ! pobierz >> "$LOGB" 2>&1; then
+    rm -rf "$SRC"
+    if ! pobierz >> "$LOGB" 2>&1; then pomin "nie udało się pobrać kodu (szczegóły: $LOGB)"; return 0; fi
+  fi
+
+  # zmiany poza aplikacją (render3d, tools, docs, inne projekty w repozytorium) niczego nie wdrażają
+  local ZMIANY='' MAM_OBECNY=0
+  if [ -n "$OBECNY" ] && gb -C "$SRC" cat-file -e "$OBECNY^{commit}" 2>/dev/null; then MAM_OBECNY=1; fi
+  if [ $MAM_OBECNY = 1 ]; then
+    # błąd git (np. dociąganie obiektów częściowego klonu przy chwilowym braku sieci) ≠ „brak zmian”: pomijamy bez
+    # zapamiętania commita, następna próba za 2 min
+    if ! ZMIANY=$(gb -C "$SRC" diff --name-only --no-renames "$OBECNY" "$NEW" -- gym-app/server gym-app/web gym-app/package.json gym-app/package-lock.json 2>> "$LOGB"); then
+      pomin "git diff nie przeszedł (szczegóły: $LOGB)"; return 0
+    fi
+    local KD=0
+    gb -C "$SRC" diff --quiet --no-renames "$OBECNY" "$NEW" -- gym-app/deploy 2>> "$LOGB" || KD=$?
+    if [ $KD = 1 ]; then
+      log "uwaga: ${NEW:0:7} zmienia gym-app/deploy — skrypty serwera instaluje się ręcznie (deploy/instaluj.sh)"
+    elif [ $KD != 0 ]; then
+      pomin "git diff nie przeszedł (szczegóły: $LOGB)"; return 0
+    fi
+    if [ -z "$ZMIANY" ]; then
+      log "${NEW:0:7}: bez zmian w aplikacji — nic nie wdrażam"
+      zapisz ostatni "$NEW"; return 0
+    fi
+  fi
+
+  # inna wersja PGlite może nie odczytać danych: wtedy tylko ręcznie (zrzut i odtworzenie)
+  local PG_NOWA='' PG_STARA=''
+  wersja_pglite() { /usr/bin/node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const p=JSON.parse(s).packages||{};const v=(p["node_modules/@electric-sql/pglite"]||p["server/node_modules/@electric-sql/pglite"]||{}).version||"";if(/^[0-9A-Za-z.+-]{1,40}$/.test(v))process.stdout.write(v)}catch{}})'; }
+  # z pliku już pobranego commita (checkout wyżej), nie z „git show” — bez dociągania obiektów z sieci
+  PG_NOWA=$(wersja_pglite < "$SRC/gym-app/package-lock.json" 2>/dev/null || true)
+  [ -n "$PG_NOWA" ] || { pomin "nie umiem odczytać wersji @electric-sql/pglite z package-lock.json"; return 0; }
+  [ -z "$OBECNY_REL" ] || PG_STARA=$(wersja_pglite < "$OBECNY_REL/package-lock.json" 2>/dev/null || true)
+  if [ -n "$PG_STARA" ] && [ "$PG_NOWA" != "$PG_STARA" ] && [ "$TRYB" != pglite ]; then
+    pomin "zmiana @electric-sql/pglite $PG_STARA → $PG_NOWA: wymaga ręcznego zrzutu i odtworzenia bazy (README), potem tanq-aktualizuj --zmiana-pglite"
+    zapisz ostatni "$NEW"; return 0
+  fi
+
+  if [ "$TRYB" = sprawdz ]; then
+    if [ $MAM_OBECNY = 1 ]; then echo "Wdrożyłbym ${NEW:0:7}. Zmienione pliki aplikacji:"; printf '%s\n' "$ZMIANY" | head -n 40 | sed 's/^/  /' || true
+    else echo "Wdrożyłbym ${NEW:0:7} (pierwsze wdrożenie albo poprzedni commit poza historią klonu)."; fi
+  fi
+
+  # zasoby: przy braku pamięci/dysku nie budujemy (bez oznaczania commita jako zły; spróbujemy za 2 min)
+  local MEM DYSK
+  MEM=$(awk '/^MemAvailable:/ {print int($2/1024)}' /proc/meminfo)
+  DYSK=$(df -Pm "$B" | awk 'NR==2 {print $4}')
+  if [ "$MEM" -lt 900 ]; then pomin "mało wolnej pamięci (${MEM} MB < 900 MB)"; return 0; fi
+  if [ "$DYSK" -lt 1536 ]; then pomin "mało miejsca na dysku (${DYSK} MB < 1,5 GB)"; return 0; fi
+
+  # kopia przed wdrożeniem będzie potrzebna (działa usługa z PGlite) — bez klucza do szyfrowania nawet nie budujemy
+  local KOPIA_PRZED=0 ODB=''
+  if grep -Eq '^DATABASE_URL=.+' "$ENVF"; then :
+  elif systemctl is-active -q tanq && [ -S "$SOCK" ]; then
+    KOPIA_PRZED=1
+    ODB=$(sed -n 's/^ODBIORCA=//p' /etc/tanq/kopie.conf 2>/dev/null | tail -n1 | tr -d "\"' \r" || true)
+    if [ -z "$ODB" ] || [ ! -s "$ODB" ]; then
+      pomin "brak klucza do szyfrowania kopii (ODBIORCA w /etc/tanq/kopie.conf) — bez kopii przed wdrożeniem nie wdrażam"; return 0
+    fi
+  fi
+  if [ "$TRYB" = sprawdz ]; then echo "Zasoby: ${MEM} MB pamięci, ${DYSK} MB dysku — wystarczy."; return 0; fi
+
+  local S7=${NEW:0:7}
+  log "nowa wersja $S7 (działa $(krotki "$OBECNY" nic)) — budowa"
+  oznacz_zly() { echo "$NEW" > "$STAN/zly-commit"; rm -f "$STAN/proby"; log "BŁĄD: $S7 oznaczony jako zły ($*)"; }
+  # błąd sieci/pamięci przy budowie: ponawiamy, ale po 3 próbach commit uznajemy za zły
+  proba_nieudana() {
+    local n=0 linia; linia=$(cat "$STAN/proby" 2>/dev/null || true)
+    [ "${linia%% *}" = "$NEW" ] && n=${linia##* }
+    n=$((n + 1)); echo "$NEW $n" > "$STAN/proby"
+    if [ $n -ge 3 ]; then oznacz_zly "$* — 3 nieudane próby"; else log "BŁĄD przejściowy: $* (próba $n z 3)"; fi
+  }
+
+  # ── budowa w piaskownicy ──
+  rm -f "$B/etap"
+  systemctl reset-failed tanq-budowa.service 2>/dev/null || true
+  local KOD=0
+  {
+    echo "===== $(date '+%F %T') budowa $S7"
+    systemd-run --quiet --wait --pipe --collect --unit=tanq-budowa \
+      --uid=tanq-build --gid=tanq-build --working-directory="$B" \
+      -p MemoryHigh=700M -p MemoryMax=900M -p CPUQuota=60% -p CPUWeight=10 -p Nice=19 \
+      -p IOSchedulingClass=idle -p OOMScoreAdjust=1000 -p RuntimeMaxSec=40min \
+      -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=$B -p ReadOnlyPaths=$SRC/.git -p PrivateTmp=yes -p ProtectHome=yes \
+      -p PrivateDevices=yes -p ProtectProc=invisible -p CapabilityBoundingSet= -p RestrictSUIDSGID=yes \
+      -p LockPersonality=yes -p ProtectKernelTunables=yes -p ProtectKernelModules=yes -p ProtectKernelLogs=yes \
+      -p ProtectControlGroups=yes -p ProtectClock=yes -p ProtectHostname=yes -p RestrictRealtime=yes -p UMask=0022 \
+      -p "InaccessiblePaths=-/var/lib/magshift -/var/lib/magshift-test -/etc/magshift -/var/lib/magshift-kopie" \
+      -p "InaccessiblePaths=-/var/lib/orbita -/var/lib/orbita-piotr -/var/lib/orbita-eksport -/var/lib/orbita-eksport-piotr" \
+      -p "InaccessiblePaths=-/var/lib/orbita-kopie -/var/lib/orbita-kopie-piotr -/etc/orbita -/etc/orbita-piotr -/etc/orbita-brama.env" \
+      -p "InaccessiblePaths=-/etc/cloudflared -/root -/var/lib/tanq-kopie -/var/lib/tanq -/etc/tanq" \
+      -p "InaccessiblePaths=-/var/log/magshift-wdrozenia.log -/var/log/magshift-kopie.log -/var/log/orbita-kopie.log" \
+      -E HOME=$B -E npm_config_cache=$B/.npm -E PATH=/usr/bin:/bin -E LANG=C.UTF-8 -E CI=1 \
+      -E npm_config_update_notifier=false -E NODE_OPTIONS=--max-old-space-size=640 \
+      /bin/bash /usr/local/sbin/tanq-aktualizuj --budowa < /dev/null
+  } >> "$LOGB" 2>&1 || KOD=$?
+  local ETAP=''
+  if [ -f "$B/etap" ] && [ ! -L "$B/etap" ]; then ETAP=$(head -c 40 "$B/etap" | tr -cd 'a-z' || true); fi
+  if [ "$KOD" != 0 ] || [ "$ETAP" != gotowe ]; then
+    tail -n 30 "$LOGB" | sed 's/^/    | /' >> "$LOG"
+    case $ETAP in
+      lockfile) oznacz_zly 'package-lock.json bez binariów dla linux-x64' ;;
+      budowa) oznacz_zly 'budowa nie przeszła' ;;
+      testy) oznacz_zly 'testy nie przeszły' ;;
+      *) proba_nieudana "budowa przerwana na etapie '${ETAP:-start}' (kod $KOD)" ;;
+    esac
+    return 1
+  fi
+  log "$S7: budowa i testy OK"
+
+  # ── wydanie: kopia plików jako root, root:root, tylko do odczytu ──
+  local R=$RELS/$S7 RT=$RELS/.$S7.nowe G=$SRC/gym-app
+  for f in "$G/server/dist/index.js" "$G/web/dist/index.html" "$PROD/node_modules"; do
+    [ -e "$f" ] || { oznacz_zly "brak $f po budowie"; return 1; }
+  done
+  # kopiowanie sprawdzane jawnie (np. brak miejsca w połowie): niepełne wydanie nie może przejść dalej
+  rm -rf "$RT"
+  if ! { mkdir -p "$RT/server" "$RT/web" \
+         && cp -P "$G/package.json" "$G/package-lock.json" "$RT/" \
+         && cp -rP "$PROD/node_modules" "$RT/" \
+         && { [ ! -d "$PROD/server/node_modules" ] || cp -rP "$PROD/server/node_modules" "$RT/server/"; } \
+         && cp -rP "$G/server/dist" "$G/server/drizzle" "$G/server/package.json" "$RT/server/" \
+         && cp -rP "$G/web/dist" "$RT/web/" \
+         && [ -f "$RT/web/dist/index.html" ] && [ -f "$RT/server/dist/index.js" ] && [ -d "$RT/node_modules" ]; } >> "$LOG" 2>&1; then
+    rm -rf "$RT"; proba_nieudana 'kopiowanie plików wydania (miejsce na dysku?)'; return 1
+  fi
+  # tylko zwykłe pliki, katalogi i dowiązania wewnątrz wydania
+  if [ -n "$(find "$RT" ! -type f ! -type d ! -type l)" ]; then rm -rf "$RT"; oznacz_zly 'nietypowe pliki w wydaniu'; return 1; fi
+  local l zle=0
+  while IFS= read -r -d '' l; do
+    case "$(realpath -m -- "$l")" in "$RT"/*) ;; *) echo "dowiązanie poza wydanie: ${l#"$RT"/}" >> "$LOG"; zle=1 ;; esac
+  done < <(find "$RT" -type l -print0)
+  if [ $zle = 1 ]; then rm -rf "$RT"; oznacz_zly 'dowiązania poza wydanie'; return 1; fi
+  if ! { echo "$NEW" > "$RT/WYDANIE" && date '+%F %T' >> "$RT/WYDANIE" \
+         && chown -R root:root "$RT" && chmod -R u+rwX,go+rX,go-w,ug-s "$RT"; } >> "$LOG" 2>&1; then
+    rm -rf "$RT"; proba_nieudana 'właściciel i uprawnienia wydania'; return 1
+  fi
+  if ! /usr/bin/node --check "$RT/server/dist/index.js" >> "$LOG" 2>&1; then rm -rf "$RT"; oznacz_zly 'node --check server/dist/index.js'; return 1; fi
+  [ -f "$RT/server/dist/kopia-sprawdz.js" ] || log "uwaga: brak server/dist/kopia-sprawdz.js — tanq-kopia nie sprawdzi kopii"
+  if [ -e "$R" ] && [ "$R" != "$OBECNY_REL" ]; then rm -rf "$R"; fi
+  mv -T "$RT" "$R"
+
+  # ── zaszyfrowana kopia bazy przed wdrożeniem (jawna zostaje tylko na czas wdrożenia, na wypadek cofania migracji) ──
+  local PRZED_TGZ=''
+  if grep -Eq '^DATABASE_URL=.+' "$ENVF"; then
+    log 'baza zewnętrzna (DATABASE_URL) — bez kopii przed wdrożeniem'
+  elif [ $KOPIA_PRZED = 0 ] || ! systemctl is-active -q tanq || [ ! -S "$SOCK" ]; then
+    log 'usługa tanq nie działa — pomijam kopię przed wdrożeniem'
+  else
+    mkdir -p -m 700 "$KPRZED" || { proba_nieudana "nie da się utworzyć $KPRZED"; return 1; }
+    TMPK=$(mktemp -d "$STAN/tmp.XXXXXX") || { TMPK=''; proba_nieudana 'kopia przed wdrożeniem: brak katalogu tymczasowego'; return 1; }
+    if ! curl -fsS -m 300 --unix-socket "$SOCK" -X POST http://x/kopia -o "$TMPK/przed.tgz" 2>> "$LOG" || ! gzip -t "$TMPK/przed.tgz" 2>> "$LOG"; then
+      proba_nieudana 'kopia przed wdrożeniem nie powstała — nie wdrażam'; return 1
+    fi
+    local KP="$KPRZED/tanq-$(date +%F_%H%M%S)-${OBECNY:0:7}.tar.gz.age"
+    if ! { age -R "$ODB" -o "$KP.tmp" "$TMPK/przed.tgz" && [ -s "$KP.tmp" ] && mv "$KP.tmp" "$KP"; } 2>> "$LOG"; then
+      rm -f "$KP.tmp"; proba_nieudana 'szyfrowanie kopii przed wdrożeniem nie przeszło — nie wdrażam'; return 1
+    fi
+    ls -1t "$KPRZED"/tanq-*.tar.gz.age 2>/dev/null | tail -n +21 | xargs -r rm --     # trzymamy 20 ostatnich
+    PRZED_TGZ=$TMPK/przed.tgz
+    log "kopia przed wdrożeniem: $(basename "$KP") ($(du -h "$KP" | cut -f1))"
+  fi
+
+  przelacz() { ln -sfn "$1" "$APP.nowy" && mv -T "$APP.nowy" "$APP"; }
+  ustaw_wersje() { if grep -q '^WERSJA_KODU=' "$ENVF"; then sed -i "s/^WERSJA_KODU=.*/WERSJA_KODU=$1/" "$ENVF"; else echo "WERSJA_KODU=$1" >> "$ENVF"; fi; }
+  zdrowa() { local o; for _ in $(seq 1 60); do sleep 1; o=$(curl -fsS -m 3 "$ZDROWIE" 2>/dev/null) || continue; [[ $o == *"\"wersja\":\"$1\""* ]] && return 0; done; return 1; }
+
+  przelacz "$R"; ustaw_wersje "$S7"
+  systemctl restart tanq || true
+  if zdrowa "$S7"; then
+    log "OK: działa $S7"
+    rm -f "$STAN/zly-commit" "$STAN/proby"; echo "$NEW" > "$STAN/ostatni"
+    # trzymamy 3 najnowsze wydania (nigdy nie kasujemy działającego)
+    local d
+    for d in $(ls -1dt "$RELS"/*/ 2>/dev/null | tail -n +4); do d=${d%/}; [ "$d" = "$R" ] || rm -rf -- "$d"; done
+    return 0
+  fi
+
+  log "BŁĄD: $S7 nie wstała — wracam do $(krotki "$OBECNY" nic)"; echo "$NEW" > "$STAN/zly-commit"; rm -f "$STAN/proby"
+  journalctl -u tanq -n 20 --no-pager 2>/dev/null | sed 's/^/    | /' >> "$LOG" || true
+  if [ -z "$OBECNY_REL" ] || [ ! -d "$OBECNY_REL" ]; then
+    systemctl stop tanq || true
+    log 'BŁĄD: to było pierwsze wdrożenie — usługa zatrzymana, sprawdź: journalctl -u tanq'
+    return 1
+  fi
+  przelacz "$OBECNY_REL"; ustaw_wersje "${OBECNY:0:7}"
+  if ! diff -rq "$OBECNY_REL/server/drizzle" "$R/server/drizzle" >/dev/null 2>&1 && [ -n "$PRZED_TGZ" ]; then
+    log 'migracje bazy się zmieniły — przywracam bazę sprzed wdrożenia'
+    systemctl stop tanq || true
+    TANQ_BLOKADA_MAM=1 /usr/local/sbin/tanq-przywroc "$PRZED_TGZ" >> "$LOG" 2>&1 || log 'BŁĄD: przywracanie bazy nie przeszło (szczegóły wyżej)'
+  else
+    systemctl restart tanq || true
+  fi
+  if zdrowa "${OBECNY:0:7}"; then log "przywrócono ${OBECNY:0:7}"; else log 'BŁĄD: przywrócenie też nie wstało — sprawdź: journalctl -u tanq'; fi
+  return 1
+}
+main "$@"

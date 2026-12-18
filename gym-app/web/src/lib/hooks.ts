@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { api } from './api';
+import { api, ApiError, type Me } from './api';
+import { ostatniUzytkownik } from './pamiec';
 
 export function useNow(intervalMs = 1000) {
   const [now, setNow] = useState(() => Date.now());
@@ -11,7 +12,20 @@ export function useNow(intervalMs = 1000) {
   return now;
 }
 
-export const useMe = () => useQuery({ queryKey: ['me'], queryFn: api.me, retry: false, staleTime: 5 * 60_000 });
+/** /api/auth/me is not cached by the service worker — offline (or server down) the last user remembered on this device keeps the app usable */
+async function fetchMe(): Promise<Me> {
+  try {
+    return await api.me();
+  } catch (e) {
+    if (e instanceof ApiError && (e.status === 0 || e.status >= 500)) {
+      const u = ostatniUzytkownik();
+      if (u) return u;
+    }
+    throw e;
+  }
+}
+
+export const useMe = () => useQuery({ queryKey: ['me'], queryFn: fetchMe, retry: false, staleTime: 5 * 60_000 });
 export const useExercises = () => useQuery({ queryKey: ['exercises'], queryFn: api.exercises, staleTime: 5 * 60_000 });
 export const useRoutines = () => useQuery({ queryKey: ['routines'], queryFn: api.routines });
 

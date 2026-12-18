@@ -15,6 +15,13 @@
       "when": 1797492585692,
       "tag": "0001_content_profile_program",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797569251372,
+      "tag": "0002_bezpieczenstwo",
+      "breakpoints": true
     }
   ]
 }

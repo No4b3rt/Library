@@ -1,0 +1,124 @@
+import fs from 'node:fs';
+import { Readable } from 'node:stream';
+import Fastify, { type FastifyError } from 'fastify';
+import { count, eq, gt, sql } from 'drizzle-orm';
+import { z } from 'zod';
+import type { DB } from './db/index.js';
+import type { PGlite } from '@electric-sql/pglite';
+import type { Config } from './config.js';
+import { sessions, users } from './db/schema.js';
+import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
+import { HttpError, parse } from './lib/http.js';
+
+/**
+ * Kanał administracyjny (docs/bezpieczenstwo.md §4): osobny serwer HTTP słuchający wyłącznie na gnieździe unix
+ * (ADMIN_SOCKET, chmod 0600). Bez logowania — dostęp ma tylko ten, kto może otworzyć plik gniazda (root / tanq).
+ */
+export interface AdminOptions {
+  db: DB;
+  config: Config;
+  pglite: PGlite | null;
+}
+
+const emailBody = z.object({ email: z.string().trim().toLowerCase().min(3).max(254) });
+
+export async function buildAdminApp(opts: AdminOptions) {
+  const { db, config, pglite } = opts;
+  const auth = new Auth(db, config);
+  const app = Fastify({ logger: false, bodyLimit: 16 * 1024 });
+
+  app.setErrorHandler((err: FastifyError | HttpError, _req, reply) => {
+    const status = err.statusCode && err.statusCode >= 400 && err.statusCode < 600 ? err.statusCode : 500;
+    if (status >= 500 && !(err instanceof HttpError)) console.error('[admin]', err);
+    reply.status(status).send({ error: status >= 500 ? 'Błąd serwera' : err.message });
+  });
+
+  const userByEmail = async (email: string) => {
+    const [u] = await db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).limit(1);
+    if (!u) throw new HttpError(404, 'Nie ma konta z tym adresem e-mail');
+    return u;
+  };
+
+  app.post('/zaproszenie', async (req) => {
+    const body = parse(z.object({ notatka: z.string().max(200).optional() }), req.body ?? {});
+    const { link, wygasa } = await auth.createInvite(body.notatka ?? '');
+    return { link, wygasa };
+  });
+
+  app.post('/reset-hasla', async (req) => {
+    const u = await userByEmail(parse(emailBody, req.body).email);
+    const { link, wygasa } = await auth.createPasswordReset(u.id);
+    return { link, wygasa };
+  });
+
+  app.post('/wyloguj', async (req) => {
+    const u = await userByEmail(parse(emailBody, req.body).email);
+    const usuniete = await auth.deleteUserSessions(u.id);
+    await zapiszDziennik(db, u.id, AKCJE.wylogowanieAdmin, String(usuniete));
+    return { ok: true, usuniete };
+  });
+
+  app.post('/usun-konto', async (req) => {
+    const u = await userByEmail(parse(emailBody, req.body).email);
+    await db.delete(users).where(eq(users.id, u.id));
+    await zapiszDziennik(db, null, AKCJE.usuniecieKonta, 'przez administratora');
+    return { ok: true };
+  });
+
+  app.get('/stan', async () => {
+    const [{ konta }] = await db.select({ konta: count() }).from(users);
+    const [{ sesje }] = await db.select({ sesje: count() }).from(sessions).where(gt(sessions.expiresAt, new Date()));
+    let rozmiarBazy: number | null = null;
+    try {
+      const r = await db.execute(sql`select pg_database_size(current_database())::bigint as n`);
+      rozmiarBazy = Number((r as unknown as { rows: { n: string | number }[] }).rows[0]?.n ?? null);
+    } catch {
+      if (!config.databaseUrl) rozmiarBazy = katalogRozmiar(config.pgliteDir);
+    }
+    return { konta: Number(konta), sesje: Number(sesje), rozmiarBazy, wersja: config.wersja, rejestracja: config.rejestracja };
+  });
+
+  app.post('/kopia', async (_req, reply) => {
+    if (!pglite) throw new HttpError(501, 'Kopia przez gniazdo działa tylko z wbudowaną bazą PGlite (ustawiono DATABASE_URL)');
+    const blob = await pglite.dumpDataDir('gzip');
+    reply.header('Content-Type', 'application/gzip');
+    reply.header('Content-Disposition', 'attachment; filename="tanq-kopia.tar.gz"');
+    return reply.send(Readable.fromWeb(blob.stream() as Parameters<typeof Readable.fromWeb>[0]));
+  });
+
+  app.setNotFoundHandler((_req, reply) => reply.status(404).send({ error: 'Nie ma takiej trasy' }));
+  return app;
+}
+
+function katalogRozmiar(dir: string): number | null {
+  try {
+    let n = 0;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true, recursive: true })) {
+      if (e.isFile()) n += fs.statSync(`${e.parentPath}/${e.name}`).size;
+    }
+    return n;
+  } catch {
+    return null;
+  }
+}
+
+/** Uruchamia serwer administracyjny na gnieździe unix: stary plik gniazda usuwany, prawa 0600, nigdy TCP. */
+export async function listenAdmin(app: Awaited<ReturnType<typeof buildAdminApp>>, socketPath: string) {
+  if (!socketPath.startsWith('/') && !socketPath.startsWith('\\\\.\\pipe\\')) throw new Error('ADMIN_SOCKET musi być ścieżką gniazda unix');
+  if (!socketPath.startsWith('\\\\.\\pipe\\')) {
+    try {
+      const st = fs.lstatSync(socketPath);
+      if (!st.isSocket()) throw new Error(`${socketPath} istnieje i nie jest gniazdem — nie usuwam`);
+      fs.unlinkSync(socketPath); // gniazdo po poprzednim uruchomieniu
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+    }
+  }
+  const old = process.umask(0o177); // gniazdo od razu bez praw dla grupy i innych
+  try {
+    await app.listen({ path: socketPath });
+  } finally {
+    process.umask(old);
+  }
+  if (!socketPath.startsWith('\\\\.\\pipe\\')) fs.chmodSync(socketPath, 0o600);
+}

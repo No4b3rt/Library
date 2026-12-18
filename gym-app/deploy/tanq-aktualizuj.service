@@ -1,0 +1,11 @@
+# Na serwerze: /etc/systemd/system/tanq-aktualizuj.service (uruchamia timer co 2 minuty, jako root).
+[Unit]
+Description=TANQ: sprawdź GitHub i wdróż nową wersję
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/local/sbin/tanq-aktualizuj
+TimeoutStartSec=50min
+Nice=10

@@ -29,11 +29,20 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
-            // lets you start a workout from a routine and pick exercises without signal in the gym
-            urlPattern: ({ url }) => url.pathname === '/api/exercises' || url.pathname.startsWith('/api/routines') || url.pathname === '/api/auth/me',
+            // lets you start a workout from a routine and pick exercises without signal in the gym.
+            // /api/auth/me is NOT cached (the app remembers the last user itself, see lib/pamiec.ts);
+            // the cache is deleted on logout, on a 401 and when a different account logs in.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && (url.pathname === '/api/exercises' || url.pathname.startsWith('/api/routines')),
             handler: 'NetworkFirst',
             method: 'GET',
-            options: { cacheName: 'api-offline', networkTimeoutSeconds: 4 },
+            options: {
+              cacheName: 'api-offline',
+              networkTimeoutSeconds: 4,
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxAgeSeconds: 7 * 24 * 3600 },
+              // every request carries a different X-Podpis — a Vary on it must not make offline lookups miss
+              matchOptions: { ignoreVary: true },
+            },
           },
         ],
       },

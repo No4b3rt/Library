@@ -1,0 +1,9 @@
+# Na serwerze: /etc/logrotate.d/tanq
+/var/log/tanq-*.log {
+	monthly
+	rotate 6
+	compress
+	missingok
+	notifempty
+	create 640 root adm
+}

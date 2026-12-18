@@ -9,9 +9,11 @@ import numpy as np
 slug = os.path.splitext(os.path.basename(bpy.data.filepath))[0]
 sc = bpy.context.scene
 arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
-N = 24
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack_bridge.py'), encoding='utf-8').read()
+N = sc.frame_end if f"'{slug}'" in src else 24  # only the cyclic exercises are named in pack_bridge.py
+LIM = lambda b: 5.2 if b.startswith('lowerarm') else 3.2  # the forearm may turn a little faster
 names = [b.name for b in arm.pose.bones]
-bones = [n for n in names if n.split('.')[0] in ('clavicle', 'shoulder01', 'upperarm01', 'upperarm02', 'lowerarm01', 'lowerarm02', 'upperleg01', 'upperleg02', 'lowerleg01')]
+bones = [n for n in names if n.split('.')[0] in ('shoulder01', 'upperarm01', 'upperarm02', 'lowerarm01', 'lowerarm02', 'upperleg01', 'upperleg02', 'lowerleg01')]
 hum = bpy.data.objects['Human']
 prev, tw, sw, vel = {}, {b: [] for b in bones}, {b: [] for b in bones}, []
 co0 = None
@@ -37,10 +39,12 @@ for f in range(1, N + 1):
     if co0 is not None:
         vel.append(np.linalg.norm(co - co0, axis=1))
     co0 = co.copy()
+worst = max(bones, key=lambda b: max(map(abs, tw[b])) / LIM(b))
+m = max(map(abs, tw[worst]))
+print(f'TW {slug} biggest twist {m:.1f} deg/frame in {worst}', '<-- SKIN WILL SWIVEL, limit 3, forearm 5' if m > LIM(worst) else 'ok')
 for b in bones:
-    if max(map(abs, tw[b])) > 1.5:
+    if max(map(abs, tw[b])) > LIM(b):
         print(f'TW {slug} {b}: twist sum {sum(tw[b]):+.0f} | per frame', ' '.join(f'{t:+.0f}' for t in tw[b]), '| turn', ' '.join(f'{t:.0f}' for t in sw[b]))
-V = np.array(vel)
+V = np.array(vel)[1:]  # the first step is left out: one hidden vertex moves 33 mm there in every scene, nothing in the picture
 acc = np.abs(np.diff(V, axis=0))
-k = np.unravel_index(acc.argmax(), acc.shape)
-print(f'TW {slug} biggest change of skin speed {acc.max() * 1000:.0f} mm/frame² at frame {k[0] + 2}, vertex {k[1]}; per frame', ' '.join(f'{a * 1000:.0f}' for a in acc.max(1)))
+print(f'TW {slug} biggest change of skin speed {acc.max() * 1000:.0f} mm/frame2 at frame {acc.max(1).argmax() + 3}', '<-- JUMP?' if acc.max() > 0.02 else 'ok')

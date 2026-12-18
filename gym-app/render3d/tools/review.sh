@@ -7,7 +7,9 @@ cat "$d/frames/$s/done.txt"; echo
 python tools/make_brief.py --steps "$s"  # compare every step with the frames, one by one
 python tools/pack_bridge.py "$s" 2>&1 | grep -a "touches\|expected\|empty\|Error" &
 "/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b "$d/$s.blend" --python tools/check_form.py 2>&1 | grep -a "^VT\|Error" &
+"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b "$d/$s.blend" --python tools/check_twist.py 2>&1 | grep -a "^TW\|Error" | cut -c1-260 &
 wait
+python tools/check_jumps.py "$s"
 python - "$s" <<'PY'
 import glob
 import sys

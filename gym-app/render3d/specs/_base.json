@@ -1,0 +1,17 @@
+{
+  "_doc": "Shared settings of the approved v6 look (out/fal/o.args). Each spec's params/stage/cam/fal are merged over the block of its pose.",
+  "args": ["--bg", "31,33,37", "--shared-cam", "--no-shorts"],
+  "cam": {"yaw": -20, "lens": 78, "fill": 0.885, "cam_h": 1.45, "pitch": 8},
+  "seated_bench": {
+    "stage": {"bench_yaw": 90, "bench_front": 0.55},
+    "params": {"ankle_R": [0.15, 0.42], "ankle_L": [0.15, 0.42], "knee_pole_R": [0.15, -1.0, 0.5], "knee_pole_L": [0.15, -1.0, 0.5],
+               "foot_yaw_R": -12, "foot_yaw_L": 12, "head_yaw": -6, "head_yaw_top": -6}
+  },
+  "standing": {
+    "stage": {},
+    "params": {"ankle_R": [0.03, 0.0], "ankle_L": [0.03, 0.0], "knee_pole_R": [0.1, -1.0, 0.0], "knee_pole_L": [0.1, -1.0, 0.0],
+               "foot_yaw_R": -10, "foot_yaw_L": 10, "foot_pitch_R": 0, "foot_pitch_L": 0, "pelvis_tilt": -3,
+               "head_yaw": -6, "head_yaw_top": -6, "head_flex": 4, "head_flex_top": 4,
+               "gh_below_chin": null, "shoulder_corrective": false}
+  }
+}

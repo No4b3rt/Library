@@ -1,0 +1,8 @@
+{
+  "name": "Wyciskanie hantli nad głową siedząc",
+  "pose": "seated_bench",
+  "primary": ["shoulders"], "secondary": ["triceps"],
+  "params": {"top_ext": 0.95, "clav_elev": [4.0, 12.0], "shoulder_elev": [2.0, 14.0], "top_out": 0.07, "top_fwd": 0.04},
+  "bulge": 0.016,
+  "fal": {}
+}

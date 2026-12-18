@@ -1,0 +1,71 @@
+{
+  "name": "Uginanie ramion z hantlami",
+  "pose": "standing",
+  "primary": [
+    "biceps"
+  ],
+  "secondary": [
+    "forearms"
+  ],
+  "params": {
+    "arm_pole": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "arm_keys": [
+      {
+        "k": 0.0,
+        "ua": [
+          0.2,
+          0.0,
+          -1.0
+        ],
+        "fa": [
+          0.25,
+          0.08,
+          -1.0
+        ],
+        "palm": -90,
+        "clav": 0,
+        "shelev": 0,
+        "wrist_ext": 0
+      },
+      {
+        "k": 1.0,
+        "ua": [
+          0.2,
+          0.12,
+          -1.0
+        ],
+        "fa": [
+          0.15,
+          0.75,
+          1.0
+        ],
+        "palm": -90,
+        "clav": 1,
+        "shelev": 2,
+        "wrist_ext": -8
+      }
+    ]
+  },
+  "bulge": 0.0,
+  "fal": {
+    "press_delts": false
+  },
+  "discs": [
+    [
+      0.074,
+      0.022
+    ],
+    [
+      0.064,
+      0.02
+    ],
+    [
+      0.054,
+      0.018
+    ]
+  ]
+}

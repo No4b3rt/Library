@@ -258,7 +258,10 @@ export async function buildApp(opts: AppOptions) {
       dotfiles: 'deny',
       setHeaders: (reply, filePath) => {
         const rel = path.relative(path.resolve(cfg.staticDir), filePath).split(path.sep).join('/');
-        reply.header('Cache-Control', rel.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'no-store');
+        // assets/ have hashed names; exercise pictures and 3D loops change rarely (a day, then revalidate)
+        const cache = rel.startsWith('assets/') ? 'public, max-age=31536000, immutable'
+          : rel.startsWith('anim/') || rel.startsWith('exercises/') ? 'public, max-age=86400' : 'no-store';
+        reply.header('Cache-Control', cache);
       },
     });
     app.setNotFoundHandler((req, reply) => {

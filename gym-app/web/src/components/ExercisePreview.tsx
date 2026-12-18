@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { api, type Exercise } from '../lib/api';
@@ -8,6 +9,11 @@ import { MuscleMap } from '../lib/figure/MuscleMap';
 import { Sheet } from './Sheet';
 import { HowTo } from './HowTo';
 import { t } from '../lib/i18n';
+import animSlugs from '../lib/exerciseAnims.json';
+
+// slugs with a rendered 3D loop in public/anim/<slug>.{webm,mp4} + _poster.webp (render3d/render_exercise.py)
+const ANIMS = new Set<string>(animSlugs as string[]);
+const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Quick look at an exercise from the picker: animation, muscles and how-to, without leaving the workout. */
 export function ExercisePreview({ e, onClose, onAdd, addLabel = t('Dodaj') }: { e: Exercise; onClose: () => void; onAdd?: () => void; addLabel?: string }) {
@@ -30,6 +36,29 @@ export function ExercisePreview({ e, onClose, onAdd, addLabel = t('Dodaj') }: { 
 }
 
 export function ExerciseHero({ e }: { e: Pick<Exercise, 'slug' | 'muscleGroup' | 'secondaryMuscles' | 'equipment'> }) {
+  const [failed, setFailed] = useState(false);
+  if (e.slug && ANIMS.has(e.slug) && !failed) {
+    const base = `/anim/${e.slug}`;
+    const still = reducedMotion();
+    return (
+      <div className="hero-figure hero-video">
+        <video
+          key={e.slug}
+          autoPlay={!still}
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster={`${base}_poster.webp`}
+          aria-hidden
+          onError={() => setFailed(true)}
+        >
+          <source src={`${base}.webm`} type="video/webm" />
+          <source src={`${base}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
+        </video>
+      </div>
+    );
+  }
   return (
     <div className="hero-figure">
       <ExerciseFigure anim={animFor(e)} primary={e.muscleGroup} secondary={e.secondaryMuscles} animate size={220} />

@@ -362,6 +362,57 @@ async function withNewDeviceKey<T>(fn: (deviceKey: DeviceKey) => Promise<T>): Pr
   return result;
 }
 
+export type Provider = 'strava' | 'whoop';
+
+export interface Integracja {
+  provider: Provider;
+  /** serwer ma klucze aplikacji i dostęp do sieci */
+  available: boolean;
+  connected: boolean;
+  connectedAt: string | null;
+  externalId: string | null;
+  settings: { autoUpload?: boolean; timeZone?: string };
+  lastError: string | null;
+}
+
+export interface WhoopSummary {
+  recovery: { score: number; hrv: number | null; rhr: number | null; calibrating: boolean } | null;
+  sleep: { performance: number | null; hours: number; efficiency: number | null } | null;
+  cycle: { strain: number; kcal: number | null; start: string } | null;
+}
+
+export interface WhoopWorkout {
+  sport: string;
+  strain: number | null;
+  avgHr: number | null;
+  maxHr: number | null;
+  kcal: number | null;
+  start: string;
+  end: string;
+}
+
+export interface StravaExport {
+  status: 'pending' | 'ok' | 'error' | null;
+  activityId: string | null;
+  url: string | null;
+  error?: string | null;
+  connected?: boolean;
+}
+
+export interface WorkoutIntegracje {
+  strava: StravaExport | null;
+  whoop: { workout: WhoopWorkout | null; error: string | null } | null;
+}
+
+/** strefa czasowa urządzenia — Strava pokazuje godzinę startu treningu w czasie lokalnym */
+const strefa = () => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 export const api = {
   me: () => request<Me>('GET', '/auth/me'),
   rejestracja: () => request<{ tryb: TrybRejestracji }>('GET', '/auth/rejestracja'),
@@ -406,6 +457,15 @@ export const api = {
   onboardingApply: (a: ProfileAnswers, replacePrevious = true) =>
     request<{ user: User; routines: Routine[] }>('POST', '/onboarding/apply', { ...a, replacePrevious, jezyk }),
   onboardingSkip: () => request<User>('POST', '/onboarding/skip'),
+
+  integrations: () => request<Integracja[]>('GET', '/integrations'),
+  integrationStart: (p: Provider) => request<{ url: string }>('POST', `/integrations/${p}/start`, { timeZone: strefa() }),
+  integrationUpdate: (p: Provider, patch: { autoUpload?: boolean }) =>
+    request<{ settings: Integracja['settings'] }>('PATCH', `/integrations/${p}`, { ...patch, timeZone: strefa() }),
+  integrationDisconnect: (p: Provider) => request<{ ok: true }>('DELETE', `/integrations/${p}`),
+  workoutIntegrations: (id: string) => request<WorkoutIntegracje>('GET', `/workouts/${id}/integrations`),
+  sendToStrava: (id: string) => request<StravaExport>('POST', `/workouts/${id}/strava`),
+  whoopSummary: () => request<WhoopSummary>('GET', '/whoop/summary'),
 
   stats: (weeks = 12) => request<Stats>('GET', `/stats?weeks=${weeks}&tzOffset=${new Date().getTimezoneOffset()}`),
 };

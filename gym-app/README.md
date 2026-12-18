@@ -132,17 +132,26 @@ podmiana dotyczy tylko komponentu `ExerciseFigure`.
 
 Podgląd wszystkich animacji w trybie deweloperskim: http://localhost:5173/dev/figures (mapa mięśni: `?map`).
 
-## Plan: Strava, Whoop, znajomi
+## Strava i WHOOP
 
-Architektura jest pod to przygotowana (własny backend, konta użytkowników); te funkcje nie są jeszcze zrobione.
+Zrobione (grudzień 2026). Kod: `server/src/lib/integracje/`, trasy `server/src/routes/integrations.ts`, ekran:
+`web/src/components/Integracje.tsx` (karta „Połączenia” w profilu, karta przy treningu).
 
-1. **Tabela `integrations`** (`user_id`, `provider`, tokeny OAuth zaszyfrowane, `expires_at`, `external_user_id`)
-   + endpointy `GET /api/integrations/:provider/connect` i `/callback` (OAuth 2.0, sekrety tylko na serwerze).
-2. **Strava** — po zapisaniu treningu serwer tworzy aktywność typu „Weight Training”
-   (nazwa, czas startu, czas trwania, opis z listą ćwiczeń i serii). Wymaga aplikacji w panelu Strava API
-   i zakresu `activity:write`.
-3. **Whoop** — odczyt regeneracji, obciążenia (strain) i snu przez Whoop Developer API (OAuth 2.0)
-   i pokazanie ich przy treningu/na profilu; opcjonalnie webhooki Whoop do automatycznej synchronizacji.
-4. **Znajomi** — obserwowanie, feed treningów znajomych, polubienia/komentarze, publiczny link do treningu.
+* **Strava** — po zapisaniu treningu serwer tworzy aktywność `WeightTraining` (nazwa, lokalna godzina startu,
+  czas, opis z ćwiczeniami i seriami); można to wyłączyć i wysyłać ręcznie z ekranu treningu. Zakres `activity:write`.
+* **WHOOP** — regeneracja, HRV, tętno spoczynkowe, sen i obciążenie dnia w profilu, a przy treningu strain i tętno
+  z aktywności WHOOP z tego czasu (API v2, zakresy `offline read:recovery read:cycles read:sleep read:workout read:profile`).
+* OAuth: `POST /api/integrations/:provider/start` → ekran zgody → `GET /oauth/:provider/callback` (poza `/api`,
+  użytkownika wskazuje jednorazowy `state`, 10 min). Tokeny w bazie zaszyfrowane AES-256-GCM kluczem z `PASSWORD_PEPPER`.
+* Sieć: usługa TANQ nie ma dostępu do internetu (zapora + `IPAddressDeny`), więc zapytania idą przez osobną usługę
+  **tanq-brama** (`server/src/brama.ts`, gniazdo `/run/tanq-brama/brama.sock`), która przepuszcza tylko HTTPS do
+  `www.strava.com` i `api.prod.whoop.com`.
+* Klucze aplikacji w `/etc/tanq/tanq.env`: `STRAVA_CLIENT_ID/SECRET` (https://www.strava.com/settings/api,
+  „Authorization Callback Domain”: domena TANQ) i `WHOOP_CLIENT_ID/SECRET` (https://developer.whoop.com, Redirect URL
+  `https://<domena>/oauth/whoop/callback`), potem `systemctl restart tanq`. Bez kluczy usługa pokazuje się jako niedostępna.
+
+## Plan: znajomi
+
+1. **Znajomi** — obserwowanie, feed treningów znajomych, polubienia/komentarze, publiczny link do treningu.
 
 Inne pomysły: superserie w interfejsie, kg/lbs, import CSV, limit prób logowania (rate limiting), reset hasła e-mailem.

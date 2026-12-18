@@ -18,6 +18,9 @@ import { routineRoutes } from './routes/routines.js';
 import { workoutRoutes } from './routes/workouts.js';
 import { statsRoutes } from './routes/stats.js';
 import { onboardingRoutes } from './routes/onboarding.js';
+import { integrationRoutes } from './routes/integrations.js';
+import { Integracje } from './lib/integracje/index.js';
+import type { Transport } from './lib/integracje/siec.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -25,6 +28,7 @@ declare module 'fastify' {
     config: Config;
     auth: Auth;
     limits: Limits;
+    integracje: Integracje;
     /** hook onRequest (przed odczytaniem ciała): ważna sesja + poprawny podpis X-Podpis, inaczej 401; limit zapisów */
     requireUser: (req: FastifyRequest, reply: FastifyReply) => Promise<void>;
   }
@@ -39,6 +43,8 @@ export interface AppOptions {
   db: DB;
   config: Config;
   logger?: FastifyServerOptions['logger'];
+  /** do testów: zamiast prawdziwej sieci (Strava/WHOOP); null = brak sieci */
+  siec?: Transport | null;
 }
 
 /** Rozmiary żądań: globalnie 64 KB, zapis treningu/rutyny 1 MB (BIG_BODY), /api/auth/* 4 KB (AUTH_BODY). */
@@ -120,6 +126,8 @@ export async function buildApp(opts: AppOptions) {
   app.decorate('config', cfg);
   app.decorate('auth', auth);
   app.decorate('limits', limits);
+  const integracje = new Integracje(opts.db, cfg, opts.siec);
+  app.decorate('integracje', integracje);
   app.decorateRequest('userId', '');
   app.decorateRequest('sessionId', '');
   await app.register(cookie);
@@ -127,6 +135,7 @@ export async function buildApp(opts: AppOptions) {
   // sprzątanie co godzinę: wygasłe sesje, linki, stary dziennik (365 dni)
   const cleanupTimer = setInterval(() => {
     auth.cleanup().catch((e) => app.log.error({ err: e }, 'sprzątanie nie powiodło się'));
+    integracje.cleanup().catch((e) => app.log.error({ err: e }, 'sprzątanie integracji nie powiodło się'));
   }, 3600_000);
   cleanupTimer.unref();
   app.addHook('onClose', async () => {
@@ -221,9 +230,26 @@ export async function buildApp(opts: AppOptions) {
       await api.register(workoutRoutes);
       await api.register(statsRoutes);
       await api.register(onboardingRoutes);
+      await api.register(integrationRoutes);
     },
     { prefix: '/api' },
   );
+
+  /*
+   * Powrót z ekranu zgody Stravy/WHOOP (przekierowanie z ich strony: bez podpisu urządzenia i bez ciasteczka sesji,
+   * dlatego poza /api). Użytkownika wskazuje wyłącznie jednorazowy, krótko ważny `state`. Wynik → /profile.
+   */
+  app.get('/oauth/:provider/callback', async (req, reply) => {
+    const s = limits.authPerIp.hit(ipKey(clientIp(req, cfg.proxyHops)));
+    if (s) throw new HttpError(429, 'Za dużo żądań — spróbuj za chwilę', s);
+    const provider = (req.params as { provider?: string }).provider;
+    if (provider !== 'strava' && provider !== 'whoop') return reply.status(404).send({ error: 'Nie znaleziono' });
+    const q = (req.query ?? {}) as Record<string, unknown>;
+    const tekst = (k: string) => (typeof q[k] === 'string' ? (q[k] as string) : undefined);
+    const wynik = await integracje.callback(provider, { code: tekst('code'), state: tekst('state'), scope: tekst('scope'), error: tekst('error') });
+    reply.header('Referrer-Policy', 'no-referrer');
+    return reply.redirect(`/profile?integracja=${provider}&wynik=${wynik}`, 303);
+  });
 
   if (cfg.staticDir && fs.existsSync(path.join(cfg.staticDir, 'index.html'))) {
     await app.register(fastifyStatic, {

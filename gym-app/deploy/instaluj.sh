@@ -17,7 +17,7 @@ SKAD=$(cd "$(dirname "$0")" && pwd)
 SYS=/etc/systemd/system
 SBIN=/usr/local/sbin
 SKRYPTY=(tanq-zapora tanq-aktualizuj tanq-kopia tanq-przywroc tanq-admin tanq-tunel)
-JEDNOSTKI=(tanq.service tanq-zapora.service tanq-aktualizuj.service tanq-aktualizuj.timer tanq-kopia.service tanq-kopia.timer)
+JEDNOSTKI=(tanq.service tanq-brama.service tanq-zapora.service tanq-aktualizuj.service tanq-aktualizuj.timer tanq-kopia.service tanq-kopia.timer)
 
 krok '1/9 wymagane programy i pliki'
 for p in /usr/bin/node git age rclone curl iptables ip6tables systemd-run flock runuser openssl ss systemd-analyze logrotate; do
@@ -29,9 +29,11 @@ for f in "${SKRYPTY[@]}" "${JEDNOSTKI[@]}" tanq-logrotate tanq.env.example wdroz
 done
 for f in "${SKRYPTY[@]}"; do bash -n "$SKAD/$f"; done
 
-krok '2/9 użytkownicy systemowi tanq i tanq-build (bez powłoki)'
+krok '2/9 użytkownicy systemowi tanq, tanq-build i tanq-brama (bez powłoki)'
 id tanq >/dev/null 2>&1 || useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin tanq
 id tanq-build >/dev/null 2>&1 || useradd --system --user-group --no-create-home --home-dir /var/lib/tanq-build --shell /usr/sbin/nologin tanq-build
+# brama do Stravy/WHOOP: osobny użytkownik bez dostępu do danych; TANQ dostaje się do jej gniazda przez grupę tanq-brama
+id tanq-brama >/dev/null 2>&1 || useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin tanq-brama
 
 krok '3/9 katalogi (właściciele i uprawnienia)'
 install -d -m 755 -o root -g root /opt/tanq /opt/tanq/releases
@@ -63,6 +65,8 @@ else
     || { echo 'W /etc/tanq/tanq.env brak poprawnego PASSWORD_PEPPER (64 znaki hex). Nie generuję nowego (unieważniłby hasła) — popraw ręcznie.'; exit 1; }
 fi
 chown root:tanq /etc/tanq/tanq.env; chmod 640 /etc/tanq/tanq.env
+# brama (Strava/WHOOP): dopisuje adres gniazda do istniejących ustawień, nic innego nie zmienia
+grep -q '^BRAMA_SOCKET=' /etc/tanq/tanq.env || printf '\n# gniazdo tanq-brama (Strava, WHOOP)\nBRAMA_SOCKET=/run/tanq-brama/brama.sock\n' >> /etc/tanq/tanq.env
 [ -f /etc/tanq/wdrozenie.conf ] || install -m 644 -o root -g root "$SKAD/wdrozenie.conf.example" /etc/tanq/wdrozenie.conf
 [ ! -f /etc/tanq/kopie.conf ] || { chown root:root /etc/tanq/kopie.conf; chmod 600 /etc/tanq/kopie.conf; }
 [ ! -f /etc/tanq/kopie-odbiorca.age ] || { chown root:root /etc/tanq/kopie-odbiorca.age; chmod 644 /etc/tanq/kopie-odbiorca.age; }
@@ -107,8 +111,11 @@ krok '7/9 pierwsze wdrożenie (tanq-aktualizuj; budowa może potrwać kilka minu
   || { echo 'Nie ma wdrożonej wersji — zobacz /var/log/tanq-wdrozenia.log i /var/log/tanq-budowa.log (np. za mało pamięci: spróbuj ponownie).'; exit 1; }
 
 krok '8/9 usługa i timery'
+systemctl enable -q tanq-brama.service
+systemctl restart tanq-brama.service
 systemctl enable -q tanq.service
-systemctl is-active -q tanq || systemctl start tanq
+# tanq dostaje grupę tanq-brama (SupplementaryGroups) dopiero po restarcie
+systemctl restart tanq
 systemctl enable -q --now tanq-aktualizuj.timer tanq-kopia.timer
 
 krok '9/9 kontrola'
@@ -127,6 +134,11 @@ musi_odmowic 'tanq-build nie czyta ustawień TANQ' tanq-build test -r /etc/tanq/
 musi_odmowic 'tanq-build nie czyta bazy TANQ' tanq-build test -r /var/lib/tanq/pglite
 musi_odmowic 'tanq nie czyta kopii' tanq test -r /var/lib/tanq-kopie
 musi_odmowic 'tanq nie zmienia swojego kodu' tanq test -w /opt/tanq/app/server/dist/index.js
+musi_odmowic 'tanq-brama nie czyta ustawień TANQ' tanq-brama test -r /etc/tanq/tanq.env
+musi_odmowic 'tanq-brama nie czyta bazy TANQ' tanq-brama test -r /var/lib/tanq/pglite
+musi_odmowic 'MagShift nie łączy się z bramą TANQ' magshift test -w /run/tanq-brama/brama.sock
+if systemctl is-active -q tanq-brama && [ -S /run/tanq-brama/brama.sock ]; then echo '  ok: tanq-brama działa (gniazdo /run/tanq-brama/brama.sock)'
+else echo '  BŁĄD: tanq-brama nie działa (journalctl -u tanq-brama)'; ZLE=1; fi
 
 NASLUCH=$(ss -Hltn 'sport = :8093' | awk '{print $4}' | sort -u || true)
 if [ "$NASLUCH" = '127.0.0.1:8093' ]; then echo '  ok: port 8093 tylko na 127.0.0.1'; else echo "  BŁĄD: port 8093 nasłuchuje na: ${NASLUCH:-nic}"; ZLE=1; fi

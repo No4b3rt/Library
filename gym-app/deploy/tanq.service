@@ -3,8 +3,8 @@
 # Ustawienia: /etc/tanq/tanq.env (root:tanq 0640). Nasłuch tylko 127.0.0.1:8093, z internetu wyłącznie przez tunel Cloudflare.
 [Unit]
 Description=TANQ (dziennik treningowy)
-After=network-online.target tanq-zapora.service
-Wants=network-online.target
+After=network-online.target tanq-zapora.service tanq-brama.service
+Wants=network-online.target tanq-brama.service
 # bez zapory (tanq-zapora) usługa nie wstaje — lepiej przerwa niż aplikacja bez ograniczeń sieci
 Requires=tanq-zapora.service
 StartLimitIntervalSec=300
@@ -27,6 +27,8 @@ TimeoutStopSec=20
 # /run/tanq: gniazdo administracyjne (admin.sock), widoczne tylko dla tanq i roota
 RuntimeDirectory=tanq
 RuntimeDirectoryMode=0700
+# grupa tanq-brama: dostęp do gniazda bramy (/run/tanq-brama/brama.sock) — jedynej drogi do Stravy i WHOOP
+SupplementaryGroups=tanq-brama
 
 # izolacja (jak drop-in MagShift izolacja.conf, plus ProtectProc, puste uprawnienia, UMask 0077)
 NoNewPrivileges=yes

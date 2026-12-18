@@ -233,3 +233,64 @@ export const workoutSets = pgTable(
   },
   (t) => [index('workout_sets_we_idx').on(t.workoutExerciseId)],
 );
+
+export type Provider = 'strava' | 'whoop';
+
+export interface IntegrationSettings {
+  /** Strava: wysyłaj każdy zakończony trening */
+  autoUpload?: boolean;
+  /** strefa czasowa urządzenia (IANA), do lokalnej godziny startu aktywności w Stravie */
+  timeZone?: string;
+}
+
+/** Połączone konta zewnętrzne (OAuth). Tokeny zaszyfrowane (AES-256-GCM, klucz z PASSWORD_PEPPER). */
+export const integrations = pgTable(
+  'integrations',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    provider: text('provider').$type<Provider>().notNull(),
+    externalId: text('external_id').notNull().default(''),
+    scope: text('scope').notNull().default(''),
+    accessToken: text('access_token').notNull(),
+    refreshToken: text('refresh_token').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    settings: jsonb('settings').$type<IntegrationSettings>().notNull().default({}),
+    lastError: text('last_error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('integrations_user_provider_idx').on(t.userId, t.provider)],
+);
+
+/** Jednorazowe parametry state OAuth (w bazie tylko SHA-256), ważne 10 minut. */
+export const oauthStates = pgTable(
+  'oauth_states',
+  {
+    hash: text('hash').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    provider: text('provider').$type<Provider>().notNull(),
+    settings: jsonb('settings').$type<IntegrationSettings>().notNull().default({}),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('oauth_states_expires_idx').on(t.expiresAt)],
+);
+
+/** Trening wysłany do zewnętrznej usługi (np. aktywność w Stravie). */
+export const workoutExports = pgTable(
+  'workout_exports',
+  {
+    workoutId: uuid('workout_id')
+      .notNull()
+      .references(() => workouts.id, { onDelete: 'cascade' }),
+    provider: text('provider').$type<Provider>().notNull(),
+    status: text('status').$type<'pending' | 'ok' | 'error'>().notNull(),
+    externalId: text('external_id'),
+    error: text('error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('workout_exports_workout_provider_idx').on(t.workoutId, t.provider)],
+);

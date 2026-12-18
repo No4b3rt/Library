@@ -1,0 +1,64 @@
+# tanq-brama — jedyna droga TANQ do internetu (Strava, WHOOP). Na serwerze: /etc/systemd/system/tanq-brama.service.
+# Osobny użytkownik tanq-brama: bez dostępu do bazy i ustawień TANQ (/var/lib/tanq, /etc/tanq), w sieci tylko HTTPS (443)
+# i DNS (tanq-zapora). TANQ łączy się z nią przez gniazdo /run/tanq-brama/brama.sock (grupa tanq-brama, 0660); brama
+# przepuszcza wyłącznie zapytania do www.strava.com i api.prod.whoop.com (server/src/lib/integracje/siec.ts).
+[Unit]
+Description=TANQ brama (Strava, WHOOP)
+After=network-online.target tanq-zapora.service
+Wants=network-online.target
+Requires=tanq-zapora.service
+StartLimitIntervalSec=300
+StartLimitBurst=20
+
+[Service]
+User=tanq-brama
+Group=tanq-brama
+WorkingDirectory=/opt/tanq/app/server
+Environment=NODE_ENV=production
+Environment=BRAMA_SOCKET=/run/tanq-brama/brama.sock
+ExecStart=/usr/bin/node dist/brama.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+RuntimeDirectory=tanq-brama
+RuntimeDirectoryMode=0750
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0007
+SystemCallArchitectures=native
+PrivateIPC=yes
+RemoveIPC=yes
+KeyringMode=private
+
+InaccessiblePaths=-/var/lib/tanq -/etc/tanq -/var/lib/tanq-kopie -/var/lib/tanq-build -/root -/etc/cloudflared
+InaccessiblePaths=-/var/lib/magshift -/var/lib/magshift-test -/etc/magshift -/var/lib/magshift-kopie
+InaccessiblePaths=-/var/lib/orbita -/var/lib/orbita-piotr -/var/lib/orbita-eksport -/var/lib/orbita-eksport-piotr
+InaccessiblePaths=-/var/lib/orbita-kopie -/var/lib/orbita-kopie-piotr -/etc/orbita -/etc/orbita-piotr -/etc/orbita-brama.env
+
+MemoryMax=192M
+OOMScoreAdjust=500
+TasksMax=32
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=multi-user.target

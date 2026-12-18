@@ -5,7 +5,9 @@
 #    nic poza TCP (UDP/ICMP — m.in. zapytań DNS do 127.0.0.53, przez które dane mogłyby wyjść na zewnątrz), IPv4 i IPv6;
 #    odpowiedzi do cloudflared działają, bo na TCP blokowane są tylko pakiety SYN (nowe połączenia),
 #  • użytkownik tanq-build (budowa: npm, GitHub) ma internet, ale nie łączy się z lokalnymi aplikacjami
-#    (porty 80, 8081, 8090–8093 na 127.0.0.1 i ::1).
+#    (porty 80, 8081, 8090–8093 na 127.0.0.1 i ::1),
+#  • użytkownik tanq-brama (brama do Stravy i WHOOP) wysyła tylko DNS (53) i HTTPS (443) poza ten komputer;
+#    z lokalnymi aplikacjami się nie łączy.
 # Łańcuch orbity (ORBITA) zostaje nietknięty: oba łańcuchy tylko odrzucają albo oddają decyzję dalej (RETURN).
 #   tanq-zapora          zakłada reguły (można wiele razy) i sprawdza je; gdy kontrola nie przejdzie, zdejmuje je (kod 1)
 #   tanq-zapora --usun   zdejmuje je
@@ -31,6 +33,7 @@ if [ "${1:-}" = --usun ]; then zdejmij; echo 'Zapora TANQ zdjęta.'; exit 0; fi
 
 TANQ_UID=$(id -u tanq) || { echo 'Brak użytkownika tanq (najpierw deploy/instaluj.sh).'; exit 1; }
 BUDOWA_UID=$(id -u tanq-build) || { echo 'Brak użytkownika tanq-build (najpierw deploy/instaluj.sh).'; exit 1; }
+BRAMA_UID=$(id -u tanq-brama) || { echo 'Brak użytkownika tanq-brama (najpierw deploy/instaluj.sh).'; exit 1; }
 
 zaloz() {
   local t
@@ -47,6 +50,11 @@ zaloz() {
     $t -A TANQ -o lo ! -p tcp -m owner --uid-owner "$TANQ_UID" -j REJECT
     # tanq-build: internet tak, lokalne aplikacje (MagShift, test, orbita, TANQ) nie
     $t -A TANQ -o lo -p tcp --syn -m owner --uid-owner "$BUDOWA_UID" -m multiport --dports "$PORTY_BUDOWY" -j REJECT --reject-with tcp-reset
+    # tanq-brama: DNS (także lokalny resolver) i HTTPS na zewnątrz; nic więcej (w tym żadnych lokalnych aplikacji)
+    $t -A TANQ -p udp --dport 53 -m owner --uid-owner "$BRAMA_UID" -j RETURN
+    $t -A TANQ -p tcp --dport 53 -m owner --uid-owner "$BRAMA_UID" -j RETURN
+    $t -A TANQ ! -o lo -p tcp --dport 443 -m owner --uid-owner "$BRAMA_UID" -j RETURN
+    $t -A TANQ -m owner --uid-owner "$BRAMA_UID" -j REJECT
     $t -I OUTPUT 1 -j TANQ
   done
 }
@@ -106,6 +114,10 @@ kontrola() {
   ok_jesli_nie 'tanq-build nie łączy się z 127.0.0.1:80' tanq-build 'http://127.0.0.1:80/'
   ok_jesli_nie 'tanq-build nie łączy się z orbitą (127.0.0.1:8090)' tanq-build 'http://127.0.0.1:8090/'
   ok_jesli_dziala "tanq-build łączy się z innymi portami lokalnymi (127.0.0.1:$PORT_TESTOWY)" tanq-build "http://127.0.0.1:$PORT_TESTOWY/"
+  ok_jesli_nie "tanq-brama nie łączy się z 127.0.0.1:$PORT" tanq-brama "$url8093"
+  ok_jesli_nie "tanq-brama nie łączy się z innymi portami lokalnymi (127.0.0.1:$PORT_TESTOWY)" tanq-brama "http://127.0.0.1:$PORT_TESTOWY/"
+  ok_jesli_nie 'tanq-brama nie wychodzi poza HTTPS (http://1.1.1.1/)' tanq-brama 'http://1.1.1.1/'
+  runuser -u tanq-brama -- curl -s -m 8 -o /dev/null https://www.strava.com/ || echo '  uwaga: tanq-brama nie dociera do www.strava.com (sieć/DNS?) — Strava i WHOOP nie zadziałają'
   # dostęp tanq-build do internetu nie zależy od tej zapory — tylko ostrzeżenie
   runuser -u tanq-build -- curl -s -m 8 -o /dev/null https://registry.npmjs.org/ || echo '  uwaga: tanq-build nie dociera do registry.npmjs.org (sieć?) — budowa się nie uda'
   kill "$LISTENER_PID" 2>/dev/null || true; wait "$LISTENER_PID" 2>/dev/null || true; LISTENER_PID=
@@ -113,7 +125,7 @@ kontrola() {
 }
 
 zaloz
-echo "Zapora TANQ założona (port $PORT, użytkownicy tanq=$TANQ_UID, tanq-build=$BUDOWA_UID). Kontrola:"
+echo "Zapora TANQ założona (port $PORT, użytkownicy tanq=$TANQ_UID, tanq-build=$BUDOWA_UID, tanq-brama=$BRAMA_UID). Kontrola:"
 if ! kontrola; then
   zdejmij
   echo 'Zapora TANQ nie przeszła kontroli — reguły zdjęte.'

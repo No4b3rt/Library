@@ -296,7 +296,8 @@ main() {
     log "kopia przed wdrożeniem: $(basename "$KP") ($(du -h "$KP" | cut -f1))"
   fi
 
-  przelacz() { ln -sfn "$1" "$APP.nowy" && mv -T "$APP.nowy" "$APP"; }
+  # brama (Strava/WHOOP) działa z tego samego wydania: restart razem z TANQ (tylko gdy jest zainstalowana i działa)
+  przelacz() { ln -sfn "$1" "$APP.nowy" && mv -T "$APP.nowy" "$APP" && { systemctl try-restart tanq-brama 2>/dev/null || true; }; }
   ustaw_wersje() { if grep -q '^WERSJA_KODU=' "$ENVF"; then sed -i "s/^WERSJA_KODU=.*/WERSJA_KODU=$1/" "$ENVF"; else echo "WERSJA_KODU=$1" >> "$ENVF"; fi; }
   zdrowa() { local o; for _ in $(seq 1 60); do sleep 1; o=$(curl -fsS -m 3 "$ZDROWIE" 2>/dev/null) || continue; [[ $o == *"\"wersja\":\"$1\""* ]] && return 0; done; return 1; }
 

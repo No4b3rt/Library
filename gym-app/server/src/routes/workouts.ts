@@ -150,6 +150,13 @@ async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
   });
 }
 
+/** Jeden trening użytkownika w postaci API (null, gdy nie ma albo jest cudzy). */
+export async function loadWorkout(db: DB, userId: string, id: string) {
+  const rows = await db.select().from(workouts).where(and(eq(workouts.id, id), eq(workouts.userId, userId))).limit(1);
+  return rows.length ? (await buildWorkouts(db, userId, rows))[0] : null;
+}
+export type ApiWorkout = NonNullable<Awaited<ReturnType<typeof loadWorkout>>>;
+
 export async function workoutRoutes(app: FastifyInstance) {
   const { db } = app;
 
@@ -182,6 +189,8 @@ export async function workoutRoutes(app: FastifyInstance) {
 
   app.post('/workouts', BIG_BODY, async (req) => {
     const id = await save(req.userId, parse(workoutBody, req.body));
+    // nowy, zakończony trening → Strava (gdy połączona z automatycznym wysyłaniem); w tle, bez czekania
+    app.integracje.poZapisie(req.userId, id);
     return loadOne(req.userId, id);
   });
 

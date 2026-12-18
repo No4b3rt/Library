@@ -11,6 +11,7 @@ import { supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
 import { setLabels } from '../components/SetsTable';
 import { WorkoutStats } from '../components/WorkoutCard';
+import { TreningIntegracje } from '../components/Integracje';
 import { ActionSheet, Confirm } from '../components/Sheet';
 import { IconBack, IconCopy, IconDots, IconEdit, IconList, IconTrash, IconTrophy } from '../components/Icons';
 
@@ -75,6 +76,7 @@ export function WorkoutDetail() {
       <div className="small muted" style={{ textTransform: 'capitalize' }}>{fmtDate(w.startedAt)}, {fmtTime(w.startedAt)}–{fmtTime(w.endedAt)}</div>
       <WorkoutStats w={w} />
       {w.notes && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{w.notes}</p>}
+      <TreningIntegracje id={w.id} />
 
       {prs.length > 0 && (
         <div className="card stack">

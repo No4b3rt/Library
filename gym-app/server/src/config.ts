@@ -26,6 +26,19 @@ export interface Config {
   proxyHops: number;
   /** działa na Render (render.com ustawia RENDER=true) */
   render: boolean;
+  /** dane aplikacji OAuth Stravy i WHOOP (null = integracja wyłączona) */
+  strava: OAuthApp | null;
+  whoop: OAuthApp | null;
+  /**
+   * Gniazdo unix bramy (tanq-brama): jedyna droga TANQ do internetu na serwerze — sama usługa nie ma sieci.
+   * Bez niego w dev zapytania idą wprost (fetch), a w produkcji integracje są niedostępne.
+   */
+  bramaSocket?: string;
+}
+
+export interface OAuthApp {
+  clientId: string;
+  clientSecret: string;
 }
 
 export class ConfigError extends Error {}
@@ -70,6 +83,24 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     bledy.push('ADMIN_SOCKET: musi być bezwzględną ścieżką gniazda unix (np. /run/tanq/admin.sock), nigdy adresem TCP');
   }
 
+  const oauth = (nazwa: string, id?: string, sekret?: string): OAuthApp | null => {
+    const clientId = (id ?? '').trim();
+    const clientSecret = (sekret ?? '').trim();
+    if (!clientId && !clientSecret) return null;
+    if (!clientId || !clientSecret) {
+      bledy.push(`${nazwa}: potrzebne oba ustawienia _CLIENT_ID i _CLIENT_SECRET`);
+      return null;
+    }
+    if (clientId.length > 200 || clientSecret.length > 400 || /\s/.test(clientId + clientSecret)) bledy.push(`${nazwa}: zła wartość`);
+    return { clientId, clientSecret };
+  };
+  const strava = oauth('STRAVA', env.STRAVA_CLIENT_ID, env.STRAVA_CLIENT_SECRET);
+  const whoop = oauth('WHOOP', env.WHOOP_CLIENT_ID, env.WHOOP_CLIENT_SECRET);
+  const bramaSocket = env.BRAMA_SOCKET || undefined;
+  if (bramaSocket && !(bramaSocket.startsWith('/') || bramaSocket.startsWith('\\\\.\\pipe\\'))) {
+    bledy.push('BRAMA_SOCKET: musi być bezwzględną ścieżką gniazda unix (np. /run/tanq-brama/brama.sock)');
+  }
+
   if (production) {
     if (!https) bledy.push('BASE_URL: w produkcji musi zaczynać się od https://');
     if (!pepperOk) bledy.push('PASSWORD_PEPPER: w produkcji wymagany (64 znaki hex)');
@@ -93,5 +124,8 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     wersja: env.WERSJA_KODU || 'lokalna',
     proxyHops,
     render,
+    strava,
+    whoop,
+    bramaSocket,
   };
 }

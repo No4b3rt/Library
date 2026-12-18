@@ -9,6 +9,7 @@
  * Kontrola kompletności: npm run i18n --workspace web.
  */
 import * as konto from '../i18n/en/konto';
+import * as integracje from '../i18n/en/integracje';
 import * as trening from '../i18n/en/trening';
 import * as plan from '../i18n/en/plan';
 import * as cwiczeniaUi from '../i18n/en/cwiczenia-ui';
@@ -50,7 +51,7 @@ export function ustawJezyk(j: Jezyk) {
 /** locale dla Intl (daty, liczby) */
 export const locale = jezyk === 'en' ? 'en-GB' : 'pl-PL';
 
-const SLOWNIKI = [konto, trening, plan, cwiczeniaUi];
+const SLOWNIKI = [konto, trening, plan, cwiczeniaUi, integracje];
 const EN: Record<string, string> = Object.assign({}, ...SLOWNIKI.map((s) => s.slownik));
 const WZORY: [RegExp, string][] = SLOWNIKI.flatMap((s) => s.wzory);
 

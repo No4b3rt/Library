@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { loadConfig, type Config } from '../src/config.js';
 import { createDb, type DbHandle } from '../src/db/index.js';
 import { buildApp, seedExercises } from '../src/app.js';
+import type { Transport } from '../src/lib/integracje/siec.js';
 
 export type Method = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH' | 'HEAD' | 'OPTIONS';
 
@@ -100,9 +101,9 @@ export class Client {
   }
 }
 
-export async function newApp(env: Record<string, string | undefined> = {}) {
+export async function newApp(env: Record<string, string | undefined> = {}, extra: { siec?: Transport | null } = {}) {
   const h = await sharedDb();
   const config = testConfig(env);
-  const app = await buildApp({ db: h.db, config });
+  const app = await buildApp({ db: h.db, config, ...extra });
   return { app, config, db: h.db, handle: h };
 }

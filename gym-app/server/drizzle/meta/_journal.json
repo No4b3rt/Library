@@ -22,6 +22,13 @@
       "when": 1797569251372,
       "tag": "0002_bezpieczenstwo",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797594253451,
+      "tag": "0003_integracje",
+      "breakpoints": true
     }
   ]
 }

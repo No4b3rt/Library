@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { analizuj, poranekPo, poranekPrzed, wniosek, wynikiSilowe, type Dzien, type Poranek, type TreningCzas } from '../src/lib/integracje/analiza.js';
+import { aktywnosc, bezDubli, type Aktywnosc } from '../src/lib/integracje/aktywnosci.js';
 import type { HistorySet } from '../src/lib/queries.js';
 
 const H = 3600_000;
@@ -62,7 +63,7 @@ test('analiza: siła w zielone i czerwone dni, koszt treningu, dni bez treningu'
   assert.equal(a.sila.n, 19);
   assert.deepEqual(a.sila.strefy, [{ klucz: 'zielona', n: 19, srednia: 100 }, { klucz: 'zolta', n: 0, srednia: null }, { klucz: 'czerwona', n: 0, srednia: null }]);
   assert.equal(a.sila.strefyWniosek.stan, 'malo');
-  assert.deepEqual(a.koszt.treningi, [{ nazwa: 'Upper', n: 20, regeneracja: 40, zmiana: -40, sen: 6.5 }]);
+  assert.deepEqual(a.koszt.treningi, [{ nazwa: 'Upper', czesci: [{ zrodlo: 'tanq', nazwa: 'Upper' }], n: 20, regeneracja: 40, zmiana: -40, sen: 6.5 }]);
   assert.deepEqual(a.koszt.bezTreningu, { n: 19, regeneracja: 80, sen: 8 });
   assert.deepEqual(a.koszt.obciazenie.map((g) => [g.klucz, g.n, g.srednia]), [['lekki', 19, 80], ['sredni', 0, null], ['ciezki', 20, 40]]);
   assert.deepEqual(a.koszt.obciazenieWniosek, { stan: 'roznica', roznica: -40 });
@@ -78,4 +79,49 @@ test('analiza: sygnał do lżejszego tygodnia wymaga słabych poranków i spadku
   assert.equal(analizuj(poranki, [], treningi, slabiej.map((s) => ({ ...s, weightKg: 100 })), teraz).lzej.sygnal, false, 'same słabe poranki');
   assert.equal(analizuj(poranki.slice(0, 17), [], treningi, slabiej, teraz).lzej.sygnal, false, 'brak świeżych poranków');
   assert.equal(analizuj([], [], [], [], teraz).lzej.sygnal, false);
+});
+
+const akt = (sport: string, start: number, minuty: number, o: Partial<Aktywnosc> = {}): Aktywnosc => ({
+  id: `${sport}-${start}`, sport, start, koniec: start + minuty * 60_000, strain: 8, avgHr: 140, maxHr: 170, kcal: 400, dystansM: null, lekka: false, ...o,
+});
+
+test('aktywności: wpis WHOOP, zabiegi regeneracyjne pominięte, spacer lekki', () => {
+  const r = (sport_name: string, o = {}) => ({ id: 'a', sport_name, start: '2026-12-01T10:00:00Z', end: '2026-12-01T10:40:00Z', score_state: 'SCORED', score: { strain: 10.26, average_heart_rate: 150, max_heart_rate: 180, kilojoule: 2092, distance_meter: 7012.4 }, ...o });
+  const b = aktywnosc(r('running'))!;
+  assert.deepEqual([b.sport, b.strain, b.kcal, b.dystansM, b.lekka], ['running', 10.3, 500, 7012, false]);
+  for (const s of ['Ice Bath', 'ice-bath', 'sauna', 'massage_therapy', 'Percussive Massage']) assert.equal(aktywnosc(r(s)), null, s);
+  for (const s of ['walking', 'dog-walking', 'Yard Work']) assert.equal(aktywnosc(r(s))!.lekka, true, s);
+  assert.equal(aktywnosc(r('cycling', { score_state: 'PENDING_SCORE', score: undefined }))!.strain, null);
+  assert.equal(aktywnosc(r('running', { end: 'x' })), null);
+});
+
+test('aktywności: trening z TANQ, który wrócił przez Stravę do WHOOP, się nie dubluje', () => {
+  const t = trening(0); // 17:00–18:00
+  const s = t.startedAt.getTime();
+  const M = 60_000;
+  const bez = (...a: Aktywnosc[]) => bezDubli(a, [t]).map((x) => x.sport);
+  assert.deepEqual(bez(akt('weightlifting', s, 60)), [], 'import ze Stravy: ten sam czas');
+  assert.deepEqual(bez(akt('activity', s + 5 * M, 50)), [], 'wykryte przez opaskę bez nazwy');
+  assert.deepEqual(bez(akt('weightlifting', s + 120 * M, 60)), [], 'siłownia, a w TANQ wpisana wcześniej');
+  assert.deepEqual(bez(akt('weightlifting', s + 2 * D, 60)), ['weightlifting'], 'inny dzień zostaje');
+  assert.deepEqual(bez(akt('running', s + 60 * M, 30)), ['running'], 'bieg zaraz po siłowni zostaje');
+  assert.deepEqual(bez(akt('running', s - 40 * M, 35)), ['running']);
+});
+
+test('aktywności: jeden bieg zapisany w WHOOP dwa razy', () => {
+  const s = T0 + 30 * D;
+  const w = bezDubli([akt('activity', s, 42, { strain: 11, dystansM: null }), akt('running', s + 60_000, 40, { strain: 10, dystansM: 7000, avgHr: null })], []);
+  assert.equal(w.length, 1);
+  assert.deepEqual([w[0].sport, w[0].strain, w[0].dystansM, w[0].avgHr], ['running', 10, 7000, 140]);
+  assert.equal(bezDubli([akt('running', s, 30), akt('cycling', s + 3 * H, 60)], []).length, 2);
+});
+
+test('analiza: bieg nie jest dniem wolnym, siła + bieg osobno, spacer nie liczy się jako trening', () => {
+  const poranki = Array.from({ length: 12 }, (_, i) => ranek(i, 60));
+  const treningi = [trening(0), trening(2), trening(7, 'Przeklikany', 2)];
+  const bieg = (d: number, sport = 'running', o = {}) => akt(sport, T0 + d * D + 5 * H, 40, o);
+  const a = analizuj(poranki, [], treningi, [], T0 + 11 * D + H, [bieg(2), bieg(3), bieg(4), bieg(5, 'walking', { lekka: true })]);
+  assert.deepEqual(a.koszt.treningi.map((k) => [k.nazwa, k.n]), [['running', 2], ['Upper', 1], ['Upper + running', 1]]);
+  assert.deepEqual(a.koszt.treningi[2].czesci, [{ zrodlo: 'tanq', nazwa: 'Upper' }, { zrodlo: 'whoop', nazwa: 'running' }]);
+  assert.equal(a.koszt.bezTreningu.n, 11 - 4 - 1, '11 poranków po pierwszym treningu − 4 po treningach − 1 po przeklikanym');
 });

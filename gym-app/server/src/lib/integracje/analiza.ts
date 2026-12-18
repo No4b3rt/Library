@@ -1,5 +1,6 @@
 import type { HistorySet } from '../queries.js';
 import { estimate1RM } from '../records.js';
+import type { Aktywnosc } from './aktywnosci.js';
 
 /**
  * „WHOOP a trening”: siła a regeneracja i sen, regeneracja po treningach, sygnał do lżejszego tygodnia.
@@ -39,12 +40,17 @@ export interface Wniosek {
   stan: 'malo' | 'brak' | 'roznica';
   roznica: number | null;
 }
+export interface CzescDnia {
+  zrodlo: 'tanq' | 'whoop';
+  nazwa: string;
+}
 export interface Analiza {
   minSrednia: number;
   minWniosek: number;
   sila: { n: number; strefy: Grupa[]; strefyWniosek: Wniosek; sen: Grupa[]; senWniosek: Wniosek };
   koszt: {
-    treningi: { nazwa: string; n: number; regeneracja: number | null; zmiana: number | null; sen: number | null }[];
+    /** czesci: treningi TANQ i aktywności WHOOP z jednego dnia, np. Upper + running */
+    treningi: { nazwa: string; czesci: CzescDnia[]; n: number; regeneracja: number | null; zmiana: number | null; sen: number | null }[];
     bezTreningu: { n: number; regeneracja: number | null; sen: number | null };
     obciazenie: Grupa[];
     obciazenieWniosek: Wniosek;
@@ -114,7 +120,7 @@ export function poranekPo(poranki: Poranek[], koniec: number): Poranek | null {
 
 const strefa = (r: number) => (r >= 67 ? 'zielona' : r >= 34 ? 'zolta' : 'czerwona');
 
-export function analizuj(poranki0: Poranek[], dni: Dzien[], treningi0: TreningCzas[], sety: HistorySet[], teraz = Date.now()): Analiza {
+export function analizuj(poranki0: Poranek[], dni: Dzien[], treningi0: TreningCzas[], sety: HistorySet[], teraz = Date.now(), aktywnosci: Aktywnosc[] = []): Analiza {
   const poranki = [...poranki0].sort((a, b) => a.kiedy - b.kiedy);
   const treningi = treningi0
     .filter((t) => t.endedAt.getTime() - t.startedAt.getTime() >= MIN_TRENING_MS)
@@ -136,26 +142,34 @@ export function analizuj(poranki0: Poranek[], dni: Dzien[], treningi0: TreningCz
   }
   const grupy = (o: Record<string, number[]>, m = 0): Grupa[] => Object.entries(o).map(([klucz, x]) => ({ klucz, n: x.length, srednia: sredniaOd3(x, m) }));
 
-  /* regeneracja następnego ranka — po dwóch treningach jednego dnia liczy się późniejszy */
-  const poKtorym = new Map<Poranek, TreningCzas>();
-  for (const t of treningi) {
-    const p = poranekPo(poranki, t.endedAt.getTime());
-    if (p) poKtorym.set(p, t);
+  /* regeneracja następnego ranka — wszystkie treningi i aktywności WHOOP od poprzedniego ranka liczą się razem */
+  const sesje = [
+    ...treningi.map((t) => ({ start: t.startedAt.getTime(), koniec: t.endedAt.getTime(), zrodlo: 'tanq' as const, nazwa: t.name.trim() })),
+    ...aktywnosci.filter((x) => !x.lekka && x.koniec - x.start >= MIN_TRENING_MS).map((x) => ({ start: x.start, koniec: x.koniec, zrodlo: 'whoop' as const, nazwa: x.sport })),
+  ];
+  const poKtorych = new Map<Poranek, typeof sesje>();
+  for (const x of sesje) {
+    const p = poranekPo(poranki, x.koniec);
+    if (p) poKtorych.set(p, [...(poKtorych.get(p) ?? []), x]);
   }
-  const koszt = new Map<string, { nazwa: string; reg: number[]; zmiana: number[]; sen: number[] }>();
-  for (const [p, t] of poKtorym) {
-    const klucz = t.name.trim().toLowerCase();
-    const k = koszt.get(klucz) ?? { nazwa: t.name.trim(), reg: [], zmiana: [], sen: [] };
-    k.nazwa = t.name.trim();
+  const koszt = new Map<string, { czesci: CzescDnia[]; reg: number[]; zmiana: number[]; sen: number[] }>();
+  for (const [p, dzien] of poKtorych) {
+    const unikalne = new Map<string, CzescDnia>();
+    for (const x of dzien) unikalne.set(`${x.zrodlo}:${x.nazwa.toLowerCase()}`, { zrodlo: x.zrodlo, nazwa: x.nazwa });
+    const klucze = [...unikalne.keys()].sort(); // „tanq:” przed „whoop:”
+    const k = koszt.get(klucze.join('|')) ?? { czesci: [], reg: [], zmiana: [], sen: [] };
+    k.czesci = klucze.map((x) => unikalne.get(x)!);
     k.reg.push(p.regeneracja);
     if (p.sen !== null) k.sen.push(p.sen);
-    const przed = poranekPrzed(poranki, t.startedAt.getTime());
+    const przed = poranekPrzed(poranki, Math.min(...dzien.map((x) => x.start)));
     if (przed) k.zmiana.push(p.regeneracja - przed.regeneracja);
-    koszt.set(klucz, k);
+    koszt.set(klucze.join('|'), k);
   }
-  // dni bez treningu dopiero od pierwszego treningu w TANQ — wcześniejszych treningów tu nie znamy
+  // dni bez treningu dopiero od pierwszego treningu w TANQ — wcześniejszych treningów tu nie znamy;
+  // po treningu pominiętym jako „przeklikany” dzień nie jest wolny, tylko nieznany
   const odKiedy = treningi[0]?.endedAt.getTime() ?? Infinity;
-  const wolne = poranki.filter((p) => p.kiedy > odKiedy && !poKtorym.has(p));
+  const nieznane = new Set(treningi0.filter((t) => !liczone.has(t.id)).map((t) => poranekPo(poranki, t.endedAt.getTime())));
+  const wolne = poranki.filter((p) => p.kiedy > odKiedy && !poKtorych.has(p) && !nieznane.has(p));
 
   /* obciążenie całego dnia → następny ranek */
   const wgObciazenia: Record<string, number[]> = { lekki: [], sredni: [], ciezki: [] };
@@ -196,9 +210,9 @@ export function analizuj(poranki0: Poranek[], dni: Dzien[], treningi0: TreningCz
     },
     koszt: {
       treningi: [...koszt.values()]
-        .map((k) => ({ nazwa: k.nazwa, n: k.reg.length, regeneracja: sredniaOd3(k.reg), zmiana: sredniaOd3(k.zmiana), sen: sredniaOd3(k.sen, 1) }))
+        .map((k) => ({ nazwa: k.czesci.map((c) => c.nazwa).join(' + '), czesci: k.czesci, n: k.reg.length, regeneracja: sredniaOd3(k.reg), zmiana: sredniaOd3(k.zmiana), sen: sredniaOd3(k.sen, 1) }))
         .sort((a, b) => b.n - a.n || a.nazwa.localeCompare(b.nazwa))
-        .slice(0, 8),
+        .slice(0, 12),
       bezTreningu: {
         n: wolne.length,
         regeneracja: sredniaOd3(wolne.map((p) => p.regeneracja)),

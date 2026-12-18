@@ -381,6 +381,21 @@ export interface WhoopSummary {
   cycle: { strain: number; kcal: number | null; start: string } | null;
 }
 
+/** Bieg lub inna aktywność z WHOOP, której nie ma w TANQ (server/src/lib/integracje/aktywnosci.ts) */
+export interface WhoopAktywnosc {
+  id: string;
+  sport: string;
+  start: string;
+  koniec: string;
+  strain: number | null;
+  avgHr: number | null;
+  maxHr: number | null;
+  kcal: number | null;
+  dystansM: number | null;
+  /** spacer, sprzątanie… — nie liczy się jako trening */
+  lekka: boolean;
+}
+
 export interface WhoopGrupa {
   klucz: string;
   n: number;
@@ -397,7 +412,7 @@ export interface WhoopAnaliza {
   minWniosek: number;
   sila: { n: number; strefy: WhoopGrupa[]; strefyWniosek: WhoopWniosek; sen: WhoopGrupa[]; senWniosek: WhoopWniosek };
   koszt: {
-    treningi: { nazwa: string; n: number; regeneracja: number | null; zmiana: number | null; sen: number | null }[];
+    treningi: { nazwa: string; czesci?: { zrodlo: 'tanq' | 'whoop'; nazwa: string }[]; n: number; regeneracja: number | null; zmiana: number | null; sen: number | null }[];
     bezTreningu: { n: number; regeneracja: number | null; sen: number | null };
     obciazenie: WhoopGrupa[];
     obciazenieWniosek: WhoopWniosek;
@@ -493,6 +508,7 @@ export const api = {
   sendToDropbox: (id: string) => request<{ status: string; path: string }>('POST', `/workouts/${id}/dropbox`),
   stravaFile: (id: string) => request<{ fileName: string; content: string }>('GET', `/workouts/${id}/strava-file`),
   whoopSummary: () => request<WhoopSummary>('GET', '/whoop/summary'),
+  whoopActivities: () => request<WhoopAktywnosc[]>('GET', '/whoop/activities'),
   whoopInsights: () => request<WhoopAnaliza>('GET', '/whoop/insights'),
 
   stats: (weeks = 12) => request<Stats>('GET', `/stats?weeks=${weeks}&tzOffset=${new Date().getTimezoneOffset()}`),

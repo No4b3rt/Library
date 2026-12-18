@@ -13,6 +13,7 @@ import { Link } from 'react-router';
 import { locale, t } from '../lib/i18n';
 import { JezykWybor } from '../components/JezykWybor';
 import { PolaczeniaCard } from '../components/Integracje';
+import { useAktywnosci } from '../components/AktywnoscCard';
 import { WhoopTreningCard } from '../components/WhoopTrening';
 
 const WEEK_METRICS: { key: keyof Stats['weekly'][number]; label: string; format: (v: number) => string }[] = [
@@ -120,6 +121,11 @@ export function Profile() {
 function Calendar({ days }: { days: string[] }) {
   const [offset, setOffset] = useState(0);
   const set = useMemo(() => new Set(days), [days]);
+  const { aktywnosci } = useAktywnosci();
+  const whoop = useMemo(() => new Set(aktywnosci.filter((a) => !a.lekka).map((a) => {
+    const d = new Date(a.start);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  })), [aktywnosci]);
   const base = new Date();
   const month = new Date(base.getFullYear(), base.getMonth() + offset, 1);
   const first = (month.getDay() + 6) % 7; // Monday first
@@ -142,9 +148,10 @@ function Calendar({ days }: { days: string[] }) {
         {Array.from({ length: first }, (_, i) => <div key={`e${i}`} />)}
         {Array.from({ length: count }, (_, i) => {
           const d = iso(i + 1);
-          return <div key={d} className={`day${set.has(d) ? ' on' : ''}${d === todayIso ? ' today' : ''}`} aria-label={set.has(d) ? t('{n} – trening', { n: i + 1 }) : undefined}>{i + 1}</div>;
+          return <div key={d} className={`day${set.has(d) ? ' on' : ''}${whoop.has(d) ? ' whoop' : ''}${d === todayIso ? ' today' : ''}`} aria-label={set.has(d) ? (whoop.has(d) ? t('{n} – trening i aktywność z WHOOP', { n: i + 1 }) : t('{n} – trening', { n: i + 1 })) : whoop.has(d) ? t('{n} – aktywność z WHOOP', { n: i + 1 }) : undefined}>{i + 1}</div>;
         })}
       </div>
+      {whoop.size > 0 && <div className="tiny muted row" style={{ gap: 6 }}><span aria-hidden className="kropka-whoop" />{t('Bieg lub inna aktywność z WHOOP')}</div>}
     </div>
   );
 }

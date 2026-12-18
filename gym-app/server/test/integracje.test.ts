@@ -263,13 +263,17 @@ test('integracje: WHOOP a trening — stronicowanie, następny ranek, tylko po p
   const rano = (i: number) => dzis - i * 86400_000 + 5 * 3600_000; // i dni temu, 5:00 UTC
   const siec = async (z: ZapytanieHttp) => {
     const u = new URL(z.url);
-    const m = /^\/developer\/v2\/(recovery|cycle|activity\/sleep)$/.exec(u.pathname);
+    const m = /^\/developer\/v2\/(recovery|cycle|activity\/sleep|activity\/workout)$/.exec(u.pathname);
     if (!m || u.searchParams.get('limit') !== '25') return s.siec(z);
     zap.push(u);
     const od = Date.parse(u.searchParams.get('start')!);
     const doo = Date.parse(u.searchParams.get('end')!);
     const wszystkie = Array.from({ length: 40 }, (_, k) => k + 1).filter((i) => rano(i) >= od && rano(i) <= doo);
     const str = Number(u.searchParams.get('nextToken') ?? 0);
+    if (m[1] === 'activity/workout') {
+      const w = (id: string, sport_name: string, i: number, odH: number) => ({ id, sport_name, start: new Date(rano(i) + odH * 3600_000).toISOString(), end: new Date(rano(i) + (odH + 1) * 3600_000).toISOString(), score_state: 'SCORED', score: { strain: 9, distance_meter: sport_name === 'running' ? 8000 : null } });
+      return { status: 200, body: JSON.stringify({ records: [w('b', 'running', 6, 4), w('d', 'weightlifting', 10, 10)], next_token: null }) };
+    }
     const records = wszystkie.slice(str * 25, (str + 1) * 25).map((i) =>
       m[1] === 'recovery'
         ? { cycle_id: 1000 - i, sleep_id: `s${i}`, score_state: i === 3 ? 'PENDING_SCORE' : 'SCORED', score: { user_calibrating: i > 38, recovery_score: i === 9 ? 44 : 70 } }
@@ -295,8 +299,13 @@ test('integracje: WHOOP a trening — stronicowanie, następny ranek, tylko po p
   const a = await c.call('GET', '/api/whoop/insights');
   assert.equal(a.status, 200);
   assert.ok(zap.some((u) => u.searchParams.get('nextToken') === '1'), 'pobiera drugą stronę');
-  assert.deepEqual(a.body.koszt.treningi, [{ nazwa: 'Lower', n: 1, regeneracja: null, zmiana: null, sen: null }]);
-  assert.equal(a.body.koszt.bezTreningu.n, 7, 'poranki 8…1 dni temu bez nieocenionego');
+  assert.deepEqual(a.body.koszt.treningi, [
+    { nazwa: 'Lower', czesci: [{ zrodlo: 'tanq', nazwa: 'Lower' }], n: 1, regeneracja: null, zmiana: null, sen: null },
+    { nazwa: 'running', czesci: [{ zrodlo: 'whoop', nazwa: 'running' }], n: 1, regeneracja: null, zmiana: null, sen: null },
+  ]);
+  assert.equal(a.body.koszt.bezTreningu.n, 6, 'poranki 8…1 dni temu bez nieocenionego i bez ranka po biegu');
+  const akt = await c.call('GET', '/api/whoop/activities');
+  assert.deepEqual(akt.body.map((x: { sport: string; dystansM: number }) => [x.sport, x.dystansM]), [['running', 8000]], 'siłownia z TANQ nie wraca z WHOOP drugi raz');
   const ile = zap.length;
   await c.call('GET', '/api/whoop/insights');
   assert.equal(zap.length, ile, '5 min z pamięci');
@@ -305,6 +314,7 @@ test('integracje: WHOOP a trening — stronicowanie, następny ranek, tylko po p
   assert.deepEqual(i.body.whoop.nextMorning, { regeneracja: 44, zmiana: -26, sen: 7.3 });
   await c.call('DELETE', '/api/integrations/whoop');
   assert.equal((await c.call('GET', '/api/whoop/insights')).status, 409);
+  assert.equal((await c.call('GET', '/api/whoop/activities')).status, 409);
 });
 
 test('integracje: cudzy trening i nieznana usługa', async () => {

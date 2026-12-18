@@ -7,6 +7,7 @@ import { HttpError } from '../http.js';
 import { zapiszDziennik } from '../auth.js';
 import { loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
 import { loadUserSets } from '../queries.js';
+import { aktywnosc, bezDubli, type Aktywnosc } from './aktywnosci.js';
 import { analizuj, poranekPo, poranekPrzed, type Analiza, type Dzien, type Poranek } from './analiza.js';
 import { BladUslugi, DOSTAWCY, DROPBOX_API, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
 import { tcxTreningu } from './plik.js';
@@ -542,11 +543,30 @@ export class Integracje {
     return wynik.sort((a, b) => a.kiedy - b.kiedy);
   }
 
+  private treningiCzas(userId: string) {
+    return this.db
+      .select({ id: workouts.id, name: workouts.name, startedAt: workouts.startedAt, endedAt: workouts.endedAt })
+      .from(workouts)
+      .where(eq(workouts.userId, userId));
+  }
+
+  /** Biegi i inne aktywności WHOOP z ostatnich 120 dni, których nie ma w TANQ (od najstarszej). */
+  async whoopAktywnosci(userId: string): Promise<Aktywnosc[]> {
+    if (!(await this.wiersz(userId, 'whoop'))) throw new HttpError(409, 'WHOOP: konto nie jest połączone');
+    const teraz = Date.now();
+    const surowe = await this.zCache(`${userId}:whoop:aktywnosci`, async () =>
+      (await this.strony(userId, '/v2/activity/workout', teraz - ANALIZA_MS, teraz)).map(aktywnosc).filter((a): a is Aktywnosc => a !== null),
+    );
+    return bezDubli(surowe, await this.treningiCzas(userId));
+  }
+
   /** „WHOOP a trening” z ostatnich 120 dni. Z WHOOP nic nie trafia do bazy — tylko 5 min w pamięci. */
   async whoopAnaliza(userId: string): Promise<Analiza> {
     if (!(await this.wiersz(userId, 'whoop'))) throw new HttpError(409, 'WHOOP: konto nie jest połączone');
     const teraz = Date.now();
     const od = teraz - ANALIZA_MS;
+    const aktywnosci = this.whoopAktywnosci(userId);
+    aktywnosci.catch(() => {}); // błąd zgłosi await niżej
     const w = await this.zCache(`${userId}:whoop:historia`, async () => {
       const [poranki, cykle] = await Promise.all([this.poranki(userId, od, teraz), this.strony(userId, '/v2/cycle', od, teraz)]);
       const dni: Dzien[] = [];
@@ -559,11 +579,8 @@ export class Integracje {
       }
       return { poranki, dni };
     });
-    const treningi = await this.db
-      .select({ id: workouts.id, name: workouts.name, startedAt: workouts.startedAt, endedAt: workouts.endedAt })
-      .from(workouts)
-      .where(eq(workouts.userId, userId)); // całość: starsze treningi są punktem odniesienia dla wyników
-    return analizuj(w.poranki, w.dni, treningi, await loadUserSets(this.db, userId), teraz);
+    // wszystkie treningi: te sprzed 120 dni są punktem odniesienia dla wyników
+    return analizuj(w.poranki, w.dni, await this.treningiCzas(userId), await loadUserSets(this.db, userId), teraz, await aktywnosci);
   }
 
   /** Regeneracja i sen pierwszego ranka po treningu oraz zmiana względem ranka przed nim (null = jeszcze nie ma). */

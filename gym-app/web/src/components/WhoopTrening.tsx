@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api, type WhoopAnaliza, type WhoopGrupa, type WhoopWniosek } from '../lib/api';
 import { fmtNum } from '../lib/format';
 import { t } from '../lib/i18n';
+import { nazwaSportu } from '../lib/sporty';
 import { ZnakUslugi, kolorRegeneracji, zeZnakiem } from './Integracje';
 
 const NAZWY: Record<string, string> = {
@@ -72,13 +73,13 @@ function Tresc({ d }: { d: WhoopAnaliza }) {
         <Wniosek w={d.sila.senWniosek} min={d.minWniosek} co={(r) => (r > 0 ? t('Po co najmniej 7 h snu podnosisz więcej: o {r} pkt proc.', { r: fmtNum(r) }) : t('Po co najmniej 7 h snu podnosisz mniej: o {r} pkt proc.', { r: fmtNum(-r) }))} brak={t('Na razie nie widać, żeby długość snu zmieniała Twoją siłę.')} />
       </Sekcja>
 
-      <Sekcja tytul={t('Ranek po treningu')} opis={t('Średnia regeneracja i sen w noc po treningu. Zmiana — względem ranka w dniu treningu.')}>
+      <Sekcja tytul={t('Ranek po treningu')} opis={t('Średnia regeneracja i sen w noc po treningu, biegu lub innej aktywności z WHOOP. Zmiana — względem ranka w dniu treningu.')}>
         <Tabela
           naglowki={[t('Trening'), t('Regen.'), t('Zmiana'), t('Sen'), t('Liczba')]}
           wiersze={[
             ...d.koszt.treningi.map((k) => ({
               klucz: `t:${k.nazwa}`,
-              nazwa: k.nazwa,
+              nazwa: k.czesci?.map((c) => (c.zrodlo === 'whoop' ? nazwaSportu(c.nazwa) : c.nazwa)).join(' + ') ?? k.nazwa,
               blade: k.regeneracja === null,
               pola: [wartosc(k, k.regeneracja === null ? null : proc(k.regeneracja)), k.zmiana === null ? '–' : zeZnakiem(k.zmiana), k.sen === null ? '–' : `${fmtNum(k.sen)} h`, fmtNum(k.n)],
             })),

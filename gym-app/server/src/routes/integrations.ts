@@ -78,5 +78,8 @@ export async function integrationRoutes(app: FastifyInstance) {
   });
 
   app.get('/whoop/summary', async (req) => integ.whoopPodsumowanie(req.userId));
+  app.get('/whoop/activities', async (req) =>
+    (await integ.whoopAktywnosci(req.userId)).map((a) => ({ ...a, start: new Date(a.start).toISOString(), koniec: new Date(a.koniec).toISOString() })),
+  );
   app.get('/whoop/insights', async (req) => integ.whoopAnaliza(req.userId));
 }

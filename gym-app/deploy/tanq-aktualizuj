@@ -4,7 +4,7 @@
 # push na GitHub nie podmienia tego, co uruchamia root. Zmiana tego pliku wymaga ponownego deploy/instaluj.sh.
 #
 # Nowy commit na gałęzi z /etc/tanq/wdrozenie.conf, ze zmianami w aplikacji (gym-app/server, gym-app/web,
-# gym-app/package*.json) → budowa i testy w piaskownicy systemd-run jako tanq-build (limity CPU/RAM, bez dostępu
+# gym-app/package*.json) → budowa (bez testów — patrz budowa()) w piaskownicy systemd-run jako tanq-build (limity CPU/RAM, bez dostępu
 # do danych) → wydanie /opt/tanq/releases/<sha7> (root:root, tylko do odczytu) → zaszyfrowana kopia bazy →
 # przełączenie /opt/tanq/app → restart → kontrola /api/health (wersja). Gdy nie wstanie: powrót do poprzedniego
 # wydania (i bazy sprzed wdrożenia, jeśli zmieniły się migracje) oraz zapamiętanie złego commita.
@@ -43,8 +43,9 @@ budowa() {
   npm ci --ignore-scripts --no-audit --no-fund
   etap budowa
   npm run build
-  etap testy
-  npm test
+  # Testy (npm test) NIE są uruchamiane na serwerze: potrzebują >700 MB RAM i przez kilka minut dławiłyby
+  # współdzielony serwer (MagShift, orbita). Uruchamia się je przed pushem; tu bramką są typy (tsc w build),
+  # a po wdrożeniu kontrola /api/health z wersją i powrót do poprzedniego wydania przy błędzie.
   etap produkcja
   rm -rf "$PROD"; mkdir -p "$PROD/server" "$PROD/web"
   cp package.json package-lock.json "$PROD/"
@@ -240,7 +241,7 @@ main() {
     esac
     return 1
   fi
-  log "$S7: budowa i testy OK"
+  log "$S7: budowa OK"
 
   # ── wydanie: kopia plików jako root, root:root, tylko do odczytu ──
   local R=$RELS/$S7 RT=$RELS/.$S7.nowe G=$SRC/gym-app

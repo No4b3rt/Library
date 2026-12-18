@@ -11,7 +11,7 @@ import type { DB } from '../db/index.js';
 const num = z.number().finite().min(0).max(100000).nullable().default(null);
 const setTypes = ['normal', 'warmup', 'drop', 'failure'] as const;
 
-const workoutBody = z
+export const workoutBody = z
   .object({
     name: z.string().trim().min(1).max(80),
     notes: z.string().max(4000).default(''),
@@ -45,6 +45,35 @@ const workoutBody = z
   .refine((w) => w.endedAt >= w.startedAt, { message: 'koniec przed startem', path: ['endedAt'] });
 
 type WorkoutRow = typeof workouts.$inferSelect;
+
+/** Creates (or, with id, replaces) a workout of userId. Also used by the admin socket (admin.ts /trening). */
+export async function saveWorkout(db: DB, userId: string, body: z.infer<typeof workoutBody>, id?: string): Promise<string> {
+  await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
+  return db.transaction(async (tx) => {
+    const values = { name: body.name, notes: body.notes, routineId: body.routineId, startedAt: body.startedAt, endedAt: body.endedAt };
+    let workoutId = id;
+    if (workoutId) {
+      const updated = await tx
+        .update(workouts)
+        .set(values)
+        .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
+        .returning({ id: workouts.id });
+      if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
+      await tx.delete(workoutExercises).where(eq(workoutExercises.workoutId, workoutId));
+    } else {
+      const [created] = await tx.insert(workouts).values({ ...values, userId }).returning({ id: workouts.id });
+      workoutId = created.id;
+    }
+    const inserted = await tx
+      .insert(workoutExercises)
+      .values(body.exercises.map((e, position) => ({ workoutId: workoutId!, exerciseId: e.exerciseId, notes: e.notes, supersetGroup: e.supersetGroup, position })))
+      .returning({ id: workoutExercises.id, position: workoutExercises.position });
+    const setRows = inserted.flatMap((we) => body.exercises[we.position].sets.map((s, position) => ({ ...s, position, workoutExerciseId: we.id })));
+    if (setRows.length > 0) await tx.insert(workoutSets).values(setRows);
+    return workoutId;
+  });
+}
+
 
 async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
   if (rows.length === 0) return [];
@@ -144,32 +173,7 @@ export async function workoutRoutes(app: FastifyInstance) {
     return (await buildWorkouts(db, req.userId, rows))[0];
   });
 
-  const save = async (userId: string, body: z.infer<typeof workoutBody>, id?: string) => {
-    await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
-    return db.transaction(async (tx) => {
-      const values = { name: body.name, notes: body.notes, routineId: body.routineId, startedAt: body.startedAt, endedAt: body.endedAt };
-      let workoutId = id;
-      if (workoutId) {
-        const updated = await tx
-          .update(workouts)
-          .set(values)
-          .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
-          .returning({ id: workouts.id });
-        if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
-        await tx.delete(workoutExercises).where(eq(workoutExercises.workoutId, workoutId));
-      } else {
-        const [created] = await tx.insert(workouts).values({ ...values, userId }).returning({ id: workouts.id });
-        workoutId = created.id;
-      }
-      const inserted = await tx
-        .insert(workoutExercises)
-        .values(body.exercises.map((e, position) => ({ workoutId: workoutId!, exerciseId: e.exerciseId, notes: e.notes, supersetGroup: e.supersetGroup, position })))
-        .returning({ id: workoutExercises.id, position: workoutExercises.position });
-      const setRows = inserted.flatMap((we) => body.exercises[we.position].sets.map((s, position) => ({ ...s, position, workoutExerciseId: we.id })));
-      if (setRows.length > 0) await tx.insert(workoutSets).values(setRows);
-      return workoutId;
-    });
-  };
+  const save = (userId: string, body: z.infer<typeof workoutBody>, id?: string) => saveWorkout(db, userId, body, id);
 
   const loadOne = async (userId: string, id: string) => {
     const rows = await db.select().from(workouts).where(eq(workouts.id, id)).limit(1);

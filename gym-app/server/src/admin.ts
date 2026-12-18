@@ -9,6 +9,7 @@ import type { PGlite } from '@electric-sql/pglite';
 import type { Config } from './config.js';
 import { exercises, sessions, users } from './db/schema.js';
 import { routineBody, saveRoutine } from './routes/routines.js';
+import { saveWorkout, workoutBody } from './routes/workouts.js';
 import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
 import { HttpError, parse } from './lib/http.js';
 
@@ -23,6 +24,15 @@ export interface AdminOptions {
 }
 
 const emailBody = z.object({ email: z.string().trim().toLowerCase().min(3).max(254) });
+
+/** trening do importu: jak POST /api/workouts, ale ćwiczenia po slugu (pełna kontrola przez workoutBody po zamianie) */
+const treningZSlugami = z.object({
+  name: z.string(),
+  notes: z.string().optional(),
+  startedAt: z.string(),
+  endedAt: z.string(),
+  exercises: z.array(z.object({ slug: z.string().min(1).max(80) }).passthrough()).min(1).max(60),
+});
 
 /** Login konta zakładanego przez administratora: krótka nazwa (a–z, 0–9, . _ -) albo adres e-mail. */
 const LOGIN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
@@ -55,6 +65,18 @@ export async function buildAdminApp(opts: AdminOptions) {
     if (status >= 500 && !(err instanceof HttpError)) console.error('[admin]', err);
     reply.status(status).send({ error: status >= 500 ? 'Błąd serwera' : err.message });
   });
+
+  /** id ćwiczeń z biblioteki po slugach; 400 z listą nieznanych */
+  const cwiczeniaPoSlugu = async (lista: string[]) => {
+    const slugi = [...new Set(lista)];
+    const wiersze = slugi.length
+      ? await db.select({ id: exercises.id, slug: exercises.slug }).from(exercises).where(and(isNull(exercises.userId), inArray(exercises.slug, slugi)))
+      : [];
+    const mapa = new Map(wiersze.map((w) => [w.slug!, w.id]));
+    const brak = slugi.filter((s) => !mapa.has(s));
+    if (brak.length) throw new HttpError(400, `Nie ma w bibliotece: ${brak.join(', ')}`);
+    return mapa;
+  };
 
   const userByEmail = async (email: string) => {
     const [u] = await db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).limit(1);
@@ -117,15 +139,24 @@ export async function buildAdminApp(opts: AdminOptions) {
       req.body,
     );
     const u = await userByEmail(wejscie.email);
-    const slugi = [...new Set(wejscie.rutyna.exercises.map((e) => e.slug))];
-    const wiersze = slugi.length
-      ? await db.select({ id: exercises.id, slug: exercises.slug }).from(exercises).where(and(isNull(exercises.userId), inArray(exercises.slug, slugi)))
-      : [];
-    const idPoSlugu = new Map(wiersze.map((w) => [w.slug!, w.id]));
-    const brak = slugi.filter((s) => !idPoSlugu.has(s));
-    if (brak.length) throw new HttpError(400, `Nie ma w bibliotece: ${brak.join(', ')}`);
+    const idPoSlugu = await cwiczeniaPoSlugu(wejscie.rutyna.exercises.map((e) => e.slug));
     const { exercises: cw, ...reszta } = wejscie.rutyna;
     const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) });
+    return { ok: true, id, login: u.email, cwiczenia: cw.length };
+  });
+
+  /**
+   * Zakończony trening z przeszłości (np. przeniesiony z innej aplikacji) — daje kolumnę „Poprzednio”, historię i rekordy.
+   * { email, trening: { name, notes?, startedAt, endedAt, exercises: [{ slug, notes?, supersetGroup?,
+   * sets: [{ type?, weightKg?, reps?, durationS?, distanceM?, rpe?, completed? }] }] } }
+   */
+  app.post('/trening', async (req) => {
+    const wejscie = parse(emailBody.extend({ trening: treningZSlugami }), req.body);
+    const u = await userByEmail(wejscie.email);
+    const idPoSlugu = await cwiczeniaPoSlugu(wejscie.trening.exercises.map((e) => e.slug));
+    const { exercises: cw, ...reszta } = wejscie.trening;
+    const dane = parse(workoutBody, { ...reszta, routineId: null, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) });
+    const id = await saveWorkout(db, u.id, dane);
     return { ok: true, id, login: u.email, cwiczenia: cw.length };
   });
 

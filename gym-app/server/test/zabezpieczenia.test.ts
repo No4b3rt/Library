@@ -595,6 +595,27 @@ test('admin creates an account with a generated password and can issue a new one
   assert.equal(rs[0].exercises[0].sets[0].weightKg, 100);
   assert.equal(rs[0].exercises[0].sets[0].repsMax, 12);
   assert.equal(rs[0].exercises[1].supersetGroup, 1);
+
+  // trening z przeszłości → kolumna „Poprzednio”
+  const tr = await admin.inject({
+    method: 'POST',
+    url: '/trening',
+    payload: {
+      email: login,
+      trening: {
+        name: 'Góra (Hevy)',
+        startedAt: '2026-12-15T17:00:00Z',
+        endedAt: '2026-12-15T18:10:00Z',
+        exercises: [{ slug: 'incline-chest-press-machine', sets: [{ weightKg: 100, reps: 8 }, { weightKg: 93, reps: 6 }] }],
+      },
+    },
+  });
+  assert.equal(tr.statusCode, 200, tr.body);
+  const exId = rs[0].exercises[0].exerciseId;
+  const prev = (await c2.call('GET', `/api/exercises/previous?ids=${exId}`)).body;
+  assert.deepEqual(prev[exId].map((x: { weightKg: number; reps: number }) => [x.weightKg, x.reps]), [[100, 8], [93, 6]]);
+  const zlyTr = await admin.inject({ method: 'POST', url: '/trening', payload: { email: login, trening: { name: 'x', startedAt: '2026-12-15T18:00:00Z', endedAt: '2026-12-15T17:00:00Z', exercises: [{ slug: 'v-up', sets: [] }] } } });
+  assert.equal(zlyTr.statusCode, 400);
 });
 
 test('DELETE /api/me needs the password and removes the account', async () => {

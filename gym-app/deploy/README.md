@@ -78,6 +78,7 @@ tanq-admin konto kasia 'Kasia'           # nowe konto: login + wygenerowane has�
 tanq-admin nowe-haslo kasia              # nowe wygenerowane hasło, zdjęcie blokady, wylogowanie wszędzie
 tanq-admin imie kasia 'Kasia'            # zmiana wyświetlanego imienia
 tanq-admin rutyna kasia /root/r.json     # nowa rutyna z pliku JSON (ćwiczenia z biblioteki po slugu)
+tanq-admin trening kasia /root/t.json    # zakończony trening z przeszłości (np. przeniesiony z Hevy)
 tanq-admin zaproszenie 'dla Kasi'         # link z zaproszeniem (72 h)
 tanq-admin reset-hasla kasia             # link do ustawienia nowego hasła (30 min)
 tanq-admin wyloguj kasia                 # wylogowanie ze wszystkich urządzeń

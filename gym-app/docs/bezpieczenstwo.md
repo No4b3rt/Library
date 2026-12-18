@@ -112,7 +112,8 @@ od razu czyści go `history.replaceState` i pokazuje formularz rejestracji / now
 `POST /konto {login, imie?}` → `{ login, haslo }` (hasło generowane: 4×4 znaki bez mylących liter, ok. 93 bity; login
 `[a-z0-9][a-z0-9._-]{2,31}` albo e-mail; 409 gdy zajęty) · `POST /nowe-haslo {email}` → `{ login, haslo }` (zdejmuje blokadę,
 usuwa wszystkie sesje) · `POST /imie {email, imie}` · `POST /rutyna {email, rutyna: {name, notes?, exercises: [{slug, restSeconds?,
-notes?, supersetGroup?, sets: [{type?, weightKg?, reps?, repsMax?, durationS?, distanceM?}]}]}}` (ćwiczenia z biblioteki po slugu) ·
+notes?, supersetGroup?, sets: [{type?, weightKg?, reps?, repsMax?, durationS?, distanceM?}]}]}}` (ćwiczenia z biblioteki po slugu) · `POST /trening {email, trening: {name, notes?, startedAt, endedAt, exercises: [{slug, notes?,
+supersetGroup?, sets: [{type?, weightKg?, reps?, durationS?, distanceM?, rpe?, completed?}]}]}}` (zakończony trening z przeszłości) ·
 `POST /zaproszenie {notatka?}` → `{ link }` (ważny 72 h) · `POST /reset-hasla {email}` → `{ link }` (30 min) ·
 `POST /wyloguj {email}` · `POST /usun-konto {email}` · `GET /stan` → liczba kont i sesji, rozmiar bazy, wersja ·
 `POST /kopia` → strumień `application/gzip` z `dumpDataDir('gzip')` (501 przy `DATABASE_URL`).

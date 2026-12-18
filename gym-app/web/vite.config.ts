@@ -26,7 +26,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        // /oauth/*: powrót z ekranu zgody Stravy/WHOOP/Dropboxa musi dojść do serwera (wymiana kodu), nie do index.html z pamięci
+        navigateFallbackDenylist: [/^\/api\//, /^\/oauth\//],
         runtimeCaching: [
           {
             // lets you start a workout from a routine and pick exercises without signal in the gym.

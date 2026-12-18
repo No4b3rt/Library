@@ -8,6 +8,7 @@
 #   tanq-admin superseria <login> <rutyna> [slug slug …]  łączy sąsiednie ćwiczenia rutyny w superserię
 #                                               (bez slugów: pokazuje rutynę, '-' zamiast slugów: rozłącza wszystkie)
 #   tanq-admin dropbox <login> [ile]            wysyła ostatnie treningi (domyślnie 1) jeszcze raz do Dropboxa (→ tapiriik → Strava)
+#   tanq-admin czas <login> [id start koniec]   poprawia czas zapisanego treningu (np. 2026-12-16T13:13:00+01:00); bez id: lista
 #   tanq-admin zaproszenie [notatka | json]     link z zaproszeniem (ważny 72 h), np. tanq-admin zaproszenie 'dla Kasi'
 #   tanq-admin reset-hasla <login | json>       jednorazowy link do ustawienia nowego hasła (30 min)
 #   tanq-admin wyloguj <login | json>           wylogowuje konto na wszystkich urządzeniach
@@ -18,11 +19,11 @@ set -euo pipefail
 SOCK=$(sed -n 's/^ADMIN_SOCKET=//p' /etc/tanq/tanq.env 2>/dev/null | tail -n1 | tr -d "\"'\r" || true)
 SOCK=${SOCK:-/run/tanq/admin.sock}
 
-uzycie() { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+uzycie() { sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [ "$(id -u)" = 0 ] || { echo 'Uruchom jako root (sudo tanq-admin …).'; exit 1; }
 [ $# -ge 1 ] || uzycie
 TRASA=$1; ARG=${2:-}; ARG2=${3:-}
-[ $# -le 2 ] || { [[ $TRASA =~ ^(konto|imie|rutyna|trening|dropbox)$ ]] && [ $# -le 3 ]; } || { [ "$TRASA" = rutyna ] && [ $# -le 4 ]; } || [ "$TRASA" = superseria ] || uzycie
+[ $# -le 2 ] || { [[ $TRASA =~ ^(konto|imie|rutyna|trening|dropbox)$ ]] && [ $# -le 3 ]; } || { [ "$TRASA" = rutyna ] && [ $# -le 4 ]; } || [ "$TRASA" = superseria ] || { [ "$TRASA" = czas ] && [ $# -eq 5 ]; } || uzycie
 [ -S "$SOCK" ] || { echo "Brak gniazda $SOCK — TANQ nie działa albo ADMIN_SOCKET jest wyłączony (systemctl status tanq)."; exit 1; }
 
 # JSON z argumentu: gotowy obiekt {...} albo skrót (pojedyncza wartość pod kluczem $1)
@@ -76,6 +77,9 @@ case "$TRASA" in
     [ -n "$ARG" ] || { echo "Podaj login, np. tanq-admin dropbox jan 2"; exit 2; }
     [ -z "$ARG2" ] || [[ $ARG2 =~ ^[0-9]{1,2}$ ]] || { echo 'Liczba treningów: 1–20'; exit 2; }
     wyslij POST dropbox "$(/usr/bin/node -e 'const [e,n]=process.argv.slice(1);process.stdout.write(JSON.stringify(n?{email:e,ile:+n}:{email:e}))' "$ARG" "$ARG2")" ;;
+  czas)
+    [ -n "$ARG" ] && { [ $# -eq 2 ] || [ $# -eq 5 ]; } || { echo "Podaj login, np. tanq-admin czas jan (lista) albo: tanq-admin czas jan <id> <start> <koniec>"; exit 2; }
+    wyslij POST czas "$(/usr/bin/node -e 'const [email,id,startedAt,endedAt]=process.argv.slice(1);process.stdout.write(JSON.stringify(id?{email,id,startedAt,endedAt}:{email}))' "$ARG" "$ARG2" "${4:-}" "${5:-}")" ;;
   zaproszenie) wyslij POST zaproszenie "$(json notatka "$ARG")" ;;
   nowe-haslo|reset-hasla|wyloguj)
     CIALO=$(json email "$ARG"); wymagaj_email "$CIALO"; wyslij POST "$TRASA" "$CIALO" ;;

@@ -638,6 +638,17 @@ test('admin creates an account with a generated password and can issue a new one
   const exId = rs[0].exercises[0].exerciseId;
   const prev = (await c2.call('GET', `/api/exercises/previous?ids=${exId}`)).body;
   assert.deepEqual(prev[exId].map((x: { weightKg: number; reps: number }) => [x.weightKg, x.reps]), [[100, 8], [93, 6]]);
+  const czas = (o: object) => admin.inject({ method: 'POST', url: '/czas', payload: { email: login, ...o } });
+  const przed = (await czas({})).json().treningi[0];
+  const nowy = { id: przed.id, startedAt: '2026-12-09T19:07:33+01:00', endedAt: '2026-12-09T20:15:09+01:00' };
+  const po = (await czas(nowy)).json();
+  assert.equal(po.bylo.start, przed.start);
+  assert.deepEqual([po.jest.start, po.jest.koniec], ['2026-12-09T18:07:33.000Z', '2026-12-09T19:15:09.000Z']);
+  assert.equal((await czas({ ...nowy, endedAt: nowy.startedAt })).statusCode, 400);
+  assert.equal((await czas({ ...nowy, id: crypto.randomUUID() })).statusCode, 404);
+  assert.equal((await czas({ id: przed.id })).statusCode, 400);
+  await czas({ id: przed.id, startedAt: przed.start, endedAt: przed.koniec });
+
   const zlyTr = await admin.inject({ method: 'POST', url: '/trening', payload: { email: login, trening: { name: 'x', startedAt: '2026-12-15T18:00:00Z', endedAt: '2026-12-15T17:00:00Z', exercises: [{ slug: 'v-up', sets: [] }] } } });
   assert.equal(zlyTr.statusCode, 400);
 });

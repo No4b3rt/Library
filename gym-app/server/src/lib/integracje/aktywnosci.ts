@@ -19,6 +19,8 @@ export interface Aktywnosc {
 
 const MIN = 60_000;
 const LUZ_SILA = 180 * MIN;
+/** trening wpisany w TANQ z przybliżoną godziną (np. przeniesiony z innej aplikacji) — tylko jeden do jednego */
+const LUZ_WPISANY = 480 * MIN;
 
 const REGENERACJA = /\b(sauna|steam|ice bath|cold|massage|meditation|breathwork|air compression|cryo\w*|contrast)\b/;
 const LEKKIE = /\b(walking|commuting|yard work|manual labor|cooking|cleaning|parenting|toddlerwearing|babywearing|watching sports|public speaking|high stress work|gaming|coaching|caddying|stretching)\b/;
@@ -58,16 +60,24 @@ function pokrywa(a: { start: number; koniec: number }, b: { start: number; konie
   return wspolne > 0 && wspolne >= 0.5 * Math.min(a.koniec - a.start, b.koniec - b.start);
 }
 
+/** Przerwa między aktywnościami (ujemna, gdy się nakładają). */
+const odstep = (a: { start: number; koniec: number }, b: { start: number; koniec: number }) => Math.max(a.start - b.koniec, b.start - a.koniec);
+
 /**
  * Usuwa duble: (1) ta sama aktywność dwa razy w WHOOP (wykryta przez opaskę i z importu ze Stravy), (2) trening z TANQ —
- * ten sam czas, a dla aktywności siłowych także do 3 h obok (trening wpisany w TANQ później). Wynik od najstarszej.
+ * ten sam czas, a dla aktywności siłowych także do 3 h obok (trening wpisany w TANQ później). Potem (3) trening z TANQ,
+ * który nie ma jeszcze pary w WHOOP, zabiera najbliższą aktywność siłową do 8 h obok. Wynik od najstarszej.
  */
 export function bezDubli(aktywnosci: Aktywnosc[], treningi: { startedAt: Date; endedAt: Date }[]): Aktywnosc[] {
-  const tanq = treningi.map((t) => ({ start: t.startedAt.getTime(), koniec: t.endedAt.getTime() }));
+  const tanq = treningi.map((t) => ({ start: t.startedAt.getTime(), koniec: t.endedAt.getTime(), para: false }));
   const wynik: Aktywnosc[] = [];
   for (const a of [...aktywnosci].sort((x, y) => x.start - y.start)) {
     const sila = SILA.test(a.sport);
-    if (tanq.some((t) => pokrywa(a, t) || (sila && a.start - t.koniec <= LUZ_SILA && t.start - a.koniec <= LUZ_SILA))) continue;
+    const te = tanq.filter((t) => pokrywa(a, t) || (sila && odstep(a, t) <= LUZ_SILA));
+    if (te.length) {
+      for (const t of te) t.para = true;
+      continue;
+    }
     const i = wynik.findIndex((w) => pokrywa(a, w));
     if (i < 0) {
       wynik.push(a);
@@ -86,5 +96,17 @@ export function bezDubli(aktywnosci: Aktywnosc[], treningi: { startedAt: Date; e
       dystansM: lepszy.dystansM ?? drugi.dystansM,
     };
   }
-  return wynik.sort((x, y) => x.start - y.start);
+  // od najbliższych par, żeby dwa treningi tego samego dnia trafiły do właściwych
+  const pary = tanq
+    .filter((t) => !t.para)
+    .flatMap((t) => wynik.filter((a) => SILA.test(a.sport)).map((a) => ({ t, a, o: odstep(a, t) })))
+    .filter((p) => p.o <= LUZ_WPISANY)
+    .sort((x, y) => x.o - y.o);
+  const usuniete = new Set<Aktywnosc>();
+  for (const { t, a } of pary) {
+    if (t.para || usuniete.has(a)) continue;
+    t.para = true;
+    usuniete.add(a);
+  }
+  return wynik.filter((a) => !usuniete.has(a)).sort((x, y) => x.start - y.start);
 }

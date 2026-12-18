@@ -108,6 +108,20 @@ test('aktywności: trening z TANQ, który wrócił przez Stravę do WHOOP, się 
   assert.deepEqual(bez(akt('running', s - 40 * M, 35)), ['running']);
 });
 
+test('aktywności: trening wpisany w TANQ z przybliżoną godziną zabiera jedną siłownię z tego dnia', () => {
+  const t = trening(0); // 17:00–18:00
+  const s = t.startedAt.getTime();
+  const M = 60_000;
+  const bez = (a: Aktywnosc[], tanq = [t]) => bezDubli(a, tanq).map((x) => x.start - s);
+  const rano = akt('weightlifting', s - 287 * M, 80); // przeniesiony z Hevy: w TANQ 18:00, naprawdę 13:13
+  assert.deepEqual(bez([rano]), []);
+  assert.deepEqual(bez([rano, akt('activity', s - 286 * M, 78)]), [], 'ta sama siłownia dwa razy w WHOOP');
+  assert.deepEqual(bez([rano, akt('weightlifting', s, 60)]), [-287 * M], 'trening z TANQ ma już swoją parę — drugi tego dnia zostaje');
+  assert.deepEqual(bez([akt('weightlifting', s - 400 * M, 60), rano]), [-400 * M], 'zabiera najbliższą');
+  assert.deepEqual(bez([akt('running', s - 287 * M, 60)]), [-287 * M], 'bieg zostaje');
+  assert.deepEqual(bez([akt('weightlifting', s - 11 * H, 60)]), [-11 * H]);
+});
+
 test('aktywności: jeden bieg zapisany w WHOOP dwa razy', () => {
   const s = T0 + 30 * D;
   const w = bezDubli([akt('activity', s, 42, { strain: 11, dystansM: null }), akt('running', s + 60_000, 40, { strain: 10, dystansM: 7000, avgHr: null })], []);

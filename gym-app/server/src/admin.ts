@@ -233,6 +233,30 @@ export async function buildAdminApp(opts: AdminOptions) {
     return { ok: true, id, login: u.email, cwiczenia: cw.length };
   });
 
+  /**
+   * Poprawka czasu zapisanego treningu (np. przeniesionego z przybliżoną datą): { email, id, startedAt, endedAt }.
+   * Samo { email } pokazuje 20 ostatnich treningów z id i czasem.
+   */
+  app.post('/czas', async (req) => {
+    const wejscie = parse(
+      emailBody.extend({ id: z.uuid().optional(), startedAt: z.iso.datetime({ offset: true }).optional(), endedAt: z.iso.datetime({ offset: true }).optional() }),
+      req.body,
+    );
+    const u = await userByEmail(wejscie.email);
+    const pola = { id: workouts.id, nazwa: workouts.name, start: workouts.startedAt, koniec: workouts.endedAt };
+    if (!wejscie.id) return { treningi: await db.select(pola).from(workouts).where(eq(workouts.userId, u.id)).orderBy(desc(workouts.startedAt)).limit(20) };
+    if (!wejscie.startedAt || !wejscie.endedAt) throw new HttpError(400, 'Podaj początek i koniec treningu');
+    const startedAt = new Date(wejscie.startedAt);
+    const endedAt = new Date(wejscie.endedAt);
+    const trwa = endedAt.getTime() - startedAt.getTime();
+    if (trwa <= 0 || trwa > 24 * 3600_000 || endedAt.getTime() > Date.now()) throw new HttpError(400, 'Zły czas: koniec po początku, najwyżej 24 h, nie w przyszłości');
+    const gdzie = and(eq(workouts.id, wejscie.id), eq(workouts.userId, u.id));
+    const [bylo] = await db.select(pola).from(workouts).where(gdzie);
+    if (!bylo) throw new HttpError(404, 'Nie ma takiego treningu na tym koncie');
+    const [jest] = await db.update(workouts).set({ startedAt, endedAt }).where(gdzie).returning(pola);
+    return { ok: true, bylo, jest };
+  });
+
   app.post('/reset-hasla', async (req) => {
     const u = await userByEmail(parse(emailBody, req.body).email);
     const { link, wygasa } = await auth.createPasswordReset(u.id);

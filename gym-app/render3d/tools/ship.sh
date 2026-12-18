@@ -1,9 +1,9 @@
 #!/bin/bash
 # Put checked loops into the app and deploy: install files, run tests + build side by side, commit, push.
-#   bash tools/ship.sh <slug> [<slug> ...]
+#   bash tools/ship.sh <slug> [<slug> ...]      (THUMB=1 in front: also replace a wrong drawn thumbnail)
 set -e
 cd "$(dirname "$0")/.."
-for s in "$@"; do python tools/pack_bridge.py "$s" --install 2>&1 | grep -a "installed\|Error"; done
+for s in "$@"; do python tools/pack_bridge.py "$s" --install ${THUMB:+--thumb} 2>&1 | grep -a "installed\|Error"; done
 cd ..
 t=$(mktemp); b=$(mktemp)
 npm test >"$t" 2>&1 & p1=$!

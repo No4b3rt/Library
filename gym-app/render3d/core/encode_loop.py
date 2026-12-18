@@ -64,6 +64,7 @@ def main(argv):
     ap.add_argument('--name', default='loop')
     ap.add_argument('--fps', type=int, default=20)
     ap.add_argument('--hold', type=int, default=6, help='frames held at each end of the ping-pong')
+    ap.add_argument('--cycle', action='store_true', help='the frames are one full forward cycle (walking, running): no ping-pong')
     ap.add_argument('--thumb', type=int, default=360, help='thumbnail width in px')
     ap.add_argument('--poster-frame', type=int, default=0)
     ap.add_argument('--bg', default=BG, help='light background colour for frames without comp/ (ffmpeg colour)')
@@ -83,10 +84,10 @@ def main(argv):
     has_comp = all(os.path.isfile(p) for p in comp)
     w, h = png_size(src[0])
     os.makedirs(a.out, exist_ok=True)
-    order = pingpong(len(src), a.hold)
+    order = list(range(len(src))) if a.cycle else pingpong(len(src), a.hold)
 
     def seq(files, tag):
-        d = os.path.join(a.out, '.seq_' + tag)
+        d = os.path.join(a.out, '.seq_' + a.name + '_' + tag)
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
         for j, i in enumerate(order):
@@ -130,7 +131,7 @@ def main(argv):
                  base + '_alpha.webm'])
         run(ff, ['-i', src[a.poster_frame], '-vf', 'scale=%d:-2:flags=lanczos' % a.thumb, '-c:v', 'libwebp',
                  '-quality', '85', '-pix_fmt', 'yuva420p', base + '_thumb_alpha.webp'])
-    for d in glob.glob(os.path.join(a.out, '.seq_*')):
+    for d in glob.glob(os.path.join(a.out, '.seq_' + a.name + '_*')):
         shutil.rmtree(d, ignore_errors=True)
     for f in sorted(glob.glob(base + '*')):
         print('[encode] %-40s %6d KB' % (os.path.basename(f), os.path.getsize(f) // 1024), flush=True)

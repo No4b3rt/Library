@@ -1,0 +1,511 @@
+[
+ {
+  "slug": "bicep-curl-barbell",
+  "setup": "Prosta sztanga z talerzami, stanie. Stopy na szerokość bioder, kolana miękkie. PODCHWYT (dłonie do przodu na dole, kciuki na zewnątrz), dłonie na szerokość barków, tuż poza udami. Gryf głęboko w dłoni, nadgarstki proste.",
+  "start": "Klatka 1 = gryf przy przedzie ud, ręce wyprostowane: łokieć 170-175°, ramiona pionowo przy tułowiu, dłonie do przodu. Tułów pionowo, kolana ok. 175°.",
+  "peak": "Klatka 24 = gryf na wysokości górnej klatki, tuż przed barkami: łokieć 40-50°, dłonie zwrócone do barków. Łokcie przy bokach, najwyżej 10-15° w przód od pionu. Krótka pauza.",
+  "hold": "Stopy, kolana, biodra, tułów i głowa nieruchome. Ruch tylko w łokciach; gryf jedzie łukiem wokół łokci, stale poziomo. Nadgarstki proste, rozstaw dłoni stały. Łokcie przy tułowiu, nie cofają się.",
+  "mistakes": "1) Nachwyt zamiast podchwytu (to inne ćwiczenie). 2) Gryf jadący pionowo przy ciele i łokcie uciekające w tył. 3) Łokcie wypchnięte w przód od początku ruchu. 4) Gryf przenikający przez uda na dole lub przez klatkę na górze.",
+  "picture": "Ok jako końcowa faza: gryf przy górnej klatce, łokcie przy bokach, tułów pionowo. Drobiazgi: przedramiona rozchodzą się lekko na zewnątrz, a głowa jest odwrócona w bok i uniesiona - ma patrzeć prosto.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 170-175° na dole i 40-50° na górze",
+   "łokcie 10-15° w przód na górze",
+   "kolana ok. 175°"
+  ],
+  "disagreements": "Łokcie: Gravitus - przy bokach do połowy ruchu, potem dopuszcza mały wznos (ok. 30° w badaniu); StrengthLog - przy bokach lub lekko w przód, nigdy w tył. Przyjęto mały ruch 10-15°. Dół: Gravitus - pełny wyprost i lekkie dotknięcie ud; StrengthLog - pełny zakres z napięciem na dole.",
+  "confidence": "high - 2 otwarte poradniki zgodne co do chwytu, szerokości, łokci i tułowia; kąty łokcia szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/barbell-curl/",
+    "says": "Podchwyt na szerokość barków, stopy na szerokość bioder, łokcie blisko ciała i nie w tył, nadgarstki proste, tułów nieruchomy, pełny zakres."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/barbell-curl",
+    "says": "Dłonie tuż poza udami, start z gryfem przy udach i prostymi rękami, gryf do barków, łokcie przy bokach do połowy ruchu."
+   }
+  ]
+ },
+ {
+  "slug": "bicep-curl-dumbbell",
+  "setup": "Dwa hantle, stanie, stopy na szerokość bioder do barków, kolana miękkie. Podchwyt: dłonie do przodu przez cały ruch (jak w krokach aplikacji). Obie ręce pracują RAZEM. Hantle obok ud, nie przed nimi.",
+  "start": "Klatka 1 = ręce wyprostowane przy bokach: łokieć 170-175°, dłonie do przodu, uchwyty hantli poziomo w osi lewo-prawo. Tułów pionowo.",
+  "peak": "Klatka 24 = hantle tuż przed barkami: łokieć 40-50°, dłonie zwrócone do barków, przedramiona przy bicepsach. Ramiona nadal pionowo przy bokach. Pauza ok. 1 s.",
+  "hold": "Tułów, biodra i kolana nieruchome. Łokcie przypięte do boków, ruch tylko w łokciach. Nadgarstki proste. Oba hantle na tej samej wysokości w każdej klatce.",
+  "mistakes": "1) Zatrzymanie w połowie, z przedramieniem poziomo. 2) Dłonie zwrócone do siebie na górze - to już chwyt młotkowy. 3) Łokcie w przód albo na boki. 4) Talerze hantli wchodzące w uda na dole lub w barki na górze.",
+  "picture": "Chwyt i postawa ok, ale to POŁOWA ruchu: przedramiona poziomo, łokieć ok. 90°. Nie kopiować jako klatki 24 - hantle mają dojść przed barki. Głowa w bok i w górę, ma być prosto.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 170-175° na dole i 40-50° na górze",
+   "kąt ok. 90° odczytany z obrazka"
+  ],
+  "disagreements": "Dłonie: StrengthLog - do przodu od startu; Gravitus - domyślnie obrót w trakcie (dłoń w górę, gdy przedramię jest poziomo), ale dopuszcza dłonie do przodu cały czas. Aplikacja: dłonie do przodu, obrót w poradach. Stopy: Gravitus biodra, StrengthLog barki. Jednocześnie lub naprzemiennie: Gravitus dopuszcza oba.",
+  "confidence": "high - 2 otwarte poradniki zgodne; kąty łokcia szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/dumbbell-curl/",
+    "says": "Podchwyt, dłonie do przodu, stopy na szerokość barków, kolana lekko ugięte, łokcie blisko ciała, nadgarstki proste, bez bujania."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/dumbbell-curl",
+    "says": "Łokcie przy bokach, koniec gdy przedramiona dotykają bicepsów, sekunda pauzy, pełny wyprost na dole, obie ręce razem lub naprzemiennie."
+   }
+  ]
+ },
+ {
+  "slug": "hammer-curl",
+  "setup": "Dwa hantle, stanie, stopy na szerokość bioder. Chwyt NEUTRALNY: dłonie do siebie, kciuki w przód (na dole) i w górę (gdy przedramię jest poziomo). Obie ręce pracują razem.",
+  "start": "Klatka 1 = ręce wyprostowane przy bokach: łokieć 170-175°, dłonie do ud, uchwyty hantli poziomo w osi przód-tył.",
+  "peak": "Klatka 24 = przedramiona blisko pionu: łokieć 40-50°, górny talerz na wysokości barku, kciuki w stronę barków, dłonie NADAL zwrócone do siebie. Pauza ok. 1 s.",
+  "hold": "Chwyt neutralny w każdej klatce, zero obrotu przedramienia. Uchwyt hantla zawsze leży w płaszczyźnie przód-tył i obraca się razem z przedramieniem. Łokcie przy bokach, nadgarstki proste, tułów nieruchomy.",
+  "mistakes": "1) Hantle ustawione poprzecznie, w osi lewo-prawo - to zwykłe uginanie, nie młotkowe. 2) Obrót dłoni w górę w trakcie ruchu. 3) Łokcie wypchnięte w przód. 4) Talerz wchodzący w udo lub bark.",
+  "picture": "ŹLE - zły chwyt: uchwyty hantli leżą w osi lewo-prawo, a dłonie są skierowane w górę, jak w bicep-curl-dumbbell. Przedramiona mają być obrócone o 90°: kciuki w górę, dłonie do siebie, uchwyt w płaszczyźnie przód-tył. Do tego jest to połowa ruchu (łokieć ok. 90°).",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 170-175° na dole i 40-50° na górze",
+   "kąt ok. 90° odczytany z obrazka"
+  ],
+  "disagreements": "Szczyt: PureGym - hantle do barku; Gravitus - stop, gdy przedramię jest blisko pionu, zanim łokieć pójdzie w przód. Łokcie: StrengthLog dopuszcza lekki ruch w przód, Gravitus i PureGym - przypięte do boków.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do chwytu neutralnego przez cały ruch; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/hammer-curl/",
+    "says": "Chwyt neutralny, dłonie do ud, bez skręcania nadgarstków; łokcie blisko ciała; stopy na szerokość bioder; tułów nieruchomy."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/hammer-curl",
+    "says": "Dłonie do siebie przez cały ruch, kciuki do przodu, koniec z przedramionami blisko pionu, na dole pełny wyprost."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/hammer-curls/",
+    "says": "Chwyt neutralny cały czas, łokcie przy bokach, hantle do barku, powrót do pełnego wyprostu."
+   }
+  ]
+ },
+ {
+  "slug": "preacher-curl",
+  "setup": "Modlitewnik z podpórką 45°, pozycja siedząca, stopy płasko. Górna krawędź podpórki pod PACHAMI, klatka przy podpórce, CAŁY tył ramion leży płasko na pochyłej powierzchni. Podpórka opada od ćwiczącego w przód i w dół. Podchwyt na szerokość barków; gryf prosty albo łamany (EZ, dłonie na skośnych odcinkach).",
+  "start": "Klatka 1 = sztanga nisko przed podpórką: łokieć 165-175°, bez przeprostu, ramiona i przedramiona prawie w linii, ok. 45° w dół.",
+  "peak": "Klatka 24 = przedramiona TUŻ PRZED pionem (5-10° brakuje): łokieć 50-55° przy podpórce 45°. Nie dalej, bo za pionem znika opór. Krótkie napięcie bicepsów.",
+  "hold": "Pachy, klatka i tył ramion przyklejone do podpórki w każdej klatce, kąt ramienia do podłogi stale 45°. Łokcie nie ślizgają się. Gryf poziomo, jedzie po łuku wokół łokci. Nadgarstki proste, tułów i stopy nieruchome.",
+  "mistakes": "1) Na podpórce leżą same łokcie, a ramiona wiszą nad nią. 2) Przedramiona za pionem, sztanga nad barkami. 3) Odrywanie łokci na górze. 4) Gryf lub talerze przenikające przez podpórkę albo stojak na dole.",
+  "picture": "ŹLE oparcie: na górnej krawędzi leżą łokcie i przedramiona, a pochyła powierzchnia jest pusta, tył ramion na niej nie leży. Pachy mają być na górnej krawędzi, a ramiona płasko w dół po podpórce. Przedramiona poziomo to nie szczyt ruchu. Gryf łamany i podchwyt są dopuszczalne.",
+  "app_text": "Drobna różnica. Jest: 'Z wdechem powoli opuść sztangę, prawie prostując ramiona.' Gravitus i BarBend zalecają pełny wyprost, StrengthLog - najniżej, jak się da z kontrolą. Proponowane: 'Z wdechem powoli opuść sztangę do wyprostu ramion, bez przeprostu; przy dyskomforcie w łokciach zawróć nieco wcześniej.'",
+  "estimated": [
+   "łokieć 165-175° na dole",
+   "łokieć 50-55° na górze (policzone z podpórki 45° i przedramienia 5-10° przed pionem)"
+  ],
+  "disagreements": "Dół: Gravitus i BarBend - pełny wyprost; StrengthLog - jak najniżej z kontrolą, przy dyskomforcie wcześniej. Góra: Gravitus - stop blisko pionu; BarBend - w stronę barków. Przyjęto Gravitus, zgodnie z aplikacją.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do pach, ramion na podpórce i nieruchomego tułowia; kąt podpórki podaje tylko Gravitus",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/barbell-preacher-curl/",
+    "says": "Górna krawędź podpórki pod pachami, ramiona dociśnięte do niej przez cały ruch, nadgarstki proste, opuszczać jak najniżej z kontrolą."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/preacher-curl",
+    "says": "Podpórka 45°, pachy na górnej krawędzi, ramiona i klatka przylegają, podchwyt na szerokość barków, koniec blisko pionu przedramion."
+   },
+   {
+    "url": "https://barbend.com/preacher-curl/",
+    "says": "Ramiona i klatka na podpórce, podchwyt, start z pełnym wyprostem łokci, tył ramion wciskany w podpórkę, tułów nieruchomy."
+   }
+  ]
+ },
+ {
+  "slug": "incline-curl-dumbbell",
+  "setup": "Ławka skośna, oparcie 50-55° od poziomu (zakres 45-60°). Głowa, górne plecy i biodra na oparciu, stopy płasko. Dwa hantle, podchwyt (dłonie do przodu). Ramiona zwisają PIONOWO, czyli za linią tułowia. Obie ręce razem.",
+  "start": "Klatka 1 = ręce zwisają pionowo w dół obok ławki: łokieć 175°, ramię 35-40° za linią tułowia, dłonie do przodu.",
+  "peak": "Klatka 24 = ugięcie tylko w łokciach: łokieć 45-55°, hantle przed barkami, dłonie do barków. Ramiona NADAL pionowe, łokcie skierowane w podłogę. Pauza ok. 1 s.",
+  "hold": "Ramię pionowe i nieruchome w każdej klatce - łokieć jest stałym punktem obrotu. Głowa, barki, plecy i biodra na oparciu. Nadgarstki proste, oba hantle równo, stopy nieruchome.",
+  "mistakes": "1) Ramiona równolegle do tułowia zamiast pionowo - znika rozciągnięcie. 2) Łokcie jadące w przód na górze. 3) Zbyt pionowe oparcie. 4) Hantle przenikające przez siedzisko lub ramę na dole.",
+  "picture": "Oparcie za strome, wygląda na ok. 70-75° zamiast 45-60°, więc ramiona są prawie w linii tułowia i nie widać rozciągnięcia. Poza to środek ruchu (łokieć ok. 80-90°), nie szczyt. Podchwyt, łokcie w dole i plecy na oparciu są ok.",
+  "app_text": "ok",
+  "estimated": [
+   "oparcie dokładnie 50-55° (środek zakresu źródeł)",
+   "łokieć 175° na dole i 45-55° na górze",
+   "kąt oparcia na obrazku oceniony na oko"
+  ],
+  "disagreements": "Kąt ławki: Gravitus 45-60° (domyślnie 45°), BarBend 45-65°; StrengthLog kąta nie podaje. Łokcie: BarBend - cofnięte, przy ławce; Gravitus - ramię pionowo, nie dalej w tył. Przyjęto pion.",
+  "confidence": "high - 3 otwarte poradniki, w tym 2 z kątem ławki i nieruchomym ramieniem; kąty łokcia szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/incline-dumbbell-curl",
+    "says": "Ławka 45-60°, głowa, plecy i biodra na oparciu, dłonie do przodu, ramiona pionowo i nieruchomo, obie ręce razem."
+   },
+   {
+    "url": "https://barbend.com/incline-dumbbell-curl/",
+    "says": "Ławka 45-65°, ręce za tułowiem przez całą serię, uginać tylko tak wysoko, by łokcie nie poszły w przód."
+   },
+   {
+    "url": "https://www.strengthlog.com/incline-dumbbell-curl/",
+    "says": "Ręce zwisają prosto w dół, uginanie w łokciach; ramię za tułowiem rozciąga biceps."
+   }
+  ]
+ },
+ {
+  "slug": "cable-curl",
+  "setup": "Wyciąg z bloczkiem w NAJNIŻSZEJ pozycji, drążek prosty (lub EZ). Stanie PRZODEM do wyciągu, blisko, 25-40 cm od bloczka, stopy na szerokość bioder. Podchwyt na szerokość barków. Linka biegnie od ŚRODKA drążka w dół do bloczka, a za nim wewnątrz kolumny do stosu.",
+  "start": "Klatka 1 = drążek przed udami, ręce wyprostowane: łokieć 170-175°, ramiona pionowo przy bokach, linka napięta i prawie pionowa, płyty tuż nad resztą stosu.",
+  "peak": "Klatka 24 = drążek przed górną klatką: łokieć 40-50°, dłonie do barków, łokcie przy bokach. Stos uniesiony o tyle, o ile wydłużyła się linka. Pauza ok. 1 s.",
+  "hold": "Linka prosta i napięta w każdej klatce, zawsze od zaczepu drążka do tego samego bloczka. Bloczek nie zmienia miejsca. Drążek poziomo. Łokcie przy bokach, tułów pionowo, nadgarstki proste, stopy nieruchome.",
+  "mistakes": "1) Linka od górnego bloczka. 2) Stos nieruchomy albo opadający, gdy drążek idzie w górę. 3) Linka przechodząca przez uda lub kolana. 4) Odchylanie tułowia w tył.",
+  "picture": "Pozycja ciała, podchwyt i kierunek siły (w dół) ok. ŹLE poprowadzona linka: kończy się karabińczykiem na OBUDOWIE dolnego bloczka, a druga linka idzie stamtąd do górnego bloczka. Ma wchodzić na rolkę dolnego bloczka i dalej w kolumnę. Ćwiczący stoi trochę za daleko, linka jest wyraźnie skośna.",
+  "app_text": "ok",
+  "estimated": [
+   "odległość 25-40 cm",
+   "łokieć 170-175° na dole i 40-50° na górze",
+   "stopy na szerokość bioder",
+   "przebieg linki za bloczkiem (z budowy wyciągu)"
+  ],
+  "disagreements": "Odległość: Gravitus i aplikacja - blisko, linka prawie pionowo; StrengthLog - krok w tył od stosu. Przyjęto blisko. Łokcie: Gravitus - przypięte; StrengthLog dopuszcza lekki ruch w przód.",
+  "confidence": "high - 2 otwarte poradniki zgodne co do dolnego bloczka, podchwytu i łokci; różnią się tylko odległością",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/cable-curl-with-bar/",
+    "says": "Drążek na dolnym bloczku, podchwyt na szerokość barków, krok od stosu, ramię nieruchome lub lekko w przód, nie w tył."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/cable-curl",
+    "says": "Najniższy otwór, drążek prosty lub EZ, stać blisko, linka prawie pionowo, łokcie przy bokach, płyty nie dotykają stosu."
+   }
+  ]
+ },
+ {
+  "slug": "concentration-curl",
+  "setup": "Siad na brzegu płaskiej ławki, stopy płasko i szeroko, kolana ok. 90°. Jeden hantel w PRAWEJ ręce, podchwyt. Tył prawego ramienia, tuż nad łokciem, oparty o WEWNĘTRZNĄ stronę prawego uda, bliżej kolana niż krocza. Tułów pochylony z bioder 40-50°, plecy proste. Lewa dłoń na lewym kolanie.",
+  "start": "Klatka 1 = prawa ręka wyprostowana pionowo w dół między nogami: łokieć 170-175°, dłoń odwrócona od prawego uda, hantel tuż nad podłogą, nie dotyka jej.",
+  "peak": "Klatka 24 = hantel przy prawym barku: łokieć 45-55°, dłoń zwrócona do barku. Ramię nadal prawie pionowe i oparte o udo. Pauza ok. 1 s.",
+  "hold": "Punkt styku ramienia z wewnętrzną stroną uda nie zmienia się w żadnej klatce. Ramię możliwie prostopadłe do podłogi. Tułów, nogi i lewa ręka nieruchome, nadgarstek prosty. Pracuje tylko prawe przedramię.",
+  "mistakes": "1) Łokieć na WIERZCHU uda zamiast przy jego wewnętrznej stronie. 2) Tułów prostujący się razem z hantlem. 3) Łokieć wklinowany w kolano jak dźwignia. 4) Hantel wchodzący w łydkę lub podłogę na dole.",
+  "picture": "ŹLE oparcie: łokieć leży na wierzchu uda przy pachwinie. Ma dotykać wewnętrznej strony uda, bliżej kolana, z ramieniem niżej i pionowo. Łokieć ok. 70-80°, jeszcze nie szczyt. Siad, szerokie nogi, wolna ręka na drugim kolanie i podchwyt są ok.",
+  "app_text": "ok",
+  "estimated": [
+   "tułów 40-50° (BarBend: pochylenie z bioder, bez kąta)",
+   "łokieć 170-175° na dole i 45-55° na górze",
+   "kierunek dłoni na dole",
+   "miejsce styku bliżej kolana",
+   "kąt łokcia na obrazku oceniony na oko"
+  ],
+  "disagreements": "Podparcie: PureGym i StrengthLog - łokieć o wewnętrzną stronę uda; BarBend - tył ramienia o wewnętrzną stronę uda (w razie braku miejsca o łydkę), bez wciskania łokcia w kolano. Wolna ręka: PureGym - na drugiej nodze; BarBend - w bok, na kolanie albo na ławce.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do wewnętrznej strony uda; szczegóły głównie z BarBend i PureGym, StrengthLog bardzo krótki",
+  "sources": [
+   {
+    "url": "https://barbend.com/concentration-curl/",
+    "says": "Kolana szeroko, tył ramienia o wewnętrzne udo, ramię możliwie prostopadle do podłogi, pochylenie z bioder, start z pełnym wyprostem."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/bicep-curl/concentration-curls/",
+    "says": "Kolana ok. 90°, łokieć przy wewnętrznym udzie i nie odrywa się, druga dłoń na przeciwnej nodze, hantel do barku."
+   },
+   {
+    "url": "https://www.strengthlog.com/concentration-curl/",
+    "says": "Siad na ławce, łokieć oparty o wewnętrzną stronę uda, uginanie z kontrolą."
+   }
+  ]
+ },
+ {
+  "slug": "triceps-pushdown",
+  "setup": "Wyciąg z bloczkiem na samej GÓRZE, prosty drążek. Stanie PRZODEM do wyciągu, blisko, stopy na szerokość bioder, kolana miękkie. NACHWYT (dłonie w dół) na szerokość barków. Tułów lekko pochylony z bioder, 5-15°. Linka zaczepiona DOKŁADNIE w środku drążka, biegnie w górę do bloczka tuż przed głową.",
+  "start": "Klatka 1 = łokcie przy bokach, przedramiona poziomo: łokieć 85-90°, drążek na wysokości dolnych żeber, ruchome płyty tuż nad resztą stosu.",
+  "peak": "Klatka 24 = ręce wyprostowane: łokieć 175-180°, drążek przy górze ud, kilka cm przed nimi. Stos uniesiony. Krótka pauza z napiętym tricepsem.",
+  "hold": "Łokcie przypięte do boków, ramiona nieruchome - ruszają się tylko przedramiona. Kąt tułowia stały. Nadgarstki proste, drążek poziomo. Linka prosta, napięta, od środka drążka do górnego bloczka, nie dotyka twarzy.",
+  "mistakes": "1) Łokcie jadące w przód i w górę w drodze powrotnej. 2) Tułów kładący się na drążek. 3) Podchwyt zamiast nachwytu. 4) Stos jadący w złą stronę: gdy drążek idzie w dół, stos idzie W GÓRĘ.",
+  "picture": "Faza końcowa, nachwyt, łokcie przy bokach i górny bloczek ok. Źle: linka zaczepiona przy lewej dłoni, nie w środku drążka - drążek by się przechylił. Tułów całkiem pionowo; większość poradników zaleca lekkie pochylenie.",
+  "app_text": "ok",
+  "estimated": [
+   "tułów 5-15° (źródła: lekko)",
+   "łokieć 85-90° na starcie (Gravitus: przedramiona mniej więcej poziomo)",
+   "wysokość drążka na starcie"
+  ],
+  "disagreements": "Tułów: Gravitus i BarBend - lekko w przód; ACE - pionowo. Start: Gravitus - przedramiona poziomo; ACE - aż łokcie zaczną iść w przód, ok. górnej klatki; BarBend - uchwyt do wysokości oczu. Przyjęto poziom, zgodnie z aplikacją. Koniec: Gravitus - pełny wyprost; ACE - pełny, bez blokowania.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do łokci przy bokach i wyprostu; kąt startu różny",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/pushdown/",
+    "says": "Górny bloczek, prosty drążek, nachwyt na szerokość barków, blisko stosu, lekkie pochylenie, od poziomych przedramion do pełnego wyprostu."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/185/triceps-pushdowns/",
+    "says": "Zaczep nad głową, łokcie przy bokach, nadgarstki neutralnie, pełny wyprost bez blokowania, tułów pionowo, stopy na szerokość bioder."
+   },
+   {
+    "url": "https://barbend.com/Triceps-Pushdown/",
+    "says": "Ramiona przyciśnięte do boków, lekkie pochylenie, uchwyt pchany w dół do ud, bez bujania."
+   }
+  ]
+ },
+ {
+  "slug": "triceps-pushdown-rope",
+  "setup": "Wyciąg z bloczkiem na samej GÓRZE, lina z dwoma końcami. Stanie PRZODEM do wyciągu, blisko, stopy na szerokość bioder, tułów pochylony z bioder 5-15°. Chwyt NEUTRALNY, dłonie do siebie, tuż przy gałkach; gałka od strony małego palca.",
+  "start": "Klatka 1 = łokcie przy bokach, przedramiona poziomo: łokieć 85-90°, dłonie blisko siebie (5-10 cm) przed dolną klatką, kciuki w górę.",
+  "peak": "Klatka 24 = ręce wyprostowane: łokieć 175-180°, dłonie ROZSUNIĘTE, po bokach ud, nie szerzej. Lina tworzy odwrócone V z wierzchołkiem przy karabińczyku. Krótka pauza.",
+  "hold": "Ramiona nieruchome, łokcie przy bokach. Dłonie razem przez większość ruchu, rozsuwają się dopiero w ostatnich ok. 20% zakresu. Nadgarstki proste. Długość liny stała, oba końce liny napięte. Kąt tułowia stały.",
+  "mistakes": "1) Lina rozciągająca się jak guma przy rozsuwaniu dłoni. 2) Dłonie rozsunięte już od startu albo dużo szerzej niż uda. 3) Łokcie uciekające w przód lub na boki. 4) Dłonie ślizgające się po linie.",
+  "picture": "Górny bloczek, kierunek, wyprost i łokcie ok. Brak końcowego rozsunięcia: dłonie są przed udami, blisko siebie, a mają być po bokach ud. Tułów całkiem pionowo zamiast lekkiego pochylenia.",
+  "app_text": "ok",
+  "estimated": [
+   "tułów 5-15°",
+   "łokieć 85-90° na starcie (Gravitus: przedramiona mniej więcej poziomo)",
+   "rozstaw dłoni 5-10 cm na starcie",
+   "moment rozsuwania ok. 20% (Gravitus: ostatnie kilka cali)"
+  ],
+  "disagreements": "Chwyt: Gravitus - dłonie do siebie cały czas; StrengthLog i Human Kinetics - nachwyt, HK obraca dłonie w tył na dole, co Gravitus uznaje za błąd. Tu wyjątkowo nie większość, lecz Gravitus, bo tak mówi też aplikacja. Rozsunięcie: Gravitus - tylko do boków ud; HK - rozsunąć na dole; StrengthLog nie wspomina. Start: HK - lina na wysokości klatki.",
+  "confidence": "high co do bloczka, łokci i wyprostu (3 otwarte poradniki); medium co do chwytu - neutralny podaje 1 z 3",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/rope-pushdown/",
+    "says": "Dłonie tuż przy gałkach, do siebie; start z poziomymi przedramionami; rozsunięcie dopiero na końcu, do boków ud; lekkie pochylenie."
+   },
+   {
+    "url": "https://www.strengthlog.com/tricep-pushdown-with-rope/",
+    "says": "Lina na górnym bloczku, krok w tył, łokcie blisko boków, pełny wyprost, lekkie pochylenie z bioder dozwolone."
+   },
+   {
+    "url": "https://us.humankinetics.com/blogs/excerpt/rope-triceps-pressdown-exercise",
+    "says": "Łokcie przy bokach i nieruchome, start z liną na wysokości klatki, przy pełnym wyproście rozsunąć końce liny."
+   }
+  ]
+ },
+ {
+  "slug": "skullcrusher",
+  "setup": "Płaska ławka, leżenie na plecach, czubek głowy przy KRAWĘDZI ławki, stopy płasko na podłodze. Gryf łamany EZ, nachwyt na wewnętrznych skosach (prosty gryf: na szerokość barków), łokcie na szerokość barków. Ramiona odchylone od pionu ok. 15-20° w stronę głowy.",
+  "start": "Klatka 1 = sztanga OPUSZCZONA tuż za czubek głowy: łokieć 65-75°, ramiona nadal 15-20° od pionu w stronę głowy, łokcie w górę. Gryf kilka cm od głowy, niczego nie dotyka.",
+  "peak": "Klatka 24 = ręce wyprostowane: łokieć 175-180°, ramiona dalej odchylone 15-20°, więc gryf jest nad czołem lub oczami, NIE nad klatką.",
+  "hold": "Ramiona całkowicie nieruchome, obrót tylko w łokciach. Odstęp łokci stały, na szerokość barków. Nadgarstki proste. Gryf poziomo, po łuku, który omija czoło i włosy. Lędźwie bez mostka, głowa i stopy nieruchome.",
+  "mistakes": "1) Ramiona jadące w stronę stóp - robi się wyciskanie wąsko. 2) Gryf przenikający przez czoło lub głowę. 3) Łokcie rozchodzące się na boki. 4) Głowa na środku ławki, przez co ławka blokuje sztangę za głową.",
+  "picture": "Ok jako faza dolna: gryf za głową, głowa przy krawędzi ławki, łokcie w górze, stopy na podłodze. To klatka 1, nie szczyt. Poprawić: ramiona są prawie pionowe, mają być odchylone 15-20° w stronę głowy, a sztanga może zejść nieco niżej.",
+  "app_text": "Drobna różnica. Jest: 'Z wdechem uginaj łokcie, opuszczając sztangę w kierunku czoła lub tuż za głowę.' StrengthLog i PureGym odradzają opuszczanie na czoło, Healthline podaje tuż za głowę, Gravitus - linia włosów lub za głowę. Proponowane: 'Z wdechem uginaj łokcie, opuszczając sztangę tuż za głowę, a nie na czoło.'",
+  "estimated": [
+   "łokieć 65-75° na dole (policzone tak, by gryf ominął głowę; Gravitus: 90° to za płytko)",
+   "ramię 15-20° (Gravitus podaje ok. 20°)"
+  ],
+  "disagreements": "Miejsce opuszczania: StrengthLog, PureGym i Healthline - za głowę; Gravitus - do linii włosów albo za głowę. Góra: Healthline - nad obojczykami, StrengthLog - nad klatką, Gravitus - nad czołem z ramionami ok. 20° za pionem. Przyjęto Gravitus, bo daje nieruchome ramiona w całej pętli.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do nieruchomych ramion lub wąskich łokci i toru za głowę; kąt ramienia podaje tylko Gravitus",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/barbell-lying-triceps-extension/",
+    "says": "Chwyt na szerokość barków, głowa przy krawędzi ławki, sztanga za głowę, nie na czoło, odstęp łokci stały, pełny wyprost."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/skull-crusher",
+    "says": "EZ nachwytem na wewnętrznych skosach, ramiona ok. 20° w stronę głowy i nieruchome, do linii włosów lub za głowę."
+   },
+   {
+    "url": "https://www.healthline.com/health/fitness/skull-crushers",
+    "says": "Nachwyt na szerokość barków, gryf EZ, opuszczać tuż za głowę, ramię nieruchome, łokcie wąsko, nadgarstki proste."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/tricep-extension/skull-crushers/",
+    "says": "Głowa przy końcu ławki, ciężar za głowę, nie na czoło, ramiona nieruchome, łokcie nie na boki."
+   }
+  ]
+ },
+ {
+  "slug": "close-grip-bench-press",
+  "setup": "Płaska ławka ze stojakiem, prosta sztanga. Głowa, górne plecy i pośladki na ławce, oczy pod gryfem, stopy płasko. Łopatki ściągnięte i w dół, lekki naturalny łuk pleców. NACHWYT na szerokość barków lub minimalnie węziej (ok. 40 cm), kciuki wokół gryfu.",
+  "start": "Klatka 1 = gryf lekko dotyka DOLNEJ części klatki, tuż poniżej linii sutków: łokieć 65-80°, ramiona 30-45° od tułowia, przedramiona pionowo w widoku z boku, nadgarstki nad łokciami.",
+  "peak": "Klatka 24 = ręce wyprostowane: łokieć 175-180°, gryf nad stawami barkowymi, powyżej haków.",
+  "hold": "Pośladki, plecy, głowa i stopy nieruchome, łopatki ściągnięte. Gryf poziomo, jedzie w górę i lekko w stronę twarzy. Rozstaw dłoni stały. Łokcie blisko ciała przez cały ruch. Gryf nie dotyka haków ani stojaka.",
+  "mistakes": "1) Dłonie prawie się stykają - za wąsko. 2) Łokcie szeroko na boki jak w zwykłym wyciskaniu. 3) Gryf opuszczany na szyję lub górną klatkę. 4) Gryf wchodzący w klatkę lub w haki stojaka.",
+  "picture": "ok - pokazuje wyprost, czyli klatkę 24: nachwyt na szerokość barków, ręce pionowo, plecy na ławce, stopy na podłodze. Brakuje tylko fazy dolnej.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 65-80° na dole",
+   "łokieć 175-180° jako zapis pełnego wyprostu"
+  ],
+  "disagreements": "Szerokość: Gravitus - ok. szerokości barków (40 cm); BarBend - barki lub nieco węziej; StrengthLog - nad barkami lub węziej, dla wygody barki lub nieco szerzej. Dotyk: Gravitus - dolna klatka tuż pod sutkami; BarBend - podstawa mostka; StrengthLog - tam, gdzie kończą się żebra.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do szerokości, dolnej klatki i wyprostu; kąt łokci od tułowia podaje Gravitus",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/close-grip-bench-press/",
+    "says": "Dłonie nad barkami lub węziej, łopatki ściągnięte w dół, lekki łuk, sztanga dotyka klatki tam, gdzie kończą się żebra."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/close-grip-bench-press",
+    "says": "Chwyt ok. 40 cm, łokcie 30-45° od boków, dotyk tuż pod sutkami, przedramiona pionowo, pełny wyprost nad barkami."
+   },
+   {
+    "url": "https://barbend.com/close-grip-bench-press/",
+    "says": "Dłonie na szerokość barków lub nieco węziej, łokcie do tułowia, dotyk przy podstawie mostka, stopy płasko."
+   }
+  ]
+ },
+ {
+  "slug": "dips-triceps",
+  "setup": "Dwie równoległe poręcze na szerokość barków. Chwyt neutralny (dłonie do siebie), kciuki wokół poręczy, dłonie tuż obok bioder. Ciało podparte na rękach, stopy nad podłogą, nogi proste albo ugięte i skrzyżowane w kostkach. Tułów możliwie PIONOWO, pochylenie 5-15°. Bez pasa z ciężarem.",
+  "start": "Klatka 1 = DÓŁ: barki na wysokości łokci lub 1-3 cm niżej, ramiona mniej więcej poziomo, łokcie skierowane w TYŁ. Łokieć 70-85°, przedramiona prawie pionowo. Barki w dół, nie przy uszach.",
+  "peak": "Klatka 24 = GÓRA: ręce wyprostowane, łokieć 175-180°, barki nad dłońmi i wciśnięte w dół, klatka uniesiona, szyja długa.",
+  "hold": "Dłonie nie ruszają się po poręczach. Środek ciężkości stale nad dłońmi, ciało jedzie prawie pionowo. Nogi i biodra bez bujania, w stałym układzie. Łokcie blisko ciała, skierowane w tył. Głowa prosto.",
+  "mistakes": "1) Duże pochylenie w przód - to wersja na klatkę. 2) Łokcie na boki. 3) Barki dużo poniżej łokci albo uniesione do uszu. 4) Tułów lub uda przenikające przez poręcze.",
+  "picture": "ok - pokazuje górę ruchu, czyli klatkę 24: tułów pionowo, ręce proste, nogi w dół, stopy nad podłogą. Brakuje fazy dolnej. Wzrok w bok i w górę, ma być prosto.",
+  "app_text": "Drobna różnica. Jest: 'Z wdechem uginaj łokcie, opuszczając ciało do kąta ok. 90 stopni w łokciach.' Trzy poradniki mierzą głębokość barkami względem łokci, a nie kątem 90 stopni. Proponowane: 'Z wdechem uginaj łokcie, opuszczając ciało, aż barki znajdą się na wysokości łokci lub tuż poniżej.'",
+  "estimated": [
+   "tułów 5-15° (źródła: pionowo lub lekko w przód)",
+   "łokieć 70-85° na dole (z równowagi ciała; Gravitus podaje ok. 115° zgięcia, czyli 65°)",
+   "1-3 cm poniżej łokci"
+  ],
+  "disagreements": "Tułów: Gravitus - prawie pionowo dla tricepsa; StrongLifts i Nike - lekko w przód, Nike dodaje, że to bardziej angażuje klatkę. Głębokość: StrongLifts i Nike - barki poniżej łokci; Gravitus - na wysokości lub tuż poniżej. Łokcie: StrongLifts ok. 45° od tułowia, Nike i Gravitus - prosto w tył.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do głębokości, łokci i wyprostu; pion tułowia dla tricepsa to wskazówka trenerska, nie wynik badań",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/dip/",
+    "says": "Dla tricepsa tułów prawie pionowo, łokcie w tył, barki na wysokości łokci lub tuż poniżej, pełny wyprost, nogi nieruchome."
+   },
+   {
+    "url": "https://stronglifts.com/dips/",
+    "says": "Barki poniżej łokci, ale nie głębiej, łokcie blisko ciała, lekkie pochylenie, barki w dół, na górze proste ręce."
+   },
+   {
+    "url": "https://www.nike.com/a/how-and-why-to-do-tricep-dips",
+    "says": "Chwyt neutralny, łokcie w tył przy bokach, barki nie do uszu; pochylenie w przód mocniej angażuje klatkę."
+   }
+  ]
+ },
+ {
+  "slug": "bench-dips",
+  "setup": "Płaska, stabilna ławka ZA plecami. Dłonie na jej krawędzi, obok bioder, na szerokość barków, palce do przodu, przez krawędź. Biodra tuż przed ławką (3-5 cm). Nogi wyprostowane w przód, pięty na podłodze, palce stóp w górę. Tułów pionowo.",
+  "start": "Klatka 1 = DÓŁ: łokieć ok. 90°, ramiona równolegle do podłogi, łokcie prosto w TYŁ. Biodra nisko, nad podłogą, plecy kilka cm od krawędzi ławki.",
+  "peak": "Klatka 24 = GÓRA: ręce wyprostowane, łokieć 170-175° (bez twardego zablokowania), barki nad dłońmi, biodra mniej więcej na wysokości ławki.",
+  "hold": "Dłonie i pięty nieruchome. Plecy stale blisko ławki, tułów jedzie pionowo w dół i w górę. Kolana 170-175° bez zmian, biodra zginają się tylko tyle, ile wynika z ruchu. Barki w dół, łokcie równolegle do siebie.",
+  "mistakes": "1) Biodra odjeżdżające w przód od ławki. 2) Zejście dużo poniżej 90° - obciąża barki. 3) Ruch samymi biodrami przy prostych rękach. 4) Plecy lub pośladki przenikające przez krawędź ławki.",
+  "picture": "Pokazuje górę ruchu; ławka za plecami, palce do przodu i pięty na podłodze ok. Źle: biodra za daleko od ławki, a tułów odchylony w tył ok. 20-25°; plecy mają być blisko krawędzi, tułów pionowo, barki nad dłońmi. Wzrok w górę, ma być prosto.",
+  "app_text": "ok",
+  "estimated": [
+   "odstęp 3-5 cm (Nike: jak najbliżej)",
+   "łokieć 170-175° na górze",
+   "kolana 170-175°",
+   "wysokość bioder na górze",
+   "odchylenie tułowia na obrazku ocenione na oko"
+  ],
+  "disagreements": "Nogi: wszystkie źródła podają wyprostowane jako wersję podstawową; Healthline, NASM i Nike ugięte jako łatwiejszą. Wyprost: NASM - bez blokowania, pozostali nie precyzują. Palce: Nike - skierowane na zewnątrz od ławki; reszta nie podaje. StrongLifts odradza to ćwiczenie ze względu na barki; Healthline przestrzega osoby po urazie barku.",
+  "confidence": "high - 4 otwarte poradniki; głębokość 90° lub ramiona równolegle podają Healthline, NASM i Nike",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/fitness-exercise/bench-dips",
+    "says": "Dłonie obok ud, nogi wyprostowane na piętach, łokieć do 90° lub ramię równolegle do podłogi, łokcie przy ciele."
+   },
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/bench-dips",
+    "says": "Dłonie na krawędzi za ciałem, pięty na podłodze, tułów pionowo, łokcie ok. 90° i prosto w tył, bez blokowania."
+   },
+   {
+    "url": "https://www.nike.com/a/how-and-why-to-do-tricep-dips",
+    "says": "Palce skierowane od ławki, plecy i pośladki jak najbliżej niej, w dół do ramion równoległych do podłogi."
+   },
+   {
+    "url": "https://www.strengthlog.com/bench-dip/",
+    "says": "Tyłem do ławki, dłonie na krawędzi na szerokość barków, nogi w przód, opuszczać tak nisko, jak komfortowo."
+   }
+  ]
+ },
+ {
+  "slug": "diamond-push-up",
+  "setup": "Bez sprzętu, podpór przodem na palcach stóp. Dłonie razem pod ŚRODKIEM KLATKI (mostek), nie pod twarzą: kciuki i palce wskazujące stykają się i tworzą romb, pozostałe palce do przodu. Nogi proste, stopy razem lub na szerokość bioder.",
+  "start": "Klatka 1 = DÓŁ: klatka 2-5 cm nad dłońmi, mostek dokładnie nad rombem. Łokieć 55-70°, łokcie blisko tułowia (20-30°), skierowane w tył. Ciało prosto i prawie równolegle do podłogi.",
+  "peak": "Klatka 24 = GÓRA: ręce wyprostowane, łokieć 175-180°, barki nad dłońmi lub kilka cm przed nimi. Głowa, biodra i pięty w jednej linii.",
+  "hold": "Dłonie i palce stóp przyklejone do podłogi, romb się nie rozchodzi. Linia głowa-biodra-pięty prosta w każdej klatce: biodra 180°, kolana 180°. Ciało obraca się jak deska wokół palców stóp. Szyja neutralnie, wzrok w podłogę.",
+  "mistakes": "1) Dłonie pod głową zamiast pod mostkiem. 2) Łokcie szeroko na boki. 3) Opadające albo wypchnięte w górę biodra. 4) Klatka przenikająca przez dłonie na dole; przerwa między kciukami lub palcami wskazującymi.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 55-70° na dole",
+   "klatka 2-5 cm nad dłońmi (źródła: blisko dłoni)",
+   "łokcie 20-30° od tułowia (źródła: przy bokach)",
+   "rozstaw stóp"
+  ],
+  "disagreements": "Dół: Nike - dłonie dochodzą do środka klatki; PureGym - jak najniżej; Garage Gym Reviews - klatka blisko rombu. Barki na górze: Nike - nieco przed dłońmi; pozostali nie podają.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do dłoni pod klatką, łokci przy ciele i prostej linii; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/chest/press-up/diamond-press-ups/",
+    "says": "Romb z kciuków i wskazujących pod klatką, łokcie blisko ciała, plecy prosto, głowa neutralnie, klatka jak najniżej."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/diamond-push-up",
+    "says": "Kciuki i wskazujące stykają się pod klatką, linia prosta od głowy do pięt, łokcie przy bokach, klatka blisko rombu."
+   },
+   {
+    "url": "https://www.nike.com/a/diamond-push-ups-muscles-worked",
+    "says": "Romb pod środkiem klatki, w dół do poziomu mostka, ręce przy bokach, barki na górze nieco przed dłońmi."
+   }
+  ]
+ },
+ {
+  "slug": "wrist-curl",
+  "setup": "Siad na płaskiej ławce, stopy płasko, tułów lekko pochylony. Przedramiona leżą całą długością na UDACH, nadgarstki tuż ZA kolanami, dłonie w powietrzu. Lekka prosta sztanga, PODCHWYT (wnętrze dłoni w górę), dłonie mniej więcej na szerokość barków lub kolan.",
+  "start": "Klatka 1 = dłonie opuszczone ku podłodze: nadgarstek odgięty w dół (wyprost) 45-60°, palce częściowo rozwinięte, gryf leży na palcach, ale nadal w nich trzymany.",
+  "peak": "Klatka 24 = najpierw palce zamykają się na gryfie, potem nadgarstek zgina się w górę: zgięcie 45-60°, pięść wyżej niż przedramię, gryf w zamkniętej dłoni. Krótka pauza.",
+  "hold": "Przedramiona i łokcie nieruchome, przyklejone do ud w każdej klatce; łokieć ok. 90-110° bez zmian. Rusza się tylko nadgarstek i palce. Gryf poziomo, ruch krótki (kilkanaście cm). Tułów i nogi nieruchome.",
+  "mistakes": "1) Nachwyt (grzbiet dłoni w górę) - to ćwiczenie na prostowniki. 2) Przedramiona unoszące się z ud, jak w uginaniu na biceps. 3) Nadgarstki na udach zamiast za kolanami: dłonie wchodzą w nogi. 4) Gryf lewitujący poza palcami.",
+  "picture": "Siad, podchwyt i przedramiona na udach ok. Poza jest pośrednia: nadgarstki prosto, dłonie całkiem zamknięte, więc nie widać ani dołu (nadgarstek w dół, gryf na palcach), ani szczytu (nadgarstek w górę). Nie kopiować jako klatki 1 ani 24.",
+  "app_text": "ok",
+  "estimated": [
+   "wyprost i zgięcie nadgarstka po 45-60°",
+   "łokieć 90-110°",
+   "szerokość chwytu (4 otwarte poradniki jej nie podają; aplikacja: barki)",
+   "skok gryfu kilkanaście cm"
+  ],
+  "disagreements": "Palce: StrengthLog i Liftosaur - gryf stacza się na palce; Catalyst - opcjonalnie; GymNation - ostrzega przed zbyt dalekim staczaniem. Przyjęto częściowe, zgodnie z aplikacją. Podparcie: GymNation - uda w siadzie; StrengthLog - uda lub ławka; Catalyst - uda w półprzysiadzie. Przyjęto siad.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do podchwytu, podparcia i ruchu samego nadgarstka; zakres kątowy szacowany",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/barbell-wrist-curl/",
+    "says": "Przedramiona na udach lub ławce, podchwyt, dłonie w dół, gryf stacza się po palcach, potem zamknąć chwyt i zgiąć nadgarstki."
+   },
+   {
+    "url": "https://catalystathletics.com/exercise/517/Barbell-Wrist-Curl",
+    "says": "Przedramiona na udach, nadgarstki przed kolanami, podchwyt, zginać jak najwyżej, rozwinięcie palców opcjonalne."
+   },
+   {
+    "url": "https://liftosaur.com/exercises/barbell-wrist-curl",
+    "says": "Dłonie w górę, gryf stacza się na palce przy pełnym wyproście, zgiąć jak najwyżej, przedramiona stale podparte."
+   },
+   {
+    "url": "https://gymnation.com/exercise-library/barbell-wrist-curl",
+    "says": "Siad, przedramiona na udach, nadgarstki za kolanami, podchwyt, łokcie nieruchome, gryf nie za daleko w palce."
+   }
+  ]
+ },
+ {
+  "slug": "farmers-walk",
+  "setup": "CHÓD CYKLICZNY, nie powtórzenie. Dwa ciężkie hantle po bokach ud, chwyt neutralny (dłonie do ciała), uchwyty poziomo w osi przód-tył. Ręce wyprostowane, łokieć 175°, barki w tył i w dół, klatka wysoko, brzuch napięty, wzrok przed siebie. Chód w miejscu jak na bieżni: stopa podporowa jedzie w tył ze stałą prędkością. UWAGA: core/encode_loop.py odtwarza klatki tam i z powrotem (ping-pong), więc postać szłaby do tyłu. Tę pętlę kodować TYLKO w przód, bez odbicia i bez pauz na końcach.",
+  "start": "Klatka 1 = 0% cyklu: PRAWA pięta dotyka podłogi z przodu, prawe kolano 170-175°, prawe biodro zgięte 20-25° od pionu. LEWA noga z tyłu, na przodostopiu, pięta uniesiona. Krok KRÓTKI, ok. 45-55 cm. Cały cykl = 2 kroki = klatki 1-24; klatka 25 byłaby identyczna z klatką 1 i się jej nie renderuje.",
+  "peak": "Brak szczytu. Klatki 1-3: obie stopy na ziemi, ciężar na prawą, stopa opada płasko. Klatka 7-8: prawa noga pionowo pod biodrem, lewa przenoszona, kolano ok. 125-135°. Klatka 13 = lustrzane odbicie klatki 1 (LEWA pięta z przodu). Klatki 13-15: znów obie stopy. Klatki 16-24: prawa noga przenoszona w przód. Klatka 24 = tuż przed klatką 1.",
+  "hold": "Tułów pionowo (najwyżej 2-5° w przód), bez przechyłów na boki, barki na jednym poziomie. Ręce NIE machają: hantle wiszą pionowo pod barkami, wahanie do 2-3 cm. Zawsze co najmniej jedna stopa na ziemi, bez ślizgania. Głowa unosi się o 2-3 cm, dwa razy na cykl. Miednica poziomo, stopy na szerokość bioder.",
+  "mistakes": "1) Odbicie pętli ping-pong - chód w tył. 2) Ręce machające naprzemiennie jak w zwykłym marszu. 3) Długie kroki lub faza lotu jak w biegu. 4) Skok na łączeniu pętli (np. klatka 24 identyczna z 1) oraz hantle przenikające przez uda.",
+  "picture": "Ok: hantle po bokach, chwyt neutralny, ręce proste, tułów pionowo, krótki krok. Do poprawy: stopy stawiane prawie na jednej linii, jak na wybiegu - mają iść dwoma torami na szerokość bioder. Wzrok w bok i w górę, ma być prosto przed siebie.",
+  "app_text": "ok",
+  "estimated": [
+   "krok 45-55 cm (źródła: krótki)",
+   "wszystkie kąty kolan i bioder",
+   "wahanie hantli 2-3 cm, ruch głowy 2-3 cm, pochylenie 2-5°",
+   "rozkład faz na klatki 1-24 (policzony z podporu ok. 60% i przenoszenia ok. 40%)",
+   "tor stóp na szerokość bioder"
+  ],
+  "disagreements": "Krok: Garage Gym Reviews - krótki, spokojny; BarBend - początkowo stopa przed stopą, potem dłuższy; StrengthLog - małe, wydłużane z prędkością; Healthline - skraca się sam pod ciężarem. Pochylenie: BarBend - lekko w przód (uchwyty strongman); StrengthLog - linia prosta, bez nadmiernego pochylenia. Przyjęto prawie pion.",
+  "confidence": "high co do postawy, rąk i krótkiego kroku (4 otwarte poradniki); medium co do faz i kątów chodu - Wikipedia podaje tylko podział 60/40, reszta to szacunek",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/farmers-walk/",
+    "says": "Ciało w linii prostej, bez dużego pochylenia, małe kroki na początek, wzrok przed siebie."
+   },
+   {
+    "url": "https://www.healthline.com/nutrition/farmers-walk-benefits",
+    "says": "Hantle po bokach, ręce wyprostowane, barki napięte, kręgosłup neutralnie, równe tempo, wzrok prosto przed siebie."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/farmers-carry",
+    "says": "Dwa hantle, chwyt neutralny, krótkie i spokojne kroki, klatka wysoko, łopatki ściągnięte, ręce wyprostowane."
+   },
+   {
+    "url": "https://barbend.com/farmers-walk-breakdown",
+    "says": "Krok od pięty do palców, barki w tył i w dół, lekkie pochylenie, ciężar nie może się bujać."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Bipedal_gait_cycle",
+    "says": "Faza podporu ok. 60% cyklu, przenoszenia ok. 40%; cykl zaczyna kontakt pięty z prostym kolanem i zgiętym biodrem."
+   }
+  ]
+ }
+]

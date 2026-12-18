@@ -714,7 +714,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Set the seat so the handles are level with your upper chest, just below the collarbones.',
         'Sit with your back and head against the pad, retract your shoulder blades and plant your feet firmly.',
         'Grip the handles overhand, keeping your elbows slightly below shoulder level.',
-        'Breathing out, press the handles up and forward at an angle until your arms are almost straight.',
+        'Breathing out, press the handles away from your chest, up at an angle, until your arms are almost straight.',
         'Breathing in, slowly return until you feel a stretch across your chest.',
       ],
       mistakes: [

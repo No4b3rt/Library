@@ -613,7 +613,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Ustaw siedzisko tak, aby uchwyty znalazły się na wysokości górnej części klatki, tuż pod obojczykami.',
       'Usiądź, oprzyj plecy i głowę o oparcie, ściągnij łopatki i postaw stopy stabilnie na podłodze.',
       'Chwyć uchwyty nachwytem, łokcie trzymaj nieco poniżej linii barków.',
-      'Z wydechem wypchnij uchwyty skośnie w górę i do przodu, prawie prostując ramiona.',
+      'Z wydechem wypchnij uchwyty od klatki skośnie w górę, prawie prostując ramiona.',
       'Z wdechem powoli wróć do pozycji wyjściowej, aż poczujesz rozciągnięcie klatki.',
     ],
     mistakes: [

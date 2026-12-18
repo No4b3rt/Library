@@ -665,4 +665,175 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Jakość ważniejsza niż liczba — przerwij serię, gdy zaczynasz szarpać.',
     ],
   },
+  'standing-underhand-fly-dumbbell': {
+    steps: [
+      'Stań prosto, stopy na szerokość bioder, w jednej ręce trzymaj hantel podchwytem (dłoń skierowana w przód).',
+      'Opuść rękę wzdłuż boku, łokieć lekko ugięty i ustawiony tak przez całą serię.',
+      'Z wydechem unieś rękę łukiem w przód, w górę i do środka, aż dłoń znajdzie się przed górną częścią klatki, na wysokości oczu.',
+      'Na górze na chwilę mocno napnij górną część klatki.',
+      'Z wdechem powoli opuść hantel tą samą drogą; po serii zmień rękę.',
+    ],
+    mistakes: [
+      'Za duży ciężar — ruch przejmuje przedni akton barku zamiast klatki.',
+      'Odchylanie tułowia do tyłu — rozpęd zamiast pracy mięśnia.',
+      'Prowadzenie ręki prosto w przód — bez ruchu do środka klatka pracuje słabo.',
+    ],
+    tips: [
+      'To ćwiczenie na górną część klatki, nie na bark: lekki ciężar i pełna kontrola.',
+      'Myśl o przeciągnięciu ramienia do przeciwnego barku.',
+      'Powtórzenia licz na każdą stronę osobno.',
+    ],
+  },
+  'low-cable-fly': {
+    steps: [
+      'Ustaw oba wyciągi na najniższej pozycji i chwyć uchwyty, stań pośrodku z jedną nogą lekko z przodu.',
+      'Ręce opuść nisko po bokach, łokcie lekko ugięte, klatka wypchnięta, łopatki ściągnięte.',
+      'Z wydechem poprowadź uchwyty łukiem w górę i do środka, aż spotkają się przed górną częścią klatki.',
+      'Na górze na chwilę ściśnij klatkę.',
+      'Z wdechem powoli wróć do rozciągnięcia, nie pozwalając, by ciężar szarpnął rękami.',
+    ],
+    mistakes: [
+      'Uginanie i prostowanie łokci — ruch zamienia się w wyciskanie.',
+      'Unoszenie barków do uszu — pracuje kaptur zamiast klatki.',
+      'Zbyt szybki powrót — tracisz najlepszą, rozciągniętą fazę ruchu.',
+    ],
+    tips: [
+      'Kąt łokci ustaw na początku serii i nie zmieniaj go.',
+      'Lekko pochyl tułów do przodu, aby linki szły w linii włókien górnej części klatki.',
+      'Celuj w umiarkowany ciężar i pełny zakres zamiast maksymalnego obciążenia.',
+    ],
+  },
+  'lat-pulldown-single-arm': {
+    steps: [
+      'Ustaw wyciąg górny z pojedynczym uchwytem i uklęknij przed nim, lekko bokiem do linki.',
+      'Chwyć uchwyt jedną ręką, wyprostuj ją w górę i poczuj rozciągnięcie najszerszego grzbietu.',
+      'Z wydechem ściągnij łokieć w dół i do biodra, prowadząc uchwyt do boku klatki.',
+      'Na dole zatrzymaj ruch na chwilę i napnij najszerszy grzbietu.',
+      'Z wdechem powoli wróć do pełnego wyprostu ręki; po serii zmień stronę.',
+    ],
+    mistakes: [
+      'Ciągnięcie bicepsem — łokieć zostaje z przodu zamiast iść do biodra.',
+      'Skręcanie i odchylanie tułowia — rozpęd zamiast pracy pleców.',
+      'Brak pełnego wyprostu u góry — najszerszy grzbietu nie pracuje w rozciągnięciu.',
+    ],
+    tips: [
+      'Myśl o uchwycie jak o haku, a ruch prowadź łokciem.',
+      'Klęk stabilizuje miednicę i ułatwia skupienie na jednej stronie.',
+      'Powtórzenia licz na każdą stronę osobno.',
+    ],
+  },
+  'cable-row-single-arm': {
+    steps: [
+      'Ustaw wyciąg na wysokości klatki, załóż pojedynczy uchwyt i uklęknij na jednym kolanie przodem do wyciągu.',
+      'Chwyć uchwyt ręką po stronie kolana opartego o podłogę, wyprostuj rękę i lekko przepuść bark do przodu.',
+      'Z wydechem przyciągnij uchwyt do boku tułowia, prowadząc łokieć blisko ciała w tył.',
+      'Na końcu ruchu ściągnij łopatkę do kręgosłupa.',
+      'Z wdechem powoli wyprostuj rękę; po serii zmień stronę i nogę.',
+    ],
+    mistakes: [
+      'Rotowanie całym tułowiem — ruch przejmują biodra zamiast pleców.',
+      'Łokieć odchodzi daleko od tułowia — praca przechodzi na tylny akton barku.',
+      'Skracanie fazy powrotu — brak rozciągnięcia mięśni grzbietu.',
+    ],
+    tips: [
+      'Pozycja półklęku (na jednym kolanie) blokuje miednicę i ułatwia stabilny tułów.',
+      'Ciągnij w stronę biodra, a nie barku, żeby mocniej pracował najszerszy grzbietu.',
+      'Powtórzenia licz na każdą stronę osobno.',
+    ],
+  },
+  'lu-raise-dumbbell': {
+    steps: [
+      'Stań prosto z lekkimi hantlami w dłoniach, ręce wzdłuż boków, kciuki skierowane w przód.',
+      'Napnij brzuch i pośladki, żeby nie odchylać tułowia.',
+      'Z wydechem unieś proste ręce bokiem do wysokości barków.',
+      'Kontynuuj ruch dalej w górę, aż hantle znajdą się nad głową, kciuki skierowane do góry.',
+      'Z wdechem powoli opuść hantle tą samą drogą.',
+    ],
+    mistakes: [
+      'Za duży ciężar — bez kontroli w górnej fazie obciążasz staw barkowy.',
+      'Wyginanie pleców w łuk na górze — kompensacja braku ruchomości.',
+      'Uginanie łokci — ruch zamienia się w wyciskanie.',
+    ],
+    tips: [
+      'Używaj dużo lżejszych hantli niż do zwykłych wznosów bokiem.',
+      'Ćwiczenie wzmacnia całe barki i górną część kaptura w pełnym zakresie.',
+      'Jeśli bark boli nad głową, skróć zakres do poziomu barków.',
+    ],
+  },
+  'reverse-fly-cable': {
+    steps: [
+      'Ustaw wyciąg na wysokości barków i stań bokiem do niego, chwytając uchwyt dalszą ręką.',
+      'Wyciągnij rękę przed sobą na wysokości barku, łokieć lekko ugięty.',
+      'Z wydechem poprowadź prostą rękę łukiem w bok i lekko w tył, aż znajdzie się w linii barków.',
+      'Na końcu ruchu napnij tylną część barku i ściągnij łopatkę.',
+      'Z wdechem powoli wróć do pozycji wyjściowej; po serii zmień stronę.',
+    ],
+    mistakes: [
+      'Ciągnięcie z łokcia jak przy wiosłowaniu — ruch przejmują plecy.',
+      'Skręcanie tułowia za ręką — rozpęd zamiast pracy tylnego aktonu.',
+      'Unoszenie barku do ucha — pracuje kaptur.',
+    ],
+    tips: [
+      'Lekki ciężar i pełna kontrola dają tu najwięcej.',
+      'Myśl o odsuwaniu ręki jak najdalej od siebie w bok.',
+      'Powtórzenia licz na każdą stronę osobno.',
+    ],
+  },
+  'behind-back-curl-cable': {
+    steps: [
+      'Ustaw wyciąg dolny z pojedynczym uchwytem i stań tyłem do niego, chwytając uchwyt podchwytem.',
+      'Zrób krok w przód, aby ręka znalazła się lekko za linią tułowia i biceps był rozciągnięty.',
+      'Z wydechem ugnij rękę w łokciu, prowadząc uchwyt w przód i w górę do barku.',
+      'Na górze na chwilę mocno napnij biceps.',
+      'Z wdechem powoli opuść uchwyt do pełnego wyprostu za ciałem; po serii zmień rękę.',
+    ],
+    mistakes: [
+      'Wysuwanie łokcia w przód — ruch przejmuje przedni akton barku.',
+      'Pochylanie się do przodu przy każdym powtórzeniu — ucieka rozciągnięcie.',
+      'Zbyt duży ciężar — skraca zakres w dolnej, najcenniejszej fazie.',
+    ],
+    tips: [
+      'Siła tego ćwiczenia to rozciągnięcie bicepsa za plecami — nie skracaj go.',
+      'Trzymaj łokieć nieruchomo za linią tułowia.',
+      'Powtórzenia licz na każdą stronę osobno.',
+    ],
+  },
+  'hip-thrust-machine': {
+    steps: [
+      'Usiądź na maszynie, oprzyj górną część pleców o poduszkę i ustaw dźwignię z wałkiem na biodrach.',
+      'Postaw stopy na podeście na szerokość bioder, tak by w górnej fazie piszczele były pionowe.',
+      'Z wydechem wypchnij biodra w górę, aż tułów i uda utworzą prostą linię.',
+      'Na górze mocno ściśnij pośladki, broda lekko przyciągnięta.',
+      'Z wdechem powoli opuść biodra, nie odkładając ciężaru całkiem przed kolejnym powtórzeniem.',
+    ],
+    mistakes: [
+      'Przeprost odcinka lędźwiowego na górze — praca ucieka z pośladków na plecy.',
+      'Stopy za blisko pośladków — więcej pracy przejmują uda.',
+      'Odbijanie ciężaru na dole — brak kontroli i napięcia.',
+    ],
+    tips: [
+      'Patrz przed siebie, a nie w sufit — łatwiej utrzymasz neutralne plecy.',
+      'Zatrzymaj się 1 s na górze w każdym powtórzeniu.',
+      'Pchaj przez pięty.',
+    ],
+  },
+  'knee-raise-parallel-bars': {
+    steps: [
+      'Wejdź na poręcze (lub tzw. krzesło kapitańskie), oprzyj plecy o oparcie i podeprzyj się na prostych rękach.',
+      'Ściągnij barki w dół, nogi zwisają swobodnie.',
+      'Z wydechem unieś ugięte kolana w stronę klatki, lekko podwijając miednicę.',
+      'Na górze na chwilę napnij brzuch.',
+      'Z wdechem powoli opuść nogi bez bujania się.',
+    ],
+    mistakes: [
+      'Bujanie nogami — rozpęd zamiast pracy brzucha.',
+      'Zapadanie się w barkach — przeciąża stawy barkowe.',
+      'Unoszenie kolan tylko do poziomu bioder bez podwinięcia miednicy — pracują głównie zginacze bioder.',
+    ],
+    tips: [
+      'Kluczowe jest podwinięcie miednicy na górze, a nie sama wysokość kolan.',
+      'Gdy 20 powtórzeń jest łatwe, wyprostuj nogi albo dodaj obciążenie między stopami.',
+      'Opuszczaj nogi wolniej, niż je unosisz.',
+    ],
+  },
 };

@@ -773,4 +773,202 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
     },
   },
+  'standing-underhand-fly-dumbbell': {
+    name: 'Standing Underhand Dumbbell Chest Fly',
+    content: {
+      steps: [
+        'Stand tall, feet hip-width apart, holding one dumbbell with an underhand grip (palm facing forward).',
+        'Let the arm hang by your side with a slight bend in the elbow, and keep that bend for the whole set.',
+        'Breathing out, sweep the arm forward, up and in until your hand is in front of your upper chest at eye level.',
+        'Squeeze your upper chest hard for a moment at the top.',
+        'Breathing in, lower the dumbbell slowly along the same path; switch arms after the set.',
+      ],
+      mistakes: [
+        'Too much weight — the front delt takes over instead of the chest.',
+        'Leaning back — momentum instead of muscle.',
+        'Raising the arm straight forward — without moving toward the midline the chest barely works.',
+      ],
+      tips: [
+        'This is an upper-chest exercise, not a shoulder one: light weight, full control.',
+        'Think of pulling your arm toward the opposite shoulder.',
+        'Count reps per side.',
+      ],
+    },
+  },
+  'low-cable-fly': {
+    name: 'Low Cable Fly Crossover',
+    content: {
+      steps: [
+        'Set both pulleys to the lowest position, grab the handles and stand in the middle with one foot slightly forward.',
+        'Arms low by your sides, elbows slightly bent, chest up, shoulder blades pulled back.',
+        'Breathing out, sweep the handles up and together until they meet in front of your upper chest.',
+        'Squeeze your chest for a moment at the top.',
+        'Breathing in, slowly return to the stretch without letting the weight yank your arms.',
+      ],
+      mistakes: [
+        'Bending and straightening the elbows — the fly turns into a press.',
+        'Shrugging the shoulders — the traps take over from the chest.',
+        'Returning too fast — you lose the most useful, stretched part of the rep.',
+      ],
+      tips: [
+        'Set the elbow angle at the start of the set and keep it.',
+        'Lean your torso slightly forward so the cables follow the upper-chest fibres.',
+        'Go for a moderate weight and full range rather than maximum load.',
+      ],
+    },
+  },
+  'lat-pulldown-single-arm': {
+    name: 'Single Arm Lat Pulldown',
+    content: {
+      steps: [
+        'Attach a single handle to a high pulley and kneel in front of it, slightly side-on to the cable.',
+        'Grab the handle with one hand, reach up and feel the stretch in your lat.',
+        'Breathing out, drive the elbow down toward your hip, bringing the handle to the side of your chest.',
+        'Pause briefly at the bottom and squeeze your lat.',
+        'Breathing in, slowly return to a full stretch; switch sides after the set.',
+      ],
+      mistakes: [
+        'Pulling with the biceps — the elbow stays in front instead of travelling to the hip.',
+        'Twisting and leaning back — momentum instead of back work.',
+        'Not straightening the arm at the top — the lat never works in a stretch.',
+      ],
+      tips: [
+        'Think of your hand as a hook and lead the movement with your elbow.',
+        'Kneeling locks your pelvis and helps you focus on one side.',
+        'Count reps per side.',
+      ],
+    },
+  },
+  'cable-row-single-arm': {
+    name: 'Single Arm Cable Row',
+    content: {
+      steps: [
+        'Set the pulley at chest height, attach a single handle and half-kneel on one knee facing the machine.',
+        'Hold the handle in the hand on the side of the down knee, arm straight, letting the shoulder reach forward slightly.',
+        'Breathing out, row the handle to the side of your torso, elbow travelling back close to the body.',
+        'At the end of the rep, pull your shoulder blade toward your spine.',
+        'Breathing in, slowly straighten the arm; switch sides and knees after the set.',
+      ],
+      mistakes: [
+        'Rotating the whole torso — the hips do the work instead of the back.',
+        'Elbow flaring far from the body — the work shifts to the rear delt.',
+        'Rushing the return — no stretch for the back muscles.',
+      ],
+      tips: [
+        'The half-kneeling stance locks the pelvis and keeps the torso stable.',
+        'Pull toward your hip, not your shoulder, to work the lat harder.',
+        'Count reps per side.',
+      ],
+    },
+  },
+  'lu-raise-dumbbell': {
+    name: 'Lu Raise',
+    content: {
+      steps: [
+        'Stand tall with light dumbbells, arms by your sides, thumbs pointing forward.',
+        'Brace your abs and glutes so you don’t lean back.',
+        'Breathing out, raise your straight arms out to the sides to shoulder height.',
+        'Keep going up until the dumbbells are overhead, thumbs pointing up.',
+        'Breathing in, lower the dumbbells slowly along the same path.',
+      ],
+      mistakes: [
+        'Too much weight — without control at the top you load the shoulder joint.',
+        'Arching your back at the top — compensating for missing mobility.',
+        'Bending the elbows — the raise turns into a press.',
+      ],
+      tips: [
+        'Use much lighter dumbbells than for regular lateral raises.',
+        'It strengthens the whole shoulder and upper traps through a full range.',
+        'If overhead hurts, stop at shoulder height.',
+      ],
+    },
+  },
+  'reverse-fly-cable': {
+    name: 'Single Arm Reverse Fly (Cable)',
+    content: {
+      steps: [
+        'Set a pulley at shoulder height, stand side-on and grab the handle with your far hand.',
+        'Hold the arm out in front at shoulder height, elbow slightly bent.',
+        'Breathing out, sweep the straight arm out to the side and slightly back until it lines up with your shoulders.',
+        'At the end, squeeze your rear delt and pull your shoulder blade back.',
+        'Breathing in, slowly return to the start; switch sides after the set.',
+      ],
+      mistakes: [
+        'Pulling with the elbow like a row — the back takes over.',
+        'Twisting the torso with the arm — momentum instead of rear-delt work.',
+        'Shrugging the shoulder — the traps take over.',
+      ],
+      tips: [
+        'Light weight and full control work best here.',
+        'Think about pushing your hand as far away from you as possible.',
+        'Count reps per side.',
+      ],
+    },
+  },
+  'behind-back-curl-cable': {
+    name: 'Behind the Back Cable Curl',
+    content: {
+      steps: [
+        'Attach a single handle to a low pulley, stand facing away from it and hold the handle with an underhand grip.',
+        'Step forward so your arm sits slightly behind your torso and the biceps is stretched.',
+        'Breathing out, curl the handle forward and up toward your shoulder.',
+        'Squeeze the biceps hard at the top for a moment.',
+        'Breathing in, lower slowly to a full stretch behind your body; switch arms after the set.',
+      ],
+      mistakes: [
+        'Swinging the elbow forward — the front delt takes over.',
+        'Leaning forward on every rep — you lose the stretch.',
+        'Too much weight — it cuts the bottom, most valuable part of the range.',
+      ],
+      tips: [
+        'The point of this curl is the stretch behind your back — don’t shorten it.',
+        'Keep the elbow still, just behind the line of your torso.',
+        'Count reps per side.',
+      ],
+    },
+  },
+  'hip-thrust-machine': {
+    name: 'Hip Thrust (Machine)',
+    content: {
+      steps: [
+        'Sit in the machine with your upper back on the pad and the padded lever across your hips.',
+        'Put your feet on the platform hip-width apart so your shins are vertical at the top.',
+        'Breathing out, drive your hips up until your torso and thighs form a straight line.',
+        'Squeeze your glutes hard at the top, chin slightly tucked.',
+        'Breathing in, lower your hips slowly without fully resting the weight between reps.',
+      ],
+      mistakes: [
+        'Overarching the lower back at the top — the work moves from the glutes to the back.',
+        'Feet too close to your glutes — the quads take over.',
+        'Bouncing the weight at the bottom — no control and no tension.',
+      ],
+      tips: [
+        'Look ahead, not at the ceiling — it keeps your spine neutral.',
+        'Pause for 1 s at the top of every rep.',
+        'Push through your heels.',
+      ],
+    },
+  },
+  'knee-raise-parallel-bars': {
+    name: 'Knee Raise (Parallel Bars)',
+    content: {
+      steps: [
+        'Get up on parallel bars (or a captain’s chair), back against the pad, supporting yourself on straight arms.',
+        'Pull your shoulders down, legs hanging freely.',
+        'Breathing out, raise your bent knees toward your chest, curling your pelvis up slightly.',
+        'Squeeze your abs for a moment at the top.',
+        'Breathing in, lower your legs slowly without swinging.',
+      ],
+      mistakes: [
+        'Swinging the legs — momentum instead of abs.',
+        'Sinking into the shoulders — overloads the shoulder joints.',
+        'Raising the knees only to hip height without curling the pelvis — mostly hip flexors work.',
+      ],
+      tips: [
+        'The pelvic curl at the top matters more than how high the knees go.',
+        'When 20 reps get easy, straighten your legs or hold a dumbbell between your feet.',
+        'Lower your legs more slowly than you raise them.',
+      ],
+    },
+  },
 };

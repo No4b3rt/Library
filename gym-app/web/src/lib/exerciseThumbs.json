@@ -16,6 +16,7 @@
  "front-raise-dumbbell",
  "incline-bench-press-barbell",
  "incline-bench-press-dumbbell",
+ "knee-raise-parallel-bars",
  "lat-pulldown",
  "lat-pulldown-close",
  "lateral-raise-cable",
@@ -31,6 +32,7 @@
  "shoulder-press-dumbbell",
  "shrug-barbell",
  "shrug-dumbbell",
+ "squat-barbell",
  "straight-arm-pulldown",
  "t-bar-row"
 ]

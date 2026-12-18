@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { mix, phase, solve, type AnimDef, type Limb, type Shape, type Skeleton, type Vec } from './engine';
 import { anims, fallbackAnim } from './anims';
+import { t } from '../i18n';
 
 type Level = 'primary' | 'secondary' | null;
 type Segment = 'torso' | 'shoulder' | 'upper' | 'fore' | 'hipJoint' | 'thigh' | 'shin';
@@ -240,6 +241,7 @@ function groundShift(def: AnimDef): number {
 }
 
 const GROUND = 186;
+const FIGURE_LABEL = t('Ilustracja ćwiczenia');
 const shiftCache = new WeakMap<AnimDef, number>();
 
 export function ExerciseFigure({ anim, primary, secondary = [], animate = false, size, frame, className }: {
@@ -260,7 +262,7 @@ export function ExerciseFigure({ anim, primary, secondary = [], animate = false,
   const pose = mix(def.frames[0], def.frames[1], animate ? t : frame ?? 1);
   const sk = solve({ ...pose, hip: [pose.hip[0], pose.hip[1] + dy] }, def.view);
   return (
-    <svg viewBox="-8 -18 216 216" width={size} height={size} className={className} role="img" aria-label="Ilustracja ćwiczenia">
+    <svg viewBox="-8 -18 216 216" width={size} height={size} className={className} role="img" aria-label={FIGURE_LABEL}>
       <line x1={8} y1={186} x2={192} y2={186} stroke="var(--border, #2e3136)" strokeWidth={2} />
       {def.props?.map((s, i) => <ShapeEl key={i} s={s} />)}
       <Body sk={sk} lv={lv} />

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { locale, t } from '../lib/i18n';
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -24,7 +25,7 @@ function niceTicks(min: number, max: number, count = 4): number[] {
   return ticks;
 }
 
-const compact = new Intl.NumberFormat('pl-PL', { notation: 'compact', maximumFractionDigits: 1 });
+const compact = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
 
 export interface Point {
   label: string; // x label (e.g. date)
@@ -55,7 +56,7 @@ export function LineChart({ points, format, height = 180, table }: { points: Poi
     };
   }, [points, width, height]);
 
-  if (points.length === 0) return <div className="empty small">Brak danych do wykresu</div>;
+  if (points.length === 0) return <div className="empty small">{t('Brak danych do wykresu')}</div>;
 
   const path = points.map((p, i) => `${i ? 'L' : 'M'}${x(i)},${y(p.value)}`).join(' ');
   const onMove = (clientX: number) => {
@@ -148,7 +149,7 @@ export function BarChart({ bars, format, height = 160, table }: { bars: { label:
 function TableToggle({ show, setShow, rows, head }: { show: boolean; setShow: (b: boolean) => void; rows: ReactNode[][]; head: string[] }) {
   return (
     <>
-      <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setShow(!show)}>{show ? 'Ukryj tabelę' : 'Pokaż tabelę'}</button>
+      <button className="btn ghost sm" style={{ paddingLeft: 0 }} onClick={() => setShow(!show)}>{show ? t('Ukryj tabelę') : t('Pokaż tabelę')}</button>
       {show && (
         <table className="data-table">
           <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>

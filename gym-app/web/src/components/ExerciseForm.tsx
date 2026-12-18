@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, type Exercise, type ExerciseDetail, type ExerciseType } from '../lib/api';
 import { equipmentLabels, exerciseTypeLabels, muscleLabels } from '../lib/labels';
 import { Sheet } from './Sheet';
+import { t } from '../lib/i18n';
 
 export function ExerciseForm({ initial, onClose, onSaved }: { initial?: ExerciseDetail; onClose: () => void; onSaved?: (e: Exercise) => void }) {
   const qc = useQueryClient();
@@ -24,20 +25,20 @@ export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise
     },
   });
   return (
-    <Sheet title={initial ? 'Edytuj ćwiczenie' : 'Nowe ćwiczenie'} onClose={onClose}>
+    <Sheet title={initial ? t('Edytuj ćwiczenie') : t('Nowe ćwiczenie')} onClose={onClose}>
       <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <div className="field">
-          <label htmlFor="ex-name">Nazwa</label>
+          <label htmlFor="ex-name">{t('Nazwa')}</label>
           <input id="ex-name" className="input" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} autoFocus />
         </div>
         <div className="field">
-          <label htmlFor="ex-muscle">Główna partia</label>
+          <label htmlFor="ex-muscle">{t('Główna partia')}</label>
           <select id="ex-muscle" className="input" value={muscleGroup} onChange={(e) => setMuscle(e.target.value)}>
             {Object.entries(muscleLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>
         <div className="field">
-          <span className="label">Partie pomocnicze</span>
+          <span className="label">{t('Partie pomocnicze')}</span>
           <div className="chip-wrap">
             {Object.entries(muscleLabels).filter(([k]) => k !== muscleGroup && k !== 'full_body' && k !== 'cardio').map(([k, v]) => {
               const on = secondary.includes(k);
@@ -49,24 +50,24 @@ export function ExerciseForm({ initial, onClose, onSaved }: { initial?: Exercise
           </div>
         </div>
         <div className="field">
-          <label htmlFor="ex-eq">Sprzęt</label>
+          <label htmlFor="ex-eq">{t('Sprzęt')}</label>
           <select id="ex-eq" className="input" value={equipment} onChange={(e) => setEquipment(e.target.value)}>
             {Object.entries(equipmentLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="ex-type">Rodzaj zapisu</label>
+          <label htmlFor="ex-type">{t('Rodzaj zapisu')}</label>
           <select id="ex-type" className="input" value={type} onChange={(e) => setType(e.target.value as ExerciseType)}>
             {Object.entries(exerciseTypeLabels).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </div>
         <div className="field">
-          <label htmlFor="ex-desc">Opis / jak wykonać (opcjonalnie)</label>
+          <label htmlFor="ex-desc">{t('Opis / jak wykonać (opcjonalnie)')}</label>
           <textarea id="ex-desc" className="input" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={4000}
-            placeholder="Np. ustawienie, zakres ruchu, na co uważać" />
+            placeholder={t('Np. ustawienie, zakres ruchu, na co uważać')} />
         </div>
         {save.error && <p className="error">{save.error.message}</p>}
-        <button className="btn primary block" disabled={save.isPending || !name.trim()}>Zapisz</button>
+        <button className="btn primary block" disabled={save.isPending || !name.trim()}>{t('Zapisz')}</button>
       </form>
     </Sheet>
   );

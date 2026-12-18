@@ -6,6 +6,7 @@ import { toSetValues, emptySet, repsToInput, type ActiveSet } from '../lib/activ
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { clockToInput, fmtClock, numToInput } from '../lib/format';
 import { useMe } from '../lib/hooks';
+import { t } from '../lib/i18n';
 import { columnsFor, setLabels } from '../components/SetsTable';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { ActionSheet } from '../components/Sheet';
@@ -97,7 +98,7 @@ export function RoutineEditor() {
     },
   });
 
-  if (!isNew && existing.isLoading) return <div className="page muted">Ładowanie…</div>;
+  if (!isNew && existing.isLoading) return <div className="page muted">{t('Ładowanie…')}</div>;
   if (existing.error) return <div className="page error">{existing.error.message}</div>;
   const defaultRest = me?.defaultRestSeconds ?? 90;
 
@@ -105,14 +106,14 @@ export function RoutineEditor() {
     <div className="page">
       <div className="page-header">
         <div className="title">
-          <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Wróć"><IconBack /></button>
-          <h2>{isNew ? 'Nowa rutyna' : 'Edytuj rutynę'}</h2>
+          <button className="icon-btn" onClick={() => navigate(-1)} aria-label={t('Wróć')}><IconBack /></button>
+          <h2>{isNew ? t('Nowa rutyna') : t('Edytuj rutynę')}</h2>
         </div>
-        <button className="btn primary sm" disabled={!name.trim() || save.isPending} onClick={() => save.mutate()}>Zapisz</button>
+        <button className="btn primary sm" disabled={!name.trim() || save.isPending} onClick={() => save.mutate()}>{t('Zapisz')}</button>
       </div>
       {save.error && <p className="error">{save.error.message}</p>}
-      <input className="input" placeholder="Nazwa rutyny, np. Push A" value={name} onChange={(e) => setName(e.target.value)} autoFocus={isNew} />
-      <textarea className="input" placeholder="Notatki (opcjonalnie)" value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: 50 }} />
+      <input className="input" placeholder={t('Nazwa rutyny, np. Push A')} value={name} onChange={(e) => setName(e.target.value)} autoFocus={isNew} />
+      <textarea className="input" placeholder={t('Notatki (opcjonalnie)')} value={notes} onChange={(e) => setNotes(e.target.value)} style={{ minHeight: 50 }} />
 
       {exercises.map((ex) => {
         const cols = columnsFor(ex.type);
@@ -121,15 +122,15 @@ export function RoutineEditor() {
           <div key={ex.key} className="exercise-card">
             <div className="row between">
               <span className="row grow" style={{ gap: 10, minWidth: 0 }}><ExerciseThumb ex={ex.look} size={40} /><span className="ex-name ellipsis">{ex.name}</span></span>
-              <button className="icon-btn" onClick={() => setMenu(ex)} aria-label="Opcje"><IconDots /></button>
+              <button className="icon-btn" onClick={() => setMenu(ex)} aria-label={t('Opcje')}><IconDots /></button>
             </div>
             <div className="chip-wrap" style={{ margin: '8px 0 4px' }}>
               <button className="chip" onClick={() => setRestMenu(ex)}>
-                <IconClock width={14} height={14} /> Przerwa {(ex.restSeconds ?? defaultRest) ? fmtClock(ex.restSeconds ?? defaultRest) : 'wył.'}{ex.restSeconds === null ? ' (domyślna)' : ''}
+                <IconClock width={14} height={14} /> {t('Przerwa')} {(ex.restSeconds ?? defaultRest) ? fmtClock(ex.restSeconds ?? defaultRest) : t('wył.')}{ex.restSeconds === null ? ' ' + t('(domyślna)') : ''}
               </button>
             </div>
             <table className="sets-table">
-              <thead><tr><th style={{ width: 40 }}>Seria</th>{cols.map((c) => <th key={c.key}>{c.label}</th>)}<th style={{ width: 40 }} /></tr></thead>
+              <thead><tr><th style={{ width: 40 }}>{t('Seria')}</th>{cols.map((c) => <th key={c.key}>{c.label}</th>)}<th style={{ width: 40 }} /></tr></thead>
               <tbody>
                 {ex.sets.map((s, i) => (
                   <tr key={s.id}>
@@ -137,11 +138,11 @@ export function RoutineEditor() {
                     {cols.map((c) => (
                       <td key={c.key}>
                         <input className="set-input" inputMode={c.key === 'reps' ? 'text' : c.inputMode} value={s[c.key]} placeholder={c.key === 'reps' ? '8-12' : c.placeholder ?? '—'}
-                          aria-label={c.key === 'reps' ? 'Powtórzenia lub zakres, np. 8-12' : c.label}
+                          aria-label={c.key === 'reps' ? t('Powtórzenia lub zakres, np. 8-12') : c.label}
                           onChange={(e) => patchSet(ex.key, s.id, { [c.key]: e.target.value })} />
                       </td>
                     ))}
-                    <td><button className="icon-btn" style={{ width: 32, height: 32 }} aria-label="Usuń serię" onClick={() => patchEx(ex.key, (e) => ({ ...e, sets: e.sets.filter((x) => x.id !== s.id) }))}><IconClose width={16} height={16} /></button></td>
+                    <td><button className="icon-btn" style={{ width: 32, height: 32 }} aria-label={t('Usuń serię')} onClick={() => patchEx(ex.key, (e) => ({ ...e, sets: e.sets.filter((x) => x.id !== s.id) }))}><IconClose width={16} height={16} /></button></td>
                   </tr>
                 ))}
               </tbody>
@@ -149,12 +150,12 @@ export function RoutineEditor() {
             <button className="btn block sm" style={{ marginTop: 6 }} onClick={() => patchEx(ex.key, (e) => {
               const last = e.sets.at(-1);
               return { ...e, sets: [...e.sets, last ? { ...last, id: emptySet().id, type: last.type === 'warmup' ? 'normal' : last.type } : emptySet()] };
-            })}><IconPlus width={16} height={16} /> Dodaj serię</button>
+            })}><IconPlus width={16} height={16} /> {t('Dodaj serię')}</button>
           </div>
         );
       })}
-      {exercises.length === 0 && <div className="empty">Dodaj ćwiczenia do rutyny. Ciężar i powtórzenia są opcjonalne — to cel, który zobaczysz podczas treningu. Powtórzenia możesz podać jako zakres, np. 8-12.</div>}
-      <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> Dodaj ćwiczenie</button>
+      {exercises.length === 0 && <div className="empty">{t('Dodaj ćwiczenia do rutyny. Ciężar i powtórzenia są opcjonalne — to cel, który zobaczysz podczas treningu. Powtórzenia możesz podać jako zakres, np. 8-12.')}</div>}
+      <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> {t('Dodaj ćwiczenie')}</button>
 
       {picker && (
         <ExercisePicker
@@ -169,22 +170,22 @@ export function RoutineEditor() {
       )}
       {menu && (
         <ActionSheet title={menu.name} onClose={() => setMenu(null)} actions={[
-          { label: 'Zamień ćwiczenie', icon: <IconSwap />, onClick: () => setPicker({ replaceKey: menu.key }) },
-          { label: 'Przesuń w górę', icon: <IconArrowUp />, onClick: () => move(menu.key, -1) },
-          { label: 'Przesuń w dół', icon: <IconArrowDown />, onClick: () => move(menu.key, 1) },
-          { label: 'Usuń z rutyny', icon: <IconTrash />, danger: true, onClick: () => setExercises((l) => l.filter((e) => e.key !== menu.key)) },
+          { label: t('Zamień ćwiczenie'), icon: <IconSwap />, onClick: () => setPicker({ replaceKey: menu.key }) },
+          { label: t('Przesuń w górę'), icon: <IconArrowUp />, onClick: () => move(menu.key, -1) },
+          { label: t('Przesuń w dół'), icon: <IconArrowDown />, onClick: () => move(menu.key, 1) },
+          { label: t('Usuń z rutyny'), icon: <IconTrash />, danger: true, onClick: () => setExercises((l) => l.filter((e) => e.key !== menu.key)) },
         ]} />
       )}
       {restMenu && (
-        <ActionSheet title="Czas przerwy" onClose={() => setRestMenu(null)} actions={[
-          { label: `Domyślna (${fmtClock(defaultRest)})`, onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: null })) },
-          ...REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : 'Wyłączona', onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: sec })) })),
+        <ActionSheet title={t('Czas przerwy')} onClose={() => setRestMenu(null)} actions={[
+          { label: t('Domyślna ({czas})', { czas: fmtClock(defaultRest) }), onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: null })) },
+          ...REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : t('Wyłączona'), onClick: () => patchEx(restMenu.key, (e) => ({ ...e, restSeconds: sec })) })),
         ]} />
       )}
       {setOptions && (
-        <ActionSheet title="Typ serii" onClose={() => setSetOptions(null)} actions={([['normal', 'Zwykła'], ['warmup', 'Rozgrzewkowa (W)'], ['drop', 'Drop set (D)'], ['failure', 'Do upadku (F)']] as [SetType, string][]).map(([t, l]) => ({
-          label: `${setOptions.set.type === t ? '✓ ' : ''}${l}`,
-          onClick: () => patchSet(setOptions.ex.key, setOptions.set.id, { type: t }),
+        <ActionSheet title={t('Typ serii')} onClose={() => setSetOptions(null)} actions={([['normal', t('Zwykła')], ['warmup', t('Rozgrzewkowa (W)')], ['drop', t('Drop set (D)')], ['failure', t('Do upadku (F)')]] as [SetType, string][]).map(([typ, l]) => ({
+          label: `${setOptions.set.type === typ ? '✓ ' : ''}${l}`,
+          onClick: () => patchSet(setOptions.ex.key, setOptions.set.id, { type: typ }),
         }))} />
       )}
     </div>

@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Exercise, ExerciseType, Routine, RoutineExercise, SetType, SetValues, Workout, WorkoutInput } from './api';
 import { clockToInput, numToInput, parseClock, parseNum } from './format';
+import { t } from './i18n';
 
 /** Inputs are kept as strings while editing ("62,5", "1:30"); parsed on save. */
 export interface ActiveSet {
@@ -134,7 +135,7 @@ const fromExercise = (e: Exercise, restSeconds: number | null): ActiveExercise =
 export const workoutActions = {
   startEmpty() {
     const hour = new Date().getHours();
-    const name = hour < 12 ? 'Poranny trening' : hour < 18 ? 'Popołudniowy trening' : 'Wieczorny trening';
+    const name = hour < 12 ? t('Poranny trening') : hour < 18 ? t('Popołudniowy trening') : t('Wieczorny trening');
     set({ rest: null, workout: { name, notes: '', routineId: null, startedAt: new Date().toISOString(), exercises: [] } });
   },
 
@@ -349,7 +350,7 @@ export function toSetValues(type: ExerciseType, s: ActiveSet): SetValues {
 /** Only completed sets with data are saved; exercises left without any are dropped. */
 export function toWorkoutInput(w: ActiveWorkout, endedAt: Date): WorkoutInput {
   return {
-    name: w.name.trim() || 'Trening',
+    name: w.name.trim() || t('Trening'),
     notes: w.notes,
     routineId: w.routineId,
     startedAt: w.startedAt,

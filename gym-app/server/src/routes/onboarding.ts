@@ -17,18 +17,23 @@ const answers = z.object({
   limitations: z.array(z.enum(['knees', 'lower_back', 'shoulders'])).max(3).default([]),
   priorities: z.array(z.enum(['chest', 'back', 'shoulders', 'arms', 'legs', 'glutes', 'abs'])).max(7).default([]),
 });
+/** language of the generated plan texts — a request option, never stored in the profile */
+const withLang = answers.extend({ jezyk: z.enum(['pl', 'en']).default('pl') });
 
 export async function onboardingRoutes(app: FastifyInstance) {
   const { db } = app;
 
   /** Plan preview — nothing is saved. */
-  app.post('/onboarding/preview', async (req) => generateProgram(parse(answers, req.body)));
+  app.post('/onboarding/preview', async (req) => {
+    const { jezyk, ...a } = parse(withLang, req.body);
+    return generateProgram(a, jezyk);
+  });
 
   /** Saves the answers and creates the plan's routines (replacing an earlier generated plan if asked). */
   app.post('/onboarding/apply', async (req) => {
-    const body = parse(answers.extend({ replacePrevious: z.boolean().default(true) }), req.body);
-    const { replacePrevious, ...a } = body;
-    const program = generateProgram(a);
+    const body = parse(withLang.extend({ replacePrevious: z.boolean().default(true) }), req.body);
+    const { replacePrevious, jezyk, ...a } = body;
+    const program = generateProgram(a, jezyk);
     const slugs = [...new Set(program.routines.flatMap((r) => r.exercises.map((e) => e.slug)))];
     const rows = slugs.length
       ? await db.select({ id: exercises.id, slug: exercises.slug }).from(exercises).where(and(isNull(exercises.userId), inArray(exercises.slug, slugs)))

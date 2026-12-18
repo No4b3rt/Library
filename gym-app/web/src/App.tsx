@@ -4,6 +4,7 @@ import { useActiveWorkout } from './lib/activeWorkout';
 import { useMe, useNow, useToast } from './lib/hooks';
 import { useLinkStartowy } from './lib/linki';
 import { fmtClock } from './lib/format';
+import { t } from './lib/i18n';
 import { RestTimerWatcher } from './components/RestTimer';
 import { IconDumbbell, IconHistory, IconList, IconUser } from './components/Icons';
 import { Login } from './pages/Login';
@@ -22,18 +23,18 @@ const FigureGallery = import.meta.env.DEV ? lazy(() => import('./dev/FigureGalle
 
 function BottomNav() {
   const tabs = [
-    { to: '/', label: 'Trening', icon: <IconDumbbell />, end: true },
-    { to: '/history', label: 'Historia', icon: <IconHistory /> },
-    { to: '/exercises', label: 'Ćwiczenia', icon: <IconList /> },
-    { to: '/profile', label: 'Profil', icon: <IconUser /> },
+    { to: '/', label: t('Trening'), icon: <IconDumbbell />, end: true },
+    { to: '/history', label: t('Historia'), icon: <IconHistory /> },
+    { to: '/exercises', label: t('Ćwiczenia'), icon: <IconList /> },
+    { to: '/profile', label: t('Profil'), icon: <IconUser /> },
   ];
   return (
     <nav className="bottom-nav">
       <div className="inner">
-        {tabs.map((t) => (
-          <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => (isActive ? 'active' : '')}>
-            {t.icon}
-            {t.label}
+        {tabs.map((x) => (
+          <NavLink key={x.to} to={x.to} end={x.end} className={({ isActive }) => (isActive ? 'active' : '')}>
+            {x.icon}
+            {x.label}
           </NavLink>
         ))}
       </div>
@@ -49,8 +50,8 @@ function ResumeBanner() {
     <div className="resume">
       <div className="inner">
         <Link to="/workout">
-          <span className="ellipsis">{w.editingWorkoutId ? 'Edycja: ' : ''}{w.name}</span>
-          <span>{w.editingWorkoutId ? 'Wróć' : fmtClock((now - new Date(w.startedAt).getTime()) / 1000)} ›</span>
+          <span className="ellipsis">{w.editingWorkoutId ? t('Edycja: ') : ''}{w.name}</span>
+          <span>{w.editingWorkoutId ? t('Wróć') : fmtClock((now - new Date(w.startedAt).getTime()) / 1000)} ›</span>
         </Link>
       </div>
     </div>
@@ -73,13 +74,13 @@ export function App() {
   // an invite / password-reset link from the admin opens its form even when someone is signed in here
   if (link) return <><Login key={`${link.typ}:${link.token}`} link={link} /><Toast /></>;
 
-  if (me.isLoading) return <div className="auth center muted">Ładowanie…</div>;
+  if (me.isLoading) return <div className="auth center muted">{t('Ładowanie…')}</div>;
   if (me.error) {
     if (me.error instanceof ApiError && me.error.status === 401) return <><Login /><Toast /></>;
     return (
       <div className="auth center">
         <p className="error">{me.error.message}</p>
-        <button className="btn" onClick={() => me.refetch()}>Spróbuj ponownie</button>
+        <button className="btn" onClick={() => me.refetch()}>{t('Spróbuj ponownie')}</button>
       </div>
     );
   }

@@ -2,6 +2,8 @@ import type { ExerciseType, RoutineSet, TrainingProfile } from '../db/schema.js'
 import { exerciseLibrary } from '../db/exercise-library.js';
 
 export type ProfileAnswers = Omit<TrainingProfile, 'completedAt' | 'skipped'>;
+/** language of the generated texts (plan name, summary, routine names and notes); exercise names stay as in the library */
+export type Lang = 'pl' | 'en';
 
 /* ---------- what each built-in exercise needs and which joints it loads ---------- */
 
@@ -73,36 +75,40 @@ const SLOTS = {
 type SlotName = keyof typeof SLOTS;
 type SlotRef = [SlotName, number]; // slot + variant (0 = first choice, 1 = second…)
 
-const DAYS: Record<string, { name: string; slots: SlotRef[] }> = {
-  fbwA: { name: 'FBW A', slots: [['squat', 0], ['hpush', 0], ['vpull', 0], ['sideDelts', 0], ['biceps', 0], ['core', 0], ['calves', 0]] },
-  fbwB: { name: 'FBW B', slots: [['hinge', 0], ['vpush', 0], ['hpull', 0], ['quad', 0], ['triceps', 0], ['rearDelts', 0], ['core', 1]] },
-  fbwC: { name: 'FBW C', slots: [['squat', 1], ['incline', 0], ['vpull', 1], ['ham', 0], ['chestIso', 0], ['biceps', 1], ['core', 2]] },
-  upperA: { name: 'Góra A', slots: [['hpush', 0], ['hpull', 0], ['vpush', 0], ['vpull', 0], ['sideDelts', 0], ['biceps', 0], ['triceps', 0], ['rearDelts', 0]] },
-  upperB: { name: 'Góra B', slots: [['incline', 0], ['vpull', 1], ['hpull', 1], ['sideDelts', 1], ['chestIso', 0], ['triceps', 1], ['biceps', 1]] },
-  lowerA: { name: 'Dół A', slots: [['squat', 0], ['hinge', 0], ['quad', 0], ['ham', 0], ['calves', 0], ['core', 0]] },
-  lowerB: { name: 'Dół B', slots: [['hinge', 1], ['squat', 1], ['glute', 0], ['ham', 1], ['calves', 1], ['core', 1]] },
-  push: { name: 'Push (klatka, barki, triceps)', slots: [['hpush', 0], ['vpush', 0], ['incline', 0], ['sideDelts', 0], ['triceps', 0], ['chestIso', 0], ['triceps', 1]] },
-  pull: { name: 'Pull (plecy, biceps)', slots: [['vpull', 0], ['hpull', 0], ['hpull', 1], ['rearDelts', 0], ['biceps', 0], ['biceps', 1], ['core', 0]] },
-  legs: { name: 'Nogi', slots: [['squat', 0], ['hinge', 0], ['quad', 0], ['ham', 0], ['glute', 0], ['calves', 0], ['core', 1]] },
-  push2: { name: 'Push B', slots: [['incline', 0], ['vpush', 1], ['hpush', 1], ['sideDelts', 1], ['triceps', 1], ['chestIso', 1]] },
-  pull2: { name: 'Pull B', slots: [['hpull', 1], ['vpull', 1], ['rearDelts', 1], ['biceps', 1], ['biceps', 2], ['core', 2]] },
-  legs2: { name: 'Nogi B', slots: [['hinge', 1], ['squat', 1], ['glute', 0], ['ham', 1], ['quad', 1], ['calves', 1]] },
+const DAYS: Record<string, { name: string; nameEn: string; slots: SlotRef[] }> = {
+  fbwA: { name: 'FBW A', nameEn: 'Full Body A', slots: [['squat', 0], ['hpush', 0], ['vpull', 0], ['sideDelts', 0], ['biceps', 0], ['core', 0], ['calves', 0]] },
+  fbwB: { name: 'FBW B', nameEn: 'Full Body B', slots: [['hinge', 0], ['vpush', 0], ['hpull', 0], ['quad', 0], ['triceps', 0], ['rearDelts', 0], ['core', 1]] },
+  fbwC: { name: 'FBW C', nameEn: 'Full Body C', slots: [['squat', 1], ['incline', 0], ['vpull', 1], ['ham', 0], ['chestIso', 0], ['biceps', 1], ['core', 2]] },
+  upperA: { name: 'Góra A', nameEn: 'Upper A', slots: [['hpush', 0], ['hpull', 0], ['vpush', 0], ['vpull', 0], ['sideDelts', 0], ['biceps', 0], ['triceps', 0], ['rearDelts', 0]] },
+  upperB: { name: 'Góra B', nameEn: 'Upper B', slots: [['incline', 0], ['vpull', 1], ['hpull', 1], ['sideDelts', 1], ['chestIso', 0], ['triceps', 1], ['biceps', 1]] },
+  lowerA: { name: 'Dół A', nameEn: 'Lower A', slots: [['squat', 0], ['hinge', 0], ['quad', 0], ['ham', 0], ['calves', 0], ['core', 0]] },
+  lowerB: { name: 'Dół B', nameEn: 'Lower B', slots: [['hinge', 1], ['squat', 1], ['glute', 0], ['ham', 1], ['calves', 1], ['core', 1]] },
+  push: { name: 'Push (klatka, barki, triceps)', nameEn: 'Push (chest, shoulders, triceps)', slots: [['hpush', 0], ['vpush', 0], ['incline', 0], ['sideDelts', 0], ['triceps', 0], ['chestIso', 0], ['triceps', 1]] },
+  pull: { name: 'Pull (plecy, biceps)', nameEn: 'Pull (back, biceps)', slots: [['vpull', 0], ['hpull', 0], ['hpull', 1], ['rearDelts', 0], ['biceps', 0], ['biceps', 1], ['core', 0]] },
+  legs: { name: 'Nogi', nameEn: 'Legs', slots: [['squat', 0], ['hinge', 0], ['quad', 0], ['ham', 0], ['glute', 0], ['calves', 0], ['core', 1]] },
+  push2: { name: 'Push B', nameEn: 'Push B', slots: [['incline', 0], ['vpush', 1], ['hpush', 1], ['sideDelts', 1], ['triceps', 1], ['chestIso', 1]] },
+  pull2: { name: 'Pull B', nameEn: 'Pull B', slots: [['hpull', 1], ['vpull', 1], ['rearDelts', 1], ['biceps', 1], ['biceps', 2], ['core', 2]] },
+  legs2: { name: 'Nogi B', nameEn: 'Legs B', slots: [['hinge', 1], ['squat', 1], ['glute', 0], ['ham', 1], ['quad', 1], ['calves', 1]] },
 };
 
-export function splitFor(a: ProfileAnswers): { label: string; days: string[] } {
+export function splitFor(a: ProfileAnswers, lang: Lang = 'pl'): { label: string; days: string[] } {
+  const en = lang === 'en';
   switch (Math.min(6, Math.max(2, a.daysPerWeek))) {
     case 2:
-      return { label: 'FBW (całe ciało) 2× w tygodniu', days: ['fbwA', 'fbwB'] };
+      return { label: en ? 'Full body 2× a week' : 'FBW (całe ciało) 2× w tygodniu', days: ['fbwA', 'fbwB'] };
     case 3:
       return a.experience === 'advanced'
-        ? { label: 'Push / Pull / Nogi 3× w tygodniu', days: ['push', 'pull', 'legs'] }
-        : { label: 'FBW (całe ciało) 3× w tygodniu', days: ['fbwA', 'fbwB', 'fbwC'] };
+        ? { label: en ? 'Push / Pull / Legs 3× a week' : 'Push / Pull / Nogi 3× w tygodniu', days: ['push', 'pull', 'legs'] }
+        : { label: en ? 'Full body 3× a week' : 'FBW (całe ciało) 3× w tygodniu', days: ['fbwA', 'fbwB', 'fbwC'] };
     case 4:
-      return { label: 'Góra / Dół 4× w tygodniu', days: ['upperA', 'lowerA', 'upperB', 'lowerB'] };
+      return { label: en ? 'Upper / Lower 4× a week' : 'Góra / Dół 4× w tygodniu', days: ['upperA', 'lowerA', 'upperB', 'lowerB'] };
     case 5:
-      return { label: 'Góra / Dół + Push / Pull / Nogi 5× w tygodniu', days: ['upperA', 'lowerA', 'push', 'pull', 'legs'] };
+      return {
+        label: en ? 'Upper / Lower + Push / Pull / Legs 5× a week' : 'Góra / Dół + Push / Pull / Nogi 5× w tygodniu',
+        days: ['upperA', 'lowerA', 'push', 'pull', 'legs'],
+      };
     default:
-      return { label: 'Push / Pull / Nogi 6× w tygodniu', days: ['push', 'pull', 'legs', 'push2', 'pull2', 'legs2'] };
+      return { label: en ? 'Push / Pull / Legs 6× a week' : 'Push / Pull / Nogi 6× w tygodniu', days: ['push', 'pull', 'legs', 'push2', 'pull2', 'legs2'] };
   }
 }
 
@@ -166,12 +172,13 @@ export interface Program {
   routines: PlannedRoutine[];
 }
 
-const GOAL_LABEL: Record<ProfileAnswers['goal'], string> = {
-  strength: 'siła', muscle: 'budowa mięśni', fat_loss: 'redukcja i kondycja', general: 'ogólna sprawność',
+const GOAL_LABEL: Record<Lang, Record<ProfileAnswers['goal'], string>> = {
+  pl: { strength: 'siła', muscle: 'budowa mięśni', fat_loss: 'redukcja i kondycja', general: 'ogólna sprawność' },
+  en: { strength: 'strength', muscle: 'muscle gain', fat_loss: 'fat loss and conditioning', general: 'general fitness' },
 };
 
-export function generateProgram(a: ProfileAnswers): Program {
-  const split = splitFor(a);
+export function generateProgram(a: ProfileAnswers, lang: Lang = 'pl'): Program {
+  const split = splitFor(a, lang);
   const minExercises = 3;
 
   const routines = split.days.map((dayKey) => {
@@ -218,8 +225,8 @@ export function generateProgram(a: ProfileAnswers): Program {
     });
     return {
       key: dayKey,
-      name: day.name,
-      notes: routineNotes(a),
+      name: lang === 'en' ? day.nameEn : day.name,
+      notes: routineNotes(a, lang),
       estimatedMinutes: Math.round(minutesFor(chosen.map((c) => ({ sets: c.dose.sets, rest: c.dose.rest })))),
       exercises,
     };
@@ -227,12 +234,24 @@ export function generateProgram(a: ProfileAnswers): Program {
 
   return {
     name: `${split.label} · ${a.sessionMinutes} min`,
-    summary: `Cel: ${GOAL_LABEL[a.goal]}. ${split.label}, ok. ${a.sessionMinutes} min na trening.`,
+    summary:
+      lang === 'en'
+        ? `Goal: ${GOAL_LABEL.en[a.goal]}. ${split.label}, about ${a.sessionMinutes} min per workout.`
+        : `Cel: ${GOAL_LABEL.pl[a.goal]}. ${split.label}, ok. ${a.sessionMinutes} min na trening.`,
     routines,
   };
 }
 
-function routineNotes(a: ProfileAnswers): string {
+function routineNotes(a: ProfileAnswers, lang: Lang): string {
+  if (lang === 'en') {
+    const en = [
+      'Warm-up: 5 min of light cardio, then 1–2 lighter sets of the first exercise.',
+      'Pick a weight that leaves 1–2 reps in reserve in every set with good form.',
+      'Progression: once you hit the top of the rep range in all sets, add weight next time (the app will suggest it).',
+    ];
+    if (a.experience === 'beginner') en.splice(1, 0, 'Treat the first 2 weeks as technique practice — start lighter than you think.');
+    return en.join('\n');
+  }
   const lines = [
     'Rozgrzewka: 5 min lekkiego cardio, potem 1–2 lżejsze serie pierwszego ćwiczenia.',
     'Dobierz ciężar tak, by w każdej serii zostały 1–2 powtórzenia zapasu przy poprawnej technice.',

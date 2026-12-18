@@ -1,5 +1,7 @@
 import { nowaPara, przeladujPare, sign as signRequest, zapiszPare, type DeviceKey } from './urzadzenie';
 import { usunPamiecOffline, zapomnijUzytkownika } from './pamiec';
+import { jezyk, locale, t } from './i18n';
+import { lokalizujCwiczenia } from './i18n-cwiczenia';
 
 export type ExerciseType = 'weight_reps' | 'reps_only' | 'weighted_bodyweight' | 'duration' | 'distance_duration';
 export type SetType = 'normal' | 'warmup' | 'drop' | 'failure';
@@ -323,22 +325,27 @@ async function request<T>(method: string, url: string, body?: unknown): Promise<
       if (res.ok) keyChangedListeners.forEach((l) => l());
     }
   } catch {
-    throw new ApiError(0, 'Brak połączenia z serwerem');
+    throw new ApiError(0, t('Brak połączenia z serwerem'));
   }
   const data = res.headers.get('content-type')?.includes('application/json') ? await res.json().catch(() => null) : null;
   if (!res.ok) {
     if (res.status === 401 && gen === sessionGen && isSessionLoss(method, u.pathname, data?.error)) await sessionLost(u.pathname);
-    const msg: string = typeof data?.error === 'string' ? data.error : `Błąd ${res.status}`;
+    // komunikaty serwera są po polsku — t() tłumaczy je na język interfejsu (słowniki src/i18n/en)
+    const msg: string = typeof data?.error === 'string' ? data.error : t('Błąd {n}', { n: res.status });
     if (res.status === 429) {
       const wait = parseRetryAfter(res.headers.get('Retry-After'));
       // the server usually says when to come back already ("… Spróbuj za 15 min.")
-      if (/spróbuj/i.test(msg)) throw new ApiError(429, msg, wait);
-      const base = typeof data?.error === 'string' ? data.error.replace(/\.?\s*$/, '.') : 'Za dużo prób.';
-      throw new ApiError(429, wait !== null ? `${base} Spróbuj ponownie za ${fmtCzekanie(wait)}.` : `${base} Spróbuj ponownie za chwilę.`, wait);
+      if (/spróbuj/i.test(msg)) throw new ApiError(429, t(msg), wait);
+      const base = typeof data?.error === 'string' ? t(data.error).replace(/\.?\s*$/, '.') : t('Za dużo prób.');
+      throw new ApiError(
+        429,
+        wait !== null ? `${base} ${t('Spróbuj ponownie za {czas}.', { czas: fmtCzekanie(wait) })}` : `${base} ${t('Spróbuj ponownie za chwilę.')}`,
+        wait,
+      );
     }
-    throw new ApiError(res.status, msg);
+    throw new ApiError(res.status, t(msg));
   }
-  return data as T;
+  return lokalizujCwiczenia(data as T);
 }
 
 /** login / register / reset: a fresh device key, kept only when the server accepted it */
@@ -347,7 +354,7 @@ async function withNewDeviceKey<T>(fn: (deviceKey: DeviceKey) => Promise<T>): Pr
   try {
     fresh = await nowaPara();
   } catch (e) {
-    throw new ApiError(0, e instanceof Error ? e.message : 'Nie udało się utworzyć klucza urządzenia.');
+    throw new ApiError(0, e instanceof Error ? t(e.message) : t('Nie udało się utworzyć klucza urządzenia.'));
   }
   const result = await fn(fresh.deviceKey);
   await zapiszPare(fresh.para);
@@ -373,7 +380,9 @@ export const api = {
   deleteAccount: (password: string) => request<unknown>('DELETE', '/me', { password }),
   updateMe: (patch: Partial<Pick<User, 'displayName' | 'defaultRestSeconds'>>) => request<User>('PATCH', '/me', patch),
 
-  exercises: () => request<Exercise[]>('GET', '/exercises'),
+  // serwer sortuje po polskiej nazwie — po angielsku lista ma być alfabetyczna według angielskich nazw
+  exercises: () =>
+    request<Exercise[]>('GET', '/exercises').then((l) => (jezyk === 'pl' ? l : [...l].sort((a, b) => a.name.localeCompare(b.name, locale)))),
   exercise: (id: string) => request<ExerciseHistory>('GET', `/exercises/${id}`),
   createExercise: (e: ExerciseInput) => request<ExerciseDetail>('POST', '/exercises', e),
   updateExercise: (id: string, e: ExerciseInput) => request<ExerciseDetail>('PUT', `/exercises/${id}`, e),
@@ -392,8 +401,10 @@ export const api = {
   updateWorkout: (id: string, w: WorkoutInput) => request<Workout>('PUT', `/workouts/${id}`, w),
   deleteWorkout: (id: string) => request<{ ok: true }>('DELETE', `/workouts/${id}`),
 
-  onboardingPreview: (a: ProfileAnswers) => request<Program>('POST', '/onboarding/preview', a),
-  onboardingApply: (a: ProfileAnswers, replacePrevious = true) => request<{ user: User; routines: Routine[] }>('POST', '/onboarding/apply', { ...a, replacePrevious }),
+  // jezyk: w jakim języku serwer nazwie plan i rutyny (zapisane rutyny są danymi użytkownika — zostają w tym języku)
+  onboardingPreview: (a: ProfileAnswers) => request<Program>('POST', '/onboarding/preview', { ...a, jezyk }),
+  onboardingApply: (a: ProfileAnswers, replacePrevious = true) =>
+    request<{ user: User; routines: Routine[] }>('POST', '/onboarding/apply', { ...a, replacePrevious, jezyk }),
   onboardingSkip: () => request<User>('POST', '/onboarding/skip'),
 
   stats: (weeks = 12) => request<Stats>('GET', `/stats?weeks=${weeks}&tzOffset=${new Date().getTimezoneOffset()}`),

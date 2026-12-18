@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { Readable } from 'node:stream';
 import Fastify, { type FastifyError } from 'fastify';
@@ -22,6 +23,27 @@ export interface AdminOptions {
 
 const emailBody = z.object({ email: z.string().trim().toLowerCase().min(3).max(254) });
 
+/** Login konta zakładanego przez administratora: krótka nazwa (a–z, 0–9, . _ -) albo adres e-mail. */
+const LOGIN = /^[a-z0-9][a-z0-9._-]{2,31}$/;
+const loginSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(254)
+  .refine((v) => LOGIN.test(v) || z.email().safeParse(v).success, 'login: 3–32 znaki (a–z, 0–9, . _ -) albo adres e-mail');
+
+/** Hasło generowane przez serwer: 4 grupy po 4 znaki bez mylących liter (ok. 93 bity), np. Kx7p-2mQa-… */
+const ZNAKI = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export function noweHaslo(): string {
+  const grupy: string[] = [];
+  for (let g = 0; g < 4; g++) {
+    let s = '';
+    for (let i = 0; i < 4; i++) s += ZNAKI[crypto.randomInt(ZNAKI.length)];
+    grupy.push(s);
+  }
+  return grupy.join('-');
+}
+
 export async function buildAdminApp(opts: AdminOptions) {
   const { db, config, pglite } = opts;
   const auth = new Auth(db, config);
@@ -35,7 +57,7 @@ export async function buildAdminApp(opts: AdminOptions) {
 
   const userByEmail = async (email: string) => {
     const [u] = await db.select({ id: users.id, email: users.email }).from(users).where(eq(users.email, email)).limit(1);
-    if (!u) throw new HttpError(404, 'Nie ma konta z tym adresem e-mail');
+    if (!u) throw new HttpError(404, 'Nie ma konta z tym loginem');
     return u;
   };
 
@@ -43,6 +65,32 @@ export async function buildAdminApp(opts: AdminOptions) {
     const body = parse(z.object({ notatka: z.string().max(200).optional() }), req.body ?? {});
     const { link, wygasa } = await auth.createInvite(body.notatka ?? '');
     return { link, wygasa };
+  });
+
+  /** Zakłada konto z wygenerowanym hasłem (pokazywanym tylko raz). Działa niezależnie od trybu REJESTRACJA. */
+  app.post('/konto', async (req) => {
+    const body = parse(z.object({ login: loginSchema, imie: z.string().trim().min(1).max(60).optional() }), req.body);
+    const haslo = noweHaslo();
+    const passwordHash = await auth.hashPassword(haslo);
+    const [u] = await db
+      .insert(users)
+      .values({ email: body.login, passwordHash, displayName: body.imie ?? body.login.split('@')[0] })
+      .onConflictDoNothing()
+      .returning({ id: users.id });
+    if (!u) throw new HttpError(409, 'Konto z tym loginem już istnieje');
+    await zapiszDziennik(db, u.id, AKCJE.kontoAdmin);
+    return { login: body.login, haslo };
+  });
+
+  /** Nowe wygenerowane hasło: zdejmuje blokadę konta i wylogowuje wszystkie urządzenia. */
+  app.post('/nowe-haslo', async (req) => {
+    const u = await userByEmail(parse(emailBody, req.body).email);
+    const haslo = noweHaslo();
+    const passwordHash = await auth.hashPassword(haslo);
+    await db.update(users).set({ passwordHash, failedLogins: 0, lockUntil: null, lockCount: 0 }).where(eq(users.id, u.id));
+    const usuniete = await auth.deleteUserSessions(u.id);
+    await zapiszDziennik(db, u.id, AKCJE.noweHasloAdmin, String(usuniete));
+    return { login: u.email, haslo };
   });
 
   app.post('/reset-hasla', async (req) => {

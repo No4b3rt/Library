@@ -15,7 +15,7 @@ export const publicUser = (u: typeof users.$inferSelect) => ({
   createdAt: u.createdAt,
 });
 
-export const ZLE_LOGOWANIE = 'Nieprawidłowy e-mail lub hasło';
+export const ZLE_LOGOWANIE = 'Nieprawidłowy login lub hasło';
 export const ZLA_REJESTRACJA = 'Nie można utworzyć konta z tymi danymi';
 const ZLE_ZAPROSZENIE = 'Zaproszenie jest nieważne albo wygasło';
 const ZLY_RESET = 'Link do zmiany hasła jest nieważny albo wygasł';
@@ -27,7 +27,7 @@ export const AUTH_BODY = { bodyLimit: 4 * 1024 };
 const minuty = (s: number) => Math.max(1, Math.ceil(s / 60));
 
 const loginBody = z.object({
-  email: z.string().trim().toLowerCase().min(1, 'podaj adres e-mail').max(254),
+  email: z.string().trim().toLowerCase().min(1, 'podaj login lub e-mail').max(254),
   password: z.string().min(1, 'podaj hasło').max(200, 'hasło może mieć najwyżej 200 znaków'),
   deviceKey: z.unknown().optional(),
 });

@@ -1,7 +1,8 @@
+import { jezyk, locale, plural, t } from './i18n';
 import type { ExerciseType, SetValues } from './api';
 
-const nf = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 });
-const nf0 = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 0 });
+const nf = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+const nf0 = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
 
 export const fmtNum = (n: number) => nf.format(n);
 export const fmtKg = (n: number) => `${nf.format(n)} kg`;
@@ -28,9 +29,9 @@ export function fmtClock(totalS: number): string {
 export const fmtDistance = (m: number) => (m >= 1000 ? `${nf.format(m / 1000)} km` : `${nf0.format(m)} m`);
 
 export const fmtDate = (iso: string | Date) =>
-  new Date(iso).toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-export const fmtShortDate = (iso: string | Date) => new Date(iso).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' });
-export const fmtTime = (iso: string | Date) => new Date(iso).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+export const fmtShortDate = (iso: string | Date) => new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+export const fmtTime = (iso: string | Date) => new Date(iso).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
 
 /** "60 kg × 8", "12 powt.", "1:30", "5 km · 25:00" */
 export function fmtSet(type: ExerciseType, s: Pick<SetValues, 'weightKg' | 'reps' | 'durationS' | 'distanceM'>): string {
@@ -38,15 +39,18 @@ export function fmtSet(type: ExerciseType, s: Pick<SetValues, 'weightKg' | 'reps
     case 'weight_reps':
       return `${fmtNum(s.weightKg ?? 0)} kg × ${s.reps ?? 0}`;
     case 'weighted_bodyweight':
-      return s.weightKg ? `+${fmtNum(s.weightKg)} kg × ${s.reps ?? 0}` : `${s.reps ?? 0} powt.`;
+      return s.weightKg ? `+${fmtNum(s.weightKg)} kg × ${s.reps ?? 0}` : t('{n} powt.', { n: s.reps ?? 0 });
     case 'reps_only':
-      return `${s.reps ?? 0} powt.`;
+      return t('{n} powt.', { n: s.reps ?? 0 });
     case 'duration':
       return fmtClock(s.durationS ?? 0);
     case 'distance_duration':
       return `${fmtDistance(s.distanceM ?? 0)} · ${fmtClock(s.durationS ?? 0)}`;
   }
 }
+
+/** "62,5" in Polish, "62.5" in English (parseNum accepts both). */
+const DEC = jezyk === 'pl' ? ',' : '.';
 
 /** Accepts "62,5", "62.5", "" → number | null. */
 export function parseNum(s: string): number | null {
@@ -68,15 +72,10 @@ export function parseClock(s: string): number | null {
   return parseNum(t);
 }
 
-export const numToInput = (n: number | null | undefined) => (n === null || n === undefined ? '' : String(n).replace('.', ','));
+export const numToInput = (n: number | null | undefined) => (n === null || n === undefined ? '' : String(n).replace('.', DEC));
 export const clockToInput = (n: number | null | undefined) => (n === null || n === undefined ? '' : fmtClock(n));
 
 export const pluralSets = (n: number) => plural(n, 'seria', 'serie', 'serii');
 
-/** Polish plural: plural(5, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') → 'ćwiczeń' */
-export function plural(n: number, one: string, few: string, many: string): string {
-  if (n === 1) return one;
-  const d = n % 10;
-  const dd = n % 100;
-  return d >= 2 && d <= 4 && (dd < 10 || dd >= 20) ? few : many;
-}
+/** Liczba mnoga (PL / EN) — patrz lib/i18n.ts */
+export { plural } from './i18n';

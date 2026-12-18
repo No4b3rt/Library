@@ -4,44 +4,45 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Equipment, type Experience, type Goal, type Limitation, type Priority, type ProfileAnswers, type SetValues } from '../lib/api';
 import { useExercises, useMe } from '../lib/hooks';
 import { fmtClock, plural } from '../lib/format';
+import { t } from '../lib/i18n';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { IconBack, IconCheck } from '../components/Icons';
 
 type Option<T> = { value: T; title: string; desc?: string };
 
 const GOALS: Option<Goal>[] = [
-  { value: 'muscle', title: 'Budowa mięśni', desc: 'Więcej masy i lepsza sylwetka. 6–15 powtórzeń, umiarkowane przerwy.' },
-  { value: 'strength', title: 'Siła', desc: 'Większe ciężary w bojach. Mniej powtórzeń, dłuższe przerwy.' },
-  { value: 'fat_loss', title: 'Redukcja i kondycja', desc: 'Spalanie i wytrzymałość. Więcej powtórzeń, krótkie przerwy.' },
-  { value: 'general', title: 'Ogólna sprawność', desc: 'Zdrowie i dobre samopoczucie, bez specjalizacji.' },
+  { value: 'muscle', title: t('Budowa mięśni'), desc: t('Więcej masy i lepsza sylwetka. 6–15 powtórzeń, umiarkowane przerwy.') },
+  { value: 'strength', title: t('Siła'), desc: t('Większe ciężary w bojach. Mniej powtórzeń, dłuższe przerwy.') },
+  { value: 'fat_loss', title: t('Redukcja i kondycja'), desc: t('Spalanie i wytrzymałość. Więcej powtórzeń, krótkie przerwy.') },
+  { value: 'general', title: t('Ogólna sprawność'), desc: t('Zdrowie i dobre samopoczucie, bez specjalizacji.') },
 ];
 const LEVELS: Option<Experience>[] = [
-  { value: 'beginner', title: 'Początkujący', desc: 'Ćwiczę krócej niż 6 miesięcy albo wracam po długiej przerwie.' },
-  { value: 'intermediate', title: 'Średniozaawansowany', desc: 'Ćwiczę regularnie od 6 miesięcy do 2 lat, znam technikę podstawowych ćwiczeń.' },
-  { value: 'advanced', title: 'Zaawansowany', desc: 'Ćwiczę regularnie ponad 2 lata.' },
+  { value: 'beginner', title: t('Początkujący'), desc: t('Ćwiczę krócej niż 6 miesięcy albo wracam po długiej przerwie.') },
+  { value: 'intermediate', title: t('Średniozaawansowany'), desc: t('Ćwiczę regularnie od 6 miesięcy do 2 lat, znam technikę podstawowych ćwiczeń.') },
+  { value: 'advanced', title: t('Zaawansowany'), desc: t('Ćwiczę regularnie ponad 2 lata.') },
 ];
 const EQUIPMENT: Option<Equipment>[] = [
-  { value: 'gym', title: 'Siłownia', desc: 'Sztangi, hantle, wyciągi i maszyny.' },
-  { value: 'dumbbells', title: 'Dom: hantle', desc: 'Hantle i ławka (lub krzesło), bez maszyn.' },
-  { value: 'bodyweight', title: 'Dom: bez sprzętu', desc: 'Tylko masa ciała.' },
+  { value: 'gym', title: t('Siłownia'), desc: t('Sztangi, hantle, wyciągi i maszyny.') },
+  { value: 'dumbbells', title: t('Dom: hantle'), desc: t('Hantle i ławka (lub krzesło), bez maszyn.') },
+  { value: 'bodyweight', title: t('Dom: bez sprzętu'), desc: t('Tylko masa ciała.') },
 ];
 const LIMITS: Option<Limitation>[] = [
-  { value: 'knees', title: 'Kolana' },
-  { value: 'lower_back', title: 'Dolny odcinek pleców' },
-  { value: 'shoulders', title: 'Barki' },
+  { value: 'knees', title: t('Kolana') },
+  { value: 'lower_back', title: t('Dolny odcinek pleców') },
+  { value: 'shoulders', title: t('Barki') },
 ];
 const PRIORITIES: Option<Priority>[] = [
-  { value: 'chest', title: 'Klatka' }, { value: 'back', title: 'Plecy' }, { value: 'shoulders', title: 'Barki' },
-  { value: 'arms', title: 'Ramiona' }, { value: 'legs', title: 'Nogi' }, { value: 'glutes', title: 'Pośladki' }, { value: 'abs', title: 'Brzuch' },
+  { value: 'chest', title: t('Klatka') }, { value: 'back', title: t('Plecy') }, { value: 'shoulders', title: t('Barki') },
+  { value: 'arms', title: t('Ramiona') }, { value: 'legs', title: t('Nogi') }, { value: 'glutes', title: t('Pośladki') }, { value: 'abs', title: t('Brzuch') },
 ];
 const MINUTES = [30, 45, 60, 75, 90];
 const DAYS = [2, 3, 4, 5, 6];
 const SPLIT_HINT: Record<number, string> = {
-  2: 'Całe ciało (FBW) 2×',
-  3: 'Całe ciało (FBW) 3× — najlepszy start',
-  4: 'Góra / dół 2×',
-  5: 'Góra / dół + push / pull / nogi',
-  6: 'Push / pull / nogi 2×',
+  2: t('Całe ciało (FBW) 2×'),
+  3: t('Całe ciało (FBW) 3× — najlepszy start'),
+  4: t('Góra / dół 2×'),
+  5: t('Góra / dół + push / pull / nogi'),
+  6: t('Push / pull / nogi 2×'),
 };
 
 const DEFAULTS: ProfileAnswers = {
@@ -120,32 +121,32 @@ export function Onboarding() {
       <div className="auth onboarding">
         <div>
           <div className="brand-mark"><img src="/tanq-wordmark.svg" alt="TANQ" width={1443} height={387} /></div>
-          <h1>Cześć{me ? `, ${me.displayName}` : ''}!</h1>
-          <p className="muted">Odpowiedz na 7 krótkich pytań (ok. minuty), a ułożę plan treningowy dopasowany do Twojego celu, doświadczenia, czasu i sprzętu. Plan możesz potem dowolnie zmieniać.</p>
+          <h1>{me ? t('Cześć, {imie}!', { imie: me.displayName }) : t('Cześć!')}</h1>
+          <p className="muted">{t('Odpowiedz na 7 krótkich pytań (ok. minuty), a ułożę plan treningowy dopasowany do Twojego celu, doświadczenia, czasu i sprzętu. Plan możesz potem dowolnie zmieniać.')}</p>
         </div>
-        <button className="btn primary block" onClick={next}>Dopasuj plan</button>
-        <button className="btn ghost block" onClick={() => skip.mutate()} disabled={skip.isPending}>Pomiń — ułożę treningi samodzielnie</button>
+        <button className="btn primary block" onClick={next}>{t('Dopasuj plan')}</button>
+        <button className="btn ghost block" onClick={() => skip.mutate()} disabled={skip.isPending}>{t('Pomiń — ułożę treningi samodzielnie')}</button>
         {skip.error && <p className="error">{skip.error.message}</p>}
       </div>
     );
   }
 
   const titles: Record<(typeof STEPS)[number], string> = {
-    goal: 'Jaki jest Twój główny cel?',
-    experience: 'Jak długo trenujesz siłowo?',
-    days: 'Ile dni w tygodniu chcesz trenować?',
-    minutes: 'Ile czasu masz na jeden trening?',
-    equipment: 'Gdzie będziesz trenować?',
-    limits: 'Czy coś Ci dolega?',
-    priorities: 'Na czym chcesz się skupić?',
-    preview: 'Twój plan',
+    goal: t('Jaki jest Twój główny cel?'),
+    experience: t('Jak długo trenujesz siłowo?'),
+    days: t('Ile dni w tygodniu chcesz trenować?'),
+    minutes: t('Ile czasu masz na jeden trening?'),
+    equipment: t('Gdzie będziesz trenować?'),
+    limits: t('Czy coś Ci dolega?'),
+    priorities: t('Na czym chcesz się skupić?'),
+    preview: t('Twój plan'),
   };
 
   return (
     <div className="page onboarding">
       <div className="row" style={{ gap: 8 }}>
-        <button className="icon-btn" onClick={back} aria-label="Wstecz"><IconBack /></button>
-        <div className="progress-track grow" aria-label={`Krok ${step} z ${STEPS.length}`}>
+        <button className="icon-btn" onClick={back} aria-label={t('Wstecz')}><IconBack /></button>
+        <div className="progress-track grow" aria-label={t('Krok {n} z {z}', { n: step, z: STEPS.length })}>
           <div className="progress-fill" style={{ width: `${(step / STEPS.length) * 100}%` }} />
         </div>
         <span className="tiny muted">{step}/{STEPS.length}</span>
@@ -161,10 +162,10 @@ export function Onboarding() {
               <button key={d} className={`big-pick${answers.daysPerWeek === d ? ' active' : ''}`} aria-pressed={answers.daysPerWeek === d} onClick={() => set('daysPerWeek', d)}>{d}</button>
             ))}
           </div>
-          <p className="small muted">Układ: <b style={{ color: 'var(--text-primary)' }}>{SPLIT_HINT[answers.daysPerWeek]}</b>.
-            {answers.experience === 'beginner' && answers.daysPerWeek > 4 ? ' Na początek 3–4 dni zwykle dają lepsze efekty — mięśnie potrzebują czasu na regenerację.' : ''}
+          <p className="small muted">{t('Układ:')} <b style={{ color: 'var(--text-primary)' }}>{SPLIT_HINT[answers.daysPerWeek]}</b>.
+            {answers.experience === 'beginner' && answers.daysPerWeek > 4 ? ' ' + t('Na początek 3–4 dni zwykle dają lepsze efekty — mięśnie potrzebują czasu na regenerację.') : ''}
           </p>
-          <button className="btn primary block" onClick={next}>Dalej</button>
+          <button className="btn primary block" onClick={next}>{t('Dalej')}</button>
         </>
       )}
       {current === 'minutes' && (
@@ -176,8 +177,8 @@ export function Onboarding() {
               </button>
             ))}
           </div>
-          <p className="small muted">Liczba ćwiczeń i serii zostanie dobrana tak, żeby trening (z przerwami) zmieścił się w tym czasie.</p>
-          <button className="btn primary block" onClick={next}>Dalej</button>
+          <p className="small muted">{t('Liczba ćwiczeń i serii zostanie dobrana tak, żeby trening (z przerwami) zmieścił się w tym czasie.')}</p>
+          <button className="btn primary block" onClick={next}>{t('Dalej')}</button>
         </>
       )}
       {current === 'equipment' && (
@@ -186,30 +187,30 @@ export function Onboarding() {
           {answers.equipment !== 'gym' && (
             <label className="check-row">
               <input type="checkbox" checked={answers.pullupBar} onChange={(e) => set('pullupBar', e.target.checked)} />
-              Mam drążek do podciągania
+              {t('Mam drążek do podciągania')}
             </label>
           )}
-          <button className="btn primary block" onClick={next}>Dalej</button>
+          <button className="btn primary block" onClick={next}>{t('Dalej')}</button>
         </>
       )}
       {current === 'limits' && (
         <>
-          <p className="small muted" style={{ marginTop: 0 }}>Pominę ćwiczenia, które najmocniej obciążają wskazane miejsca. Zaznacz, jeśli coś Cię boli lub masz za sobą uraz.</p>
+          <p className="small muted" style={{ marginTop: 0 }}>{t('Pominę ćwiczenia, które najmocniej obciążają wskazane miejsca. Zaznacz, jeśli coś Cię boli lub masz za sobą uraz.')}</p>
           <Multi options={LIMITS} value={answers.limitations} onChange={(v) => set('limitations', v)} />
-          {answers.limitations.length > 0 && <p className="tiny muted">Plan nie zastępuje porady lekarza ani fizjoterapeuty. Jeśli ćwiczenie wywołuje ból, przerwij je.</p>}
-          <button className="btn primary block" onClick={next}>{answers.limitations.length ? 'Dalej' : 'Nic mi nie dolega'}</button>
+          {answers.limitations.length > 0 && <p className="tiny muted">{t('Plan nie zastępuje porady lekarza ani fizjoterapeuty. Jeśli ćwiczenie wywołuje ból, przerwij je.')}</p>}
+          <button className="btn primary block" onClick={next}>{answers.limitations.length ? t('Dalej') : t('Nic mi nie dolega')}</button>
         </>
       )}
       {current === 'priorities' && (
         <>
-          <p className="small muted" style={{ marginTop: 0 }}>Opcjonalnie wybierz do 2 partii — dostaną więcej serii i wcześniejsze miejsce w treningu.</p>
+          <p className="small muted" style={{ marginTop: 0 }}>{t('Opcjonalnie wybierz do 2 partii — dostaną więcej serii i wcześniejsze miejsce w treningu.')}</p>
           <Multi options={PRIORITIES} value={answers.priorities} onChange={(v) => set('priorities', v)} max={2} />
-          <button className="btn primary block" onClick={next}>{answers.priorities.length ? 'Pokaż plan' : 'Bez priorytetów — pokaż plan'}</button>
+          <button className="btn primary block" onClick={next}>{answers.priorities.length ? t('Pokaż plan') : t('Bez priorytetów — pokaż plan')}</button>
         </>
       )}
       {current === 'preview' && (
         <>
-          {preview.isLoading && <p className="muted">Układam plan…</p>}
+          {preview.isLoading && <p className="muted">{t('Układam plan…')}</p>}
           {preview.error && <p className="error">{preview.error.message}</p>}
           {preview.data && (
             <>
@@ -221,7 +222,7 @@ export function Onboarding() {
                 <div key={r.key} className="card stack plan-day">
                   <div className="row between">
                     <h3>{r.name}</h3>
-                    <span className="small muted">ok. {r.estimatedMinutes} min · {r.exercises.length} {plural(r.exercises.length, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}</span>
+                    <span className="small muted">{t('ok. {n} min', { n: r.estimatedMinutes })} · {r.exercises.length} {plural(r.exercises.length, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}</span>
                   </div>
                   {r.exercises.map((e) => {
                     const look = lookOf(e.slug);
@@ -236,10 +237,10 @@ export function Onboarding() {
                 </div>
               ))}
               <div className="card small muted pre-wrap">{preview.data.routines[0]?.notes}</div>
-              {me?.profile && !me.profile.skipped && <p className="tiny muted">Nowy plan zastąpi rutyny z poprzedniego planu. Rutyny utworzone przez Ciebie zostaną.</p>}
+              {me?.profile && !me.profile.skipped && <p className="tiny muted">{t('Nowy plan zastąpi rutyny z poprzedniego planu. Rutyny utworzone przez Ciebie zostaną.')}</p>}
               {apply.error && <p className="error">{apply.error.message}</p>}
-              <button className="btn primary block" onClick={() => apply.mutate()} disabled={apply.isPending}>{apply.isPending ? 'Zapisywanie…' : 'Zapisz plan'}</button>
-              <button className="btn ghost block" onClick={() => setStep(1)}>Zmień odpowiedzi</button>
+              <button className="btn primary block" onClick={() => apply.mutate()} disabled={apply.isPending}>{apply.isPending ? t('Zapisywanie…') : t('Zapisz plan')}</button>
+              <button className="btn ghost block" onClick={() => setStep(1)}>{t('Zmień odpowiedzi')}</button>
             </>
           )}
         </>

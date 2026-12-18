@@ -62,7 +62,8 @@ TANQ tylko wtedy, gdy zmieniła się zapora (`tanq-zapora` albo `tanq-zapora.ser
    Bez tego kolejne wdrożenia czekają (nie wdrażamy bez kopii bazy).
 3. **Tunel**: `tanq-tunel`. Jeśli na serwerze nie ma `/root/.cloudflared/cert.pem`, rekord DNS dodaj w panelu
    Cloudflare (CNAME `tanq` → `<id tunelu>.cfargotunnel.com`, proxy włączone).
-4. **Pierwsze konto**: `tanq-admin zaproszenie 'dla mnie'` → otwórz link na telefonie i załóż konto.
+4. **Pierwsze konto**: `tanq-admin konto jan 'Jan'` → wypisuje login i wygenerowane hasło (pokazywane tylko raz).
+   Zamiast tego można dać link: `tanq-admin zaproszenie 'dla mnie'` (konto zakłada się samemu).
 
 ## Codzienna obsługa
 
@@ -73,10 +74,12 @@ tail -n 30 /var/log/tanq-wdrozenia.log    # wdrożenia (OK / BŁĄD / pomijam �
 tail -n 80 /var/log/tanq-budowa.log       # wyjście npm/vite/testów z ostatniej budowy
 tail -n 10 /var/log/tanq-kopie.log        # kopie
 tanq-admin stan                           # konta, sesje, rozmiar bazy, wersja
+tanq-admin konto kasia 'Kasia'           # nowe konto: login + wygenerowane hasło (login: a–z 0–9 . _ - albo e-mail)
+tanq-admin nowe-haslo kasia              # nowe wygenerowane hasło, zdjęcie blokady, wylogowanie wszędzie
 tanq-admin zaproszenie 'dla Kasi'         # link z zaproszeniem (72 h)
-tanq-admin reset-hasla jan@example.com    # link do nowego hasła (30 min)
-tanq-admin wyloguj jan@example.com        # wylogowanie ze wszystkich urządzeń
-tanq-admin usun-konto jan@example.com     # usunięcie konta (trzeba przepisać e-mail)
+tanq-admin reset-hasla kasia             # link do ustawienia nowego hasła (30 min)
+tanq-admin wyloguj kasia                 # wylogowanie ze wszystkich urządzeń
+tanq-admin usun-konto kasia              # usunięcie konta (trzeba przepisać login)
 tanq-aktualizuj --sprawdz                 # co by zostało wdrożone (nic nie zmienia)
 tanq-aktualizuj --ponow                   # ponów commit oznaczony jako zły
 systemctl list-timers 'tanq-*'            # kiedy następne sprawdzenie / kopia

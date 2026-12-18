@@ -10,6 +10,7 @@ import { ExerciseForm } from '../components/ExerciseForm';
 import { ActionSheet, Confirm } from '../components/Sheet';
 import { ExerciseHero, MusclesSummary } from '../components/ExercisePreview';
 import { HowTo } from '../components/HowTo';
+import { t } from '../lib/i18n';
 import { IconBack, IconDots, IconEdit, IconTrash, IconTrophy } from '../components/Icons';
 
 type Metric = { key: keyof ExerciseSession; label: string; format: (v: number) => string };
@@ -19,27 +20,27 @@ function metricsFor(type: ExerciseHistory['exercise']['type']): Metric[] {
     case 'weight_reps':
     case 'weighted_bodyweight':
       return [
-        { key: 'e1rm', label: 'Szac. 1RM', format: (v) => fmtKg(Math.round(v * 10) / 10) },
-        { key: 'maxWeight', label: 'Najcięższy ciężar', format: fmtKg },
-        { key: 'volume', label: 'Objętość', format: fmtVolume },
-        { key: 'totalReps', label: 'Powtórzenia', format: (v) => fmtNum(v) },
+        { key: 'e1rm', label: t('Szac. 1RM'), format: (v) => fmtKg(Math.round(v * 10) / 10) },
+        { key: 'maxWeight', label: t('Najcięższy ciężar'), format: fmtKg },
+        { key: 'volume', label: t('Objętość'), format: fmtVolume },
+        { key: 'totalReps', label: t('Powtórzenia'), format: (v) => fmtNum(v) },
       ];
     case 'reps_only':
-      return [{ key: 'totalReps', label: 'Powtórzenia', format: (v) => fmtNum(v) }];
+      return [{ key: 'totalReps', label: t('Powtórzenia'), format: (v) => fmtNum(v) }];
     case 'duration':
-      return [{ key: 'bestDuration', label: 'Najdłuższy czas', format: fmtClock }];
+      return [{ key: 'bestDuration', label: t('Najdłuższy czas'), format: fmtClock }];
     case 'distance_duration':
       return [
-        { key: 'totalDistance', label: 'Dystans', format: fmtDistance },
-        { key: 'bestDuration', label: 'Czas', format: fmtClock },
+        { key: 'totalDistance', label: t('Dystans'), format: fmtDistance },
+        { key: 'bestDuration', label: t('Czas'), format: fmtClock },
       ];
   }
 }
 
 const RANGES = [
-  { label: '3 mies.', days: 92 },
-  { label: 'Rok', days: 366 },
-  { label: 'Wszystko', days: Infinity },
+  { label: t('3 mies.'), days: 92 },
+  { label: t('Rok'), days: 366 },
+  { label: t('Wszystko'), days: Infinity },
 ];
 
 export function ExerciseDetail() {
@@ -72,8 +73,8 @@ export function ExerciseDetail() {
       .map((s) => ({ label: fmtShortDate(s.startedAt), value: s[metric.key] as number }));
   }, [data, metric, range]);
 
-  if (isLoading) return <div className="page muted">Ładowanie…</div>;
-  if (error || !data) return <div className="page error">{error?.message ?? 'Nie znaleziono'}</div>;
+  if (isLoading) return <div className="page muted">{t('Ładowanie…')}</div>;
+  if (error || !data) return <div className="page error">{error?.message ?? t('Nie znaleziono')}</div>;
   const { exercise: ex, records, sessions } = data;
   const recordEntries = Object.entries(records) as [keyof typeof recordLabels, NonNullable<(typeof records)[keyof typeof records]>][];
 
@@ -81,17 +82,17 @@ export function ExerciseDetail() {
     <div className="page">
       <div className="page-header">
         <div className="title">
-          <button className="icon-btn" onClick={() => navigate(-1)} aria-label="Wróć"><IconBack /></button>
+          <button className="icon-btn" onClick={() => navigate(-1)} aria-label={t('Wróć')}><IconBack /></button>
           <div style={{ minWidth: 0 }}>
             <h2 className="ellipsis">{ex.name}</h2>
             <div className="small muted">{muscle(ex.muscleGroup)} · {equipment(ex.equipment)}</div>
           </div>
         </div>
-        {ex.custom && <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje"><IconDots /></button>}
+        {ex.custom && <button className="icon-btn" onClick={() => setMenu(true)} aria-label={t('Opcje')}><IconDots /></button>}
       </div>
 
       <div className="tabs" role="tablist">
-        {([['summary', 'Podsumowanie'], ['history', 'Historia'], ['howto', 'Jak wykonać'], ['records', 'Rekordy']] as const).map(([k, l]) => (
+        {([['summary', t('Podsumowanie')], ['history', t('Historia')], ['howto', t('Jak wykonać')], ['records', t('Rekordy')]] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -101,7 +102,7 @@ export function ExerciseDetail() {
           <ExerciseHero e={ex} />
           <MusclesSummary primary={ex.muscleGroup} secondary={ex.secondaryMuscles} equipmentKey={ex.equipment} />
           {(ex.content || ex.description) && (
-            <button className="btn" onClick={() => setTab('howto')}>Jak wykonać — kroki i najczęstsze błędy</button>
+            <button className="btn" onClick={() => setTab('howto')}>{t('Jak wykonać — kroki i najczęstsze błędy')}</button>
           )}
         </div>
       )}
@@ -110,7 +111,7 @@ export function ExerciseDetail() {
         <div className="card"><HowTo content={ex.content} description={ex.description} /></div>
       )}
 
-      {sessions.length === 0 && tab !== 'howto' && <div className="card empty">Nie wykonano jeszcze tego ćwiczenia. Zapisz je w treningu, aby zobaczyć postępy.</div>}
+      {sessions.length === 0 && tab !== 'howto' && <div className="card empty">{t('Nie wykonano jeszcze tego ćwiczenia. Zapisz je w treningu, aby zobaczyć postępy.')}</div>}
 
       {tab === 'summary' && sessions.length > 0 && (
         <div className="card stack">
@@ -125,7 +126,7 @@ export function ExerciseDetail() {
           <div className="chips">
             {RANGES.map((r, i) => <button key={r.label} className={`chip${i === range ? ' active' : ''}`} onClick={() => setRange(i)}>{r.label}</button>)}
           </div>
-          <p className="tiny muted" style={{ margin: 0 }}>Rodzaj zapisu: {exerciseTypeLabels[ex.type]}. Szacowany 1RM wg wzoru Epleya, liczony z serii roboczych.</p>
+          <p className="tiny muted" style={{ margin: 0 }}>{t('Rodzaj zapisu: {typ}. Szacowany 1RM wg wzoru Epleya, liczony z serii roboczych.', { typ: exerciseTypeLabels[ex.type] })}</p>
         </div>
       )}
 
@@ -167,12 +168,12 @@ export function ExerciseDetail() {
 
       {menu && (
         <ActionSheet title={ex.name} onClose={() => setMenu(false)} actions={[
-          { label: 'Edytuj ćwiczenie', icon: <IconEdit />, onClick: () => setEditing(true) },
-          { label: 'Usuń ćwiczenie', icon: <IconTrash />, danger: true, onClick: () => setDeleting(true) },
+          { label: t('Edytuj ćwiczenie'), icon: <IconEdit />, onClick: () => setEditing(true) },
+          { label: t('Usuń ćwiczenie'), icon: <IconTrash />, danger: true, onClick: () => setDeleting(true) },
         ]} />
       )}
       {editing && <ExerciseForm initial={ex} onClose={() => setEditing(false)} onSaved={() => qc.invalidateQueries({ queryKey: ['exercise', id] })} />}
-      {deleting && <Confirm title="Usunąć ćwiczenie?" message="Usunięte zostaną też wszystkie zapisane serie tego ćwiczenia w historii i w rutynach." confirmLabel="Usuń" danger onConfirm={() => del.mutate()} onClose={() => setDeleting(false)} />}
+      {deleting && <Confirm title={t('Usunąć ćwiczenie?')} message={t('Usunięte zostaną też wszystkie zapisane serie tego ćwiczenia w historii i w rutynach.')} confirmLabel={t('Usuń')} danger onConfirm={() => del.mutate()} onClose={() => setDeleting(false)} />}
     </div>
   );
 }

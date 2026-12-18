@@ -10,12 +10,14 @@ import { Confirm, Sheet } from '../components/Sheet';
 import { bladHasla, PODPOWIEDZ_HASLA, poUsunieciuKonta, wyloguj } from '../lib/sesja';
 import { getActiveWorkout } from '../lib/activeWorkout';
 import { Link } from 'react-router';
+import { locale, t } from '../lib/i18n';
+import { JezykWybor } from '../components/JezykWybor';
 
 const WEEK_METRICS: { key: keyof Stats['weekly'][number]; label: string; format: (v: number) => string }[] = [
-  { key: 'workouts', label: 'Treningi', format: (v) => fmtNum(v) },
-  { key: 'durationS', label: 'Czas', format: fmtDuration },
-  { key: 'volumeKg', label: 'Objętość', format: fmtVolume },
-  { key: 'sets', label: 'Serie', format: (v) => fmtNum(v) },
+  { key: 'workouts', label: t('Treningi'), format: (v) => fmtNum(v) },
+  { key: 'durationS', label: t('Czas'), format: fmtDuration },
+  { key: 'volumeKg', label: t('Objętość'), format: fmtVolume },
+  { key: 'sets', label: t('Serie'), format: (v) => fmtNum(v) },
 ];
 
 export function Profile() {
@@ -41,38 +43,38 @@ export function Profile() {
 
       <SecurityNotice me={me} />
 
-      {stats.isLoading && <p className="muted">Ładowanie statystyk…</p>}
+      {stats.isLoading && <p className="muted">{t('Ładowanie statystyk…')}</p>}
       {stats.error && <p className="error">{stats.error.message}</p>}
       {s && (
         <>
           <div className="card">
             <div className="stats-row">
-              <div className="stat"><div className="label">Treningi</div><div className="value">{s.totals.workouts}</div></div>
-              <div className="stat"><div className="label">Łączny czas</div><div className="value">{fmtDuration(s.totals.durationS)}</div></div>
-              <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(s.totals.volumeKg)}</div></div>
+              <div className="stat"><div className="label">{t('Treningi')}</div><div className="value">{s.totals.workouts}</div></div>
+              <div className="stat"><div className="label">{t('Łączny czas')}</div><div className="value">{fmtDuration(s.totals.durationS)}</div></div>
+              <div className="stat"><div className="label">{t('Objętość')}</div><div className="value">{fmtVolume(s.totals.volumeKg)}</div></div>
             </div>
             <div className="divider" style={{ margin: '12px 0' }} />
             <div className="small">
-              🔥 Seria: <b>{s.streakWeeks} {plural(s.streakWeeks, 'tydzień', 'tygodnie', 'tygodni')}</b> <span className="muted">z rzędu z co najmniej jednym treningiem</span>
+              🔥 {t('Seria:')} <b>{s.streakWeeks} {plural(s.streakWeeks, 'tydzień', 'tygodnie', 'tygodni')}</b> <span className="muted">{t('z rzędu z co najmniej jednym treningiem')}</span>
             </div>
           </div>
 
           <div className="card stack">
-            <div className="row between"><h2>Ostatnie 12 tygodni</h2></div>
+            <div className="row between"><h2>{t('Ostatnie 12 tygodni')}</h2></div>
             <div className="chips">
               {WEEK_METRICS.map((x, i) => <button key={x.key} className={`chip${i === metric ? ' active' : ''}`} onClick={() => setMetric(i)}>{x.label}</button>)}
             </div>
             <BarChart
-              bars={s.weekly.map((w) => ({ label: fmtShortDate(w.weekStart), tip: `Tydzień od ${fmtShortDate(w.weekStart)}`, value: w[m.key] as number }))}
+              bars={s.weekly.map((w) => ({ label: fmtShortDate(w.weekStart), tip: t('Tydzień od {data}', { data: fmtShortDate(w.weekStart) }), value: w[m.key] as number }))}
               format={m.format}
               table={{ label: m.label }}
             />
           </div>
 
           <div className="card stack">
-            <h2>Partie mięśniowe</h2>
-            <p className="small muted" style={{ margin: 0 }}>Serie robocze w ostatnich 30 dniach (wg głównej partii ćwiczenia)</p>
-            {s.muscles.length === 0 && <p className="muted small">Brak danych</p>}
+            <h2>{t('Partie mięśniowe')}</h2>
+            <p className="small muted" style={{ margin: 0 }}>{t('Serie robocze w ostatnich 30 dniach (wg głównej partii ćwiczenia)')}</p>
+            {s.muscles.length === 0 && <p className="muted small">{t('Brak danych')}</p>}
             {s.muscles.map((x) => {
               const max = s.muscles[0].sets;
               return (
@@ -91,16 +93,17 @@ export function Profile() {
 
       <PlanCard />
       <Settings />
+      <Language />
       <Security />
       <button className="btn danger block" onClick={() => (getActiveWorkout() ? setConfirmLogout(true) : logout.mutate())} disabled={logout.isPending}>
-        {logout.isPending ? 'Wylogowywanie…' : 'Wyloguj się'}
+        {logout.isPending ? t('Wylogowywanie…') : t('Wyloguj się')}
       </button>
-      <p className="tiny muted center">TANQ · wersja 0.1</p>
+      <p className="tiny muted center">{t('TANQ · wersja {v}', { v: '0.1' })}</p>
       {confirmLogout && (
         <Confirm
-          title="Wylogować się?"
-          message="Masz niezakończony trening. Po wylogowaniu zniknie z tego urządzenia — zakończ go najpierw, jeśli chcesz go zapisać."
-          confirmLabel="Wyloguj i usuń trening"
+          title={t('Wylogować się?')}
+          message={t('Masz niezakończony trening. Po wylogowaniu zniknie z tego urządzenia — zakończ go najpierw, jeśli chcesz go zapisać.')}
+          confirmLabel={t('Wyloguj i usuń trening')}
           danger
           onConfirm={() => logout.mutate()}
           onClose={() => setConfirmLogout(false)}
@@ -123,42 +126,42 @@ function Calendar({ days }: { days: string[] }) {
   return (
     <div className="card stack">
       <div className="row between">
-        <button className="icon-btn" onClick={() => setOffset(offset - 1)} aria-label="Poprzedni miesiąc"><IconBack /></button>
+        <button className="icon-btn" onClick={() => setOffset(offset - 1)} aria-label={t('Poprzedni miesiąc')}><IconBack /></button>
         <div className="center">
-          <h2 style={{ textTransform: 'capitalize' }}>{month.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' })}</h2>
+          <h2 style={{ textTransform: 'capitalize' }}>{month.toLocaleDateString(locale, { month: 'long', year: 'numeric' })}</h2>
           <div className="small muted">{inMonth} {plural(inMonth, 'trening', 'treningi', 'treningów')}</div>
         </div>
-        <button className="icon-btn" onClick={() => setOffset(offset + 1)} disabled={offset >= 0} aria-label="Następny miesiąc" style={{ transform: 'rotate(180deg)' }}><IconBack /></button>
+        <button className="icon-btn" onClick={() => setOffset(offset + 1)} disabled={offset >= 0} aria-label={t('Następny miesiąc')} style={{ transform: 'rotate(180deg)' }}><IconBack /></button>
       </div>
       <div className="calendar">
-        {['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'].map((d) => <div key={d} className="dow">{d}</div>)}
+        {[t('Pn'), t('Wt'), t('Śr'), t('Cz'), t('Pt'), t('So'), t('Nd')].map((d) => <div key={d} className="dow">{d}</div>)}
         {Array.from({ length: first }, (_, i) => <div key={`e${i}`} />)}
         {Array.from({ length: count }, (_, i) => {
           const d = iso(i + 1);
-          return <div key={d} className={`day${set.has(d) ? ' on' : ''}${d === todayIso ? ' today' : ''}`} aria-label={set.has(d) ? `${i + 1} – trening` : undefined}>{i + 1}</div>;
+          return <div key={d} className={`day${set.has(d) ? ' on' : ''}${d === todayIso ? ' today' : ''}`} aria-label={set.has(d) ? t('{n} – trening', { n: i + 1 }) : undefined}>{i + 1}</div>;
         })}
       </div>
     </div>
   );
 }
 
-const GOAL_LABEL = { strength: 'Siła', muscle: 'Budowa mięśni', fat_loss: 'Redukcja i kondycja', general: 'Ogólna sprawność' } as const;
-const EQUIPMENT_LABEL = { gym: 'Siłownia', dumbbells: 'Dom: hantle', bodyweight: 'Dom: bez sprzętu' } as const;
+const GOAL_LABEL = { strength: t('Siła'), muscle: t('Budowa mięśni'), fat_loss: t('Redukcja i kondycja'), general: t('Ogólna sprawność') } as const;
+const EQUIPMENT_LABEL = { gym: t('Siłownia'), dumbbells: t('Dom: hantle'), bodyweight: t('Dom: bez sprzętu') } as const;
 
 function PlanCard() {
   const { data: me } = useMe();
   const p = me?.profile;
   return (
     <div className="card stack">
-      <h2>Twój plan</h2>
+      <h2>{t('Twój plan')}</h2>
       {p && !p.skipped ? (
         <p className="small muted" style={{ margin: 0 }}>
-          {GOAL_LABEL[p.goal]} · {p.daysPerWeek} {plural(p.daysPerWeek, 'dzień', 'dni', 'dni')} w tygodniu · {p.sessionMinutes} min · {EQUIPMENT_LABEL[p.equipment]}
+          {GOAL_LABEL[p.goal]} · {p.daysPerWeek} {plural(p.daysPerWeek, 'dzień', 'dni', 'dni')} {t('w tygodniu')} · {p.sessionMinutes} min · {EQUIPMENT_LABEL[p.equipment]}
         </p>
       ) : (
-        <p className="small muted" style={{ margin: 0 }}>Odpowiedz na kilka pytań, a ułożę rutyny dopasowane do Twojego celu, czasu i sprzętu.</p>
+        <p className="small muted" style={{ margin: 0 }}>{t('Odpowiedz na kilka pytań, a ułożę rutyny dopasowane do Twojego celu, czasu i sprzętu.')}</p>
       )}
-      <Link to="/plan" className="btn"><IconSpark width={18} height={18} /> {p && !p.skipped ? 'Dopasuj plan ponownie' : 'Ułóż plan'}</Link>
+      <Link to="/plan" className="btn"><IconSpark width={18} height={18} /> {p && !p.skipped ? t('Dopasuj plan ponownie') : t('Ułóż plan')}</Link>
     </div>
   );
 }
@@ -172,31 +175,43 @@ function Settings() {
     mutationFn: () => api.updateMe({ displayName: name, defaultRestSeconds: rest }),
     onSuccess: (u) => {
       qc.setQueryData<Me>(['me'], (old) => ({ ...old, ...u }));
-      toast('Zapisano ustawienia');
+      toast(t('Zapisano ustawienia'));
     },
   });
   return (
     <form className="card stack" style={{ gap: 12 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-      <h2>Ustawienia</h2>
+      <h2>{t('Ustawienia')}</h2>
       <div className="field">
-        <label htmlFor="s-name">Nazwa wyświetlana</label>
+        <label htmlFor="s-name">{t('Nazwa wyświetlana')}</label>
         <input id="s-name" className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} />
       </div>
       <div className="field">
-        <label htmlFor="s-rest">Domyślny czas przerwy</label>
+        <label htmlFor="s-rest">{t('Domyślny czas przerwy')}</label>
         <select id="s-rest" className="input" value={rest} onChange={(e) => setRest(Number(e.target.value))}>
-          {[0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300].map((s) => <option key={s} value={s}>{s ? fmtClock(s) : 'Wyłączony'}</option>)}
+          {[0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300].map((s) => <option key={s} value={s}>{s ? fmtClock(s) : t('Wyłączony')}</option>)}
         </select>
       </div>
       {save.error && <p className="error">{save.error.message}</p>}
-      <button className="btn block" disabled={save.isPending || !name.trim()}>Zapisz ustawienia</button>
+      <button className="btn block" disabled={save.isPending || !name.trim()}>{t('Zapisz ustawienia')}</button>
     </form>
   );
 }
 
+function Language() {
+  return (
+    <div className="card stack">
+      <h2>{t('Język')}</h2>
+      <JezykWybor />
+    </div>
+  );
+}
+
+/** device description from the server (opisUrzadzenia: "<system>, <browser>"); its Polish parts are translated by wzory */
+const opisUrzadzenia = (u: string | null | undefined) => (u ? t(u) : t('Nieznane urządzenie'));
+
 const fmtWhen = (v: string | number) => {
   const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleString(locale, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 };
 
 /** failed login attempts / logins from new devices since the user last looked (from /api/auth/me) */
@@ -216,21 +231,21 @@ function SecurityNotice({ me }: { me: Me }) {
     <div className="notice warn small" role="alert">
       {tries > 0 && (
         <div>
-          <b>{tries} {plural(tries, 'nieudana próba', 'nieudane próby', 'nieudanych prób')} logowania</b> na Twoje konto od ostatniego razu.
+          <b>{t('{n} {proby} logowania', { n: tries, proby: plural(tries, 'nieudana próba', 'nieudane próby', 'nieudanych prób') })}</b> {t('na Twoje konto od ostatniego razu.')}
         </div>
       )}
       {devices.length > 0 && (
         <>
-          <div style={{ marginTop: tries > 0 ? 6 : 0 }}><b>Logowanie z nowego urządzenia:</b></div>
+          <div style={{ marginTop: tries > 0 ? 6 : 0 }}><b>{t('Logowanie z nowego urządzenia:')}</b></div>
           <ul>
-            {devices.map((d, i) => <li key={i}>{d.urzadzenie || 'Nieznane urządzenie'}{fmtWhen(d.kiedy) && ` · ${fmtWhen(d.kiedy)}`}</li>)}
+            {devices.map((d, i) => <li key={i}>{opisUrzadzenia(d.urzadzenie)}{fmtWhen(d.kiedy) && ` · ${fmtWhen(d.kiedy)}`}</li>)}
           </ul>
         </>
       )}
-      <div className="muted" style={{ marginTop: 6 }}>Jeśli to nie Ty — zmień hasło i wyloguj inne urządzenia w sekcji Bezpieczeństwo poniżej.</div>
+      <div className="muted" style={{ marginTop: 6 }}>{t('Jeśli to nie Ty — zmień hasło i wyloguj inne urządzenia w sekcji Bezpieczeństwo poniżej.')}</div>
       {seen.error && <div className="error" style={{ marginTop: 6 }}>{seen.error.message}</div>}
       <button className="btn sm" style={{ marginTop: 8 }} onClick={() => seen.mutate()} disabled={seen.isPending}>
-        Rozumiem — schowaj
+        {t('Rozumiem — schowaj')}
       </button>
     </div>
   );
@@ -252,27 +267,27 @@ function Security() {
       setCurrent('');
       setNext('');
       qc.invalidateQueries({ queryKey: ['sesje'] });
-      toast(r?.usuniete ? `Hasło zmienione. Wylogowano inne urządzenia (${r.usuniete}).` : 'Hasło zmienione');
+      toast(r?.usuniete ? t('Hasło zmienione. Wylogowano inne urządzenia ({n}).', { n: r.usuniete }) : t('Hasło zmienione'));
     },
   });
   const others = useMutation({
     mutationFn: api.logoutOthers,
     onSuccess: (r) => {
       qc.invalidateQueries({ queryKey: ['sesje'] });
-      toast(r.usuniete ? `Wylogowano ${r.usuniete} ${plural(r.usuniete, 'urządzenie', 'urządzenia', 'urządzeń')}` : 'Nie było innych zalogowanych urządzeń');
+      toast(r.usuniete ? t('Wylogowano {n} {urzadzenia}', { n: r.usuniete, urzadzenia: plural(r.usuniete, 'urządzenie', 'urządzenia', 'urządzeń') }) : t('Nie było innych zalogowanych urządzeń'));
     },
   });
   const drop = useMutation({
     mutationFn: (s: Sesja) => api.deleteSession(s.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['sesje'] });
-      toast('Urządzenie wylogowane');
+      toast(t('Urządzenie wylogowane'));
     },
   });
 
   const onChange = (e: FormEvent) => {
     e.preventDefault();
-    const err = next === current ? 'Nowe hasło musi być inne niż obecne.' : bladHasla(next, me?.email);
+    const err = next === current ? t('Nowe hasło musi być inne niż obecne.') : bladHasla(next, me?.email);
     setFormError(err);
     if (!err) change.mutate();
   };
@@ -282,29 +297,29 @@ function Security() {
 
   return (
     <div className="card stack" style={{ gap: 12 }}>
-      <h2>Bezpieczeństwo</h2>
+      <h2>{t('Bezpieczeństwo')}</h2>
 
       <form className="stack" style={{ gap: 12 }} onSubmit={onChange}>
-        <h3 className="small" style={{ margin: 0 }}>Zmień hasło</h3>
+        <h3 className="small" style={{ margin: 0 }}>{t('Zmień hasło')}</h3>
         {/* lets password managers tie the new password to the account */}
         <input type="email" value={me?.email ?? ''} autoComplete="username" readOnly hidden />
         <div className="field">
-          <label htmlFor="p-current">Obecne hasło</label>
+          <label htmlFor="p-current">{t('Obecne hasło')}</label>
           <input id="p-current" className="input" type="password" value={current} onChange={(e) => setCurrent(e.target.value)} required maxLength={200} autoComplete="current-password" />
         </div>
         <div className="field">
-          <label htmlFor="p-new">Nowe hasło</label>
+          <label htmlFor="p-new">{t('Nowe hasło')}</label>
           <input id="p-new" className="input" type="password" value={next} onChange={(e) => setNext(e.target.value)} required maxLength={200} autoComplete="new-password" />
-          <span className="tiny muted">{PODPOWIEDZ_HASLA} Po zmianie inne urządzenia zostaną wylogowane.</span>
+          <span className="tiny muted">{PODPOWIEDZ_HASLA} {t('Po zmianie inne urządzenia zostaną wylogowane.')}</span>
         </div>
         {(formError ?? change.error?.message) && <p className="error" role="alert" style={{ margin: 0 }}>{formError ?? change.error?.message}</p>}
-        <button className="btn block" disabled={change.isPending || !current || !next}>{change.isPending ? 'Zmieniam…' : 'Zmień hasło'}</button>
+        <button className="btn block" disabled={change.isPending || !current || !next}>{change.isPending ? t('Zmieniam…') : t('Zmień hasło')}</button>
       </form>
 
       <div className="divider" />
 
-      <h3 className="small" style={{ margin: 0 }}>Zalogowane urządzenia</h3>
-      {sessions.isLoading && <p className="small muted" style={{ margin: 0 }}>Ładowanie…</p>}
+      <h3 className="small" style={{ margin: 0 }}>{t('Zalogowane urządzenia')}</h3>
+      {sessions.isLoading && <p className="small muted" style={{ margin: 0 }}>{t('Ładowanie…')}</p>}
       {sessions.error && <p className="error" style={{ margin: 0 }}>{sessions.error.message}</p>}
       {list.length > 0 && (
         <div className="card tight">
@@ -312,15 +327,15 @@ function Security() {
             <div key={s.id} className="list-item">
               <div className="grow" style={{ minWidth: 0 }}>
                 <div className="small ellipsis">
-                  {s.urzadzenie || 'Nieznane urządzenie'} {s.biezaca && <span className="badge">To urządzenie</span>}
+                  {opisUrzadzenia(s.urzadzenie)} {s.biezaca && <span className="badge">{t('To urządzenie')}</span>}
                 </div>
                 <div className="tiny muted">
-                  {fmtWhen(s.ostatnio) ? `Ostatnio: ${fmtWhen(s.ostatnio)}` : ''}
-                  {fmtWhen(s.utworzona) ? ` · zalogowano ${fmtWhen(s.utworzona)}` : ''}
+                  {fmtWhen(s.ostatnio) ? t('Ostatnio: {kiedy}', { kiedy: fmtWhen(s.ostatnio) }) : ''}
+                  {fmtWhen(s.utworzona) ? ` · ${t('zalogowano {kiedy}', { kiedy: fmtWhen(s.utworzona) })}` : ''}
                 </div>
               </div>
               {!s.biezaca && (
-                <button className="btn sm" onClick={() => drop.mutate(s)} disabled={drop.isPending && drop.variables?.id === s.id}>Wyloguj</button>
+                <button className="btn sm" onClick={() => drop.mutate(s)} disabled={drop.isPending && drop.variables?.id === s.id}>{t('Wyloguj')}</button>
               )}
             </div>
           ))}
@@ -329,18 +344,18 @@ function Security() {
       {drop.error && <p className="error" style={{ margin: 0 }}>{drop.error.message}</p>}
       {others.error && <p className="error" style={{ margin: 0 }}>{others.error.message}</p>}
       <button className="btn block" onClick={() => setConfirmOthers(true)} disabled={others.isPending || (sessions.isSuccess && !hasOthers)}>
-        Wyloguj inne urządzenia
+        {t('Wyloguj inne urządzenia')}
       </button>
 
       <div className="divider" />
 
-      <button className="btn danger block" onClick={() => setDeleting(true)}>Usuń konto</button>
+      <button className="btn danger block" onClick={() => setDeleting(true)}>{t('Usuń konto')}</button>
 
       {confirmOthers && (
         <Confirm
-          title="Wylogować inne urządzenia?"
-          message="Wszystkie inne telefony i komputery zostaną wylogowane z Twojego konta. To urządzenie zostaje zalogowane."
-          confirmLabel="Wyloguj inne"
+          title={t('Wylogować inne urządzenia?')}
+          message={t('Wszystkie inne telefony i komputery zostaną wylogowane z Twojego konta. To urządzenie zostaje zalogowane.')}
+          confirmLabel={t('Wyloguj inne')}
           onConfirm={() => others.mutate()}
           onClose={() => setConfirmOthers(false)}
         />
@@ -359,19 +374,19 @@ function DeleteAccount({ onClose }: { onClose: () => void }) {
     onSuccess: () => poUsunieciuKonta(qc),
   });
   return (
-    <Sheet title="Usunąć konto?" onClose={onClose}>
+    <Sheet title={t('Usunąć konto?')} onClose={onClose}>
       <form className="stack" style={{ gap: 12 }} onSubmit={(e) => { e.preventDefault(); del.mutate(); }}>
         <p className="muted" style={{ margin: 0 }}>
-          Konto i <b>wszystkie dane</b> — treningi, rutyny, własne ćwiczenia i rekordy — zostaną usunięte na zawsze. Tej operacji nie można cofnąć.
+          {t('Konto i')} <b>{t('wszystkie dane')}</b> {t('— treningi, rutyny, własne ćwiczenia i rekordy — zostaną usunięte na zawsze. Tej operacji nie można cofnąć.')}
         </p>
         <input type="email" value={me?.email ?? ''} autoComplete="username" readOnly hidden />
         <div className="field">
-          <label htmlFor="d-password">Wpisz hasło, żeby potwierdzić</label>
+          <label htmlFor="d-password">{t('Wpisz hasło, żeby potwierdzić')}</label>
           <input id="d-password" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required maxLength={200} autoComplete="current-password" autoFocus />
         </div>
         {del.error && <p className="error" role="alert" style={{ margin: 0 }}>{del.error.message}</p>}
-        <button className="btn block danger-fill" disabled={del.isPending || del.isSuccess || !password}>{del.isPending ? 'Usuwanie…' : 'Usuń konto na zawsze'}</button>
-        <button type="button" className="btn block" onClick={onClose}>Anuluj</button>
+        <button className="btn block danger-fill" disabled={del.isPending || del.isSuccess || !password}>{del.isPending ? t('Usuwanie…') : t('Usuń konto na zawsze')}</button>
+        <button type="button" className="btn block" onClick={onClose}>{t('Anuluj')}</button>
       </form>
     </Sheet>
   );

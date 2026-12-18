@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { IconClose } from './Icons';
+import { t } from '../lib/i18n';
 
 export function Sheet({ title, onClose, full, children, right }: { title?: ReactNode; onClose: () => void; full?: boolean; children: ReactNode; right?: ReactNode }) {
   useEffect(() => {
@@ -19,7 +20,7 @@ export function Sheet({ title, onClose, full, children, right }: { title?: React
           <h2 className="ellipsis">{title}</h2>
           <div className="row">
             {right}
-            <button className="icon-btn" onClick={onClose} aria-label="Zamknij"><IconClose /></button>
+            <button className="icon-btn" onClick={onClose} aria-label={t('Zamknij')}><IconClose /></button>
           </div>
         </div>
         <div className="sheet-body">{children}</div>
@@ -56,7 +57,7 @@ export function Confirm({ title, message, confirmLabel, danger, onConfirm, onClo
       <div className="stack">
         {message && <p className="muted" style={{ margin: '0 0 8px' }}>{message}</p>}
         <button className={`btn block ${danger ? 'danger-fill' : 'primary'}`} onClick={() => { onClose(); onConfirm(); }}>{confirmLabel}</button>
-        <button className="btn block" onClick={onClose}>Anuluj</button>
+        <button className="btn block" onClick={onClose}>{t('Anuluj')}</button>
       </div>
     </Sheet>
   );

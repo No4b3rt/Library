@@ -2,13 +2,14 @@ import { Link } from 'react-router';
 import type { Workout } from '../lib/api';
 import { fmtDate, fmtDuration, fmtSet, fmtTime, fmtVolume, plural } from '../lib/format';
 import { IconTrophy } from './Icons';
+import { t } from '../lib/i18n';
 
 export function WorkoutStats({ w }: { w: Workout }) {
   return (
     <div className="stats-row">
-      <div className="stat"><div className="label">Czas</div><div className="value">{fmtDuration(w.durationS)}</div></div>
-      <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(w.volumeKg)}</div></div>
-      <div className="stat"><div className="label">Rekordy</div><div className="value row" style={{ gap: 4 }}>{w.prCount > 0 && <IconTrophy width={16} height={16} style={{ color: 'var(--pr)' }} />}{w.prCount}</div></div>
+      <div className="stat"><div className="label">{t('Czas')}</div><div className="value">{fmtDuration(w.durationS)}</div></div>
+      <div className="stat"><div className="label">{t('Objętość')}</div><div className="value">{fmtVolume(w.volumeKg)}</div></div>
+      <div className="stat"><div className="label">{t('Rekordy')}</div><div className="value row" style={{ gap: 4 }}>{w.prCount > 0 && <IconTrophy width={16} height={16} style={{ color: 'var(--pr)' }} />}{w.prCount}</div></div>
     </div>
   );
 }
@@ -41,7 +42,7 @@ export function WorkoutCard({ w }: { w: Workout }) {
           );
         })}
         {w.exercises.length > shown.length && (
-          <div className="small muted">i jeszcze {w.exercises.length - shown.length} {plural(w.exercises.length - shown.length, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń')}</div>
+          <div className="small muted">{t('i jeszcze {n} {cwiczen}', { n: w.exercises.length - shown.length, cwiczen: plural(w.exercises.length - shown.length, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') })}</div>
         )}
       </div>
     </Link>

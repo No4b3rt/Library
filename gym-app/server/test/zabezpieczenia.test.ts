@@ -285,7 +285,7 @@ test('account lockout after 5 wrong passwords; same answer as an unknown e-mail'
   const locked = await new Client(a).login(e, HASLO, ip(20));
   assert.equal(locked.status, 401);
   assert.deepEqual(locked.body, unknown.body);
-  assert.equal(locked.body.error, 'Nieprawidłowy e-mail lub hasło');
+  assert.equal(locked.body.error, 'Nieprawidłowy login lub hasło');
   const log = await db.select().from(dziennik).where(and(eq(dziennik.userId, u.id), eq(dziennik.akcja, 'blokada konta')));
   assert.equal(log.length, 1);
 
@@ -542,6 +542,33 @@ test('password reset link from admin: single use, logs out everything, signs in'
   const wy = await admin.inject({ method: 'POST', url: '/wyloguj', payload: { email: e } });
   assert.ok(wy.json().usuniete >= 2);
   assert.equal((await c.call('GET', '/api/auth/me')).status, 401);
+});
+
+test('admin creates an account with a generated password and can issue a new one', async () => {
+  const { app: a, db, handle, config } = await app();
+  const admin = await buildAdminApp({ db, config, pglite: handle.pglite });
+  apps.push(admin);
+  const login = `kuba${Math.floor(Math.random() * 1e6)}`;
+  assert.equal((await admin.inject({ method: 'POST', url: '/konto', payload: { login: 'x' } })).statusCode, 400, 'za krótki login');
+  assert.equal((await admin.inject({ method: 'POST', url: '/konto', payload: { login: 'zły login' } })).statusCode, 400);
+  const r = await admin.inject({ method: 'POST', url: '/konto', payload: { login: login.toUpperCase(), imie: 'Kuba' } });
+  assert.equal(r.statusCode, 200, r.body);
+  const { login: l, haslo } = r.json();
+  assert.equal(l, login);
+  assert.match(haslo, /^([A-Za-z2-9]{4}-){3}[A-Za-z2-9]{4}$/);
+  assert.equal((await admin.inject({ method: 'POST', url: '/konto', payload: { login } })).statusCode, 409);
+
+  const c = new Client(a);
+  assert.equal((await c.login(` ${login.toUpperCase()} `, haslo)).status, 200, 'logowanie loginem bez @');
+  const me = await c.call('GET', '/api/auth/me');
+  assert.equal(me.body.displayName, 'Kuba');
+
+  const n = await admin.inject({ method: 'POST', url: '/nowe-haslo', payload: { email: login } });
+  assert.equal(n.statusCode, 200);
+  assert.notEqual(n.json().haslo, haslo);
+  assert.equal((await c.call('GET', '/api/auth/me')).status, 401, 'sesje usunięte');
+  assert.equal((await new Client(a).login(login, haslo)).status, 401, 'stare hasło nie działa');
+  assert.equal((await new Client(a).login(login, n.json().haslo)).status, 200);
 });
 
 test('DELETE /api/me needs the password and removes the account', async () => {

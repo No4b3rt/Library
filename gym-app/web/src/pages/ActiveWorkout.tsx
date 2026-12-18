@@ -16,6 +16,7 @@ import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconNote, Ic
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { MuscleMap } from '../lib/figure/MuscleMap';
 import { fillFor, suggestProgression } from '../lib/progression';
+import { t } from '../lib/i18n';
 
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 let justSaved = false;
@@ -57,14 +58,14 @@ export function ActiveWorkout() {
     <div style={{ paddingBottom: 90 }}>
       <div className="workout-top">
         <div className="row between">
-          <Link to="/" className="icon-btn" aria-label="Wróć (trening trwa dalej)"><IconBack /></Link>
-          <input className="input plain grow" style={{ fontWeight: 700, fontSize: '1.1rem' }} value={workout.name} onChange={(e) => workoutActions.rename(e.target.value)} aria-label="Nazwa treningu" />
-          <button className="btn primary sm" onClick={() => setFinishing(true)}>{editing ? 'Zapisz' : 'Zakończ'}</button>
+          <Link to="/" className="icon-btn" aria-label={t('Wróć (trening trwa dalej)')}><IconBack /></Link>
+          <input className="input plain grow" style={{ fontWeight: 700, fontSize: '1.1rem' }} value={workout.name} onChange={(e) => workoutActions.rename(e.target.value)} aria-label={t('Nazwa treningu')} />
+          <button className="btn primary sm" onClick={() => setFinishing(true)}>{editing ? t('Zapisz') : t('Zakończ')}</button>
         </div>
         <div className="metrics">
-          <div className="stat"><div className="label">Czas</div><div className="value">{fmtClock(elapsed)}</div></div>
-          <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(totals.volume)}</div></div>
-          <div className="stat"><div className="label">Serie</div><div className="value">{totals.sets}</div></div>
+          <div className="stat"><div className="label">{t('Czas')}</div><div className="value">{fmtClock(elapsed)}</div></div>
+          <div className="stat"><div className="label">{t('Objętość')}</div><div className="value">{fmtVolume(totals.volume)}</div></div>
+          <div className="stat"><div className="label">{t('Serie')}</div><div className="value">{totals.sets}</div></div>
           <WorkoutMuscles workout={workout} />
         </div>
       </div>
@@ -72,8 +73,8 @@ export function ActiveWorkout() {
       <div className="page" style={{ paddingTop: 12 }}>
         {workout.exercises.length === 0 && (
           <div className="empty">
-            <h2 style={{ color: 'var(--text-primary)' }}>Zacznij trening</h2>
-            <p>Dodaj pierwsze ćwiczenie, aby zapisywać serie.</p>
+            <h2 style={{ color: 'var(--text-primary)' }}>{t('Zacznij trening')}</h2>
+            <p>{t('Dodaj pierwsze ćwiczenie, aby zapisywać serie.')}</p>
           </div>
         )}
         {workout.exercises.map((ex, i) => (
@@ -87,8 +88,8 @@ export function ActiveWorkout() {
             onReplace={() => setPicker({ replaceKey: ex.key })}
           />
         ))}
-        <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> Dodaj ćwiczenie</button>
-        <button className="btn danger block" onClick={() => setDiscarding(true)}>{editing ? 'Anuluj edycję' : 'Odrzuć trening'}</button>
+        <button className="btn primary block" onClick={() => setPicker({})}><IconPlus width={18} height={18} /> {t('Dodaj ćwiczenie')}</button>
+        <button className="btn danger block" onClick={() => setDiscarding(true)}>{editing ? t('Anuluj edycję') : t('Odrzuć trening')}</button>
       </div>
 
       <RestTimerBar />
@@ -96,7 +97,7 @@ export function ActiveWorkout() {
       {picker && (
         <ExercisePicker
           single={Boolean(picker.replaceKey)}
-          title={picker.replaceKey ? 'Zamień ćwiczenie' : 'Dodaj ćwiczenia'}
+          title={picker.replaceKey ? t('Zamień ćwiczenie') : t('Dodaj ćwiczenia')}
           onClose={() => setPicker(null)}
           onPick={(list) => {
             if (picker.replaceKey) workoutActions.replaceExercise(picker.replaceKey, list[0]);
@@ -107,9 +108,9 @@ export function ActiveWorkout() {
       )}
       {discarding && (
         <Confirm
-          title={editing ? 'Anulować edycję?' : 'Odrzucić trening?'}
-          message={editing ? 'Zmiany nie zostaną zapisane.' : 'Wszystkie wpisane serie zostaną usunięte.'}
-          confirmLabel={editing ? 'Anuluj edycję' : 'Odrzuć trening'}
+          title={editing ? t('Anulować edycję?') : t('Odrzucić trening?')}
+          message={editing ? t('Zmiany nie zostaną zapisane.') : t('Wszystkie wpisane serie zostaną usunięte.')}
+          confirmLabel={editing ? t('Anuluj edycję') : t('Odrzuć trening')}
           danger
           onConfirm={workoutActions.discard}
           onClose={() => setDiscarding(false)}
@@ -133,7 +134,7 @@ function WorkoutMuscles({ workout }: { workout: AW }) {
   }, [workout.exercises]);
   if (primary.length === 0) return null;
   return (
-    <div className="workout-muscles" aria-label="Pracujące mięśnie">
+    <div className="workout-muscles" aria-label={t('Pracujące mięśnie')}>
       <MuscleMap primary={primary} secondary={secondary} size={46} labels={false} />
     </div>
   );
@@ -171,7 +172,7 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
         merged.distance ||= p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
       }
       if (!setHasData(ex.type, merged)) {
-        toast(ex.type === 'duration' ? 'Wpisz czas serii' : ex.type === 'distance_duration' ? 'Wpisz dystans lub czas' : 'Wpisz liczbę powtórzeń');
+        toast(ex.type === 'duration' ? t('Wpisz czas serii') : ex.type === 'distance_duration' ? t('Wpisz dystans lub czas') : t('Wpisz liczbę powtórzeń'));
         return;
       }
     }
@@ -188,24 +189,26 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
         <Link to={`/exercises/${ex.exerciseId}`} className="row grow" style={{ gap: 10, minWidth: 0 }}>
           <ExerciseThumb ex={ex} size={40} />
           <span className="ex-name ellipsis">{ex.name}</span>
-          {suggestion && <span className="up-badge" title="Czas dołożyć ciężaru" aria-label="Czas dołożyć ciężaru"><IconArrowUp width={14} height={14} /></span>}
+          {suggestion && <span className="up-badge" title={t('Czas dołożyć ciężaru')} aria-label={t('Czas dołożyć ciężaru')}><IconArrowUp width={14} height={14} /></span>}
         </Link>
-        <button className="icon-btn" onClick={() => setMenu(true)} aria-label="Opcje ćwiczenia"><IconDots /></button>
+        <button className="icon-btn" onClick={() => setMenu(true)} aria-label={t('Opcje ćwiczenia')}><IconDots /></button>
       </div>
       <div className="chip-wrap" style={{ marginTop: 8 }}>
-        <button className="chip" onClick={() => setRestMenu(true)}><IconTimer width={14} height={14} /> Przerwa {rest ? fmtClock(rest) : 'wył.'}</button>
-        <button className={`chip${showNotes ? ' active' : ''}`} onClick={() => setShowNotes(!showNotes)}><IconNote width={14} height={14} /> Notatka</button>
+        <button className="chip" onClick={() => setRestMenu(true)}><IconTimer width={14} height={14} /> {t('Przerwa')} {rest ? fmtClock(rest) : t('wył.')}</button>
+        <button className={`chip${showNotes ? ' active' : ''}`} onClick={() => setShowNotes(!showNotes)}><IconNote width={14} height={14} /> {t('Notatka')}</button>
       </div>
       {showNotes && (
-        <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder="Notatka do ćwiczenia…" value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
+        <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder={t('Notatka do ćwiczenia…')} value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
       )}
       {suggestion && (
         <button className={`progress-hint${hintOpen ? ' open' : ''}`} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
-          <span className="row" style={{ gap: 6 }}><IconArrowUp width={16} height={16} /> Czas dołożyć ciężaru</span>
+          <span className="row" style={{ gap: 6 }}><IconArrowUp width={16} height={16} /> {t('Czas dołożyć ciężaru')}</span>
           {hintOpen && (
             <span className="progress-hint-more">
-              W ostatnim treningu wszystkie serie doszły do górnej granicy zakresu ({suggestion.repsMax} powt.). Zwiększ ciężar, a powtórzenia zacznij
-              {suggestion.repsMin ? ` od dolnej granicy zakresu (${suggestion.repsMin})` : ' od nowa'}.
+              {t('W ostatnim treningu wszystkie serie doszły do górnej granicy zakresu ({n} powt.).', { n: suggestion.repsMax })}{' '}
+              {suggestion.repsMin
+                ? t('Zwiększ ciężar, a powtórzenia zacznij od dolnej granicy zakresu ({n}).', { n: suggestion.repsMin })
+                : t('Zwiększ ciężar, a powtórzenia zacznij od nowa.')}
             </span>
           )}
         </button>
@@ -214,10 +217,10 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
       <table className="sets-table">
         <thead>
           <tr>
-            <th style={{ width: 48 }}>Seria</th>
-            <th>Poprz.</th>
+            <th style={{ width: 48 }}>{t('Seria')}</th>
+            <th>{t('Poprz.')}</th>
             {cols.map((c) => <th key={c.key}>{c.label}</th>)}
-            <th style={{ width: 52 }} aria-label="Zaliczona"><IconCheck width={14} height={14} /></th>
+            <th style={{ width: 52 }} aria-label={t('Zaliczona')}><IconCheck width={14} height={14} /></th>
           </tr>
         </thead>
         <tbody>
@@ -226,10 +229,10 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
             const ph = placeholderFor(s, i);
             return (
               <tr key={s.id} className={s.completed ? 'done' : ''}>
-                <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions(s)} aria-label={`Seria ${labels[i]} – opcje`}>{labels[i]}</button></td>
+                <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions(s)} aria-label={t('Seria {n} – opcje', { n: labels[i] })}>{labels[i]}</button></td>
                 <td>
                   {prev ? (
-                    <span className="prev clickable" title="Wpisz wartości z poprzedniego treningu" onClick={() => workoutActions.updateSet(ex.key, s.id, {
+                    <span className="prev clickable" title={t('Wpisz wartości z poprzedniego treningu')} onClick={() => workoutActions.updateSet(ex.key, s.id, {
                       weight: numToInput(prev.weightKg), reps: numToInput(prev.reps), duration: clockToInput(prev.durationS), distance: prev.distanceM === null ? '' : numToInput(prev.distanceM / 1000),
                     })}>{fmtSet(ex.type, prev)}</span>
                   ) : <span className="prev">—</span>}
@@ -247,44 +250,44 @@ function ExerciseCard({ ex, first, last, previous, defaultRest, onReplace }: { e
                     />
                   </td>
                 ))}
-                <td><button className={`check${s.completed ? ' on' : ''}`} onClick={() => onCheck(s, i)} aria-label={s.completed ? 'Odznacz serię' : 'Zalicz serię'}><IconCheck width={18} height={18} /></button></td>
+                <td><button className={`check${s.completed ? ' on' : ''}`} onClick={() => onCheck(s, i)} aria-label={s.completed ? t('Odznacz serię') : t('Zalicz serię')}><IconCheck width={18} height={18} /></button></td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <button className="btn block sm" style={{ marginTop: 6 }} onClick={() => workoutActions.addSet(ex.key)}><IconPlus width={16} height={16} /> Dodaj serię</button>
+      <button className="btn block sm" style={{ marginTop: 6 }} onClick={() => workoutActions.addSet(ex.key)}><IconPlus width={16} height={16} /> {t('Dodaj serię')}</button>
 
       {menu && (
         <ActionSheet
           title={ex.name}
           onClose={() => setMenu(false)}
           actions={[
-            { label: showNotes ? 'Ukryj notatkę' : 'Dodaj notatkę', icon: <IconNote />, onClick: () => setShowNotes(!showNotes) },
-            { label: 'Zamień ćwiczenie', icon: <IconSwap />, onClick: onReplace },
-            ...(!first ? [{ label: 'Przesuń w górę', icon: <IconArrowUp />, onClick: () => workoutActions.moveExercise(ex.key, -1) }] : []),
-            ...(!last ? [{ label: 'Przesuń w dół', icon: <IconArrowDown />, onClick: () => workoutActions.moveExercise(ex.key, 1) }] : []),
-            { label: 'Usuń ćwiczenie', icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeExercise(ex.key) },
+            { label: showNotes ? t('Ukryj notatkę') : t('Dodaj notatkę'), icon: <IconNote />, onClick: () => setShowNotes(!showNotes) },
+            { label: t('Zamień ćwiczenie'), icon: <IconSwap />, onClick: onReplace },
+            ...(!first ? [{ label: t('Przesuń w górę'), icon: <IconArrowUp />, onClick: () => workoutActions.moveExercise(ex.key, -1) }] : []),
+            ...(!last ? [{ label: t('Przesuń w dół'), icon: <IconArrowDown />, onClick: () => workoutActions.moveExercise(ex.key, 1) }] : []),
+            { label: t('Usuń ćwiczenie'), icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeExercise(ex.key) },
           ]}
         />
       )}
       {restMenu && (
         <ActionSheet
-          title="Czas przerwy"
+          title={t('Czas przerwy')}
           onClose={() => setRestMenu(false)}
-          actions={REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : 'Wyłączona', onClick: () => workoutActions.setRestSeconds(ex.key, sec) }))}
+          actions={REST_OPTIONS.map((sec) => ({ label: sec ? fmtClock(sec) : t('Wyłączona'), onClick: () => workoutActions.setRestSeconds(ex.key, sec) }))}
         />
       )}
       {setOptions && (
         <ActionSheet
-          title="Typ serii"
+          title={t('Typ serii')}
           onClose={() => setSetOptions(null)}
           actions={[
-            ...([['normal', 'Zwykła'], ['warmup', 'Rozgrzewkowa (W)'], ['drop', 'Drop set (D)'], ['failure', 'Do upadku (F)']] as [SetType, string][]).map(([t, l]) => ({
-              label: `${setOptions.type === t ? '✓ ' : ''}${l}`,
-              onClick: () => workoutActions.updateSet(ex.key, setOptions.id, { type: t }),
+            ...([['normal', t('Zwykła')], ['warmup', t('Rozgrzewkowa (W)')], ['drop', t('Drop set (D)')], ['failure', t('Do upadku (F)')]] as [SetType, string][]).map(([typ, l]) => ({
+              label: `${setOptions.type === typ ? '✓ ' : ''}${l}`,
+              onClick: () => workoutActions.updateSet(ex.key, setOptions.id, { type: typ }),
             })),
-            { label: 'Usuń serię', icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeSet(ex.key, setOptions.id) },
+            { label: t('Usuń serię'), icon: <IconTrash />, danger: true, onClick: () => workoutActions.removeSet(ex.key, setOptions.id) },
           ]}
         />
       )}
@@ -325,35 +328,35 @@ function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void })
   });
 
   return (
-    <Sheet title={editing ? 'Zapisz zmiany' : 'Zakończ trening'} onClose={onClose}>
+    <Sheet title={editing ? t('Zapisz zmiany') : t('Zakończ trening')} onClose={onClose}>
       <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
         <div className="stats-row">
-          <div className="stat"><div className="label">Czas</div><div className="value">{fmtDuration(Number(minutes) * 60)}</div></div>
-          <div className="stat"><div className="label">Objętość</div><div className="value">{fmtVolume(totals.volume)}</div></div>
-          <div className="stat"><div className="label">Serie</div><div className="value">{totals.sets}</div></div>
+          <div className="stat"><div className="label">{t('Czas')}</div><div className="value">{fmtDuration(Number(minutes) * 60)}</div></div>
+          <div className="stat"><div className="label">{t('Objętość')}</div><div className="value">{fmtVolume(totals.volume)}</div></div>
+          <div className="stat"><div className="label">{t('Serie')}</div><div className="value">{totals.sets}</div></div>
         </div>
         <div className="field">
-          <label htmlFor="w-name">Nazwa treningu</label>
+          <label htmlFor="w-name">{t('Nazwa treningu')}</label>
           <input id="w-name" className="input" value={workout.name} onChange={(e) => workoutActions.rename(e.target.value)} />
         </div>
         <div className="row">
           <div className="field grow">
-            <label htmlFor="w-start">Początek</label>
+            <label htmlFor="w-start">{t('Początek')}</label>
             <input id="w-start" className="input" type="datetime-local" value={start} onChange={(e) => setStart(e.target.value)} />
           </div>
           <div className="field" style={{ width: 110 }}>
-            <label htmlFor="w-min">Czas (min)</label>
+            <label htmlFor="w-min">{t('Czas (min)')}</label>
             <input id="w-min" className="input" inputMode="numeric" value={minutes} onChange={(e) => setMinutes(e.target.value.replace(/\D/g, ''))} />
           </div>
         </div>
         <div className="field">
-          <label htmlFor="w-notes">Opis / notatki</label>
-          <textarea id="w-notes" className="input" placeholder="Jak poszło?" value={workout.notes} onChange={(e) => workoutActions.setNotes(e.target.value)} />
+          <label htmlFor="w-notes">{t('Opis / notatki')}</label>
+          <textarea id="w-notes" className="input" placeholder={t('Jak poszło?')} value={workout.notes} onChange={(e) => workoutActions.setNotes(e.target.value)} />
         </div>
-        {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}><span aria-hidden>⚠ </span>{skipped} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.</p>}
-        {input.exercises.length === 0 && <p className="error" style={{ margin: 0 }}>Zalicz co najmniej jedną serię (✓), aby zapisać trening.</p>}
-        {save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes('połączenia') ? ' — trening jest zachowany na telefonie, spróbuj ponownie.' : ''}</p>}
-        <button className="btn primary block" disabled={save.isPending || input.exercises.length === 0}>{save.isPending ? 'Zapisywanie…' : editing ? 'Zapisz zmiany' : 'Zapisz trening'}</button>
+        {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}><span aria-hidden>⚠ </span>{t('{n} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.', { n: skipped })}</p>}
+        {input.exercises.length === 0 && <p className="error" style={{ margin: 0 }}>{t('Zalicz co najmniej jedną serię (✓), aby zapisać trening.')}</p>}
+        {save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes(t('Brak połączenia z serwerem')) ? t(' — trening jest zachowany na telefonie, spróbuj ponownie.') : ''}</p>}
+        <button className="btn primary block" disabled={save.isPending || input.exercises.length === 0}>{save.isPending ? t('Zapisywanie…') : editing ? t('Zapisz zmiany') : t('Zapisz trening')}</button>
       </form>
     </Sheet>
   );

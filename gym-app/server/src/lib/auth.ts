@@ -165,6 +165,8 @@ export const AKCJE = {
   reset: 'reset hasła',
   usuniecieKonta: 'usunięcie konta',
   wylogowanieAdmin: 'wylogowanie wszystkich urządzeń (admin)',
+  kontoAdmin: 'konto założone przez administratora',
+  noweHasloAdmin: 'nowe hasło nadane przez administratora',
 } as const;
 
 /* ------------------------------------------------------- blokada konta */

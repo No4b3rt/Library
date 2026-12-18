@@ -51,7 +51,7 @@ test('auth: register, me, login, wrong password', async () => {
   assert.equal(dup.body.error, 'Nie można utworzyć konta z tymi danymi');
   const wrong = await new Client(ctx.app).login('ala@example.com', 'zlehaslo1');
   assert.equal(wrong.status, 401);
-  assert.equal(wrong.body.error, 'Nieprawidłowy e-mail lub hasło');
+  assert.equal(wrong.body.error, 'Nieprawidłowy login lub hasło');
   assert.equal((await client.login('ala@example.com', 'tajnehaslo')).status, 200);
   assert.notEqual(client.cookie, myCookie, 'nowa sesja przy każdym logowaniu');
   assert.equal((await call('GET', '/api/auth/me')).status, 200);
@@ -150,6 +150,24 @@ test('routines, workouts, previous sets, history and stats', async () => {
   assert.equal(again.body.routines.filter((r: { program: string | null }) => !r.program).length, handMade);
   const gen = again.body.routines.find((r: { program: string | null }) => r.program);
   assert.ok(gen.exercises.every((e: { sets: { reps: number | null; repsMax?: number | null }[] }) => e.sets.every((s) => s.durationS != null || (s.reps! < s.repsMax!))));
+
+  // plan language: English texts on request, Polish unchanged by default, language never stored in the profile
+  const plDefault = (await call('POST', '/api/onboarding/preview', { ...answers, daysPerWeek: 4 })).body;
+  const plExplicit = (await call('POST', '/api/onboarding/preview', { ...answers, daysPerWeek: 4, jezyk: 'pl' })).body;
+  assert.deepEqual(plExplicit, plDefault);
+  assert.deepEqual(plDefault.routines.map((r: { name: string }) => r.name), ['Góra A', 'Dół A', 'Góra B', 'Dół B']);
+  assert.equal(plDefault.summary, 'Cel: budowa mięśni. Góra / Dół 4× w tygodniu, ok. 45 min na trening.');
+  const en = (await call('POST', '/api/onboarding/preview', { ...answers, daysPerWeek: 4, jezyk: 'en' })).body;
+  assert.deepEqual(en.routines.map((r: { name: string }) => r.name), ['Upper A', 'Lower A', 'Upper B', 'Lower B']);
+  assert.equal(en.name, 'Upper / Lower 4× a week · 45 min');
+  assert.equal(en.summary, 'Goal: muscle gain. Upper / Lower 4× a week, about 45 min per workout.');
+  assert.match(en.routines[0].notes, /^Warm-up:/);
+  assert.deepEqual(en.routines.map((r: { exercises: { slug: string }[] }) => r.exercises.map((e) => e.slug)), plDefault.routines.map((r: { exercises: { slug: string }[] }) => r.exercises.map((e) => e.slug)));
+  assert.equal((await call('POST', '/api/onboarding/preview', { ...answers, jezyk: 'de' })).status, 400);
+  const enApplied = await call('POST', '/api/onboarding/apply', { ...answers, daysPerWeek: 2, jezyk: 'en' });
+  assert.equal(enApplied.status, 200, JSON.stringify(enApplied.body));
+  assert.ok(!('jezyk' in enApplied.body.user.profile), 'język nie trafia do profilu');
+  assert.deepEqual(enApplied.body.routines.filter((r: { program: string | null }) => r.program).map((r: { name: string }) => r.name), ['Full Body A', 'Full Body B']);
   assert.equal((await call('POST', '/api/auth/logout')).status, 200);
   assert.equal(client.cookie, '', 'ciasteczko usunięte');
   assert.equal((await call('GET', '/api/workouts')).status, 401);

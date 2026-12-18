@@ -1,20 +1,22 @@
 #!/bin/bash
 # Narzędzie administratora TANQ (gniazdo unix /run/tanq/admin.sock — nigdy przez sieć). NA SERWERZE: /usr/local/sbin/tanq-admin.
+#   tanq-admin konto <login> [imię]             zakłada konto i wypisuje wygenerowane hasło (login: a–z 0–9 . _ - albo e-mail)
+#   tanq-admin nowe-haslo <login | json>        nowe wygenerowane hasło, zdejmuje blokadę, wylogowuje wszystkie urządzenia
 #   tanq-admin zaproszenie [notatka | json]     link z zaproszeniem (ważny 72 h), np. tanq-admin zaproszenie 'dla Kasi'
-#   tanq-admin reset-hasla <e-mail | json>      jednorazowy link do ustawienia nowego hasła (30 min)
-#   tanq-admin wyloguj <e-mail | json>          wylogowuje konto na wszystkich urządzeniach
-#   tanq-admin usun-konto <e-mail | json>       usuwa konto i wszystkie jego dane (pyta o potwierdzenie)
+#   tanq-admin reset-hasla <login | json>       jednorazowy link do ustawienia nowego hasła (30 min)
+#   tanq-admin wyloguj <login | json>           wylogowuje konto na wszystkich urządzeniach
+#   tanq-admin usun-konto <login | json>        usuwa konto i wszystkie jego dane (pyta o potwierdzenie)
 #   tanq-admin stan                             liczba kont i sesji, rozmiar bazy, wersja
-# Linki wysyłaj osobiście (komunikator), nie wklejaj ich publicznie.
+# Hasła i linki przekazuj osobiście (komunikator), nie wklejaj ich publicznie.
 set -euo pipefail
 SOCK=$(sed -n 's/^ADMIN_SOCKET=//p' /etc/tanq/tanq.env 2>/dev/null | tail -n1 | tr -d "\"'\r" || true)
 SOCK=${SOCK:-/run/tanq/admin.sock}
 
-uzycie() { sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+uzycie() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 [ "$(id -u)" = 0 ] || { echo 'Uruchom jako root (sudo tanq-admin …).'; exit 1; }
 [ $# -ge 1 ] || uzycie
-TRASA=$1; ARG=${2:-}
-[ $# -le 2 ] || uzycie
+TRASA=$1; ARG=${2:-}; ARG2=${3:-}
+[ $# -le 2 ] || { [ "$TRASA" = konto ] && [ $# -le 3 ]; } || uzycie
 [ -S "$SOCK" ] || { echo "Brak gniazda $SOCK — TANQ nie działa albo ADMIN_SOCKET jest wyłączony (systemctl status tanq)."; exit 1; }
 
 # JSON z argumentu: gotowy obiekt {...} albo skrót (pojedyncza wartość pod kluczem $1)
@@ -43,20 +45,24 @@ wyslij() { # metoda trasa [ciało]
   [ "$kod" = 0 ] || { echo "Nie udało się (curl: $kod)." >&2; exit 1; }
 }
 
-wymagaj_email() { [ -n "$(pole "$1" email)" ] || { echo 'Podaj e-mail konta, np. tanq-admin '"$TRASA"' jan@example.com'; exit 2; }; }
+wymagaj_email() { [ -n "$(pole "$1" email)" ] || { echo 'Podaj login konta, np. tanq-admin '"$TRASA"' jan'; exit 2; }; }
 
 case "$TRASA" in
   stan) [ -z "$ARG" ] || uzycie; wyslij GET stan ;;
+  konto)
+    [ -n "$ARG" ] || { echo "Podaj login, np. tanq-admin konto jan 'Jan'"; exit 2; }
+    CIALO=$(/usr/bin/node -e 'const [l,i]=process.argv.slice(1);process.stdout.write(JSON.stringify(i?{login:l,imie:i}:{login:l}))' "$ARG" "$ARG2")
+    wyslij POST konto "$CIALO" ;;
   zaproszenie) wyslij POST zaproszenie "$(json notatka "$ARG")" ;;
-  reset-hasla|wyloguj)
+  nowe-haslo|reset-hasla|wyloguj)
     CIALO=$(json email "$ARG"); wymagaj_email "$CIALO"; wyslij POST "$TRASA" "$CIALO" ;;
   usun-konto)
     CIALO=$(json email "$ARG"); wymagaj_email "$CIALO"; EMAIL=$(pole "$CIALO" email)
     echo "UWAGA: konto $EMAIL i WSZYSTKIE jego dane (treningi, rutyny, sesje) zostaną usunięte. Tego nie da się cofnąć"
     echo '(poza odtworzeniem całej bazy z kopii).'
     [ -r /dev/tty ] || { echo 'Potwierdzenie wymaga terminala.'; exit 1; }
-    read -r -p 'Wpisz e-mail konta, aby potwierdzić: ' POTW < /dev/tty
-    [ "$POTW" = "$EMAIL" ] || { echo 'E-mail się nie zgadza — nic nie usunięto.'; exit 1; }
+    read -r -p 'Wpisz login konta, aby potwierdzić: ' POTW < /dev/tty
+    [ "$POTW" = "$EMAIL" ] || { echo 'Login się nie zgadza — nic nie usunięto.'; exit 1; }
     wyslij POST usun-konto "$CIALO" ;;
   -h|--help|pomoc) uzycie ;;
   *) echo "Nieznane polecenie: $TRASA"; uzycie ;;

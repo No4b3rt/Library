@@ -2,6 +2,8 @@
  * Stylized front/back body map. Each muscle group is a set of shapes drawn on the left half
  * (x < 50) and mirrored, so both sides stay symmetric.
  */
+import { t } from '../i18n';
+
 type Region =
   | { k: 'e'; cx: number; cy: number; rx: number; ry: number; rot?: number }
   | { k: 'p'; pts: string }
@@ -102,13 +104,13 @@ export function MuscleMap({ primary, secondary = [], size = 180, labels = true }
     return l ? MAP_COLORS[l] : MAP_COLORS.base;
   };
   return (
-    <svg viewBox={`0 ${labels ? -4 : 0} 210 ${labels ? 204 : 192}`} width={size * 1.05} height={size} role="img" aria-label="Mapa pracujących mięśni">
+    <svg viewBox={`0 ${labels ? -4 : 0} 210 ${labels ? 204 : 192}`} width={size * 1.05} height={size} role="img" aria-label={t('Mapa pracujących mięśni')}>
       <Body map={FRONT} color={color} x={0} />
       <Body map={BACK} color={color} x={110} />
       {labels && (
         <g fontSize={8} fill="var(--text-muted, #8e9299)" textAnchor="middle">
-          <text x={50} y={199}>Przód</text>
-          <text x={160} y={199}>Tył</text>
+          <text x={50} y={199}>{t('Przód')}</text>
+          <text x={160} y={199}>{t('Tył')}</text>
         </g>
       )}
     </svg>

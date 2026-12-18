@@ -27,7 +27,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
       'Chwyć sztangę nachwytem nieco szerzej niż barki, ściągnij łopatki i oprzyj stopy pewnie o podłogę.',
       'Zdejmij sztangę i ustaw ją nad górną częścią klatki na wyprostowanych rękach.',
       'Z wdechem opuść sztangę kontrolowanie do górnej części klatki, tuż pod obojczyki.',
-      'Wypchnij sztangę pionowo w górę, wydychając powietrze w końcowej fazie ruchu.',
+      'Wypchnij sztangę w górę, aż znajdzie się nad barkami, wydychając powietrze w końcowej fazie ruchu.',
     ],
     mistakes: [
       'Zbyt stromy kąt oparcia — ćwiczenie zamienia się w wyciskanie na barki.',

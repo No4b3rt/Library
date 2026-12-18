@@ -32,7 +32,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Grip the bar overhand slightly wider than shoulder width, retract your shoulder blades and plant your feet firmly on the floor.',
         'Unrack the bar and hold it over your upper chest with straight arms.',
         'Breathe in and lower the bar under control to your upper chest, just below the collarbones.',
-        'Press the bar straight up, breathing out at the end of the movement.',
+        'Press the bar up until it is over your shoulders, breathing out at the end of the movement.',
       ],
       mistakes: [
         'Bench angle too steep — the exercise turns into a shoulder press.',

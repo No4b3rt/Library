@@ -3,7 +3,7 @@
 #   tanq-admin konto <login> [imię]             zakłada konto i wypisuje wygenerowane hasło (login: a–z 0–9 . _ - albo e-mail)
 #   tanq-admin nowe-haslo <login | json>        nowe wygenerowane hasło, zdejmuje blokadę, wylogowuje wszystkie urządzenia
 #   tanq-admin imie <login> <imię>              zmienia wyświetlane imię konta
-#   tanq-admin rutyna <login> <plik.json>       dodaje kontu rutynę z pliku (format: docs/bezpieczenstwo.md §4)
+#   tanq-admin rutyna <login> <plik.json> [stara nazwa]  dodaje rutynę z pliku (z 3. argumentem nadpisuje tę rutynę)
 #   tanq-admin trening <login> <plik.json>      dodaje kontu zakończony trening z przeszłości (np. z Hevy)
 #   tanq-admin zaproszenie [notatka | json]     link z zaproszeniem (ważny 72 h), np. tanq-admin zaproszenie 'dla Kasi'
 #   tanq-admin reset-hasla <login | json>       jednorazowy link do ustawienia nowego hasła (30 min)
@@ -61,7 +61,7 @@ case "$TRASA" in
     wyslij POST imie "$(/usr/bin/node -e 'process.stdout.write(JSON.stringify({email:process.argv[1],imie:process.argv[2]}))' "$ARG" "$ARG2")" ;;
   rutyna|trening)
     [ -n "$ARG" ] && [ -r "$ARG2" ] || { echo "Podaj login i plik JSON, np. tanq-admin $TRASA jan /root/$TRASA.json"; exit 2; }
-    CIALO=$(/usr/bin/node -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));process.stdout.write(JSON.stringify({email:process.argv[2],[process.argv[1]]:r}))' "$TRASA" "$ARG" "$ARG2") \
+    CIALO=$(/usr/bin/node -e 'const fs=require("fs");const r=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));const o={email:process.argv[2],[process.argv[1]]:r};if(process.argv[4])o.zastap=process.argv[4];process.stdout.write(JSON.stringify(o))' "$TRASA" "$ARG" "$ARG2" "${4:-}") \
       || { echo 'Plik nie jest poprawnym JSON-em.'; exit 2; }
     wyslij POST "$TRASA" "$CIALO" ;;
   zaproszenie) wyslij POST zaproszenie "$(json notatka "$ARG")" ;;

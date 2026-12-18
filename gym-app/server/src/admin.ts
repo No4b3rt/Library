@@ -7,7 +7,7 @@ import { z } from 'zod';
 import type { DB } from './db/index.js';
 import type { PGlite } from '@electric-sql/pglite';
 import type { Config } from './config.js';
-import { exercises, sessions, users } from './db/schema.js';
+import { exercises, routines, sessions, users } from './db/schema.js';
 import { routineBody, saveRoutine } from './routes/routines.js';
 import { saveWorkout, workoutBody } from './routes/workouts.js';
 import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
@@ -127,11 +127,13 @@ export async function buildAdminApp(opts: AdminOptions) {
   /**
    * Nowa rutyna dla konta (np. przeniesiona z innej aplikacji). Ćwiczenia z biblioteki podaje się przez slug,
    * reszta jak w POST /api/routines: { email, rutyna: { name, notes?, exercises: [{ slug, restSeconds?, notes?,
-   * supersetGroup?, sets: [{ type?, weightKg?, reps?, repsMax?, durationS?, distanceM? }] }] } }.
+   * supersetGroup?, sets: [{ type?, weightKg?, reps?, repsMax?, durationS?, distanceM? }] }] }, zastap? }.
+   * zastap = nazwa istniejącej rutyny tego konta, którą nadpisać (ta sama rutyna, nowa treść); bez niego powstaje nowa.
    */
   app.post('/rutyna', async (req) => {
     const wejscie = parse(
       emailBody.extend({
+        zastap: z.string().trim().min(1).max(80).optional(),
         rutyna: routineBody.extend({
           exercises: z.array(routineBody.shape.exercises.element.omit({ exerciseId: true }).extend({ slug: z.string().min(1).max(80) })).max(60),
         }),
@@ -141,7 +143,13 @@ export async function buildAdminApp(opts: AdminOptions) {
     const u = await userByEmail(wejscie.email);
     const idPoSlugu = await cwiczeniaPoSlugu(wejscie.rutyna.exercises.map((e) => e.slug));
     const { exercises: cw, ...reszta } = wejscie.rutyna;
-    const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) });
+    let stara: string | undefined;
+    if (wejscie.zastap) {
+      const r = await db.select({ id: routines.id }).from(routines).where(and(eq(routines.userId, u.id), eq(routines.name, wejscie.zastap)));
+      if (r.length !== 1) throw new HttpError(r.length ? 409 : 404, r.length ? `Kilka rutyn o nazwie „${wejscie.zastap}”` : `Nie ma rutyny „${wejscie.zastap}”`);
+      stara = r[0].id;
+    }
+    const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) }, stara);
     return { ok: true, id, login: u.email, cwiczenia: cw.length };
   });
 

@@ -596,6 +596,18 @@ test('admin creates an account with a generated password and can issue a new one
   assert.equal(rs[0].exercises[0].sets[0].repsMax, 12);
   assert.equal(rs[0].exercises[1].supersetGroup, 1);
 
+  // nadpisanie istniejącej rutyny po nazwie (ta sama rutyna, nowa nazwa i treść)
+  const zast = await admin.inject({
+    method: 'POST',
+    url: '/rutyna',
+    payload: { email: login, zastap: rs[0].name, rutyna: { name: 'Upper', exercises: [{ slug: 'v-up', sets: [{ reps: 15 }] }] } },
+  });
+  assert.equal(zast.statusCode, 200, zast.body);
+  const rs2 = (await c2.call('GET', '/api/routines')).body;
+  assert.equal(rs2.length, rs.length);
+  assert.equal(rs2.find((r: { id: string }) => r.id === rs[0].id).name, 'Upper');
+  assert.equal((await admin.inject({ method: 'POST', url: '/rutyna', payload: { email: login, zastap: 'Nie ma takiej', rutyna: { name: 'x', exercises: [] } } })).statusCode, 404);
+
   // trening z przeszłości → kolumna „Poprzednio”
   const tr = await admin.inject({
     method: 'POST',

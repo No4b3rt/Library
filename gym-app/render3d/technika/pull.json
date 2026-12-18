@@ -1,0 +1,123 @@
+[
+ {
+  "slug": "pull-up",
+  "setup": "Nieruchomy, poziomy drążek nad głową. Chwyt NACHWYTEM: wnętrza dłoni od ćwiczącego, kciuki pod drążkiem. Dłonie nieco szerzej niż barki (ok. 1,2-1,4 szerokości barków). Pracują obie ręce, symetrycznie. Stopy nie dotykają podłoża, nogi razem; kostki można lekko skrzyżować.",
+  "start": "Pełny zwis: łokcie ok. 175-180, ramiona w górę, barki ustawione w dół i stabilne (nie przy uszach). Tułów pionowo, biodra ok. 175-180, kolana 170-180 (albo lekko ugięte przy skrzyżowanych kostkach).",
+  "peak": "Broda wyraźnie NAD drążkiem, górna klatka blisko drążka. Łokcie ok. 50-60, skierowane w dół do boków tułowia. Łopatki ściągnięte w dół. Tułów odchylony najwyżej ok. 10-15, klatka w górze, szyja neutralna.",
+  "hold": "Drążek i dłonie stoją w miejscu, porusza się ciało. Nogi i biodra bez zmiany kątów, bez bujania. Lewa i prawa strona identyczne, głowa przechodzi ZA drążkiem. Opuszczanie wolne, do prostych rąk.",
+  "mistakes": "1) Podchwyt zamiast nachwytu (to już chin-up). 2) Koniec ruchu z brodą na wysokości drążka albo broda zadarta, żeby udawać zakres. 3) Twarz lub drążek przenikają się w drodze w górę. 4) Barki przy uszach w szczycie albo wymach nogami (kipping).",
+  "picture": "ok (pokazuje szczyt: nachwyt, broda nad drążkiem, nogi spokojne; rozstaw dłoni wygląda na ok. 1,4-1,5 szerokości barków, czyli górna granica - w 3D dać trochę węziej)",
+  "app_text": "ok",
+  "estimated": ["rozstaw dłoni 1,2-1,4 szerokości barków (źródła: nieco szerzej niż barki)", "łokieć 50-60 w szczycie", "odchylenie tułowia 10-15", "kąty bioder i kolan", "ocena rozstawu na obrazku"],
+  "disagreements": "Szerokość: StrengthLog i Healthline nieco szerzej niż barki, Red Bull mniej więcej na szerokość barków. Szczyt: StrengthLog dopuszcza także dotknięcie drążka górną klatką. Nogi: tylko Healthline każe krzyżować kostki.",
+  "confidence": "high - trzy otwarte źródła zgodne co do chwytu, zwisu i brody nad drążkiem",
+  "sources": [
+   {"url": "https://www.strengthlog.com/pull-up/", "says": "Nachwyt nieco szerzej niż barki, start na prostych rękach, klatka w górze, broda nad drążek lub drążek do górnej klatki, powrót do pełnego wyprostu."},
+   {"url": "https://www.healthline.com/health/pull-ups", "says": "Dłonie od siebie, nieco szerzej niż barki, zwis z prostymi rękami i skrzyżowanymi kostkami, łokcie do ciała, broda nad drążek, nogi nieruchomo."},
+   {"url": "https://www.redbull.com/us-en/how-to-do-a-pull-up-guide", "says": "Nachwyt mniej więcej na szerokość barków, barki w dół i w tył, łokcie prowadzone w dół do boków, nogi spokojne, broda ponad drążek."}
+  ]
+ },
+ {
+  "slug": "lat-pulldown-single-arm",
+  "setup": "Wyciąg GÓRNY (bloczek na samej górze), pojedynczy uchwyt D. Wersja aplikacji: klęk na OBU kolanach, PRZODEM do wyciągu, klatka prosto na stos, tak blisko, żeby linka szła od dłoni prawie pionowo w górę (najwyżej ok. 10-15 od pionu). Pracuje jedna ręka (np. prawa), bark pod linką. Chwyt neutralny (dłoń do środka) lub nachwyt; wybrać neutralny i trzymać stale. Wolna ręka na udzie albo luźno przy boku.",
+  "start": "Ręka prosto nad głową w przedłużeniu linki, łokieć ok. 170-180, bark lekko uniesiony przez linkę (łopatka w górze, rozciągnięty najszerszy). Tułów pionowo lub do 5-10 w tył, biodra ok. 170-180, kolana ok. 90.",
+  "peak": "Najpierw bark w dół, potem łokieć w dół przy boku w stronę biodra: ramię przylega do boku tułowia, prawie pionowo. Uchwyt przy boku górnej klatki, poniżej brody. Łokieć ok. 50-70, przedramię skierowane w górę wzdłuż linki.",
+  "hold": "Klatka cały czas przodem do stosu, miednica i tułów bez skrętu i bez dochylania. Kolana nieruchomo. Linka zawsze napięta i prosta: bloczek - uchwyt - dłoń, przedramię mniej więcej w jej linii. Druga ręka nie pomaga.",
+  "mistakes": "1) Bloczek nisko lub na wysokości klatki - robi się wiosłowanie. 2) Łokieć zostaje z przodu, a ruch to tylko ugięcie ramienia. 3) Skręt lub przechył tułowia za ręką. 4) Niepełny wyprost u góry, bark nie unosi się z linką.",
+  "picture": "ok (klęk na obu kolanach przodem, górny bloczek, łokieć przy boku). Uwagi: uchwyt jest nieco za nisko i za daleko od tułowia - w szczycie ma być przy boku górnej klatki; podświetlone są oba najszersze, a pracuje strona ćwiczącej ręki.",
+  "app_text": "Krok 1 każe klęknąć 'lekko bokiem do linki'. Gravitus podaje jako wersję podstawową ustawienie przodem, z klatką stale na stos; bokiem robi się osobny wariant, w którym pracuje DALSZA ręka (Gravitus, BarBend). Propozycja: 'uklęknij przodem do niego, barkiem pod linką'. Reszta zgodna.",
+  "estimated": ["odchylenie linki od pionu do 10-15", "odchylenie tułowia 0-10", "łokieć 50-70 w szczycie", "łokieć 170-180 w starcie", "kąty bioder i kolan w klęku"],
+  "disagreements": "Pozycja: Legion, BarBend i Gravitus podstawowo siedząc pod wałkiem, klęk jako wariant na bramie. Kolana: Eleiko oba, Legion półklęk, PureGym 'uklęknij' (na zdjęciu jedno kolano). Wysokość bloczka: Eleiko na wysokości głowy, Gravitus i PureGym na górze. Chwyt: Legion podchwyt, Athlean-X nachwyt, Gravitus dłoń do środka lub w przód. Koniec: Legion bok klatki, Gravitus górna klatka, PureGym tuż poniżej brody. Rotacja: Athlean-X dopuszcza lekką, reszta bez skrętu.",
+  "confidence": "high dla toru ruchu, startu i szczytu; medium dla klęku na obu kolanach (wprost podaje to tylko Eleiko)",
+  "sources": [
+   {"url": "https://gravitus.com/guides/exercises/one-arm-lat-pulldown", "says": "Przodem do stosu, linka pionowo z dłoni; klęk z bloczkiem na górze. Start ręka prosta, łokieć do boku, dłoń do górnej klatki, klatka bez skrętu."},
+   {"url": "https://legionathletics.com/single-arm-lat-pulldown/", "says": "Ręka w pełni nad głową, bark uniesiony ku uchu; łopatka w dół, łokieć do biodra, uchwyt do boku klatki. Półklęk możliwy na wyciągu."},
+   {"url": "https://barbend.com/single-arm-lat-pulldown/", "says": "Ciągnij łokieć, aż ramię przylegnie do tułowia; żebra w dół, bez skręcania. Siedząc bokiem pracuje ręka dalsza od wyciągu."},
+   {"url": "https://eleiko.inspire360.com/resource/659827ede629c99e2b085e81", "says": "Klęk na obu kolanach, ręka wyprostowana nad głową, tułów stabilny; pozycja dłoni zmienia akcent mięśniowy."},
+   {"url": "https://www.puregym.com/exercises/back/lat-exercises/kneeling-lat-pulldown/", "says": "Uchwyt wysoko, krok w tył i klęk, łokcie w dół do bioder, stop tuż poniżej brody, tułów nieruchomo. Opis ogólny, nie tylko jednorącz."}
+  ]
+ },
+ {
+  "slug": "cable-row-single-arm",
+  "setup": "Wersja aplikacji i obrazka to PÓŁKLĘK, nie siad. Przodem do wyciągu, na podłodze kolano po stronie ręki PRACUJĄCEJ (prawa ręka = prawe kolano na ziemi, lewa stopa z przodu, oba kolana ok. 90). Bloczek na wysokości dolnej klatki/pępka osoby KLĘCZĄCEJ (ok. 80-100 cm). Pojedynczy uchwyt D, chwyt neutralny (dłoń do środka). Odległość taka, że przy prostej ręce linka jest napięta (ok. 1 m). Wolna ręka na przednim udzie. WARIANT SIEDZĄCY (jeśli wybrany): siad przodem do dolnego bloczka, obie stopy na podeście, kolana lekko ugięte, wolna ręka na udzie; ruch ręki ten sam.",
+  "start": "Ręka pracująca wyprostowana w przód do bloczka, łokieć ok. 170-180, łopatka lekko wysunięta w przód. Tułów pionowo, klatka przodem do stosu. W siadzie: kolana ok. 150-160, biodra ok. 90-100.",
+  "peak": "Łokieć cofnięty blisko ciała ZA linię tułowia, w stronę biodra; uchwyt przy boku dolnych żeber/talii. Łokieć ok. 80-95, ramię ok. 15-30 za pionem, przedramię w linii linki. Łopatka ściągnięta do kręgosłupa, bark w dole.",
+  "hold": "Klatka cały czas przodem do stosu, zero rotacji i odchylania. Biodra, kolana i stopy nieruchomo. Linka prosta i napięta od bloczka do uchwytu, dłoń neutralna, nadgarstek prosty.",
+  "mistakes": "1) Na podłodze kolano po złej stronie (przeciwne do ręki pracującej). 2) Tułów skręca się za ręką lub odchyla w tył. 3) Łokieć odchodzi w bok - robi się wiosłowanie na tył barku. 4) Uchwyt kończy przy barku zamiast przy talii.",
+  "picture": "Źle: pracuje prawa ręka (bliżej kamery), a z przodu stoi też prawa noga, na podłodze jest lewe kolano. Aplikacja, Trainwell, Exercise.com i LoadMuscle podają kolano po stronie ręki pracującej. Poza tym ok: obrazek pokazuje START (ręka prosta), wysokość linki dobra, tułów pionowo.",
+  "app_text": "ok (półklęk i kolano po stronie ręki zgodne ze źródłami). Do doprecyzowania: 'na wysokości klatki' znaczy klatki w klęku, nie na stojąco. Zlecenie mówi o wersji siedzącej, a kroki, nazwa i obrazek w aplikacji jej nie opisują - animować półklęk albo zmienić kroki.",
+  "estimated": ["wysokość bloczka 80-100 cm", "odległość ok. 1 m (Exercise.com: ok. 3 stopy)", "łokieć 80-95 i ramię 15-30 za pionem w szczycie", "kąty kolan i bioder w siadzie", "wolna ręka na udzie w półklęku (źródło dotyczy siadu)"],
+  "disagreements": "Wysokość bloczka w półklęku: Trainwell średnia, Exercise.com 3.-4. otwór od dołu, aplikacja wysokość klatki. Dłoń: Exercise.com obraca ją w górę podczas ciągnięcia, Sweat i Gravitus (siad) trzymają neutralnie - wybrano neutralną. Pozycja: siad (Gravitus, Sweat) albo półklęk (Trainwell, Exercise.com, LoadMuscle).",
+  "confidence": "high dla strony kolana i toru łokcia; medium dla wysokości bloczka",
+  "sources": [
+   {"url": "https://www.trainwell.net/exercises/single-arm-half-kneeling-cable-row", "says": "Półklęk, na ziemi kolano po stronie ręki trzymającej; uchwyt na średniej wysokości; start ręka prosta, koniec z łokciem przy ciele."},
+   {"url": "https://exercise.com/exercises/one-arm-half-kneeling-cable-row", "says": "Prawe kolano na ziemi, prawa ręka, przodem ok. 3 stopy od wyciągu, dłoń do środka; plecy pionowo; przy ciągnięciu dłoń obraca się w górę."},
+   {"url": "https://loadmuscle.com/exercises/cable-kneeling-one-arm-row", "says": "Uchwyt w ręce po stronie klęczącego kolana, ciągnij do talii z łokciem blisko ciała, łopatka do kręgosłupa, plecy proste."},
+   {"url": "https://gravitus.com/guides/exercises/one-arm-seated-cable-row", "says": "Siad, dolny bloczek, kolana lekko ugięte, dłoń do środka, wolna ręka na udzie; łokieć za bok ku biodru, tułów nieruchomo."},
+   {"url": "https://sweat.com/blogs/exercises/single-arm-seated-cable-row", "says": "Siad, obie stopy na podnóżkach, chwyt neutralny, ręka w pełni wyprostowana na starcie, klatka dumnie, tułów bez rotacji."}
+  ]
+ },
+ {
+  "slug": "reverse-fly-cable",
+  "setup": "Wersja aplikacji: JEDNORĄCZ, jeden wyciąg. Bloczek na wysokości BARKU, uchwyt D. Ćwiczący stoi BOKIEM do wyciągu i patrzy prosto przed siebie (nie na wyciąg). Pracuje ręka DALSZA od wyciągu: prawa ręka = wyciąg po LEWEJ stronie ciała. Linka biegnie od bloczka PRZED klatką do tej ręki. Chwyt nachwytem (dłoń w dół). Stopy na szerokość bioder, kolana miękkie, wolna ręka na biodrze. WARIANT OBURĄCZ (brama, dwa bloczki): stanie na środku przodem, LEWA ręka trzyma PRAWĄ linkę, PRAWA ręka LEWĄ, linki krzyżują się przed klatką.",
+  "start": "Ręka pracująca wyciągnięta przed klatką i w poprzek ciała w stronę wyciągu, na wysokości barku: dłoń przed klatką/przeciwnym barkiem, ramię ok. 20-40 za linię środkową. Łokieć ok. 155-165 (lekko ugięty). Linka już napięta.",
+  "peak": "Ręka poprowadzona poziomym łukiem na zewnątrz: w bok, na wysokości barku, dłoń w linii barków (najwyżej ok. 5-10 za nią). Łokieć nadal ok. 155-165. Łopatka lekko ściągnięta, bark w dole. Linka przechodzi poziomo przed klatką.",
+  "hold": "Kąt łokcia STAŁY, ruch tylko w stawie barkowym i łopatce. Dłoń cały czas na wysokości barku. Tułów, biodra i stopy bez skrętu. Linka prosta, napięta, przed ciałem - nie może przenikać klatki ani szyi (ustawić ciało ok. 20-30 cm za płaszczyzną linki).",
+  "mistakes": "1) Pracuje ręka BLIŻSZA wyciągu - wtedy linka nie stawia oporu tylnemu aktonowi. 2) Linka za plecami lub przez ciało zamiast przed klatką. 3) Łokieć zgina się i prostuje (wiosłowanie). 4) Dłoń ląduje daleko za plecami, opada lub bark idzie do ucha.",
+  "picture": "Źle: prawa ręka, czyli BLIŻSZA wyciągu, jest wyciągnięta prosto w stronę bloczka; linka nie przechodzi przed ciałem. Powinna pracować ręka dalsza, zaczynająca w poprzek klatki i kończąca po stronie przeciwnej do wyciągu. Zgodna jest tylko wysokość bloczka (bark).",
+  "app_text": "W zasadzie ok: bloczek na wysokości barków, bokiem, dalsza ręka. Do poprawy: krok 2 'wyciągnij rękę przed sobą' powinien mówić 'w poprzek klatki, w stronę wyciągu' (Sweat). Krok 3 pisze o 'prostej ręce', a krok 2 o lekko ugiętym łokciu - powinno być stale lekko ugięta.",
+  "estimated": ["kąt łokcia 155-165 (źródła: lekko ugięty)", "ramię 20-40 za linię środkową na starcie", "dopuszczalne 5-10 za linię barków", "odsunięcie ciała 20-30 cm od płaszczyzny linki", "wolna ręka na biodrze"],
+  "disagreements": "Wysokość bloczka: Sweat i Tonal bark (Tonal także tuż poniżej), PureGym wysokość głowy, StrengthLog i FitnessVolt górne bloczki. Wersja: Sweat i PureGym jednorącz bokiem, StrengthLog, FitnessVolt i Tonal oburącz na krzyż. Dłoń: Sweat i PureGym w dół, Tonal uchwyt neutralny. Tor: FitnessVolt lekko w dół, reszta na wysokości barków.",
+  "confidence": "high - przypisanie rąk podane wprost: dalsza ręka (Sweat), przeciwna linka (StrengthLog, FitnessVolt, Tonal)",
+  "sources": [
+   {"url": "https://sweat.com/exercises/single-arm-reverse-cable-fly", "says": "Bloczek na wysokości barku, stań bokiem, uchwyt w ręce najdalszej od linki, dłoń w dół, start w poprzek ciała, szeroki łuk na zewnątrz."},
+   {"url": "https://puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/cable-rear-delt-flyes", "says": "Jednorącz bokiem do linki, wysokość głowy, dłoń w dół; od środka klatki aż ręka jest w bok; łokieć lekko ugięty, tułów stabilny."},
+   {"url": "https://www.strengthlog.com/reverse-cable-fly/", "says": "Oburącz, górne bloczki: lewa ręka bierze prawy uchwyt, prawa lewy; stanie na środku; łokcie lekko ugięte; koniec, gdy ręce w linii ciała."},
+   {"url": "https://fitnessvolt.com/cable-rear-delt-fly/", "says": "Lewa linka w prawej ręce, prawa w lewej; linki krzyżują się na wysokości oczu; łokcie lekko ugięte i sztywne."},
+   {"url": "https://tonal.com/pages/resource-hub-exercises/reverse-cable-fly", "says": "Bloczki na wysokości barków, ręce na krzyż, start przed klatką, stop gdy dłonie w linii barków, nie ciągnąć daleko za ciało."}
+  ]
+ },
+ {
+  "slug": "behind-back-curl-cable",
+  "setup": "Bloczek na samym DOLE, pojedynczy uchwyt D. Ćwiczący stoi TYŁEM do wyciągu (stos za plecami), 1-2 kroki od niego, tak że linka odciąga rękę za ciało. Pracuje jedna ręka. Wykrok: z przodu noga PRZECIWNA do ręki pracującej (prawa ręka = lewa stopa z przodu). Chwyt podchwytem: przy opuszczonej ręce dłoń skierowana W PRZÓD. Wolna ręka luźno lub na udzie. Tułów prosto, z lekkim stałym pochyleniem w przód ok. 5-15.",
+  "start": "Ręka wyprostowana w dół i w TYŁ: ramię ok. 20-30 za linią tułowia (nie więcej niż 45), łokieć ok. 170-175, dłoń za biodrem. Linka biegnie od uchwytu w tył i w dół do bloczka ZA ćwiczącym; nie może leżeć w jednej linii z przedramieniem.",
+  "peak": "Ugięcie TYLKO w łokciu, do ok. 45-60. Dłoń (wnętrzem do barku) przed barkiem, mniej więcej na jego wysokości lub tuż poniżej. Łokieć dalej tuż za tułowiem, ramię pod tym samym kątem co na starcie. Linka idzie od dłoni w tył i w dół, bokiem obok ciała.",
+  "hold": "Ramię i łokieć nieruchome we wszystkich klatkach (zmiana kąta ramienia najwyżej 5). Tułów, biodra i stopy stałe, to samo pochylenie. Ćwiczący zawsze TYŁEM do wyciągu. Linka napięta, po zewnętrznej stronie biodra i tułowia, bez przenikania ciała.",
+  "mistakes": "1) Postać stoi PRZODEM do wyciągu - to zwykłe uginanie. 2) Łokieć wędruje w przód przed tułów. 3) Stanie tuż nad bloczkiem - linka pokrywa się z przedramieniem i brak oporu na dole. 4) Dłoń obrócona do tyłu lub linka przechodzi przez udo/plecy.",
+  "picture": "Źle: postać stoi PRZODEM do wyciągu, linka dochodzi z przodu, a łokieć jest przy boku lub przed tułowiem - to zwykłe uginanie jednorącz. Ma stać tyłem, wyciąg za plecami, ręka na starcie za ciałem, linka od tyłu.",
+  "app_text": "ok (dolny bloczek, tyłem, podchwyt, łokieć za linią tułowia). Można dodać: z przodu noga przeciwna do ręki.",
+  "estimated": ["ramię 20-30 za tułowiem (BarBend podaje tylko granicę 45)", "łokieć 170-175 na starcie i 45-60 w szczycie", "pochylenie 5-15 (BodySpec: 10-15, reszta 'lekko')", "tolerancja ramienia 5"],
+  "disagreements": "Pochylenie: StrengthLog, Motra i BodySpec lekko w przód, Legion lekko w tył, Gravitus tylko tułów nieruchomo - przyjęto lekko w przód. Motra opisuje wersję oburącz. Gravitus dopuszcza bloczek na wysokości biodra, reszta najniżej.",
+  "confidence": "high - siedem otwartych źródeł zgodnych: tyłem do wyciągu, ręka za ciałem, łokieć nieruchomy",
+  "sources": [
+   {"url": "https://legionathletics.com/bayesian-cable-curl", "says": "Najniższy bloczek, plecami do stosu, przeciwna noga z przodu, dłoń w przód, łokieć kilka cali za tułowiem i bez ruchu w przód."},
+   {"url": "https://www.strengthlog.com/bayesian-curl/", "says": "Dolny bloczek, jedna ręka, plecami do maszyny, krok w przód, lekkie pochylenie, start z ręką wyprostowaną za sobą, ramię nieruchomo."},
+   {"url": "https://barbend.com/bayesian-curl/", "says": "Najniższa wysokość, tyłem, krok lub dwa od wyciągu; linka odciąga ramię za tułów, najwyżej ok. 45 stopni; ramię nieruchome."},
+   {"url": "https://gravitus.com/guides/exercises/bayesian-cable-curl", "says": "Plecami do stosu, dłoń w przód, ręka lekko za ciałem, ruch tylko w łokciu; stanie nad bloczkiem odbiera opór na dole."},
+   {"url": "https://www.bodyspec.com/blog/post/bayesian_curl_guide_for_bigger_stronger_biceps", "says": "Najniższy bloczek, tyłem, przeciwna stopa w przód, pochylenie 10-15 stopni, łokieć przypięty tuż za żebrami, uchwyt do barku."},
+   {"url": "https://fitnessvolt.com/bayesian-curl/", "says": "Tyłem do dolnego bloczka, wykrok, ręka lekko za sobą, dłoń w przód, uchwyt do ok. wysokości barku; nie za daleko za ciało."},
+   {"url": "https://www.motra.com/exercises/bayesianCableCurl", "says": "Wersja oburącz: najniższe bloczki, tyłem, lekki wykrok i pochylenie, łokcie stale za tułowiem; błąd: łokcie idą w przód."}
+  ]
+ },
+ {
+  "slug": "knee-raise-parallel-bars",
+  "setup": "Krzesło kapitańskie: PRZEDRAMIONA leżą na poziomych poduszkach, łokcie ok. 90 pod barkami, ramiona przy bokach, dłonie trzymają pionowe uchwyty na końcach (kciuki w górę). Plecy, także lędźwie, przylegają do PIONOWEGO oparcia. Nogi wiszą swobodnie, stopy nad podłogą. WARIANT NA ZWYKŁYCH PORĘCZACH (do dipów, BEZ oparcia): podpór na prostych rękach, łokcie ok. 175-180, barki w dole, tułów pionowo.",
+  "start": "Nogi razem, prosto w dół: biodra ok. 175-180, kolana ok. 170-180. Tułów pionowo przy oparciu, barki wciśnięte w dół, szyja długa, brzuch napięty.",
+  "peak": "Ugięte kolana uniesione ku klatce: uda co najmniej poziomo, docelowo ok. 15-30 powyżej poziomu (biodra ok. 60-75). Kolana ok. 80-100, podudzia prawie pionowo. Miednica podwinięta w tył ok. 15-20 (kość łonowa ku żebrom), dół pleców lekko zaokrąglony i dociśnięty do oparcia.",
+  "hold": "Przedramiona i dłonie nieruchomo, barki w dole i stałe. Górne plecy stale przy oparciu, tułów pionowy. Nogi razem i symetrycznie. Opuszczanie wolne, bez przejścia stóp za linię bioder i bez bujania.",
+  "mistakes": "1) Mieszanie wersji: proste ręce ORAZ oparcie krzesła kapitańskiego. 2) Uda kończą pod poziomem, brak podwinięcia miednicy - samo zgięcie bioder. 3) Barki podjeżdżają do uszu. 4) Tułów odchyla się od oparcia lub nogi wymachują.",
+  "picture": "Źle: proste ręce na krótkich drążkach przy oparciu; brak poduszek pod przedramiona, a oparcie jest pochylone i dół pleców od niego odstaje, tułów odchylony w tył. Cztery źródła dla krzesła: przedramiona na poduszkach, plecy przy oparciu. Wysokość kolan w szczycie jest dobra.",
+  "app_text": "Krok 1 miesza dwie wersje: krzesło z oparciem i podpór na prostych rękach. Krzesło: 'oprzyj plecy i połóż przedramiona na poduszkach, łokcie 90'. Zwykłe poręcze: proste ręce, bez oparcia. Reszta (podwinięcie miednicy, barki w dół, bez bujania) zgodna.",
+  "estimated": ["uda 15-30 powyżej poziomu, biodra 60-75", "kolana 80-100 w szczycie", "podwinięcie miednicy 15-20", "kolana 170-180 na starcie", "pionowe uchwyty z kciukami w górę (typowy sprzęt, źródła mówią tylko o uchwytach)"],
+  "disagreements": "Podparcie: StrengthLog, WorkoutLabs, O2 i FitnessVolt przedramiona (krzesło); GORNATION i Dieringe proste ręce (zwykłe poręcze). Wysokość: WorkoutLabs uda mniej więcej poziomo, reszta kolana ku klatce lub jak najwyżej. Miednica: O2 wymaga podwinięcia, WorkoutLabs jako trudniejszą opcję, pozostałe nie wspominają. Kolana: FitnessVolt tylko lekko ugięte.",
+  "confidence": "high dla podparcia i braku bujania; medium dla podwinięcia miednicy (wprost O2, częściowo WorkoutLabs, oraz aplikacja)",
+  "sources": [
+   {"url": "https://www.strengthlog.com/captains-chair-knee-raise/", "says": "Przedramiona na poduszkach, plecy przy oparciu, nogi wiszą prosto; kolana ku klatce przez zgięcie bioder, pauza, kontrolowany powrót."},
+   {"url": "https://workoutlabs.com/exercise-guide/captains-chair-leg-knee-hip-raises/", "says": "Przedramiona na podporach, łokcie 90 stopni, plecy przy oparciu; uda do ok. poziomu, pauza; opcjonalnie rotacja miednicy na górze; bez wymachu."},
+   {"url": "https://blog.o2fitnessclubs.com/hanging-knee-raises-benefits-muscles-worked-and-how-to", "says": "Na krześle przedramiona na poduszkach, plecy lekko przy oparciu; na górze miednica podwinięta w tył, inaczej pracują zginacze bioder."},
+   {"url": "https://fitnessvolt.com/24027/captains-chair-leg-and-hip-raise", "says": "Podpór na przedramionach, dłonie na uchwytach, plecy przy oparciu, ramiona przy bokach; nogi jak najwyżej, bez wymachu."},
+   {"url": "https://www.gornation.com/blogs/calisthenics-exercises/knee-raise", "says": "Wersja na poręczach do dipów: górna pozycja dipa, ręce w pełni wyprostowane, barki w dół, kolana jak najwyżej ku klatce, klatka pionowo."},
+   {"url": "https://dieringe.com/exercises/knee-raises", "says": "Poręcze równoległe: podpór, ręce cały czas proste, barki nisko, tułów pionowo, uda do klatki z ugięciem kolan."}
+  ]
+ }
+]

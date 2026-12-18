@@ -779,7 +779,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       steps: [
         'Stand tall, feet hip-width apart, holding one dumbbell with an underhand grip (palm facing forward).',
         'Let the arm hang by your side with a slight bend in the elbow, and keep that bend for the whole set.',
-        'Breathing out, sweep the arm forward, up and in until your hand is in front of your upper chest at eye level.',
+        'Breathing out, sweep the arm forward, up and in until your hand is in front of the middle of your upper chest at shoulder height.',
         'Squeeze your upper chest hard for a moment at the top.',
         'Breathing in, lower the dumbbell slowly along the same path; switch arms after the set.',
       ],
@@ -821,7 +821,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Single Arm Lat Pulldown',
     content: {
       steps: [
-        'Attach a single handle to a high pulley and kneel in front of it, slightly side-on to the cable.',
+        'Attach a single handle to a high pulley and kneel facing it with your shoulder under the cable.',
         'Grab the handle with one hand, reach up and feel the stretch in your lat.',
         'Breathing out, drive the elbow down toward your hip, bringing the handle to the side of your chest.',
         'Pause briefly at the bottom and squeeze your lat.',
@@ -868,7 +868,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Stand tall with light dumbbells, arms by your sides, thumbs pointing forward.',
         'Brace your abs and glutes so you don’t lean back.',
         'Breathing out, raise your straight arms out to the sides to shoulder height.',
-        'Keep going up until the dumbbells are overhead, thumbs pointing up.',
+        'Keep going up until the dumbbells are overhead, palms facing forward.',
         'Breathing in, lower the dumbbells slowly along the same path.',
       ],
       mistakes: [
@@ -888,8 +888,8 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Set a pulley at shoulder height, stand side-on and grab the handle with your far hand.',
-        'Hold the arm out in front at shoulder height, elbow slightly bent.',
-        'Breathing out, sweep the straight arm out to the side and slightly back until it lines up with your shoulders.',
+        'Reach the arm across your chest toward the pulley at shoulder height, elbow slightly bent.',
+        'Breathing out, sweep the arm out to the side, keeping the same bend in the elbow, until it lines up with your shoulders.',
         'At the end, squeeze your rear delt and pull your shoulder blade back.',
         'Breathing in, slowly return to the start; switch sides after the set.',
       ],
@@ -953,7 +953,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Knee Raise (Parallel Bars)',
     content: {
       steps: [
-        'Get up on parallel bars (or a captain’s chair), back against the pad, supporting yourself on straight arms.',
+        'Get up on a captain’s chair, back against the pad and forearms on the arm pads; on plain parallel bars, support yourself on straight arms.',
         'Pull your shoulders down, legs hanging freely.',
         'Breathing out, raise your bent knees toward your chest, curling your pelvis up slightly.',
         'Squeeze your abs for a moment at the top.',

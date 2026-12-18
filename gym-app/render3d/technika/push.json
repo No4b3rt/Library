@@ -1,0 +1,247 @@
+[
+ {
+  "slug": "shoulder-press-dumbbell",
+  "setup": "Ławka z wysokim oparciem ustawionym prawie pionowo (80-85° od poziomu). Pośladki, łopatki i głowa przy oparciu, stopy płasko na podłodze, kolana ok. 90°. Po jednym hantlu w każdej ręce, nachwyt: dłonie skierowane do przodu (od siebie), kciuki do środka, gryfy poziomo. Pracują obie ręce równocześnie.",
+  "start": "Hantle na wysokości barków, dłonie między barkiem a uchem, tuż na zewnątrz barków. Łokieć ok. 75°, poniżej nadgarstka i lekko przed tułowiem (30-45° przed płaszczyzną boczną). Przedramiona pionowo, nadgarstki proste nad łokciami.",
+  "peak": "Ręce nad głową, łokcie 170-175° (wyprost bez przeprostu). Hantle dokładnie nad stawami barkowymi, nie przed twarzą; nieco bliżej siebie niż na starcie, bez zetknięcia.",
+  "hold": "Plecy i głowa cały czas przy oparciu, brak mostka. Stopy nieruchome. Przedramiona pionowe w widoku z przodu, nadgarstek zawsze nad łokciem, gryfy poziome. Obie ręce symetrycznie.",
+  "mistakes": "1) Ławka bez oparcia. 2) Łokcie uciekające za plecy lub hantle startujące za głową. 3) Hantle wypchnięte przed twarz albo mocne odchylenie tułowia jak w wyciskaniu na skosie. 4) Stukanie hantlami w górze.",
+  "picture": "Błąd: postać siedzi na płaskiej ławce BEZ oparcia. Dodać wysokie oparcie i oprzeć o nie plecy. Pozycja rąk w górze i nachwyt są poprawne.",
+  "app_text": "Krok 2 'dłonie przodem do siebie' jest niejasny i sugeruje dłonie zwrócone do ćwiczącego (start Arnolda). Powinno być: 'dłonie skierowane do przodu lub lekko do środka'. Reszta ok.",
+  "estimated": [
+   "oparcie 80-85° (strony piszą tylko 'prawie pionowo' / 'lekki skos')",
+   "łokieć na starcie 75°",
+   "łokieć w górze 170-175°",
+   "łokcie 30-45° przed płaszczyzną boczną"
+  ],
+  "disagreements": "Chwyt: ACE - dłonie do przodu; FitnessVolt dopuszcza też neutralny i półneutralny. Łokcie: ACE - do przodu, BarBend - ok. 45° w bok; przyjęto ustawienie pośrednie. Wyprost: ACE i BarBend pełny, StrengthLog bez blokowania.",
+  "confidence": "high - 5 otwartych poradników zgodnych co do oparcia, startu przy barkach i końca nad barkami",
+  "sources": [
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-shoulder-press/",
+    "says": "Głowa, barki i pośladki przy oparciu, hantle na wysokości barków, dłonie do przodu, łokcie w przód, pełny wyprost bez wyginania lędźwi."
+   },
+   {
+    "url": "https://fitnessvolt.com/seated-dumbbell-overhead-press-shoulders/",
+    "says": "Oparcie prawie pionowe, przedramiona pionowo, nadgarstki nad łokciami, koniec nad barkami, hantle nie muszą się stykać."
+   },
+   {
+    "url": "https://barbend.com/dumbbell-shoulder-press/",
+    "says": "Wysoki kąt oparcia, plecy płasko, łokcie ok. 45° w bok, w górze dłonie bezpośrednio nad barkami."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/seated-shoulder-press",
+    "says": "Start między barkami a uszami, ręce lekko przed ciałem, wyprost nad głową, opuszczanie do linii uszu lub niżej."
+   },
+   {
+    "url": "https://www.strengthlog.com/seated-dumbbell-shoulder-press/",
+    "says": "Ławka z podniesionym oparciem, start przy barkach, wyprost rąk bez blokowania łokci."
+   }
+  ]
+ },
+ {
+  "slug": "incline-bench-press-barbell",
+  "setup": "Ławka skośna, oparcie 30° od poziomu, stojaki na sztangę za głową, oczy pod sztangą. Głowa, łopatki i pośladki na ławce, łopatki ściągnięte, stopy płasko na podłodze. Nachwyt (kciuki do środka, dłonie w stronę stóp) nieco szerszy niż barki, symetrycznie. Sztanga z równymi talerzami po obu stronach.",
+  "start": "Sztanga dotyka lekko górnej części klatki, tuż pod obojczykami i powyżej linii sutków. Przedramiona pionowo do podłogi, nadgarstki nad łokciami, łokieć ok. 75°. Ramiona ok. 45° od tułowia (dozwolone 30-60°).",
+  "peak": "Ręce wyprostowane, łokieć 170-175°, prostopadle do podłogi. Sztanga nad stawami barkowymi / górną klatką, gryf poziomy.",
+  "hold": "Pośladki, łopatki i głowa nie odrywają się od ławki. Stopy nieruchome. Rozstaw dłoni na gryfie stały, gryf poziomy. Sztanga wraca zawsze w to samo miejsce klatki; tor prawie pionowy, minimalnie w stronę głowy.",
+  "mistakes": "1) Oparcie za strome (ponad 45°). 2) Sztanga schodząca na środek lub dół klatki. 3) Łokcie rozstawione na 90° od tułowia. 4) Sztanga w górze nad twarzą lub brzuchem zamiast nad barkami.",
+  "picture": "Oparcie wygląda na ustawione za stromo (optycznie ponad 45°) - ustawić 30°. Talerze niesymetryczne: dodatkowy mały talerz i zacisk tylko po jednej stronie. Chwyt i pozycja rąk w górze poprawne.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć na dole 75°",
+   "łokieć w górze 170-175°",
+   "kąt oparcia na rysunku oceniony wzrokowo"
+  ],
+  "disagreements": "Kąt: NASM 45°, BarBend 30-45°, Breaking Muscle i RitFit 15-30°; przyjęto 30°. Dół: NASM zatrzymuje tuż nad klatką, pozostali dotykają. Tor: Breaking Muscle pionowo, RitFit w górę i lekko w stronę głowy, NASM lekko w przód. Wyprost: NASM bez blokowania, Breaking Muscle pełny.",
+  "confidence": "high - 4 szczegółowe poradniki zgodne co do chwytu, miejsca dotknięcia i pionowych przedramion",
+  "sources": [
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/incline-barbell-bench-press",
+    "says": "Ławka 45°, chwyt nieco szerszy niż barki, stopy płasko, stop tuż nad górną klatką, wyprost bez blokowania."
+   },
+   {
+    "url": "https://barbend.com/incline-barbell-bench-press-guide/",
+    "says": "Kąt 30-45°, chwyt nieco szerszy niż barki, przedramiona pionowo na dole, łokcie nie na boki, sztanga do górnej klatki."
+   },
+   {
+    "url": "https://breakingmuscle.com/incline-bench-press/",
+    "says": "Kąt 15-30°, nachwyt, ramiona ok. 45° od tułowia, pionowy tor, w górze ręce prostopadle do podłogi nad barkami."
+   },
+   {
+    "url": "https://www.ritfitsports.com/blogs/article/how-to-do-incline-bench-press-upper-chest-guide",
+    "says": "Oczy pod sztangą, 15-30°, łokcie 30-60°, dotknięcie między obojczykiem a sutkami, koniec nad barkami, pośladki na ławce."
+   }
+  ]
+ },
+ {
+  "slug": "standing-underhand-fly-dumbbell",
+  "setup": "Postawa stojąca, stopy na szerokość bioder lub barków, kolana miękkie, tułów pionowo. Jeden hantel w prawej ręce, podchwyt (dłoń do przodu). Lewa ręka na biodrze, przez całą pętlę nieruchoma. Bez ławki i wyciągu.",
+  "start": "Prawa ręka w dole przy boku uda, dłoń do przodu, gryf poziomo, łokieć ok. 160°. Ramię lekko odwiedzione (10-15°), bark opuszczony.",
+  "peak": "Dłoń przed środkiem górnej części klatki, na wysokości barków, zwrócona wewnętrzną stroną w górę. Ramię prawie poziomo i skośnie do środka (zgięcie barku ok. 80-85°), łokieć nadal ok. 160°. Hantel przed mostkiem, nie przed prawym barkiem.",
+  "hold": "Kąt łokcia stały, ruch tylko w barku. Tułów, biodra i głowa nieruchome, bez obrotu za hantlem i odchylania. Bark nie idzie do ucha. Dłoń wykonuje jeden łuk: w przód, w górę i do środka; powrót tą samą drogą.",
+  "mistakes": "1) Ręka prosto w przód lub w bok - wychodzi wznos na bark. 2) Zginanie łokcia - wychodzi uginanie na biceps. 3) Obrót dłoni w dół w górze. 4) Za wysoko: nad linię barków, do oczu lub nad głowę.",
+  "picture": "Błąd toru: ręka kończy w bok-przód, na zewnątrz pracującego barku, jak przy wznosie na bark. Dłoń musi dojść do środka, przed mostek. Podchwyt, jeden hantel i wysokość w okolicy barków są dobre.",
+  "app_text": "Krok 3: 'na wysokości oczu' jest za wysoko i kłóci się z 'przed górną częścią klatki'. Poradniki kończą na wysokości barków / górnej klatki. Poprawić na 'na wysokości barków'. Reszta ok.",
+  "estimated": [
+   "łokieć 160° (strony: lekko ugięty)",
+   "odwiedzenie na starcie 10-15°",
+   "zgięcie barku w szczycie 80-85°",
+   "zatrzymanie dłoni dokładnie na linii mostka"
+  ],
+  "disagreements": "Chwyt: Motra, YourHouseFitness i FitnessVolt - dłoń do przodu (supinacja); FitCraft - dłoń do środka, kciuk w górze. Zasięg: trzy pierwsze do linii środkowej, FitCraft w stronę przeciwnego barku. Wysokość wszędzie: klatka-barki.",
+  "confidence": "medium - opisy podchwytu dotyczą głównie dwóch hantli naraz (wersję jednorącz tylko wspominają 2 strony); jednorącz ruch w poprzek opisuje FitCraft, ale z innym chwytem",
+  "sources": [
+   {
+    "url": "https://motra.com/exercises/dumbbellFlyLowHighStanding",
+    "says": "Hantle przy bokach, dłonie do przodu, łuk w górę i do środka, stały kąt łokcia, koniec na wysokości barków/klatki."
+   },
+   {
+    "url": "https://yourhousefitness.com/blog/standing-chest-fly",
+    "says": "Dłonie w supinacji, unoszenie w przód i do linii środkowej do górnej klatki lub tuż poniżej barków; można jedną ręką."
+   },
+   {
+    "url": "https://fitnessvolt.com/standing-dumbbell-fly-guide/",
+    "says": "Supinacja, ręce do linii środkowej, koniec na wysokości barków, łokcie lekko ugięte; jednorącz druga ręka na biodrze."
+   },
+   {
+    "url": "https://getfitcraft.com/exercises/pec-raises",
+    "says": "Jeden hantel w górę i w poprzek ciała, stop na wysokości barków, tułów nie skręca, bark nie unosi się do ucha."
+   }
+  ]
+ },
+ {
+  "slug": "lu-raise-dumbbell",
+  "setup": "Postawa stojąca, stopy na szerokość barków, tułów pionowo, żebra w dół. Lekki hantel w każdej ręce. Obie ręce pracują równocześnie i symetrycznie. Bez ławki.",
+  "start": "Ręce w dole przy bokach ud, dłonie do ud, kciuki w przód. Łokieć ok. 170° (prawie prosty).",
+  "peak": "Ręce nad głową przy uszach, łokcie ok. 170°, hantle nad barkami lub nieco bliżej siebie. Dłonie skierowane do przodu, kciuki do środka. Barki naturalnie uniesione (shrug). Klatka kontrolna w połowie: ręce poziomo w bok, na wysokości barków.",
+  "hold": "Łokcie prawie proste i stałe - to nie wyciskanie. Dłonie jadą szerokim łukiem BOKIEM, tą samą drogą w górę i w dół. Obrót dłoni płynny i tylko z barku. Tułów bez kołysania i bez wygięcia lędźwi.",
+  "mistakes": "1) Zginanie łokci w drugiej połowie i wyciskanie. 2) Unoszenie przodem zamiast bokiem. 3) Zatrzymanie na wysokości barków. 4) Nagły skok obrotu nadgarstka nad barkiem - rozłożyć go na cały ruch.",
+  "picture": "ok - poprawny szczyt: proste ręce nad głową, dłonie do przodu. Rysunek nie pokazuje drogi bokiem, a sam szczyt wygląda jak wyciskanie, więc tor musi pokazać animacja.",
+  "app_text": "Krok 4: 'kciuki skierowane do góry' przy rękach nad głową jest niewykonalne (kciuk jest prostopadły do pionowego przedramienia) i nie podaje tego żadna otwarta strona. Poprawić na 'dłonie skierowane do przodu'. Reszta ok.",
+  "estimated": [
+   "łokieć 170° (strony: prawie prosty / lekko ugięty)",
+   "kierunek kciuków na starcie i w szczycie - wynika z ustawienia dłoni",
+   "rozstaw hantli w szczycie"
+  ],
+  "disagreements": "Tor: Catalyst, FitnessDrum, RehabHero i BoxRox - bokiem; Planfit i drugi artykuł BoxRox - przodem. Dłonie: Catalyst - naturalny obrót do przodu; FitnessDrum i RehabHero - bez obrotu. Tułów: BoxRox pionowo, FitnessDrum i RehabHero lekki skłon. FitnessDrum: dłonie spotykają się w górze.",
+  "confidence": "medium - tor bokiem nad głowę pewny (4 strony), ale ustawienie dłoni opiera się na jednej stronie (Catalyst)",
+  "sources": [
+   {
+    "url": "https://catalystathletics.com/exercise/865/Overhead-Lateral-Raise/",
+    "says": "Hantle lub talerze przy bokach, ręce prawie proste w bok i dalej nad głowę, naturalna rotacja: w górze dłonie bardziej do przodu."
+   },
+   {
+    "url": "https://fitnessdrum.com/?p=21603",
+    "says": "Ciągły łuk bokiem aż nad głowę, dłonie spotykają się, bez obracania dłoni, lekki skłon na starcie."
+   },
+   {
+    "url": "https://rehabhero.ca/exercise/lu-raises",
+    "says": "Hantle prosto w bok bez skręcania nadgarstka, dalej nad głowę, barki mogą się unieść."
+   },
+   {
+    "url": "https://www.boxrox.com/is-the-lu-raise-the-perfect-upper-body-exercise-for-jacked-shoulders/",
+    "says": "Postawa wyprostowana, hantle bokiem nad głowę, łokcie tylko lekko ugięte, powrót tą samą drogą, bez wyginania lędźwi."
+   },
+   {
+    "url": "https://planfit.ai/en/exercise/lu-raise",
+    "says": "Wersja z talerzem: od ud przed twarzą nad głowę, łokcie lekko ugięte, pauza z rękami przy uszach."
+   },
+   {
+    "url": "https://www.boxrox.com/?p=256351",
+    "says": "Wersja przodem: od bioder łukiem w przód nad głowę, dłonie do środka, łokcie wyprostowane."
+   }
+  ]
+ },
+ {
+  "slug": "overhead-triceps-cable",
+  "setup": "Wyciąg DOLNY (bloczek przy podłodze), lina. Postać stoi TYŁEM do maszyny, krok przed nią, w wykroku. Tułów lekko pochylony z bioder (ok. 10-15°), plecy proste. Obie dłonie na końcach liny, chwyt neutralny (dłonie do siebie). Linka biegnie z dołu za plecami do dłoni.",
+  "start": "Ramiona pionowo przy uszach, łokcie w przód i w górę. Łokieć ok. 70°, dłonie i lina za głową / karkiem. Linka napięta, biegnie od dłoni w dół i w tył do bloczka.",
+  "peak": "Przedramiona wyprostowane nad głową, lekko w przód, w linii z tułowiem; łokieć 170-175°. Dłonie nad głową, linka napięta za głową i plecami do dolnego bloczka.",
+  "hold": "Ramiona i łokcie nieruchome przy głowie, stały odstęp między łokciami; ruszają się tylko przedramiona. Tułów, biodra i stopy bez ruchu, bez wygięcia lędźwi. Linka zawsze prosta, za ciałem, nie przecina głowy ani pleców.",
+  "mistakes": "1) Postać przodem do maszyny. 2) Opadanie lub rozchodzenie się łokci. 3) Prostowanie rąk w dół (pushdown) zamiast nad głową. 4) Linka przechodząca przez ciało albo biegnąca z przodu.",
+  "picture": "Poważny błąd: postać stoi PRZODEM do maszyny i sięga do górnego bloczka, linka biegnie z przodu. Ma stać TYŁEM, bloczek nisko, linka za plecami. Tułów pochylony o wiele za mocno. Nie wzorować się na tym rysunku.",
+  "app_text": "ok - 'nisko' zgodne z większością; 'średnio' nie występuje w otwartych poradnikach, ale nie zmienia techniki",
+  "estimated": [
+   "łokieć na starcie 70°",
+   "łokieć w szczycie 170-175°",
+   "pochylenie tułowia 10-15° (StrengthLog: lekkie)"
+  ],
+  "disagreements": "Wysokość: StrengthLog, WorkoutLabs, REP, Myprotein i ATHLEAN-X - bloczek dolny; StrengthLog opisuje też osobny wariant z górnym, także tyłem do maszyny. Tułów: StrengthLog lekko pochylony, ATHLEAN-X pionowo. Wyprost: ATHLEAN-X pełny, StrengthLog i REP bez blokowania.",
+  "confidence": "high - 5 otwartych poradników zgodnych: tyłem do maszyny, dolny bloczek, łokcie przy głowie",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/overhead-cable-triceps-extension/",
+    "says": "Lina na dole, tyłem do maszyny, stopy równolegle lub w wykroku, lekki skłon, ramiona przy uszach, wyprost bez blokowania."
+   },
+   {
+    "url": "https://workoutlabs.com/exercise-guide/cable-rope-overhead-triceps-extensions/",
+    "says": "Dolny bloczek, ciało odwrócone od maszyny, chwyt neutralny, łokcie przy głowie, lina opuszczana za głowę, ramiona nieruchome."
+   },
+   {
+    "url": "https://repfitness.com/blogs/training/cable-tricep-overhead-extensions-mastering-form-benefits-and-variations",
+    "says": "Niski bloczek, tyłem do maszyny, krok w przód dla napięcia linki, łokcie nieruchome blisko głowy, bez wyginania pleców."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/cable-tricep-extensions",
+    "says": "Lina na dolnym bloczku, tyłem do stosu, dłonie za głową, wyprost w górę i lekko w przód, tułów prosto."
+   },
+   {
+    "url": "https://us.myprotein.com/thezone/training/overhead-tricep-extension-form-exercises-tips/",
+    "says": "Lina na dolnym ustawieniu, tyłem do maszyny, łokcie przy głowie, w górze kostki dłoni w stronę sufitu."
+   },
+   {
+    "url": "https://www.strengthlog.com/overhead-cable-triceps-extension-upper-position/",
+    "says": "Wariant z górnym bloczkiem: także tyłem do maszyny, lekki skłon, ramiona przy uszach."
+   }
+  ]
+ },
+ {
+  "slug": "low-cable-fly",
+  "setup": "Brama: dwa bloczki na NAJNIŻSZEJ pozycji, po jednym uchwycie w ręce. Postać pośrodku, tyłem do linii bloczków, 1-2 kroki przed nią, w wykroku. Tułów lekko pochylony w przód (ok. 10°), klatka wypchnięta. Na starcie dłonie skierowane do przodu. Prawa linka do prawej ręki, lewa do lewej.",
+  "start": "Ręce nisko po bokach, dłonie na wysokości bioder/ud, lekko za tułowiem i szeroko. Dłonie do przodu, łokieć ok. 155-160°. Linki napięte, biegną w dół, w bok i w tył do bloczków.",
+  "peak": "Dłonie przed górną klatką, na wysokości barków, kilka cm od siebie, zwrócone w górę i do środka. Łokieć nadal 155-160°, ręce wyciągnięte w przód. Linki biegną od dłoni w dół, na boki i w tył.",
+  "hold": "Kąt łokcia stały, ruch tylko w barkach po szerokim łuku. Tułów i stopy nieruchome, barki nisko. Linki cały czas proste i napięte, nie przecinają ciała. Symetria obu rąk.",
+  "mistakes": "1) Zginanie i prostowanie łokci jak w wyciskaniu. 2) Bloczki na górze lub w połowie wysokości. 3) Kołysanie tułowiem. 4) Dłonie zatrzymane na wysokości brzucha albo uniesione nad głowę.",
+  "picture": "Drobny błąd: łokcie zgięte za mocno (wygląda na ok. 100-120°), dłonie za blisko klatki - wyprostować do 155-160°. Dolne bloczki, wykrok i wysokość dłoni poprawne. Dłonie do siebie (jak na rysunku) podaje PureGym - dopuszczalne.",
+  "app_text": "ok",
+  "estimated": [
+   "pochylenie tułowia 10° (strony: lekkie)",
+   "łokieć 155-160° (Legion: ugięcie do ok. 30°, czyli min. 150°)",
+   "ustawienie dłoni w szczycie wynika z chwytu na starcie",
+   "kąt łokci na rysunku oceniony wzrokowo"
+  ],
+  "disagreements": "Wysokość końca: Legion i PureGym - klatka, FitnessVolt - barki, Titan - gardło, ACE - twarz lub wyżej; przyjęto górną klatkę/barki. Dłonie: Legion do przodu, Titan w górę, PureGym do siebie. Tułów: ACE pionowo, Legion, PureGym i Trainwell lekko w przód.",
+  "confidence": "high - 7 otwartych poradników zgodnych co do dolnych bloczków i łuku; średnia pewność tylko dla ustawienia dłoni i dokładnej wysokości końca",
+  "sources": [
+   {
+    "url": "https://legionathletics.com/low-to-high-cable-fly/",
+    "says": "Bloczki najniżej, 1-2 kroki w przód, wykrok, dłonie do przodu, ręce lekko za tułowiem, ugięcie łokci maks. 30°, koniec przed klatką."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/chest/chest-fly/cable-flyes",
+    "says": "Najniższe ustawienie, tyłem do maszyny, szeroki wykrok, lekki skłon, dłonie do siebie, koniec przed klatką."
+   },
+   {
+    "url": "https://titan.fitness/blogs/workouts/cable-chest-fly",
+    "says": "Bloczki jak najniżej, ręce przy ciele, dłonie w górę, łokcie lekko ugięte, dłonie spotykają się na wysokości gardła."
+   },
+   {
+    "url": "https://fitnessvolt.com/standing-dumbbell-fly-guide/",
+    "says": "Najniższe bloczki, start z dłońmi przy udach, lekko ugięte łokcie, unoszenie do wysokości barków."
+   },
+   {
+    "url": "https://www.trainwell.net/exercises/cable-chest-fly-low-to-high",
+    "says": "Najniższe bloczki, krok w przód, wykrok, lekki skłon, szeroki łuk w górę przed klatkę."
+   },
+   {
+    "url": "https://www.inspireusafoundation.org/?p=14658",
+    "says": "Bloczki jak najniżej, 1-2 kroki w przód, łokcie lekko ugięte, dłonie prawie stykają się przed tułowiem."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/163/standing-incline-cable-flyes/",
+    "says": "Uchwyty między kolanami a biodrami, wykrok, tułów pionowo, łokcie lekko ugięte, dłonie spotykają się na wysokości twarzy lub wyżej."
+   }
+  ]
+ }
+]

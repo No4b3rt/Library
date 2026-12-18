@@ -1,0 +1,257 @@
+[
+ {
+  "slug": "squat-barbell",
+  "setup": "Sztanga z talerzami na górnej części mięśni czworobocznych (high bar), NIE na kręgach szyi. Chwyt nachwytem, dłonie tuż poza barkami, łokcie skierowane w dół, pod gryf. Stopy na szerokość barków, palce 15-20° na zewnątrz, cała stopa na podłodze. Stojak jest PRZED ćwiczącym (zdjął sztangę i cofnął się o 2-3 kroki), haki i asekuracja nie dotykają gryfu; stojak można pominąć.",
+  "start": "Klatka 1 = pozycja stojąca (tak zaczyna się prawdziwe powtórzenie): kolana i biodra wyprostowane 175-180°, bez przeprostu, tułów pochylony tylko 0-5°, sztanga nad środkiem stóp.",
+  "peak": "Klatka 24 = DÓŁ przysiadu: fałd biodrowy na wysokości górnej krawędzi kolan lub 2-4 cm niżej. Kolano 55-65° (kąt wewnętrzny, czyli ok. 120° zgięcia), biodro 50-60°, tułów pochylony 30-40° od pionu, piszczel 25-35° od pionu. Kolana nad palcami stóp, w kierunku palców. Powrót do stania w drugiej połowie pętli.",
+  "hold": "Stopy nieruchome, pięty na podłodze. Gryf poziomy, przyklejony do pleców, jedzie pionowo nad środkiem stopy (max 2-3 cm w przód lub tył). Plecy proste, kolana nie schodzą do środka. Biodra i barki wznoszą się w tym samym tempie. Głowa w linii z kręgosłupem, wzrok lekko w dół przed siebie.",
+  "mistakes": "1) Uda nad poziomem - za płytko. 2) Biodra zjeżdżają pionowo przy pionowym tułowiu: sztanga wyjeżdża za pięty i postać by się przewróciła. 3) Gryf na szyi albo wchodzący w kark lub dłonie. 4) Kolana prowadzone prosto w przód przy stopach skierowanych na zewnątrz.",
+  "picture": "Dół przysiadu jest poprawny (uda mniej więcej poziomo, pięty na podłodze, sztanga na plecach). Źle: stojak stoi ZA plecami, z hakami po stronie ćwiczącego, jakby wyszedł ze stojaka do przodu; powinien stać przodem do stojaka i cofnąć się od niego. Głowa zadarta, wzrok w górę - ma być neutralnie.",
+  "app_text": "ok",
+  "estimated": [
+   "palce 15-20° (kompromis między źródłami)",
+   "kąt biodra 50-60°",
+   "tułów 30-40°, piszczel 25-35° (policzone z równowagi sztangi nad środkiem stopy)",
+   "kolano 55-65° (StrengthLog podaje ok. 120° zgięcia dla głębokiego przysiadu)",
+   "tolerancja toru gryfu 2-3 cm"
+  ],
+  "disagreements": "Pętla: wybrane stanie -> dół -> stanie, bo każde powtórzenie zaczyna się ze stania, a klatka 24 pokazuje najczytelniejszą pozę; ta sama zasada dla leg-press. Głębokość: StrongLifts i StrengthLog - poniżej równoległości; Gymshark - do równoległości; Built With Science - około równoległości lub głębiej. Palce: StrongLifts 30°, Gymshark max 10°, pozostali 'lekko na zewnątrz'. Łokcie: Gymshark w dół, Built With Science pod gryf (do przodu). Tor gryfu: StrongLifts - pion nad środkiem stopy; StrengthLog - nie wymagać idealnego pionu.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do postawy, kolan i głębokości co najmniej do równoległości; kąty tułowia i piszczeli to szacunek",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/squat/",
+    "says": "Sztanga na górze pleców, chwyt nieco szerzej niż barki, krok w tył; uda poniżej równoległości; kolana w kierunku palców; głęboki przysiad ok. 120° zgięcia."
+   },
+   {
+    "url": "https://stronglifts.com/squat/",
+    "says": "Pięty na szerokość barków, palce 30°, fałd biodrowy poniżej kolan, sztanga pionowo nad środkiem stopy, wzrok na podłogę przed sobą, na górze pełny wyprost."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/how-to-barbell-back-squat",
+    "says": "Gryf na mięsistej części czworobocznych, dwa kroki w tył, stopy tuż poza biodrami, palce max ok. 10°, uda równolegle do podłogi, łokcie w dół."
+   },
+   {
+    "url": "https://builtwithscience.com/fitness-tips/how-to-do-the-barbell-squat-properly/",
+    "says": "Gryf na mięśniu, nie na szyi; trzy kroki wyjścia; palce lekko na zewnątrz; kolana mogą minąć palce; klatka i biodra wstają razem."
+   }
+  ]
+ },
+ {
+  "slug": "sumo-deadlift",
+  "setup": "Sztanga na podłodze, talerze pełnej średnicy (45 cm), gryf ok. 22 cm nad podłogą, nad środkiem stóp i 1-2 cm od piszczeli. Stopy bardzo szeroko, ok. 2x szerokość barków, palce ok. 45° na zewnątrz. Obie dłonie nachwytem (grzbiety dłoni do przodu), WEWNĄTRZ nóg, rozstaw ok. szerokości barków, ramiona pionowe.",
+  "start": "Klatka 1 = talerze na podłodze. Piszczele pionowe (z przodu i z boku), kolana wypchnięte na zewnątrz nad palce. Kolano 95-110°, biodra wyżej niż kolana i niżej niż barki, tułów pochylony 35-45° od pionu, plecy proste, barki minimalnie przed gryfem, łokcie 180°.",
+  "peak": "Klatka 24 = pełne wyprostowanie: kolana 175-180°, biodra 180°, tułów pionowo, klatka uniesiona, pośladki napięte, bez odchylenia w tył. Gryf na prostych rękach oparty o górę ud. Stopy dalej szeroko.",
+  "hold": "Stopy nie ruszają się i nie obracają. Łokcie proste w każdej klatce, dłonie nie ślizgają się po gryfie. Gryf poziomy, jedzie pionowo, cały czas przy piszczelach i udach. Plecy proste. Do kolan pracują głównie nogi (kąt tułowia prawie stały), potem biodra idą do przodu; kolana i biodra kończą wyprost razem.",
+  "mistakes": "1) Dłonie na zewnątrz kolan - to już nie sumo. 2) Biodra strzelające w górę przed barkami. 3) Gryf przechodzący przez kolana lub uda albo płynący daleko przed nogami. 4) Ugięte łokcie lub odchylenie tułowia w tył na górze.",
+  "picture": "Pokazuje tylko połowę ruchu: kolana ugięte, gryf tuż nad kolanami, talerze w powietrzu. To NIE jest ani start, ani szczyt - nie kopiować jako klatki 24. Na szczycie kolana i biodra mają być wyprostowane, gryf na górze ud. Szeroka postawa, palce na zewnątrz i chwyt wewnątrz nóg są poprawne. Wzrok lekko za wysoko.",
+  "app_text": "ok",
+  "estimated": [
+   "kolano 95-110° na starcie",
+   "tułów 35-45° od pionu na starcie (źródła: bardziej pionowo niż w klasycznym, ale nie pionowo)",
+   "wysokość gryfu z promienia talerza 45 cm",
+   "dokładne miejsce gryfu na udzie na szczycie"
+  ],
+  "disagreements": "Szerokość: Wikipedia i Garage Gym Reviews - ok. 2x barki; PureGym - tuż poza barkami; Barbell Logic i StrengthLog - tak szeroko, by piszczele były pionowe. Palce: Wikipedia ok. 45°, Barbell Logic nieco ponad 45°, Garage Gym Reviews tylko lekko. Chwyt: nachwyt u wszystkich, którzy go podają; mieszany i hakowy to dopuszczalne warianty.",
+  "confidence": "high - 6 otwartych stron zgodnych co do postawy, piszczeli, pleców i wyprostu; kąty stawów szacowane",
+  "sources": [
+   {
+    "url": "https://barbend.com/sumo-deadlift/",
+    "says": "Bardzo szeroko, palce na zewnątrz, piszczele prostopadłe do podłogi, płaskie plecy, gryf przy piszczelach, kolana i biodra kończą wyprost jednocześnie."
+   },
+   {
+    "url": "https://www.strengthlog.com/sumo-deadlift/",
+    "says": "Gryf nad środkiem stopy; tak szeroko, by piszczele były pionowe z przodu; gryf blisko ciała; proste plecy aż do stania."
+   },
+   {
+    "url": "https://barbell-logic.com/how-to-sumo-deadlift/",
+    "says": "Palce nieco ponad 45°, chwyt wąski wewnątrz nóg, piszczele ok. 1/2 cala od gryfu, barki lekko przed gryfem, plecy niemal, lecz nie całkiem pionowe."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/legs/hamstring-exercises/deadlifts/sumo-deadlift/",
+    "says": "Nachwyt między kolanami, piszczele pionowe, biodra wyżej niż kolana i niżej niż barki, na górze stać prosto i nie dalej."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Sumo_deadlift",
+    "says": "Dłonie wewnątrz nóg na szerokość barków, stopy ok. dwa razy szerzej niż barki, palce ok. 45°, pełny wyprost bez przeprostu."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/sumo-deadlift",
+    "says": "Stopy ok. 2x szerokość barków, ręce wewnątrz nóg, kolana w linii palców, gryf przy ciele, bez odchylania w tył."
+   }
+  ]
+ },
+ {
+  "slug": "leg-press",
+  "setup": "Suwnica 45°: sanki z platformą jadą po prowadnicach nachylonych 45° do podłogi. Płyta pod stopy jest prostopadła do prowadnic, czyli też pochylona 45° i zwrócona w dół, ku ćwiczącemu. Ćwiczący siedzi nisko, odchylony, plecy, głowa i pośladki na oparciu, dłonie na uchwytach przy siedzisku. Stopy na środku płyty, na szerokość barków, palce lekko na zewnątrz, całe podeszwy i pięty na płycie.",
+  "start": "Klatka 1 = nogi prawie wyprostowane, sanki na górze: kolano 165-170° (NIE zablokowane), biodro 95-110°, stopy wyżej niż biodra, nogi skierowane skośnie w górę ok. 45°.",
+  "peak": "Klatka 24 = sanki NA DOLE, najbliżej ciała: kolano 80-85° (tuż poniżej 90°), biodro 45-55°, uda blisko klatki, pośladki i lędźwie dalej na oparciu. Potem wyciśnięcie do startu. Zasada jak w squat-barbell: pętla wyprost -> dół -> wyprost.",
+  "hold": "Tułów, głowa, miednica, siedzisko i rama nieruchome. Sanki, płyta i talerze jadą razem WYŁĄCZNIE wzdłuż prowadnic 45°, bez obrotu. Stopy przyklejone do płyty, pięty nie odchodzą. Kolana w kierunku palców. Haki bezpieczeństwa odsunięte przez cały ruch.",
+  "mistakes": "1) Sanki poruszane poziomo zamiast wzdłuż 45°. 2) Kolana wyprostowane do 180° na górze. 3) Miednica zawija się i odrywa od siedziska na dole. 4) Kolana wchodzą w tułów lub schodzą do środka.",
+  "picture": "Źle: płyta stoi prawie pionowo, a nogi pchają niemal poziomo, choć prowadnice idą skośnie - stopy nie pchają wzdłuż toru sanek. Ma być płyta prostopadła do prowadnic i nogi skierowane skośnie w górę ok. 45°. Poza (kolana ok. 145°) to połowa ruchu, nie start ani dół. Plecy, pośladki i dłonie na uchwytach są ok.",
+  "app_text": "Drobna różnica: aplikacja każe stawiać stopy na szerokość BIODER, a trzy otwarte poradniki (StrengthLog, PureGym, Gravitus) na szerokość BARKÓW, palce lekko na zewnątrz. Reszta (ok. 90° w kolanach, biodra na oparciu, bez blokowania kolan) ok.",
+  "estimated": [
+   "kolano 165-170° na górze (źródła: prawie proste, niezablokowane)",
+   "kolano dokładnie 80-85° na dole",
+   "biodro 95-110° na górze i 45-55° na dole",
+   "płyta prostopadła do prowadnic (z geometrii maszyny)"
+  ],
+  "disagreements": "Głębokość: Gravitus - aż kolana miną 90° albo tuż przed oderwaniem bioder; PureGym - w instrukcji 45-90°, w FAQ co najmniej 90°; StrengthLog i Generation Iron - aż uda lub kolana będą blisko klatki. Wszyscy: nie blokować kolan. Generation Iron odchyla stopy o 45°, pozostali tylko lekko.",
+  "confidence": "high - 4 otwarte poradniki, w tym 3 wprost o torze lub suwnicy 45°; kąty bioder szacowane",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/legs/quad-exercises/leg-presses/45-degree-leg-press/",
+    "says": "Płyta jedzie pod kątem 45°; plecy i głowa na oparciu; stopy na szerokość barków; kolana do 45-90°; pośladki nieruchome; nie blokować kolan."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/leg-press",
+    "says": "Tor 45°; stopy na szerokość barków na środku; w dół aż kolana miną 90° lub tuż przed oderwaniem bioder; na górze prawie prosto."
+   },
+   {
+    "url": "https://www.strengthlog.com/leg-press/",
+    "says": "Stopy na szerokość barków na środku, palce lekko na zewnątrz; uda blisko klatki; pośladki na siedzisku; wyciskać bez blokowania kolan."
+   },
+   {
+    "url": "https://generationiron.com/45-deg-leg-press-exercise-guide/",
+    "says": "Plecy i głowa płasko, uchwyty boczne, opuszczać aż kolana prawie dotkną klatki, nie blokować nóg."
+   }
+  ]
+ },
+ {
+  "slug": "hip-abduction",
+  "setup": "Maszyna siedząca na ODWODZICIELE. Plecy i pośladki przy oparciu, biodra nad osiami obrotu ramion maszyny. Poduszki dotykają ZEWNĘTRZNEJ strony kolan (tuż nad stawem), stopy na podnóżkach. Dłonie na uchwytach po bokach siedziska. Stos ciężaru podnosi się, gdy nogi się rozchodzą.",
+  "start": "Klatka 1 = kolana RAZEM (odstęp 0-10 cm), poduszki dociśnięte z zewnątrz. Biodra ok. 90°, kolana ok. 90°, tułów pionowo przy oparciu, ruchome płyty tuż nad resztą stosu.",
+  "peak": "Klatka 24 = kolana rozsunięte na boki tak daleko, jak pozwala kontrola: każde udo 35-40° od osi ciała (razem 70-80° między udami). Biodra i kolana dalej ok. 90°, tułów bez zmian, krótka pauza.",
+  "hold": "Tułów, miednica, głowa i dłonie nieruchome. Uda cały czas poziomo na siedzisku, obracają się tylko w biodrach. Poduszki stale stykają się z zewnętrzną stroną kolan i jadą po łuku wokół osi pod biodrami razem z ramionami maszyny. Stopy na podnóżkach idą razem z kolanami, podudzia pionowe. Ruch symetryczny.",
+  "mistakes": "1) Poduszki po WEWNĘTRZNEJ stronie kolan - to przeciwne ćwiczenie (przywodziciele). 2) Pętla zaczęta z szeroko rozstawionymi nogami. 3) Poduszki przesuwane po prostej lub wiszące bez ramion. 4) Kolana rozchodzą się, a stopy zostają w miejscu i podudzia się skręcają.",
+  "picture": "Strona poduszek jest POPRAWNA (na zewnątrz kolan). Braki: stopy wiszą w powietrzu, nie ma podnóżków; poduszki nie są połączone żadnym ramieniem z maszyną; nogi rozsunięte tylko w połowie, więc to ani start (kolana razem), ani szczyt.",
+  "app_text": "ok",
+  "estimated": [
+   "35-40° odwiedzenia na stronę",
+   "biodra i kolana ok. 90°",
+   "odstęp kolan 0-10 cm na starcie",
+   "podnóżki poruszające się razem z ramionami (zależy od modelu maszyny)"
+  ],
+  "disagreements": "Tułów: PureGym - plecy na oparciu; Gravitus - pozycja odniesienia to plecy na oparciu, pochylenie w przód jest wariantem. Do animacji: plecy na oparciu. Co do strony poduszek brak rozbieżności; StrengthLog jej nie podaje, mówi tylko, że poduszki wypycha się na zewnątrz.",
+  "confidence": "high - Gravitus i PureGym wprost podają zewnętrzną stronę kolan i start z kolanami razem, StrengthLog potwierdza kierunek; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/seated-hip-abduction",
+    "says": "Kolana na starcie razem, biodra nad osiami ramion, stopy na podnóżkach, poduszki po zewnętrznej stronie kolan, rozsuwać jak najdalej z kontrolą, nie bujać tułowiem."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-abduction/",
+    "says": "Plecy na oparciu, zewnętrzna strona kolan przy poduszkach, stopy na podnóżku, start z nogami razem, uchwyty z boku, górna część ciała nieruchoma."
+   },
+   {
+    "url": "https://www.strengthlog.com/hip-abduction-machine/",
+    "says": "Usiąść, chwycić uchwyty, wypchnąć poduszki na zewnątrz rozsuwając nogi jak najdalej, wrócić z kontrolą."
+   }
+  ]
+ },
+ {
+  "slug": "hip-thrust-machine",
+  "setup": "Maszyna z dźwignią i wałkiem. Krawędź oparcia tuż pod łopatkami, wałek w poprzek fałdu bioder (nie na brzuchu), miękko dociśnięty. Stopy płasko na podeście, na szerokość bioder do barków, palce lekko na zewnątrz, tak daleko, by na górze piszczele były pionowe. Dłonie luźno na uchwytach. Broda lekko przyciągnięta.",
+  "start": "Klatka 1 = biodra NISKO, pod wałkiem: biodro 95-110°, kolano 80-85°, tułów nachylony 40-50° do poziomu, łopatki na oparciu. Ciężar minimalnie nad stosem lub ogranicznikiem - nie odłożony.",
+  "peak": "Klatka 24 = barki, biodra i kolana w JEDNEJ linii prostej, mniej więcej poziomo: biodro 180°, kolano 90°, piszczele pionowe, żebra w dół, pośladki napięte, krótka pauza.",
+  "hold": "Stopy płasko i nieruchomo, pięty dociśnięte. Górna część pleców zostaje na krawędzi oparcia i obraca się wokół niej, nie zjeżdża. Wałek cały czas w fałdzie bioder, jedzie po łuku dźwigni. Plecy neutralne, broda przyciągnięta, wzrok do przodu. Kolana w linii palców.",
+  "mistakes": "1) Biodra nie dochodzą do linii barki-kolana albo lędźwie robią mostek powyżej niej. 2) Wałek na brzuchu lub udach. 3) Dźwignia o złej osi: wałek ma iść w górę i w dół, nie poziomo. 4) Głowa odrzucona, wzrok w sufit.",
+  "picture": "Pozycja ogólna i piszczele ok, ale: biodra wiszą pod linią barki-kolana (ok. 150-160° zamiast 180°); głowa odchylona, wzrok w sufit zamiast brody przyciągniętej; wałek nieco za wysoko, przy pasie spodenek. Krótka, prawie pionowa dźwignia przesuwałaby wałek poziomo - oś musi leżeć z boku, by wałek szedł góra-dół.",
+  "app_text": "ok",
+  "estimated": [
+   "biodro 95-110° i kolano 80-85° na dole (policzone z geometrii przy kolanie 90° na górze; Gravitus podaje zgięcie ok. 83° jako miejsce szczytowego obciążenia)",
+   "tułów 40-50° na dole",
+   "ocena 150-160° odczytana z obrazka",
+   "położenie osi dźwigni"
+  ],
+  "disagreements": "Stopy: Legion, Bells of Steel i Select Fitness - szerokość barków; Gravitus - od bioder do barków (FAQ Select Fitness: biodra). Oparcie: Gravitus - krawędź pod łopatkami; Legion - ogólnie górna część pleców. Niektóre maszyny mają pas zamiast wałka.",
+  "confidence": "high - Legion, Gravitus i Select Fitness zgodne: kolana ok. 90° i pełny wyprost bioder na górze; kąty dolnej pozycji szacowane",
+  "sources": [
+   {
+    "url": "https://legionathletics.com/hip-thrust-machine/",
+    "says": "Górna część pleców na oparciu, wałek na górze bioder, stopy na szerokość barków; na górze tułów i uda w linii, kolana 90°, piszczele pionowe."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/machine-hip-thrust",
+    "says": "Krawędź oparcia tuż pod łopatkami, wałek w fałdzie bioder, nie na brzuchu; prosto od barków do kolan, kolana 90°, broda przyciągnięta, stos prawie dotyka."
+   },
+   {
+    "url": "https://selectfitness.com/blogs/hip-thrust/how-to-use-the-hip-thrust-machine",
+    "says": "Pas na kościach biodrowych, kolana 90° przy pełnym wyproście, broda przyciągnięta, wzrok do przodu, bez wyginania lędźwi."
+   },
+   {
+    "url": "https://bellsofsteel.us/blogs/content/how-to-do-hip-thrusts-with-a-machine",
+    "says": "Stopy płasko na szerokość barków, pchać przez pięty, opuszczać bez odkładania ciężaru; ból lędźwi oznacza przeprost."
+   }
+  ]
+ },
+ {
+  "slug": "leg-extension",
+  "setup": "Maszyna siedząca. Plecy i pośladki dociśnięte do oparcia, oparcie lekko odchylone. Tył kolan przy przedniej krawędzi siedziska, oś stawu kolanowego dokładnie na osi obrotu ramienia maszyny. JEDEN wałek z PRZODU nóg, tuż nad kostkami (nie w połowie piszczeli, nie na stopie). Dłonie na uchwytach przy siedzisku, palce stóp w górę.",
+  "start": "Klatka 1 = nogi ugięte, stopy pod siedziskiem: kolano 75-85°, biodro 100-110°, uda poziomo na siedzisku, stos tuż nad dolnymi płytami.",
+  "peak": "Klatka 24 = kolana wyprostowane 175-180°, bez przeprostu, podudzia w przedłużeniu ud, krótka pauza i napięte czworogłowe.",
+  "hold": "Uda, pośladki, plecy i dłonie nieruchome. Podudzie i ramię maszyny obracają się razem wokół TEJ SAMEJ osi w kolanie, wałek zachowuje stałą odległość od kolana i styk z przodem podudzia. Obie nogi idą równo, stopy w stałej pozycji. Stos jedzie pionowo, proporcjonalnie do kąta.",
+  "mistakes": "1) Oś ramienia obok kolana - wałek ślizga się po piszczelu lub wchodzi w nogę. 2) Wałek pod stopami, za łydkami lub w połowie piszczeli. 3) Kolano wygięte ponad 180°. 4) Start z kolanem już prawie prostym - za krótki zakres.",
+  "picture": "Faza szczytowa i pozycja tułowia ok. Źle: wałek leży na bliższej nodze mniej więcej w połowie piszczeli i skośnie - ma leżeć prostopadle do obu nóg tuż nad kostkami. Nad nim jest drugi, zbędny wałek, a ramię maszyny nie łączy się z osią przy kolanie. Kolana lekko niedoprostowane.",
+  "app_text": "ok",
+  "estimated": [
+   "kolano 75-85° na starcie (źródła: tak głęboko, jak pozwala maszyna; badanie cytowane przez Gravitus zaczynało od 110° zgięcia, czyli 70°)",
+   "biodro 100-110°",
+   "szczyt 175-180° jako zapis pełnego wyprostu bez przeprostu"
+  ],
+  "disagreements": "Oparcie: RitFit zaleca odchylenie do ok. 40° zgięcia bioder, Gravitus radzi odchylić, jeśli się da, Art of Manliness tylko lekko. Przyjęte lekkie odchylenie jak na typowej maszynie. Szczyt: pełny wyprost u wszystkich, RitFit pozwala skończyć tuż przed nim przy dyskomforcie.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do osi kolana, wałka nad kostką i pełnego wyprostu; kąt startowy częściowo szacowany",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/leg-extension/",
+    "says": "Oś maszyny w linii ze stawem kolanowym, plecy stale przy oparciu, prostować kolana do końca, ale bez przeprostu."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/leg-extension",
+    "says": "Tył kolan przy krawędzi siedziska, kolano na osi maszyny, wałek nisko tuż nad kostką, palce w górę, pełny wyprost, biodra na siedzisku."
+   },
+   {
+    "url": "https://www.artofmanliness.com/strength/fitness/how-to-do-leg-extensions/",
+    "says": "Kolana w linii z osią ramienia, wałek w okolicy kostki, nie na piszczelu; uchwyty trzymają pośladki na siedzisku; pauza w pełnym wyproście."
+   },
+   {
+    "url": "https://www.ritfitsports.com/blogs/article/proper-leg-extension-form",
+    "says": "Start z kolanami zgiętymi tak, jak pozwala maszyna; wałek tuż nad kostką, nie w połowie piszczeli; kolano na osi; stopy prosto."
+   }
+  ]
+ },
+ {
+  "slug": "back-extension",
+  "setup": "Ławka rzymska 45°. Górna krawędź poduszki 5-7 cm PONIŻEJ zgięcia bioder, poduszka podpiera górę ud - miednica wystaje i może się swobodnie zginać. Stopy na płycie na szerokość bioder, wałki z TYŁU nad piętami. Nogi prawie proste, nachylone 45°. Ręce skrzyżowane na klatce, twarz w stronę podłogi.",
+  "start": "Klatka 1 = tułów opuszczony: zgięcie TYLKO w biodrach, tułów 10-25° poniżej poziomu, biodro 110-125° (180 = prosto), plecy proste, głowa w linii z kręgosłupem.",
+  "peak": "Klatka 24 = tułów dokładnie w linii prostej z nogami: biodro 180°, całe ciało od głowy do pięt pod kątem 45° do podłogi. STOP - nie wyżej. Pośladki napięte, krótka pauza.",
+  "hold": "Ławka, stopy i nogi nieruchome, kolana 170-175° bez zmian. Uda stale na poduszce, pięty pod wałkami. Obrót tylko w stawach biodrowych, kręgosłup sztywny i neutralny. Ręce przyklejone do klatki, broda lekko cofnięta.",
+  "mistakes": "1) Przeprost: tułów podniesiony do pionu zamiast do linii z nogami. 2) Poduszka na brzuchu lub miednicy - biodra nie mogą się zgiąć. 3) Zginanie w lędźwiach zamiast w biodrach. 4) Zmiana kąta kolan lub nóg w trakcie ruchu.",
+  "picture": "ŹLE: duży przeprost. Nogi są pod kątem ok. 45°, a tułów prawie pionowo (ok. 75-80°), czyli mniej więcej 30° za daleko, z wygiętymi lędźwiami. Na szczycie tułów ma być przedłużeniem nóg, 45° do podłogi. Poduszka na górze ud, wałki za piętami i ręce na klatce są poprawne.",
+  "app_text": "ok",
+  "estimated": [
+   "tułów 10-25° poniżej poziomu i biodro 110-125° na dole (FitnessVolt: nieco poniżej poziomu)",
+   "kolano 170-175° (RitFit: miękko ugięte)",
+   "kąty na obrazku zmierzone z pikseli"
+  ],
+  "disagreements": "Poduszka: StrengthLog (góra ud), RitFit (2-3 cale poniżej zgięcia bioder) i FitnessVolt (poniżej szczytu miednicy) kontra Legion (równo z górą kości biodrowych) - przyjęta większość. Plecy: Legion świadomie zaokrągla je na dole, StrengthLog dopuszcza obie wersje, FitnessVolt i RitFit trzymają prosto; aplikacja też prosto. Poradniki zaczynają z góry; pętla startuje z dołu, by klatka 24 była końcem wysiłku.",
+  "confidence": "high - 4 otwarte poradniki zgodne: koniec w linii prostej; Legion i RitFit wprost odradzają unoszenie się wyżej; głębokość dołu źródła podają tylko opisowo",
+  "sources": [
+   {
+    "url": "https://legionathletics.com/back-extensions/",
+    "says": "Ławka 45°, pięty w wałkach, ręce na klatce; prostować, aż tułów jest w linii z nogami, bez odchylania w tył; zaokrągla plecy na dole."
+   },
+   {
+    "url": "https://www.strengthlog.com/back-extension/",
+    "says": "Poduszka na górze ud, ręce na klatce lub za głową, unieść tułów do linii prostej, pauza sekundę; kręgosłup prosty albo rolowany."
+   },
+   {
+    "url": "https://fitnessvolt.com/45-degree-hyperextension/",
+    "says": "Góra ławki poniżej szczytu miednicy, plecy całkiem proste, ruch z bioder, stop gdy tułów jest nieco poniżej poziomu."
+   },
+   {
+    "url": "https://www.ritfitsports.com/blogs/article/hyperextensions-for-glutes",
+    "says": "Poduszka 2-3 cale poniżej zgięcia bioder, pięty zablokowane, koniec w linii prostej, nie wyginać się wyżej, kolana miękkie."
+   }
+  ]
+ }
+]

@@ -20,3 +20,11 @@ movement always comes from this file. For every new exercise:
 | preacher-curl-dumbbell | elbow 160–165°, no hyperextension | forearm just before vertical | upper arm flat on the pad in every frame, armpit at its top edge, palm up | BodySpec, Catalyst Athletics |
 | cable-crunch | kneeling, facing the machine, hands with the rope beside the head | spine rounded, elbows toward mid-thigh | hips high and still (< 3 cm), knee angle constant, hands fixed to the head | Legion, Breaking Muscle (FitnessVolt alone: hips hinge) |
 | v-up | lying, arms overhead, legs straight | V, balance on the glutes, hands toward the feet | legs and torso rise together, knees ≥ 170° | WebMD, Rogue, Liftosaur |
+
+## Push, Pull, Lower and later batches
+
+Checked descriptions live in `technika/<batch>.json` (setup, start, peak, what must hold, typical mistakes, what the target
+picture shows wrongly, where guides disagree, sources). `python tools/make_brief.py push pull lower` turns the copies in
+`out/bridge/technika/` into the text file ChatGPT reads through Blender and a numbered sheet of target pictures on which the
+wrong ones are marked. Variants chosen: cable-row-single-arm half-kneeling, knee-raise-parallel-bars on a captain's chair,
+reverse-fly-cable one-arm with the far hand. squat-barbell and leg-press run straight -> bottom -> straight.

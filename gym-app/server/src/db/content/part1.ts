@@ -493,7 +493,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
   'shoulder-press-dumbbell': {
     steps: [
       'Usiądź na ławce z oparciem ustawionym pionowo i unieś hantle na wysokość barków.',
-      'Ustaw dłonie przodem do siebie lub lekko do środka, łokcie nieco przed tułowiem.',
+      'Ustaw dłonie wnętrzem do przodu lub lekko do środka, łokcie nieco przed tułowiem.',
       'Z wydechem wypchnij hantle nad głowę, zbliżając je do siebie.',
       'Z wdechem opuść hantle powoli do wysokości barków.',
     ],

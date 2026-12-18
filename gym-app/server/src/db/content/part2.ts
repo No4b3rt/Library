@@ -406,7 +406,7 @@ export const contentPart2: Record<string, ExerciseContent> = {
   'leg-press': {
     steps: [
       'Usiądź na suwnicy, oprzyj plecy i pośladki o oparcie.',
-      'Postaw stopy na platformie na szerokość bioder, mniej więcej na jej środku.',
+      'Postaw stopy na platformie na szerokość barków, mniej więcej na jej środku.',
       'Odblokuj zabezpieczenia i z wdechem opuszczaj platformę, uginając kolana.',
       'Zejdź do kąta ok. 90 stopni w kolanach lub tak nisko, jak pozwala to na trzymanie bioder na oparciu.',
       'Z wydechem wypchnij platformę, nie blokując kolan w pełnym wyproście.',

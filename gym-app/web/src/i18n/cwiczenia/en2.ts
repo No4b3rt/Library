@@ -474,7 +474,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Sit in the leg press and rest your back and glutes against the pad.',
-        'Place your feet hip-width apart on the platform, roughly in the middle.',
+        'Place your feet shoulder-width apart on the platform, roughly in the middle.',
         'Release the safety catches and, inhaling, lower the platform by bending your knees.',
         'Go down to about 90 degrees at the knees, or as low as you can while keeping your hips on the pad.',
         'Exhale and press the platform away without locking your knees at full extension.',

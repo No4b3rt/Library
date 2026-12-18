@@ -669,7 +669,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
     steps: [
       'Stań prosto, stopy na szerokość bioder, w jednej ręce trzymaj hantel podchwytem (dłoń skierowana w przód).',
       'Opuść rękę wzdłuż boku, łokieć lekko ugięty i ustawiony tak przez całą serię.',
-      'Z wydechem unieś rękę łukiem w przód, w górę i do środka, aż dłoń znajdzie się przed górną częścią klatki, na wysokości oczu.',
+      'Z wydechem unieś rękę łukiem w przód, w górę i do środka, aż dłoń znajdzie się przed środkiem górnej części klatki, na wysokości barków.',
       'Na górze na chwilę mocno napnij górną część klatki.',
       'Z wdechem powoli opuść hantel tą samą drogą; po serii zmień rękę.',
     ],
@@ -705,7 +705,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
   },
   'lat-pulldown-single-arm': {
     steps: [
-      'Ustaw wyciąg górny z pojedynczym uchwytem i uklęknij przed nim, lekko bokiem do linki.',
+      'Ustaw wyciąg górny z pojedynczym uchwytem i uklęknij przodem do niego, barkiem pod linką.',
       'Chwyć uchwyt jedną ręką, wyprostuj ją w górę i poczuj rozciągnięcie najszerszego grzbietu.',
       'Z wydechem ściągnij łokieć w dół i do biodra, prowadząc uchwyt do boku klatki.',
       'Na dole zatrzymaj ruch na chwilę i napnij najszerszy grzbietu.',
@@ -746,7 +746,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Stań prosto z lekkimi hantlami w dłoniach, ręce wzdłuż boków, kciuki skierowane w przód.',
       'Napnij brzuch i pośladki, żeby nie odchylać tułowia.',
       'Z wydechem unieś proste ręce bokiem do wysokości barków.',
-      'Kontynuuj ruch dalej w górę, aż hantle znajdą się nad głową, kciuki skierowane do góry.',
+      'Kontynuuj ruch dalej w górę, aż hantle znajdą się nad głową, dłonie skierowane do przodu.',
       'Z wdechem powoli opuść hantle tą samą drogą.',
     ],
     mistakes: [
@@ -763,8 +763,8 @@ export const contentPart3: Record<string, ExerciseContent> = {
   'reverse-fly-cable': {
     steps: [
       'Ustaw wyciąg na wysokości barków i stań bokiem do niego, chwytając uchwyt dalszą ręką.',
-      'Wyciągnij rękę przed sobą na wysokości barku, łokieć lekko ugięty.',
-      'Z wydechem poprowadź prostą rękę łukiem w bok i lekko w tył, aż znajdzie się w linii barków.',
+      'Wyciągnij rękę w poprzek klatki, w stronę wyciągu, na wysokości barku, łokieć lekko ugięty.',
+      'Z wydechem poprowadź rękę łukiem w bok, nie zmieniając zgięcia łokcia, aż znajdzie się w linii barków.',
       'Na końcu ruchu napnij tylną część barku i ściągnij łopatkę.',
       'Z wdechem powoli wróć do pozycji wyjściowej; po serii zmień stronę.',
     ],
@@ -819,7 +819,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
   },
   'knee-raise-parallel-bars': {
     steps: [
-      'Wejdź na poręcze (lub tzw. krzesło kapitańskie), oprzyj plecy o oparcie i podeprzyj się na prostych rękach.',
+      'Wejdź na krzesło kapitańskie, oprzyj plecy i połóż przedramiona na poduszkach; na zwykłych poręczach podeprzyj się na prostych rękach.',
       'Ściągnij barki w dół, nogi zwisają swobodnie.',
       'Z wydechem unieś ugięte kolana w stronę klatki, lekko podwijając miednicę.',
       'Na górze na chwilę napnij brzuch.',

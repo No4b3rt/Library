@@ -72,7 +72,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
     ],
     tips: [
       'Hantle pozwalają na większy zakres niż sztanga, ale schodź tylko do granicy komfortu w barkach.',
-      'Lekko obrócone hantle (kciuki do siebie) często są wygodniejsze dla barków.',
+      'Lekko obrócone hantle (wnętrza dłoni częściowo zwrócone do siebie) często są wygodniejsze dla barków.',
     ],
   },
   'incline-bench-press-dumbbell': {
@@ -115,7 +115,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
     steps: [
       'Ustaw wyciągi w górnej pozycji, chwyć uchwyty i stań pośrodku z jedną nogą lekko wysuniętą.',
       'Pochyl tułów lekko do przodu, ugnij łokcie i rozłóż ręce na boki.',
-      'Z wydechem zbliż dłonie łukiem przed sobą na wysokości dolnej części klatki.',
+      'Z wydechem zbliż dłonie łukiem w dół i przed siebie, na wysokość pępka lub bioder.',
       'Zatrzymaj ruch na sekundę i mocno napnij mięśnie piersiowe.',
       'Z wdechem powoli rozłóż ręce do pozycji wyjściowej, kontrolując opór linek.',
     ],
@@ -179,7 +179,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
       'Niepełny zakres ruchu — zmniejsza skuteczność ćwiczenia.',
     ],
     tips: [
-      'Wersja łatwiejsza: pompki z dłońmi na ławce lub na kolanach.',
+      'Wersja łatwiejsza: pompki z dłońmi na ławce albo w podporze na kolanach.',
       'Wersja trudniejsza: stopy na podwyższeniu albo wolne opuszczanie przez 3 sekundy.',
     ],
   },
@@ -221,7 +221,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
   'deadlift-barbell': {
     steps: [
       'Stań ze stopami na szerokość bioder, a sztangę ustaw nad środkiem stóp.',
-      'Zegnij biodra i kolana, chwyć sztangę tuż za kolanami i ustaw proste plecy.',
+      'Zegnij biodra i kolana, chwyć sztangę tuż na zewnątrz nóg, mniej więcej na szerokość barków, i ustaw proste plecy.',
       'Weź głęboki wdech w brzuch, napnij tułów i przyciągnij sztangę do nóg.',
       'Wstań, prowadząc sztangę blisko nóg i prostując jednocześnie biodra oraz kolana.',
       'Na górze wyprostuj biodra bez odchylania się do tyłu.',
@@ -338,7 +338,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
     ],
     mistakes: [
       'Skręcanie tułowia przy podnoszeniu — pęd zastępuje pracę pleców.',
-      'Ciągnięcie hantla do klatki zamiast do biodra — praca przechodzi na barki.',
+      'Ciągnięcie hantla do barku zamiast do biodra — więcej pracy przejmuje biceps, a mniej plecy.',
       'Zaokrąglanie pleców — obciąża kręgosłup.',
     ],
     tips: [
@@ -409,7 +409,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
       'Z wdechem powoli prowadź uchwyt w górę do wysokości głowy.',
     ],
     mistakes: [
-      'Zginanie łokci — ruch zamienia się w ściąganie z udziałem tricepsa.',
+      'Zginanie i prostowanie łokci — ruch zamienia się w prostowanie ramion na triceps.',
       'Bujanie tułowiem — pęd zastępuje pracę pleców.',
       'Zbyt duży ciężar — uniemożliwia utrzymanie prostych rąk i kontrolę.',
     ],
@@ -483,7 +483,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
     mistakes: [
       'Nadmierne odchylanie tułowia do tyłu — przeciąża odcinek lędźwiowy.',
       'Wyciskanie sztangi przed głową zamiast nad nią — wydłuża dźwignię i obciąża barki.',
-      'Pomaganie sobie nogami — ćwiczenie zamienia się w podrzut.',
+      'Pomaganie sobie nogami — ćwiczenie zamienia się w push press (wyciskanie z pomocą nóg).',
     ],
     tips: [
       'Kontroluj zakres ruchu i nie forsuj pozycji nad głową, jeśli barki tracą komfort.',
@@ -527,7 +527,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
   'lateral-raise-dumbbell': {
     steps: [
       'Stań prosto z hantlami po bokach ciała, lekko ugnij łokcie.',
-      'Pochyl tułów minimalnie do przodu i napnij brzuch.',
+      'Stój prosto z uniesioną klatką i napnij brzuch.',
       'Z wydechem unieś hantle bokiem do wysokości barków, prowadząc ruch łokciami.',
       'Zatrzymaj ruch na chwilę w górnej pozycji.',
       'Z wdechem powoli opuść hantle do pozycji wyjściowej.',
@@ -587,7 +587,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
       'Z wdechem powoli opuść hantle do pozycji wyjściowej.',
     ],
     mistakes: [
-      'Mocne ściąganie łopatek — praca przechodzi na mięśnie środkowej części pleców.',
+      'Unoszenie barków w stronę uszu — pracę przejmują kaptury, a szyja niepotrzebnie się napina.',
       'Unoszenie tułowia w trakcie serii — pęd zastępuje pracę barków.',
       'Zaokrąglanie pleców — zwiększa obciążenie kręgosłupa.',
     ],
@@ -598,7 +598,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
   },
   'face-pull': {
     steps: [
-      'Zamocuj linę na wyciągu na wysokości twarzy i chwyć ją nachwytem.',
+      'Zamocuj linę na wyciągu na wysokości twarzy i chwyć jej końce tak, aby dłonie były zwrócone do siebie, a kciuki w twoją stronę.',
       'Cofnij się o krok, aby ręce były wyprostowane, a lina napięta.',
       'Z wydechem przyciągnij linę w stronę twarzy, rozciągając jej końce na boki.',
       'Na końcu ruchu obróć ręce na zewnątrz tak, aby dłonie znalazły się obok uszu.',
@@ -606,7 +606,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
     ],
     mistakes: [
       'Odchylanie się do tyłu — pęd zastępuje pracę barków.',
-      'Opuszczanie łokci poniżej dłoni — praca przechodzi na mięśnie pleców.',
+      'Opuszczanie łokci poniżej barków — praca przechodzi na mięśnie pleców.',
       'Zbyt duży ciężar — uniemożliwia pełną rotację na zewnątrz.',
     ],
     tips: [

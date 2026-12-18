@@ -1,0 +1,378 @@
+[
+ {
+  "slug": "deadlift-barbell",
+  "setup": "Sztanga na podłodze, talerze pełnej średnicy (45 cm), gryf ok. 22 cm nad podłogą, nad środkiem stóp, ok. 2,5 cm od piszczeli przed ugięciem kolan. Stopy na szerokość bioder, palce prosto lub do 15° na zewnątrz. Dłonie tuż NA ZEWNĄTRZ nóg, ok. szerokości barków, obie nachwytem (grzbiety dłoni do przodu).",
+  "start": "Klatka 1 = talerze stoją na podłodze. Piszczele dotykają gryfu i są lekko pochylone w przód (10-15°). Kolano 115-125°, biodro 70-85°, biodra WYŻEJ niż kolana i niżej niż barki, tułów 50-60° od pionu, plecy proste. Barki minimalnie przed gryfem, łokcie 180°.",
+  "peak": "Klatka 24 = pełne wyprostowanie: kolana i biodra 180°, tułów pionowo, klatka uniesiona, BEZ odchylenia w tył i bez unoszenia barków. Gryf na prostych rękach oparty o uda.",
+  "hold": "Cała stopa na podłodze, stopy nieruchome. Łokcie proste, dłonie nie ślizgają się po gryfie. Gryf poziomy, jedzie pionowo nad środkiem stopy, stale przy piszczelach i udach. Od podłogi do kolan pracują głównie kolana (kąt tułowia prawie stały), potem biodra idą w przód. W dół odwrotnie: najpierw biodra w tył, a kolana zginają się, gdy gryf je minie. Głowa w linii z kręgosłupem.",
+  "mistakes": "1) Start jak w przysiadzie, z biodrami za nisko i barkami za gryfem. 2) Biodra strzelają w górę, zanim sztanga ruszy. 3) Gryf przechodzi przez kolana albo omija je szerokim łukiem. 4) Odchylenie w tył lub uniesione barki na górze.",
+  "picture": "Pozycja końcowa jest poprawna: prosto, nachwyt na zewnątrz ud, gryf na udach. To klatka 24, pozycji startowej obrazek nie pokazuje. Wzrok minimalnie za wysoko - głowa ma być neutralnie.",
+  "app_text": "BŁĄD w kroku 2. Jest: \"Zegnij biodra i kolana, chwyć sztangę tuż za kolanami i ustaw proste plecy.\" Powinno być: \"Zegnij biodra i kolana, chwyć sztangę tuż na zewnątrz nóg, mniej więcej na szerokość barków, i ustaw proste plecy.\" Chwyt jest obok nóg, nie za kolanami. Reszta ok.",
+  "estimated": [
+   "kąty kolana, biodra, tułowia i piszczeli na starcie (źródła opisują je tylko słownie)",
+   "wysokość gryfu z promienia talerza 45 cm",
+   "dokładne miejsce gryfu na udzie na szczycie"
+  ],
+  "disagreements": "Palce: StrongLifts ok. 15°, StrengthLog prosto lub lekko na zewnątrz. Barki: StrongLifts i Gravitus przed gryfem; StrengthLog - ramiona prawie pionowo, gryf tuż pod stawem barkowym. Chwyt mieszany i hakowy to warianty na duże ciężary.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do postawy, chwytu, toru i wyprostu; kąty stawów szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/deadlift/",
+    "says": "Stopy na szerokość bioder, chwyt na zewnątrz kolan ok. szerokości barków, gryf nad środkiem stopy; pełny wyprost; w dół najpierw biodra."
+   },
+   {
+    "url": "https://stronglifts.com/deadlift/",
+    "says": "Palce ok. 15°, piszczele przy gryfie, biodra wyżej niż w przysiadzie, barki przed gryfem, łokcie zablokowane, tor pionowy, bez odchylania w tył."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/deadlift",
+    "says": "Gryf ok. 2,5 cm od piszczeli, dłonie tuż na zewnątrz nóg, biodra między kolanami a barkami, barki tuż przed gryfem."
+   }
+  ]
+ },
+ {
+  "slug": "bent-over-row-barbell",
+  "setup": "Wolna sztanga, uniesiona z podłogi przed pierwszym powtórzeniem; między powtórzeniami NIE dotyka podłogi. Stopy między szerokością bioder a barków, palce lekko na zewnątrz. Nachwyt nieco szerzej niż barki, kciuki wokół gryfu. Biodra cofnięte, kolana miękkie.",
+  "start": "Klatka 1 = sztanga wisi na prostych rękach pionowo pod barkami, w okolicy piszczeli tuż pod kolanami. Tułów 35-45° nad poziomem, plecy proste, kolano 150-160°, biodro 95-110°, łokcie 180°, łopatki lekko wysunięte w przód.",
+  "peak": "Klatka 24 = gryf dotyka brzucha w okolicy pępka lub tuż nad nim. Łokcie wyraźnie ZA linią pleców, ok. 45° od tułowia, łokieć 80-95°, przedramiona prawie pionowe, łopatki ściągnięte. Tułów i nogi dokładnie jak w klatce 1.",
+  "hold": "Kąt tułowia, bioder i kolan stały przez cały ruch. Stopy nieruchome, ciężar nad środkiem stopy. Nadgarstki proste. Gryf poziomy, jedzie prawie pionowo i nie przecina ud ani brzucha. Głowa w linii z kręgosłupem, wzrok w podłogę ok. 1-2 m z przodu.",
+  "mistakes": "1) Tułów prostuje się przy ciągnięciu. 2) Gryf do górnej klatki zamiast do brzucha. 3) Gryf przechodzi przez kolana na dole. 4) Barki do uszu lub nadgarstki podwinięte na szczycie.",
+  "picture": "W zasadzie ok: nachwyt, gryf przy brzuchu, łokcie za plecami, tułów ok. 45°. Do poprawki: głowa zadarta, wzrok do przodu - ma być w linii z kręgosłupem. 45° to górna granica, nie stawiać tułowia wyżej.",
+  "app_text": "ok (45° mieści się w zakresie Gravitus: od równoległości do 45°, ale jest jego górną granicą; dolna część brzucha zgodna ze StrengthLog)",
+  "estimated": [
+   "kolano 150-160° i biodro 95-110° (źródła: miękkie, odblokowane kolana)",
+   "łokieć 80-95° na szczycie",
+   "wybór 35-45° z zakresu 0-45°",
+   "miejsce gryfu na piszczelach na starcie"
+  ],
+  "disagreements": "Tułów: StrongLifts poziomo, najwyżej 15° wyżej, z podłogi; Legion mniej więcej równolegle, z podłogi; Gravitus 0-45° i sztanga stale w rękach; StrengthLog bez kąta, sztanga wisi. Przyjęto wersję wiszącą, zgodną z aplikacją. Miejsce dotknięcia: dolna klatka (StrongLifts), brzuch (Gravitus), dolny brzuch lub dolna klatka (StrengthLog), od klatki do pępka (Legion). Łokcie: Gravitus ok. 45°, StrongLifts ok. 75°.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do nachwytu, stałego tułowia i prostych pleców; kąt tułowia to wybór wariantu",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/barbell-row/",
+    "says": "Nachwyt nieco szerzej niż barki, sztanga wisi na prostych rękach, do dolnego brzucha lub dolnej klatki, łopatki wysuwają się i ściągają, bez bujania."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/barbell-row",
+    "says": "Tułów między równoległością a 45°, stały; gryf do brzucha; łokcie ok. 45°; sztanga zostaje w rękach między powtórzeniami."
+   },
+   {
+    "url": "https://legionathletics.com/barbell-row/",
+    "says": "Nachwyt nieco szerzej niż barki, plecy ok. równolegle do podłogi, gryf między dolną klatką a pępkiem, start z podłogi."
+   },
+   {
+    "url": "https://stronglifts.com/barbell-row/",
+    "says": "Wersja z podłogi: tułów poziomo, najwyżej 15° wyżej, dolna klatka, łokcie za tułowiem, kolana nieruchome, nadgarstki proste."
+   }
+  ]
+ },
+ {
+  "slug": "row-dumbbell",
+  "setup": "Płaska ławka wzdłuż ciała. Kolano i dłoń TEJ SAMEJ strony na ławce (np. lewe kolano i lewa dłoń), dłoń pod barkiem, ręka podpierająca prosta. Druga noga stoi na podłodze obok ławki, lekko ugięta. Hantel w ręce po stronie nogi STOJĄCEJ, chwyt neutralny (dłoń do tułowia).",
+  "start": "Klatka 1 = ręka z hantlem wisi pionowo z barku, łokieć 180°, hantel nad podłogą (nie odłożony), łopatka wysunięta w dół. Tułów 5-15° nad poziomem, plecy proste, biodra i barki równolegle do podłogi. Kolano nogi stojącej 155-165°.",
+  "peak": "Klatka 24 = hantel przy biodrze lub dolnych żebrach, łokieć tuż ponad linią pleców i blisko boku, łokieć 80-95°, przedramię pionowe, łopatka ściągnięta. Krótka pauza.",
+  "hold": "Tułów, miednica, głowa, ręka podpierająca i obie nogi nieruchome. Tułów się nie skręca, barki równo. Przedramię pracujące pionowe przez cały ruch, łokieć prowadzi. Hantel równolegle do osi ciała, idzie łukiem w górę i w tył, ku biodru. Wzrok w podłogę, kark neutralnie.",
+  "mistakes": "1) Hantel w ręce po stronie kolana na ławce. 2) Hantel ciągnięty pionowo do klatki lub barku zamiast ku biodru. 3) Tułów skręca się i otwiera na szczycie. 4) Hantel przenika przez ławkę lub udo.",
+  "picture": "Strona, podparcie, chwyt neutralny i szczyt przy biodrze są POPRAWNE. Do poprawki: tułów jest ok. 25-30° nad poziomem, ma być prawie równoległy do podłogi; łokieć mocno wyrzucony w górę - wystarczy tuż ponad plecy.",
+  "app_text": "Kroki ok. Wątpliwy opis błędu 2. Jest: \"Ciągnięcie hantla do klatki zamiast do biodra — praca przechodzi na barki.\" StrengthLog mówi o zginaczach łokcia (biceps), nie o barkach. Propozycja: \"Ciągnięcie hantla do barku zamiast do biodra — więcej pracy przejmuje biceps, a mniej plecy.\"",
+  "estimated": [
+   "tułów 5-15° nad poziomem (źródła: równolegle lub prawie równolegle)",
+   "łokieć 80-95° na szczycie",
+   "kolano nogi stojącej 155-165°",
+   "kąt tułowia na obrazku oceniony wzrokowo"
+  ],
+  "disagreements": "Koniec ruchu: Gravitus - przy biodrze, łokieć tuż za tułowiem; Legion - aż hantel dotknie tułowia; StrengthLog - ku biodru mocniej plecy, ku barkowi mocniej biceps. Wzrok: StrengthLog w podłogę, Legion do przodu. Legion dopuszcza lekką rotację tułowia na dole, Gravitus nie. StrengthLog zaczyna z podłogi, pozostali z wiszącej ręki.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do podparcia, tułowia i toru łokcia; kąty łokcia i kolana szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/dumbbell-row/",
+    "says": "Lewa dłoń i lewe kolano na ławce, hantel w prawej; plecy równolegle do podłogi; łokieć blisko ciała; noga stojąca lekko ugięta; wzrok w podłogę."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/dumbbell-row",
+    "says": "Dłoń i kolano tej samej strony na ławce, dłoń do wewnątrz, łokieć ku biodru, przedramię pionowo, stop przy biodrze, bez skręcania tułowia."
+   },
+   {
+    "url": "https://legionathletics.com/dumbbell-row/",
+    "says": "Lewe kolano i dłoń na ławce, prawa stopa na podłodze; tułów prawie równolegle; łokieć blisko boku; hantel dotyka tułowia."
+   }
+  ]
+ },
+ {
+  "slug": "t-bar-row",
+  "setup": "Jeden koniec sztangi w zawiasie (landmine) przy podłodze ZA ćwiczącym, talerze na drugim końcu PRZED nim. Ćwiczący stoi okrakiem nad sztangą, tyłem do zawiasu, twarzą do talerzy. Uchwyt V zahaczony pod sztangą tuż za talerzami, chwyt neutralny, dłonie do siebie. Małe talerze (np. 25 funtów, ok. 11 kg), żeby nie uderzały w klatkę. Stopy ok. szerokości barków, kolana miękkie.",
+  "start": "Klatka 1 = ręce proste, łokcie 180°, łopatki wysunięte, talerze kilka cm NAD podłogą. Tułów 35-45° nad poziomem, plecy proste, kolano 145-160°, biodro 90-110°.",
+  "peak": "Klatka 24 = uchwyt przy dolnej klatce lub górnym brzuchu, talerze tuż przed tułowiem. Łokcie za plecami, blisko boków, łokieć 75-95°, łopatki ściągnięte. Tułów i nogi jak w klatce 1.",
+  "hold": "Kąt tułowia, bioder i kolan stały. Stopy nieruchome. Sztanga obraca się WYŁĄCZNIE wokół zawiasu: uchwyt i talerze jadą razem po łukach, uchwyt nie przesuwa się wzdłuż sztangi. Plecy proste, głowa w linii z kręgosłupem, barki nie idą do uszu.",
+  "mistakes": "1) Zawias między uchwytem a talerzami - wtedy talerze opadają, gdy ręce ciągną w górę. 2) Sztanga podnoszona równolegle zamiast po łuku. 3) Tułów prostuje się przy ciągnięciu. 4) Talerze wchodzą w klatkę, a sztanga w uda.",
+  "picture": "ŹLE, nie kopiować: ramię opiera się na słupku MIĘDZY uchwytem a talerzami, więc pociągnięcie uchwytu w górę opuszczałoby talerze. Zawias ma być nisko, za ćwiczącym. Tułów za pionowo (ok. 55° nad poziomem zamiast 30-45°), ręce ugięte tylko do połowy, uchwyt daleko od brzucha - to ani start, ani szczyt. Wzrok za wysoko.",
+  "app_text": "ok (45° to górna granica zakresu 30-45° z poradników)",
+  "estimated": [
+   "kolano 145-160°, biodro 90-110°",
+   "łokieć 75-95° na szczycie",
+   "szerokość stóp (źródła: tylko okrakiem)",
+   "talerze kilka cm nad podłogą na starcie",
+   "55° na obrazku ocenione wzrokowo"
+  ],
+  "disagreements": "Sprzęt: Legion opisuje landmine, maszynę stojącą i wersję z podparciem klatki; Gravitus landmine lub maszynę z podestem; StrengthLog podest i nachwyt. Przyjęto landmine z uchwytem V, bo aplikacja każe stać okrakiem nad sztangą. Koniec ruchu: Gravitus - uchwyt do dolnej klatki lub górnego brzucha; Legion - aż talerze dotkną tułowia.",
+  "confidence": "high - Gravitus i Legion zgodne co do ustawienia, kąta 30-45° i stałego tułowia; StrengthLog podaje mało szczegółów i inny chwyt",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/t-bar-row",
+    "says": "Okrakiem, twarzą do talerzy, uchwyt V tuż za kołnierzem; tułów 30-45° nad podłogą, stały; do dolnej klatki lub górnego brzucha; łokcie przy bokach."
+   },
+   {
+    "url": "https://legionathletics.com/t-bar-row/",
+    "says": "Landmine: tyłem do zawiasu, uchwyt V tuż za talerzami, chwyt neutralny, tułów 30-45°, ciągnąć aż talerze sięgną tułowia."
+   },
+   {
+    "url": "https://www.strengthlog.com/t-bar-row/",
+    "says": "Stanąć na podeście, pochylić się, nachwyt, ręce proste; przyciągnąć jak najwyżej; tor sztangi jest stały."
+   }
+  ]
+ },
+ {
+  "slug": "machine-row",
+  "setup": "Maszyna siedząca z podparciem klatki. Klatka na pionowej (lub lekko pochylonej) poduszce, jej górna krawędź na wysokości góry mostka. Siedzisko tak, by uchwyty kończyły ruch na wysokości dolnej klatki. Pośladki w pełni na siedzisku, stopy płasko na podłodze lub podnóżku. OBIE dłonie na uchwytach, chwyt neutralny, dłonie do siebie.",
+  "start": "Klatka 1 = obie ręce wyprostowane w przód, łokieć 170-180°, łopatki wysunięte, klatka na poduszce. Biodra i kolana ok. 90°, tułów pionowo lub 5-10° w przód. Stos uniesiony 1-2 cm nad resztę.",
+  "peak": "Klatka 24 = uchwyty po bokach dolnej klatki, łokcie tuż ZA żebrami, blisko boków, łokieć 75-95°, łopatki ściągnięte razem i w dół. Klatka dalej na poduszce. Krótka pauza.",
+  "hold": "Klatka, brzuch, biodra i stopy nieruchome, klatka stale styka się z poduszką. Obie ręce poruszają się symetrycznie. Uchwyty jadą po łuku dźwigni wokół jednej stałej osi, dłonie nie ślizgają się. Barki nisko. Stos nie opada na dół między powtórzeniami. Wzrok prosto.",
+  "mistakes": "1) Jedna ręka z przodu, druga z tyłu. 2) Klatka odrywa się od poduszki na szczycie. 3) Łokcie unoszą się do wysokości barków. 4) Uchwyty jadą po prostej, choć trzyma je dźwignia z osią.",
+  "picture": "ŹLE, nie kopiować: ręce asymetryczne (lewa z przodu na uchwycie, prawa cofnięta przy biodrze, bez widocznego uchwytu). Ćwiczący półstoi na brzegu siedziska, tułów mocno pochylony, poduszka podpiera brzuch zamiast klatki. Stopy na ramie maszyny, brak widocznego obciążenia i czytelnej osi dźwigni.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 75-95° na szczycie",
+   "biodra i kolana ok. 90°",
+   "pochylenie tułowia 0-10°",
+   "stos 1-2 cm nad resztą"
+  ],
+  "disagreements": "Wysokość: Legion ustawia górę poduszki równo z górą mostka, Gravitus uchwyty na wysokość dolnej klatki - da się spełnić oba naraz. Koniec: Legion - dłonie mniej więcej na wysokości klatki, Gravitus - dolna klatka, łokcie za żebrami.",
+  "confidence": "high - tylko 2 otwarte poradniki, ale szczegółowe i zgodne; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/machine-seated-row",
+    "says": "Uchwyty do dolnej klatki, dłonie do siebie, stopy płasko, łokcie blisko boków i tuż za żebra, klatka stale na poduszce, stos nie opada."
+   },
+   {
+    "url": "https://legionathletics.com/seated-machine-row/",
+    "says": "Góra poduszki równo z górą mostka; start z prostymi rękami i wysuniętymi łopatkami; dłonie do poziomu klatki; nie odrywać klatki, nie unosić barków."
+   }
+  ]
+ },
+ {
+  "slug": "inverted-row",
+  "setup": "Nieruchomy gryf w stojaku lub suwnicy Smitha na wysokości ok. 80-95 cm (biodra-pas). Ćwiczący pod gryfem, twarzą w górę, dolna klatka pod gryfem. Nachwyt nieco szerzej niż barki (dłonie w stronę stóp). Nogi proste, stopy razem lub na szerokość bioder, na podłodze TYLKO pięty.",
+  "start": "Klatka 1 = zwis na prostych rękach, łokieć 180°, plecy nad podłogą, nie leżą na niej. Ciało w jednej linii od pięt do głowy, 12-18° nad poziomem. Ręce odchylone w stronę stóp, nie idealnie pionowe.",
+  "peak": "Klatka 24 = dolna klatka (linia sutków lub tuż niżej) dotyka gryfu. Ciało dalej w linii prostej, 35-40° nad poziomem. Łokcie w dół i w tył, 30-45° od tułowia, łokieć 65-85°, łopatki ściągnięte.",
+  "hold": "Gryf NIERUCHOMY, rusza się ciało. Całe ciało obraca się jak sztywna deska wokół pięt, pięty nie ślizgają się. Biodra 180°, kolana 180°. Dłonie w stałym miejscu, nadgarstki proste. Broda lekko przyciągnięta, szyja w linii z kręgosłupem.",
+  "mistakes": "1) Ciało unosi się równolegle do podłogi, pięty odlatują - ma się obracać wokół pięt. 2) Biodra opadają lub wypychają się w górę. 3) Gryf przy szyi zamiast przy dolnej klatce. 4) Plecy leżą na podłodze w klatce 1.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "wysokość 80-95 cm (źródła: biodra, klatka albo tuż nad palcami wyciągniętych rąk)",
+   "kąt ciała 12-18° i 35-40° (policzony z obrotu wokół pięt przy wzroście ok. 180 cm)",
+   "łokieć 65-85° na szczycie",
+   "odchylenie rąk w stronę stóp (z tej samej geometrii)"
+  ],
+  "disagreements": "Wysokość gryfu: PureGym biodra, Wikipedia klatka, Breaking Muscle tuż nad palcami rąk wyciągniętych na leżąco, FitnessVolt i StrengthLog - tak, by zwisać na prostych rękach. Dotknięcie: StrengthLog, Wikipedia i Breaking Muscle - tułów dotyka gryfu; FitnessVolt - dotyka lub prawie; PureGym - blisko. Łokcie: FitnessVolt 45° lub mniej, Breaking Muscle dość blisko ciała.",
+  "confidence": "high - 5 otwartych stron zgodnych co do linii ciała, pięt i klatki przy gryfie; kąty ciała policzone, nie ze źródeł",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/inverted-row/",
+    "says": "Gryf w stojaku, zwis na prostych rękach, pięty na podłodze, nachwyt nieco szerzej niż barki, klatka do gryfu."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/back/rows/inverted-row/",
+    "says": "Gryf ok. wysokości bioder, nachwyt nieco szerzej niż barki, prosta linia od pięt do głowy, łokcie w tył i w dół."
+   },
+   {
+    "url": "https://breakingmuscle.com/inverted-row/",
+    "says": "Nogi proste, pięty jako oś obrotu, tułów dotyka gryfu przy dolnej klatce, plecy nad podłogą na dole, nadgarstki neutralne."
+   },
+   {
+    "url": "https://fitnessvolt.com/inverted-row/",
+    "says": "Nogi proste, pięty na podłodze, gryf na linii sutków lub niżej, łokcie 45° lub mniej od tułowia."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Inverted_row",
+    "says": "Nieruchomy gryf, nachwyt, ciało proste, pięty na ziemi, klatka do dotknięcia gryfu, broda przyciągnięta."
+   }
+  ]
+ },
+ {
+  "slug": "chin-up",
+  "setup": "Nieruchomy drążek na takiej wysokości, by stopy wisiały nad podłogą. PODCHWYT: dłonie zwrócone do twarzy ćwiczącego, kciuki na zewnątrz, rozstaw na szerokość barków. Nogi proste i razem, ewentualnie skrzyżowane w kostkach.",
+  "start": "Klatka 1 = pełny zwis: łokcie 180°, ramiona pionowo przy głowie, barki uniesione ku uszom, ale aktywne. Biodra i kolana 175-180°, stopy nad podłogą, brzuch i pośladki napięte.",
+  "peak": "Klatka 24 = broda NAD drążkiem, drążek tuż przed szyją lub górną klatką. Łokieć 40-55°, łokcie skierowane w dół, przy bokach, łopatki w dół, klatka uniesiona, tułów odchylony w tył 5-15°.",
+  "hold": "Drążek i dłonie nieruchome, rusza się ciało. Nogi i biodra sztywne, bez bujania i kopania. Ruch prawie pionowy; głowa mija drążek z tyłu i go nie przecina. Obie ręce symetrycznie. Wzrok lekko w górę lub przed siebie.",
+  "mistakes": "1) Nachwyt zamiast podchwytu - to już pull-up. 2) Łokcie ugięte w klatce 1. 3) Twarz lub broda przechodzi przez drążek. 4) Broda wyciągnięta nad drążek samą szyją, a barki zostają nisko.",
+  "picture": "ok - podchwyt, rozstaw barków, broda nad drążkiem, nogi proste. To klatka 24; startu obrazek nie pokazuje. Wystające ramiona asekuracyjne stojaka są zbędne.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 40-55° na szczycie",
+   "odchylenie tułowia 5-15° (Legion mówi tylko o wygięciu pleców i klatce do drążka)",
+   "aktywne barki w zwisie"
+  ],
+  "disagreements": "Szczyt: BarBend - broda równo z drążkiem; Legion - broda nad dłońmi; StrengthLog - broda nad drążkiem lub drążek przy górnej klatce. Tułów: BarBend - lekkie podwinięcie miednicy i sztywny środek; Legion - plecy wygięte, pośladki napięte. Do animacji: neutralnie, najwyżej lekkie odchylenie.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do podchwytu, szerokości, pełnego wyprostu na dole i brody przy drążku lub nad nim; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/chin-up/",
+    "says": "Dłonie do siebie, ok. szerokości barków, klatka w górę, broda nad drążek lub drążek do górnej klatki, opuszczać do pełnego wyprostu."
+   },
+   {
+    "url": "https://legionathletics.com/chin-up/",
+    "says": "Podchwyt na szerokość barków, start na prostych rękach, broda nad dłonie, łokcie ku ziemi, bez machania kolanami."
+   },
+   {
+    "url": "https://barbend.com/chin-up/",
+    "says": "Pełny zwis z wyprostowanymi łokciami, sztywny środek ciała, łokcie ku tylnym kieszeniom, broda na poziom drążka, bez kippingu."
+   }
+  ]
+ },
+ {
+  "slug": "lat-pulldown-close",
+  "setup": "Wyciąg górny z siedziskiem, ćwiczący PRZODEM do stosu. Uchwyt V (trójkąt) na karabińczyku, chwyt neutralny, dłonie do siebie. Wałki ciasno dociśnięte z góry do ud, stopy płasko na podłodze. Bloczek nad ćwiczącym i lekko przed nim.",
+  "start": "Klatka 1 = ręce wyprostowane w górę do uchwytu, łokieć 175-180°, łopatki uniesione, rozciągnięcie pod pachami. Tułów odchylony w tył 10-20°, biodra ok. 100-110°, kolana ok. 90°. Wybrane płyty już lekko uniesione.",
+  "peak": "Klatka 24 = uchwyt tuż pod brodą, przy górnej klatce, kilka cm przed nią. Łokcie w dół i przy żebrach, skierowane ku biodrom, łokieć 50-70°, łopatki ściągnięte w dół i razem. Tułów pod tym samym kątem co w klatce 1.",
+  "hold": "Kąt tułowia stały, bez bujania. Uda pod wałkami, pośladki na siedzisku, stopy nieruchome. Linka napięta i prosta od bloczka do karabińczyka w każdej klatce. Wybrana część stosu unosi się dokładnie o tyle, o ile wysuwa się linka.",
+  "mistakes": "1) Stos leży na dole, gdy uchwyt jest ściągnięty. 2) Uchwyt do brzucha - to już wiosłowanie. 3) Tułów odchyla się coraz bardziej w trakcie ściągania. 4) Łokcie rozchodzą się na boki jak przy szerokim drążku.",
+  "picture": "Uchwyt V, chwyt neutralny, łokcie przy bokach i wysokość uchwytu ok. Źle: stos płyt leży w całości na dole, choć uchwyt jest ściągnięty - płyty nad bolcem mają być uniesione. Tułów prawie pionowo, ma być 10-20° w tył. Uchwyt nieco za daleko od klatki.",
+  "app_text": "ok",
+  "estimated": [
+   "wybór 10-20° z zakresu źródeł (10-30°)",
+   "łokieć 50-70° na szczycie",
+   "biodra 100-110°, kolana ok. 90°",
+   "odległość uchwytu od klatki kilka cm"
+  ],
+  "disagreements": "Odchylenie: Breaking Muscle 10-30°, Garage Gym Reviews do ok. 30°, MuscleEvo lekko; Catalyst zaczyna pionowo i odchyla się w trakcie - odrzucone, bo pozostali każą trzymać tułów stabilnie. Koniec: PureGym tuż pod brodą, MuscleEvo broda lub mostek, Garage Gym Reviews prawie do klatki, Breaking Muscle bez stałego punktu, aż ramiona dotkną boków.",
+  "confidence": "high - 5 otwartych stron; chwyt neutralny zgodny u wszystkich, koniec przy brodzie lub górnej klatce u większości; kąt tułowia w stopniach podają dwie",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/back/lat-exercises/close-grip-lat-pulldown/",
+    "says": "Uchwyt V, wałki ciasno na udach, łokcie ku biodrom, ramiona przy bokach, uchwyt ku górnej klatce, tuż pod brodę."
+   },
+   {
+    "url": "https://breakingmuscle.com/neutral-grip-pulldown/",
+    "says": "Odchylenie 10-30° stałe przez całą serię, stopy płasko, start na prostych rękach, ramiona dociśnięte do boków na dole."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/close-grip-pulldown",
+    "says": "Uchwyt V, dłonie do siebie, odchylenie najwyżej ok. 30°, łokcie nie na boki, ku górnej klatce, bez bujania."
+   },
+   {
+    "url": "https://muscleevo.net/close-grip-lat-pulldown/",
+    "says": "Przodem do stosu, uchwyt V neutralnie, lekko w tył, łokcie przy ciele, uchwyt ok. poziomu brody lub mostka."
+   },
+   {
+    "url": "https://catalystathletics.com/exercise/862/Neutral-Grip-Lat-Pulldown-To-Chest/",
+    "says": "Wąski chwyt neutralny, start pionowo, do klatki z odchyleniem tułowia, łopatki w dół i w tył."
+   }
+  ]
+ },
+ {
+  "slug": "straight-arm-pulldown",
+  "setup": "Wyciąg z bloczkiem na samej GÓRZE, ćwiczący PRZODEM do maszyny, 1-2 kroki od niej. Prosty drążek, nachwyt na szerokość barków. Stopy na szerokość barków, kolana miękkie, tułów lekko pochylony z bioder. Drążek leży w poprzek ciała, równolegle do linii barków, trzymają go OBIE dłonie.",
+  "start": "Klatka 1 = ręce prawie proste, wyciągnięte w przód i w górę ku bloczkowi, dłonie na wysokości głowy. Łokieć 160-170°. Tułów 15-25° od pionu w przód, kolano 160-170°, plecy proste. Linka napięta, płyty lekko uniesione.",
+  "peak": "Klatka 24 = drążek dotyka PRZODU ud (górna połowa). Łokieć dalej 160-170°, ramiona prawie pionowo przy tułowiu, barki nisko, klatka uniesiona. Tułów pod tym samym kątem. Krótka pauza.",
+  "hold": "Ruch WYŁĄCZNIE w stawach barkowych: dłonie jadą po łuku wokół barków. Kąt łokcia identyczny w każdej klatce. Tułów, biodra, kolana i stopy nieruchome. Nadgarstki proste. Linka prosta od bloczka do środka drążka, nie przecina głowy ani rąk. Stos jedzie razem z linką.",
+  "mistakes": "1) Łokcie zginają się i prostują - wychodzi triceps. 2) Tułów kłania się przy ściąganiu. 3) Drążek kończy przy pasie lub daleko przed udami. 4) Drążek obrócony wzdłuż kierunku patrzenia.",
+  "picture": "ŹLE: drążek obrócony prawie wzdłuż kierunku patrzenia i widać na nim tylko jedną dłoń - ma leżeć w poprzek ud, trzymany oburącz. Drążek wisi przed nogami, nie dotyka ud. Tułów za mocno pochylony (ok. 35-40°), ma być lekko. Wysoki bloczek, przodem do maszyny i prawie proste ręce są ok.",
+  "app_text": "Kroki ok. Błąd 1 nieprecyzyjny. Jest: \"Zginanie łokci — ruch zamienia się w ściąganie z udziałem tricepsa.\" Powinno być: \"Zginanie i prostowanie łokci — ruch zamienia się w prostowanie ramion na triceps.\" Breaking Muscle i Athlean-X mówią wprost o ćwiczeniu na triceps (triceps pushdown).",
+  "estimated": [
+   "tułów 15-25° od pionu (źródła: lekko pochylony)",
+   "łokieć 160-170° (źródła: lekko ugięty, stały)",
+   "kolano 160-170°",
+   "kąt tułowia na obrazku oceniony wzrokowo"
+  ],
+  "disagreements": "Tułów: Gravitus prosto lub najwyżej lekko w przód, Breaking Muscle i Athlean-X pochylony z bioder, PureGym nie podaje. Start: Gravitus wysokość głowy, Breaking Muscle nieco nad barkami, Athlean-X i PureGym nad głową. Koniec: uda u wszystkich; Breaking Muscle - prawie dotyka. Lina i gryf łamany to warianty.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do prostych rąk, ruchu w barkach i końca przy udach; kąt tułowia szacowany",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/straight-arm-pulldown",
+    "says": "Bloczek na górze, 1-2 kroki w tył, nachwyt na szerokość barków, start na wysokości głowy, drążek dotyka przodu ud, łokieć i tułów stałe."
+   },
+   {
+    "url": "https://breakingmuscle.com/straight-arm-pushdown/",
+    "says": "Bloczek maksymalnie wysoko, pochylenie w pasie, kolana lekko ugięte, stały kąt łokcia, drążek prawie dotyka nóg, tułów nieruchomy."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/back-for-men/how-to-do-a-straight-arm-pulldown",
+    "says": "Najwyższy bloczek, lekkie pochylenie z bioder, łokcie lekko ugięte i zablokowane, koniec przy przodzie ud; zginanie łokci to triceps."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/back/lat-exercises/straight-arm-lat-pulldown/",
+    "says": "Stopy na szerokość barków, nachwyt nieco szerzej, start nad głową, proste ręce, drążek do góry ud, tułów stabilny."
+   }
+  ]
+ },
+ {
+  "slug": "shrug-barbell",
+  "setup": "Stanie prosto, stopy na szerokość barków, kolana odblokowane. Sztanga PRZED udami, nachwyt, dłonie tuż na zewnątrz ud, ok. szerokości barków. Stojak niepotrzebny; jeśli jest, gryf nie dotyka haków.",
+  "start": "Klatka 1 = barki opuszczone jak najniżej, kaptury rozciągnięte. Łokcie 175-180°, gryf na prostych rękach przy górze ud. Tułów pionowo, biodra 180°, kolana 170-175°.",
+  "peak": "Klatka 24 = barki uniesione PIONOWO ku uszom tak wysoko, jak się da (6-10 cm), gryf wyżej o dokładnie tyle samo. Łokcie dalej 175-180°. Szyja wydaje się krótsza, ale głowa stoi w miejscu. Pauza ok. 1 s.",
+  "hold": "Ruch tylko w obręczy barkowej (obojczyki i łopatki). Łokcie, nadgarstki, tułów, biodra, kolana, stopy i głowa nieruchome. Gryf poziomy, jedzie pionowo tuż przed udami, nie przecina ich. Droga w dół tym samym torem co w górę.",
+  "mistakes": "1) Krążenie barkami. 2) Gryf podciągany zgięciem łokci. 3) Unoszenie całego ciała, wspięcie na palce lub wyciąganie głowy w przód. 4) Za mały ruch, niewidoczny w pętli - barki mają iść wyraźnie w górę.",
+  "picture": "Postawa, nachwyt i gryf przed udami ok. Obrazek pokazuje pozycję DOLNĄ (barki opuszczone), czyli klatkę 1, nie szczyt. Łokcie minimalnie ugięte - mają być proste.",
+  "app_text": "ok",
+  "estimated": [
+   "uniesienie barków 6-10 cm",
+   "kolana 170-175°",
+   "wysokość gryfu na udach"
+  ],
+  "disagreements": "Kierunek: PureGym, BarBend i StrengthLog prosto w górę; Athlean-X w górę i lekko w tył. Przyjęto pion. Głowa: PureGym pozwala lekko opuścić brodę, BarBend każe trzymać głowę nieruchomo. Łokcie: BarBend dopuszcza lekkie ugięcie, pozostałe proste. Krążenie wprost odradza Athlean-X.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do pozycji sztangi i ruchu barków ku uszom; wielkość uniesienia to szacunek",
+  "sources": [
+   {
+    "url": "https://puregym.com/exercises/back/shrugs/barbell-shrug",
+    "says": "Nachwyt, dłonie na zewnątrz ud, stopy na szerokość barków, ręce proste, barki prosto ku uszom, spięcie na górze."
+   },
+   {
+    "url": "https://barbend.com/shrugs/",
+    "says": "Dłonie tuż poza udami, ok. szerokości barków; barki prosto ku uszom, pauza; nisko w dół; głowa i nogi nieruchome, bez bujania."
+   },
+   {
+    "url": "https://www.strengthlog.com/barbell-shrug/",
+    "says": "Sztanga z przodu na prostych rękach, barki prosto w górę jak najwyżej i z powrotem."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-shrugs",
+    "says": "Nachwyt na szerokość barków, gryf przed udami, pauza 1-2 s, nie krążyć barkami, nie zginać łokci."
+   }
+  ]
+ },
+ {
+  "slug": "shrug-dumbbell",
+  "setup": "Stanie prosto, stopy na szerokość bioder do barków, kolana odblokowane. Hantel w każdej ręce PO BOKACH ud, chwyt neutralny: dłonie zwrócone do ud, hantle równolegle do stóp (przód-tył).",
+  "start": "Klatka 1 = barki opuszczone całkiem w dół, ręce wiszą pionowo, łokcie 175-180°, hantle przy zewnętrznej stronie ud. Tułów pionowo, biodra 180°, kolana 170-175°, broda poziomo.",
+  "peak": "Klatka 24 = barki uniesione pionowo ku uszom jak najwyżej (6-10 cm), hantle wyżej o dokładnie tyle samo. Łokcie dalej proste. Pauza ok. 1 s.",
+  "hold": "Ruch tylko w obręczy barkowej. Łokcie, nadgarstki, tułów, biodra, kolana, stopy i głowa nieruchome. Hantle jadą pionowo tuż obok ud, bez obrotu i bez kołysania, obie strony równo. Broda poziomo, wzrok przed siebie.",
+  "mistakes": "1) Krążenie barkami w przód lub w tył. 2) Zginanie łokci, jak przy uginaniu ramion. 3) Hantle przed udami lub obrócone w poprzek. 4) Hantle przenikają uda albo głowa wysuwa się w przód.",
+  "picture": "Postawa, hantle po bokach i chwyt neutralny ok. Obrazek pokazuje pozycję DOLNĄ, czyli klatkę 1, nie szczyt. Łokcie lekko ugięte i ręce odstawione od ud - mają wisieć prosto, hantle przy udach.",
+  "app_text": "ok",
+  "estimated": [
+   "uniesienie barków 6-10 cm",
+   "kolana 170-175°"
+  ],
+  "disagreements": "Kierunek: Gravitus i StrengthLog prosto w górę i w dół; PureGym i Athlean-X w górę i lekko w tył. Przyjęto pion, zgodnie z aplikacją. Głowa: Gravitus broda poziomo, PureGym broda lekko opuszczona. Stopy: Gravitus biodra, PureGym barki.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do hantli po bokach, prostych rąk i ruchu ku uszom; wielkość uniesienia to szacunek",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/dumbbell-shrug",
+    "says": "Stopy na szerokość bioder, dłonie do ud, ręce proste, barki prosto ku uszom, 1 s pauzy, pełne opuszczenie, bez krążenia, broda poziomo."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-shrug/",
+    "says": "Hantle po bokach, ręce proste i bierne, barki prosto w górę i w dół, nie w przód ani w tył, krótka pauza."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/back/shrugs/dumbbell-shrug/",
+    "says": "Stopy na szerokość barków, hantle przy zewnętrznej stronie ud, ręce proste, barki ku uszom i lekko w tył, pauza."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-shrugs",
+    "says": "Chwyt neutralny, hantle po bokach, w górę i lekko w tył, pauza 1-2 s, nie krążyć, nie zginać łokci."
+   }
+  ]
+ }
+]

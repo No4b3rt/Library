@@ -1,0 +1,357 @@
+[
+ {
+  "slug": "overhead-press-barbell",
+  "setup": "Prosta sztanga z talerzami, ćwiczący stoi, bez ławki. Stopy na szerokość bioder, równolegle obok siebie, palce do ok. 15° na zewnątrz. Nachwyt z kciukiem owiniętym wokół gryfu, dłonie TUŻ poza barkami (przedramiona pionowe w widoku z przodu), gryf nisko w dłoni, nad kośćmi przedramienia. Stojak można pominąć.",
+  "start": "Klatka 1 = gryf oparty na przedniej części barków, pod brodą, przed szyją. Łokcie pod gryfem lub 1-3 cm przed nim, nie za nim; łokieć 35-50°, przedramiona pionowe z przodu i z boku. Kolana i biodra 180°, klatka uniesiona, całe ciało lekko odchylone (ok. 5°) przez wysunięcie bioder, nie przez wygięcie lędźwi. Głowa cofnięta 2-4 cm, by zrobić miejsce gryfowi.",
+  "peak": "Klatka 24 = ręce nad głową, łokcie 175-180°, gryf dokładnie nad barkami i środkiem stóp (widok z boku: gryf, bark, biodro i kostka w jednym pionie). Barki uniesione w górę ('shrug'), tułów pionowo, głowa wsunięta pod gryf i widoczna między ramionami, wzrok przed siebie.",
+  "hold": "Stopy nieruchome, kolana i biodra zablokowane w każdej klatce - żadnej pomocy nogami. Gryf poziomy, jedzie pionowo, 2-3 cm od twarzy. Rozstaw dłoni stały, nadgarstki prawie proste. Głowa i klatka przechodzą do przodu dopiero, gdy gryf minie czoło; przy opuszczaniu odwrotnie.",
+  "mistakes": "1) Gryf omijający głowę łukiem do przodu zamiast cofnięcia głowy. 2) Gryf przechodzący przez brodę lub nos. 3) Na szczycie gryf przed czołem zamiast nad barkami. 4) Uginanie kolan albo mocny mostek w lędźwiach.",
+  "picture": "Faza szczytowa ogólnie poprawna (stanie, wyprost rąk, nachwyt, stopy na szerokość bioder). Do poprawy: chwyt wygląda na zbyt szeroki (ok. 1,5x szerokość barków, ręce w wyraźne V) - ma być tuż poza barkami, inaczej na starcie przedramiona nie będą pionowe. Barki mogłyby być wyżej uniesione.",
+  "app_text": "Technika ok. Błędna nazwa w błędach: 'Pomaganie sobie nogami — ćwiczenie zamienia się w podrzut.' Samo wybicie z nóg daje push press; podrzut wymaga jeszcze zejścia pod sztangę. Poprawnie: 'Pomaganie sobie nogami — ćwiczenie zamienia się w push press (wyciskanie z pomocą nóg).'",
+  "estimated": [
+   "łokieć 35-50° na starcie",
+   "odchylenie ok. 5° na starcie",
+   "cofnięcie głowy 2-4 cm i odstęp gryfu od twarzy 2-3 cm",
+   "łokieć 175-180° jako zapis pełnego wyprostu bez przeprostu",
+   "szerokość chwytu na obrazku ok. 1,5x oszacowana z pikseli"
+  ],
+  "disagreements": "Głowa: Legion - po minięciu oczu wsunąć głowę i klatkę pod gryf; StrongLifts - głowa neutralnie, do przodu idzie tułów. W animacji wychodzi na to samo. Chwyt: StrengthLog i Legion nieco szerzej niż barki, StrongLifts wąsko, tuż poza barkami. Odchylenie: StrengthLog dopuszcza lekkie w zwykłym OHP, a w ścisłym military press tułów bardzo pionowo i pięty razem.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do chwytu, startu na barkach i pełnego wyprostu, 2 z nich wprost co do pionowego toru; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/overhead-press/",
+    "says": "Chwyt nieco szerzej niż barki, stopy na szerokość bioder, gryf na przednich barkach, wyprost rąk; użycie nóg zmienia ćwiczenie w push press."
+   },
+   {
+    "url": "https://stronglifts.com/overhead-press/",
+    "says": "Dłonie tuż poza barkami, przedramiona pionowe, gryf pionowo blisko twarzy, na górze nad barkami i środkiem stopy, łokcie wyprostowane, barki uniesione."
+   },
+   {
+    "url": "https://legionathletics.com/overhead-press/",
+    "says": "Gryf na barkach i górze klatki, przedramiona równoległe; gdy minie oczy, głowa i klatka pod gryf; ręce całkiem proste."
+   }
+  ]
+ },
+ {
+  "slug": "arnold-press",
+  "setup": "Ławka z oparciem prawie pionowym (80-85° od poziomu), plecy i głowa przy oparciu, pośladki głęboko, stopy płasko na podłodze, kolana ok. 90°. Po jednym hantlu w każdej ręce, obie ręce pracują równocześnie. Gryfy hantli poziomo.",
+  "start": "Klatka 1 = jak góra uginania ramion: hantle PRZED ciałem, na wysokości barków-brody, DŁONIE ZWRÓCONE DO TWARZY. Łokcie PRZED tułowiem i w dół (nie na boki), ramiona 20-40° w przód od pionu i prawie równoległe do siebie, łokieć 35-50°, przedramiona pionowe. Hantle blisko siebie, odstęp 5-10 cm.",
+  "peak": "Klatka 24 = ręce nad głową, łokcie 170-175°, hantle nad barkami, DŁONIE DO PRZODU (obrót o ok. 180° względem startu). Łokcie po bokach, lekko przed płaszczyzną tułowia. Hantle się nie stykają.",
+  "hold": "Wyciskanie i obrót biegną RAZEM i płynnie: w ok. klatce 12 hantle są na wysokości czoła, dłonie zwrócone do siebie nawzajem, łokcie w połowie drogi na boki. W drugiej połowie pętli dokładnie odwrotnie. Plecy i głowa przy oparciu, brak mostka, pośladki nie zjeżdżają. Nadgarstki proste, ruch symetryczny.",
+  "mistakes": "1) Start z dłońmi do przodu lub łokciami na boki - to zwykłe wyciskanie hantli. 2) Najpierw cały obrót na dole, potem wyciskanie. 3) Obrót w złą stronę: kciuki na starcie wskazują na ZEWNĄTRZ, w połowie do tyłu (dłonie do siebie nawzajem), na górze do ŚRODKA. 4) Hantle przechodzące przez twarz lub przez siebie.",
+  "picture": "Źle jako start: dłonie są zwrócone do ćwiczącego, ale łokcie stoją na boki i hantle są szeroko obok głowy. Przy dłoniach do siebie łokcie i hantle mają być PRZED ciałem. Przy łokciach na boki dłonie powinny być już obrócone do siebie nawzajem lub do przodu. Nie kopiować do klatki 1 ani 24. Ławka i siad ok.",
+  "app_text": "ok (można dopisać w kroku 1: 'łokcie przed tułowiem')",
+  "estimated": [
+   "oparcie 80-85° (Gravitus: pionowo lub jeden ząbek niżej)",
+   "ramiona 20-40° w przód, łokieć 35-50° na starcie",
+   "łokieć 170-175° na górze (źródła: ręce proste; aplikacja: prawie proste)",
+   "odstęp hantli 5-10 cm na starcie",
+   "położenie w klatce 12"
+  ],
+  "disagreements": "Wysokość startu: Gravitus - przed brodą, BarBend - na wysokości twarzy, opuszczanie do barków, Legion i PureGym - na wysokości barków, StrengthLog - przed klatką. Przyjęte barki-broda. Szczyt: źródła piszą 'ręce proste', aplikacja 'prawie wyprostowane'. Pozycja: siedząc lub stojąc; aplikacja i obrazek - siedząc.",
+  "confidence": "high - 5 otwartych poradników zgodnych: start dłońmi do siebie, obrót w trakcie wyciskania, na górze dłonie do przodu; łokcie przed ciałem wprost w BarBend i Gravitus",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/arnold-press",
+    "says": "Hantle przed brodą, dłonie do siebie, łokcie w dół przed ciałem; jeden płynny ruch z obrotem; na górze ręce proste, dłonie do przodu."
+   },
+   {
+    "url": "https://barbend.com/arnold-press/",
+    "says": "Łokcie na starcie przed ciałem, potem na zewnątrz; obrót i wyciskanie jednocześnie, nie po kolei; na górze dłonie od siebie."
+   },
+   {
+    "url": "https://legionathletics.com/arnold-press/",
+    "says": "Ławka pionowa, hantle tuż przed barkami, dłonie do siebie; obrót podczas wyciskania; plecy stale przy oparciu; bez mostka."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/arnold-press/",
+    "says": "Oparcie lekko odchylone, hantle na wysokości barków dłońmi do ciała, obrót przy wyproście, na górze dłonie do przodu, ręce lekko przed tułowiem."
+   },
+   {
+    "url": "https://www.strengthlog.com/arnold-press/",
+    "says": "Start przed klatką, dłonie do ciała; obrót w trakcie ruchu; na górze pełny wyprost i dłonie do przodu."
+   }
+  ]
+ },
+ {
+  "slug": "reverse-fly-dumbbell",
+  "setup": "Stojąc w opadzie, bez ławki. Stopy na szerokość bioder, kolana lekko ugięte, zgięcie w BIODRACH, plecy proste. Po jednym hantlu w każdej ręce, chwyt neutralny: dłonie zwrócone do siebie, gryfy równolegle do osi ciała (głowa-biodra). Obie ręce pracują równocześnie.",
+  "start": "Klatka 1 = tułów 15-25° powyżej poziomu (prawie równolegle do podłogi), biodro 85-100°, kolano 155-165°. Ręce zwisają pionowo pod barkami, łokieć 155-165°, hantle pod klatką, prawie się stykają (odstęp 3-5 cm), dłonie do siebie.",
+  "peak": "Klatka 24 = ręce rozłożone na boki jak skrzydła, łokcie i dłonie na wysokości barków, w linii z tułowiem, nie wyżej. W rzucie z góry ręce 80-90° do tułowia. Łokieć dalej 155-165°, dłonie skierowane w dół. Łopatki lekko zbliżone, krótka pauza.",
+  "hold": "Kąt tułowia, bioder i kolan STAŁY. Kąt łokcia stały - ruch tylko w barkach, hantle jadą po łuku. Plecy proste, szyja w przedłużeniu kręgosłupa, wzrok w podłogę. Barki z dala od uszu. Nadgarstki proste, ruch symetryczny.",
+  "mistakes": "1) Zginanie łokci i ciągnięcie hantli do bioder - to wiosłowanie. 2) Tułów unoszący się razem z rękami. 3) Ręce uciekające w stronę bioder zamiast prosto na boki. 4) Hantle przenikające się na dole.",
+  "picture": "Faza szczytowa mniej więcej ok, plecy proste, łokcie lekko ugięte. Do poprawy: tułów pochylony za mało, ok. 45° zamiast prawie poziomo (jak w krokach aplikacji), a hantle są jeszcze poniżej barków - na szczycie mają dojść do ich wysokości.",
+  "app_text": "Sprzeczność w błędach: 'Mocne ściąganie łopatek — praca przechodzi na mięśnie środkowej części pleców.' StrengthLog, BarBend i Myprotein każą na górze ŚCIĄGNĄĆ łopatki. Poprawnie, np.: 'Unoszenie barków w stronę uszu — pracę przejmują kaptury, a szyja niepotrzebnie się napina.' Reszta ok.",
+  "estimated": [
+   "tułów 15-25° powyżej poziomu (Sweat: równolegle, WebMD: 45°)",
+   "biodro 85-100°, kolano 155-165°",
+   "łokieć 155-165° (źródła: lekko ugięty)",
+   "ręce 80-90° do tułowia",
+   "ocena kąta tułowia na obrazku"
+  ],
+  "disagreements": "Tułów: Sweat - równolegle do podłogi, WebMD - 45°, StrengthLog i BarBend - skłon z bioder bez kąta, Myprotein - na ławce skośnej. Przyjęte prawie poziomo, jak w aplikacji. Łopatki: trzy źródła ściągają je na górze, aplikacja przed tym ostrzega; w animacji tylko lekkie zbliżenie. Chwyt neutralny podają BarBend i Myprotein, reszta go nie opisuje.",
+  "confidence": "high - 5 otwartych poradników zgodnych co do stałego lekkiego ugięcia łokci i unoszenia do poziomu; sam kąt tułowia medium, bo źródła się różnią",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/reverse-dumbbell-flyes/",
+    "says": "Skłon z bioder, proste plecy, ręce prawie proste ze stałym ugięciem, hantle zwisają, w górę do poziomu ciała, łopatki razem, bez bujania."
+   },
+   {
+    "url": "https://barbend.com/reverse-flye/",
+    "says": "Skłon jak w martwym ciągu, kolana lekko ugięte, dłonie do siebie, ręce równolegle do podłogi, ściągnąć łopatki, nie unosić barków do uszu."
+   },
+   {
+    "url": "https://sweat.com/blogs/exercises/bent-over-reverse-fly",
+    "says": "Tułów równolegle do podłogi, kolana i łokcie lekko ugięte, hantle pod klatką, unieść do wysokości barków."
+   },
+   {
+    "url": "https://www.webmd.com/fitness-exercise/how-to-reverse-fly",
+    "says": "Pochylenie 45°, kolana ugięte, łokcie lekko zgięte, unieść, aż łokcie zrównają się z barkami; nie garbić się i nie bujać."
+   },
+   {
+    "url": "https://www.myprotein.com/thezone/training/dumbbell-reverse-fly-exercise-proper-form-lift-technique",
+    "says": "Wersja na ławce skośnej: chwyt neutralny, ręce zwisają, hantle do poziomu, łopatki ściągnięte na górze, hantle nie odbijają się o siebie."
+   }
+  ]
+ },
+ {
+  "slug": "face-pull",
+  "setup": "Wyciąg z liną, bloczek na wysokości twarzy lub tuż nad nią. Ćwiczący stoi PRZODEM do wyciągu, krok-dwa od niego, stopy na szerokość barków albo w lekkim wykroku, kolana miękkie. Obie ręce, po jednym końcu liny: dłonie zwrócone do siebie, KCIUKI W STRONĘ ĆWICZĄCEGO, przy gumowych zakończeniach liny. Nachwyt (knykcie w górę) to dopuszczalny wariant.",
+  "start": "Klatka 1 = ręce wyprostowane do przodu na wysokości barków-twarzy, łokieć 170-175°, dłonie blisko siebie, barki lekko wysunięte do przodu, lina napięta w linii z linką, stos uniesiony tuż nad resztą płyt. Tułów pionowo.",
+  "peak": "Klatka 24 = poza 'podwójny biceps': ramiona w bok, łokcie na wysokości barków (odwiedzenie 80-90°), łokieć 80-95°, przedramiona skierowane W GÓRĘ i lekko do tyłu, dłonie obok uszu, WYŻEJ niż łokcie, kciuki do tyłu. Końce liny rozciągnięte na boki głowy, środek liny 5-10 cm przed czołem. Łopatki ściągnięte, pauza.",
+  "hold": "Tułów pionowo i nieruchomo, stopy w miejscu. Linka biegnie po prostej od bloczka do karabińczyka, prawie poziomo, zawsze napięta. Lina ma stałą długość, rozchyla się z wąskiego V w szerokie. Łokcie nie schodzą poniżej barków. Rotacja na zewnątrz narasta w ostatniej 1/3 ruchu. Płyty stosu jadą w górę razem z ciągiem.",
+  "mistakes": "1) Koniec z przedramionami poziomo i dłońmi na wysokości łokci - brakuje rotacji na zewnątrz. 2) Łokcie w dół i lina do klatki - to wiosłowanie. 3) Lina przechodząca przez twarz lub szyję. 4) Linka wychodząca z dołu wyciągu albo luźna.",
+  "picture": "Ustawienie przodem do wyciągu, bloczek na wysokości głowy i wysokie łokcie ok. Źle: przedramiona poziomo do środka, dłonie na wysokości łokci i aż przy karku - mają być skierowane w górę, dłonie obok uszu, wyżej niż łokcie. Lina przechodzi tuż przy twarzy zamiast rozchylić się szeroko na boki. Stos płyt wygląda na odłożony mimo napiętej linki.",
+  "app_text": "1) Błąd: 'Opuszczanie łokci poniżej dłoni — praca przechodzi na mięśnie pleców.' Na końcu poprawnego ruchu dłonie SĄ wyżej niż łokcie (wynika to też z rotacji w kroku 4). Poprawnie: 'Opuszczanie łokci poniżej barków — praca przechodzi na mięśnie pleców.' 2) Krok 1 'Zamocuj linę na wyciągu na wysokości twarzy i chwyć ją nachwytem.' nie jest błędem, ale jeśli animacja użyje chwytu neutralnego: 'Zamocuj linę na wyciągu na wysokości twarzy i chwyć jej końce tak, aby dłonie były zwrócone do siebie, a kciuki w twoją stronę.'",
+  "estimated": [
+   "łokieć 170-175° na starcie i 80-95° na szczycie (TrainHeroic: ok. 90°)",
+   "odwiedzenie ramion 80-90°",
+   "środek liny 5-10 cm przed czołem (z geometrii liny ok. 70 cm)",
+   "rotacja w ostatniej 1/3 ruchu",
+   "ocena stosu na obrazku"
+  ],
+  "disagreements": "Chwyt: neutralny, dłonie do siebie - Gravitus i PureGym; Legion - kciuki przy zakończeniach liny; nachwyt - StrengthLog i TrainHeroic; Gymshark dopuszcza nachwyt i chwyt z kciukami do siebie. Przewaga neutralnego niewielka. Bloczek: PureGym klatka, Legion oczy, Gravitus twarz lub nieco wyżej, Gymshark i TrainHeroic tuż nad głową, StrengthLog wysoko. Cel liny: czoło (StrengthLog, Gravitus, Gymshark), oczy (Legion), nos (TrainHeroic).",
+  "confidence": "high dla pozy końcowej, wysokich łokci i rotacji (Gravitus, StrengthLog, TrainHeroic, Gymshark); medium dla chwytu - poradniki podzielone",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/face-pull",
+    "says": "Bloczek na wysokości twarzy, dłonie do siebie, kciuki ku sobie, łokcie na wysokości barków; koniec: dłonie obok uszu, knykcie wyżej niż łokcie."
+   },
+   {
+    "url": "https://www.strengthlog.com/face-pull/",
+    "says": "Lina wysoko, nachwyt, krok-dwa od maszyny, ciągnąć do czoła, obracać przedramiona w górę; błąd: łokcie poniżej barków."
+   },
+   {
+    "url": "https://trainheroic.com/blog/face-pulls",
+    "says": "Bloczek tuż nad głową, nachwyt, lina do nosa, dłonie po obu stronach głowy, łokcie wysoko, ręce ok. 90° i rotacja zewnętrzna."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/how-to-do-face-pulls",
+    "says": "Lina tuż nad głową, ciągnąć do czoła, końce ku uszom; na końcu poza podwójnego bicepsa; łokcie nie mogą opaść."
+   },
+   {
+    "url": "https://legionathletics.com/face-pull/",
+    "says": "Bloczek na wysokości oczu, kciuki przy zakończeniach liny, łokcie w górze, dłonie rozchodzą się i kończą nad barkami."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/face-pulls/",
+    "says": "Bloczek na wysokości klatki, chwyt neutralny, końce liny rozciągać, łokcie w górę i na boki, pauza, bez szarpania."
+   }
+  ]
+ },
+ {
+  "slug": "shoulder-press-machine",
+  "setup": "Maszyna siedząca do wyciskania nad głowę: ramiona z uchwytami po bokach głowy, stos za plecami. Oparcie prawie pionowe (80-85°), pośladki, plecy i głowa przy oparciu, stopy płasko na podłodze, kolana ok. 90°. Siedzisko ustawione tak, by uchwyty startowały na wysokości barków. Nachwyt z kciukiem wokół uchwytu: dłonie do przodu, nieco szerzej niż barki.",
+  "start": "Klatka 1 = uchwyty na wysokości barków, maksymalnie do ucha. Łokieć 65-80°, łokcie pod uchwytami, na wysokości barków lub niżej, 30-45° przed płaszczyzną tułowia. Przedramiona pionowe, nadgarstki proste. Stos tuż nad resztą płyt.",
+  "peak": "Klatka 24 = uchwyty wysoko nad głową, łokcie 165-175° (wyprost bez zablokowania), dłonie mniej więcej nad barkami, barki nie podciągnięte do uszu. Stos w najwyższym punkcie, krótka pauza.",
+  "hold": "Pośladki, plecy, głowa, siedzisko i rama nieruchome, naturalna krzywizna lędźwi bez dodatkowego mostka. Dłonie przyklejone do uchwytów, uchwyty jadą po łuku wyznaczonym przez oś ramion maszyny, oba równo. Nadgarstek stale nad łokciem. Stos porusza się proporcjonalnie do uchwytów.",
+  "mistakes": "1) Mocno odchylone oparcie - robi się z tego wyciskanie skośne na klatkę. 2) Uchwyty startujące przy klatce lub dopiero nad głową. 3) Dłonie ślizgające się po uchwytach albo uchwyty jadące po prostej mimo obrotowego ramienia. 4) Łokcie za plecami.",
+  "picture": "Źle: podświetlona jest KLATKA piersiowa zamiast barków (triceps ok). Oparcie i tułów wyraźnie odchylone (ok. 20°), wzrok w górę - wygląda jak wyciskanie skośne; ma być prawie pionowo, głowa przy oparciu, wzrok przed siebie. Górna pozycja rąk i stopy ok.",
+  "app_text": "Odwrócony błąd: 'Zbyt nisko ustawione siedzisko — wymusza nadmierny zakres i niepotrzebnie obciąża stawy barkowe.' Niskie siedzisko stawia uchwyty WYŻEJ względem barków i skraca ruch; za duży zakres daje siedzisko za WYSOKO. Poprawnie: 'Zbyt wysoko ustawione siedzisko — uchwyty startują za nisko, co wymusza nadmierny zakres i niepotrzebnie obciąża stawy barkowe.' Reszta ok.",
+  "estimated": [
+   "oparcie 80-85°",
+   "łokieć 65-80° na starcie i 165-175° na górze (ACE: pełny wyprost bez blokowania)",
+   "łokcie 30-45° przed płaszczyzną tułowia",
+   "nachwyt i szerokość dłoni przyjęte z obrazka",
+   "odchylenie tułowia na obrazku ocenione na oko",
+   "wpływ wysokości siedziska na zakres wyprowadzony z geometrii"
+  ],
+  "disagreements": "Wysokość uchwytów: Generation Iron - barki lub nieco niżej, ACE - barki lub tuż wyżej, Skelcore - ucho lub nieco niżej; wspólny punkt to barki. Siedzisko: Skelcore - za nisko ustawiony start (najpewniej chodzi o uchwyty) blokuje bark, za wysoki skraca ruch, zgodnie z geometrią; Generation Iron przeciwnie, łokcie za tułowiem wiąże z siedziskiem za nisko. Chwyt: ACE opisuje wąski, łokcie do przodu; Skelcore poleca neutralny. StrengthLog: ręce proste.",
+  "confidence": "medium - 3 otwarte strony zgodne co do startu w okolicy barków, 2 co do pleców przy oparciu i wyprostu bez blokowania; chwyt zależy od modelu maszyny, a StrengthLog podaje tylko podstawy",
+  "sources": [
+   {
+    "url": "https://generationiron.com/machine-shoulder-press-exercise-guide/",
+    "says": "Uchwyty na starcie przy barkach lub nieco niżej, stopy płasko, plecy przy oparciu, nadgarstki proste, wyprost bez gwałtownego blokowania."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/187/seated-machine-close-grip-shoulder-press/",
+    "says": "Wersja z wąskim chwytem: uchwyty na wysokości barków lub tuż wyżej, plecy przy oparciu, naturalna krzywizna lędźwi, wyprost bez blokowania."
+   },
+   {
+    "url": "https://www.skelcore.com/guides/shoulder-press-machine-guide",
+    "says": "Start przy uszach lub nieco niżej, przedramiona prawie pionowe, nadgarstki nad łokciami, ruch po łuku maszyny, nie odchylać się."
+   },
+   {
+    "url": "https://www.strengthlog.com/machine-shoulder-press/",
+    "says": "Ustawić maszynę, usiąść, wycisnąć uchwyty do prostych rąk, opuścić z kontrolą; główny mięsień: przedni akton barku."
+   }
+  ]
+ },
+ {
+  "slug": "upright-row",
+  "setup": "PROSTA sztanga z talerzami, ćwiczący stoi pionowo. Stopy na szerokość bioder-barków, kolana miękkie. Nachwyt (dłonie do ud), rozstaw na szerokość barków lub nieco szerzej, kciuki owinięte wokół gryfu. Obie ręce.",
+  "start": "Klatka 1 = ręce wyprostowane w dół, łokieć 170-175°, gryf poziomo, 1-2 cm przed udami. Tułów pionowo, klatka uniesiona, barki w dole.",
+  "peak": "Klatka 24 = ŁOKCIE na wysokości barków i nie wyżej, skierowane na boki i lekko do przodu (20-30°), łokieć 45-55°. Gryf na środku klatki, ok. 15-20 cm poniżej barków, 2-4 cm od ciała. Dłonie NIŻEJ niż łokcie, przedramiona zwisają skośnie do środka. Krótka pauza.",
+  "hold": "Tułów pionowy i nieruchomy, nogi nie pomagają. Gryf poziomy, jedzie pionowo blisko ciała. Rozstaw dłoni stały. Łokcie prowadzą ruch i w każdej klatce są wyżej niż nadgarstki. Nadgarstki prawie proste. Głowa neutralnie.",
+  "mistakes": "1) Łokcie powyżej barków, gryf pod brodą. 2) Dłonie wyżej niż łokcie - robi się z tego uginanie lub zarzut. 3) Bardzo wąski chwyt na środku gryfu. 4) Gryf przenikający klatkę albo płynący daleko przed ciałem.",
+  "picture": "Poza szczytowa poprawna: łokcie na wysokości barków, wyżej niż nadgarstki, gryf na klatce. Źle: narysowany jest gryf ŁAMANY (EZ), a ćwiczenie w aplikacji to zwykła sztanga - użyć prostego gryfu. Chwyt wygląda na trochę za wąski: dłonie mają być co najmniej na szerokość barków.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 170-175° na starcie, 45-55° na szczycie (policzone z długości ramion)",
+   "łokcie 20-30° w przód",
+   "gryf 15-20 cm poniżej barków i 2-4 cm od ciała"
+  ],
+  "disagreements": "Chwyt: Human Kinetics - szerokość barków lub nieco szerzej, PureGym i Healthline - szerokość barków, StrengthLog - nieco WĘŻEJ niż barki; przyjęta większość i aplikacja. Wysokość: Healthline - gryf na klatce, łokcie na wysokości barków; PureGym - środek klatki do barków; Human Kinetics - dłonie na wysokości barków, łokcie równo lub nieco wyżej; StrengthLog - gryf do brody, ale przy dyskomforcie zatrzymać się z ramionami nie wyżej niż barki. Gryf EZ: PureGym dopuszcza, gdy prosty drażni nadgarstki.",
+  "confidence": "high - 4 otwarte poradniki; większość zgodna co do łokci na wysokości barków i gryfu blisko ciała; StrengthLog prowadzi gryf wyżej, do brody",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/fitness-exercise/upright-row",
+    "says": "Nachwyt na szerokość barków, gryf blisko ciała, stop gdy łokcie są na wysokości barków, a gryf na klatce; tułów pionowo."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/arms-and-shoulders/upright-rows/barbell-upright-row/",
+    "says": "Nachwyt na szerokość barków, gryf do środka klatki lub barków, łokcie na boki i nigdy wyżej niż barki."
+   },
+   {
+    "url": "https://us.humankinetics.com/blogs/excerpt/barbell-upright-row",
+    "says": "Chwyt na szerokość barków lub nieco szerzej, kolana lekko ugięte, łokcie na zewnątrz, nie niżej niż nadgarstki, bez szarpania tułowiem."
+   },
+   {
+    "url": "https://www.strengthlog.com/barbell-upright-row/",
+    "says": "Nachwyt nieco węziej niż barki, gryf blisko ciała do brody; przy bólu zatrzymać, zanim ramiona miną wysokość barków."
+   }
+  ]
+ },
+ {
+  "slug": "pike-push-up",
+  "setup": "Bez sprzętu, na podłodze. Odwrócone V: dłonie na podłodze nieco szerzej niż barki, palce do przodu i rozstawione; stopy na szerokość bioder, ciężar na przedniej części stóp, pięty uniesione. Nogi proste, biodra najwyższym punktem ciała. Stopy tak blisko dłoni, jak pozwalają proste nogi (ok. 1,1-1,2 m).",
+  "start": "Klatka 1 = góra: łokcie 170-175°, ręce i plecy w jednej linii od dłoni do bioder, biodro 65-80° (180 = prosto), kolano 175-180°, głowa między ramionami, szyja neutralna.",
+  "peak": "Klatka 24 = DÓŁ: łokieć 60-75°, czubek głowy 2-4 cm nad podłogą i 8-15 cm PRZED linią dłoni (głowa i dłonie tworzą trójkąt). Łokcie do tyłu, 30-45° od tułowia. Biodra nadal wysoko, biodro 90-100°, nogi proste. Potem wypchnięcie do startu.",
+  "hold": "Dłonie i stopy przyklejone do podłogi. Kolana proste, plecy proste, brzuch napięty. Barki i głowa jadą skośnie w PRZÓD i w dół, nie pionowo między dłonie. Biodra pozostają najwyższym punktem (opadają najwyżej ok. 15 cm - wynika to z geometrii). Przedramiona możliwie pionowe, szyja w linii z kręgosłupem.",
+  "mistakes": "1) Głowa schodząca prosto między dłonie - łokcie rozjeżdżają się na boki. 2) Biodra opadające do zwykłej pompki. 3) Głowa przenikająca podłogę lub opierająca na niej ciężar. 4) Ślizgające się dłonie lub stopy przy zmianie kąta bioder.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie kąty poza łokciami 45° od tułowia (policzone z modelu: ręka 57 cm, tułów 50 cm, noga 92 cm)",
+   "odległość dłonie-stopy 1,1-1,2 m",
+   "głowa 8-15 cm przed dłońmi i 2-4 cm nad podłogą (źródła: przed palcami, prawie do podłogi)",
+   "opadanie bioder do 15 cm",
+   "stopy na szerokość bioder"
+  ],
+  "disagreements": "Pętla: góra -> dół -> góra, jak w squat-barbell, bo powtórzenie zaczyna się od góry, a klatka 24 pokazuje najczytelniejszą pozę. Łokcie: NASM i Coach ok. 45°, Antranik, Garage Gym Reviews i Calisteniapp - przy ciele lub prosto do tyłu. Głowa: Antranik - wyraźnie przed palce, nosem do podłogi; Garage Gym Reviews - w przód i w dół; Calisteniapp i Greatist - czubkiem w dół; reszta nie podaje miejsca względem dłoni. Podłoga: Calisteniapp muska, NASM, Coach i Greatist - tuż nad.",
+  "confidence": "medium - 6 otwartych poradników zgodnych co do opuszczania głowy ku podłodze i łokci nie na boki, większość co do odwróconego V i prostych nóg; miejsce głowy przed dłońmi podaje wprost tylko Antranik (stopy na podwyższeniu), kąty są policzone",
+  "sources": [
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/pike-push-up",
+    "says": "Dłonie nieco szerzej niż barki, odwrócone V, łokcie ok. 45° od ciała, głowa prawie do podłogi, biodra nie opadają."
+   },
+   {
+    "url": "https://antranik.org/pike-pushups/",
+    "says": "Wersja ze stopami na podwyższeniu: głowa w przód i w dół, kończy przed palcami dłoni; przedramiona pionowe, łokcie nie na boki."
+   },
+   {
+    "url": "https://calisteniapp.com/articles/Mastering-the-Pike-Push-Up:-Proper-Form-and-Key-Advantages",
+    "says": "Podejść stopami tak blisko, jak pozwalają proste nogi, na przedniej części stóp; czubek głowy muska podłogę; łokcie do tyłu."
+   },
+   {
+    "url": "https://www.coachweb.com/fitness/shoulder-exercises/pike-push-up",
+    "says": "Nogi proste, odwrócone V, łokcie ok. 45° przy ciele, głowa tuż nad podłogą, sekunda pauzy, nie zaokrąglać pleców."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/how-to-do-pike-push-ups",
+    "says": "Dłonie na szerokość barków, biodra w górę i w tył, głowa w przód i w dół, łokcie przy ciele, szyja neutralna."
+   },
+   {
+    "url": "https://greatist.com/health/pike-pushups",
+    "says": "Palce stóp w podłogę, plecy płasko, nogi możliwie proste, czubek głowy w dół blisko podłogi bez dotykania, powrót do prostych rąk."
+   }
+  ]
+ },
+ {
+  "slug": "front-raise-dumbbell",
+  "setup": "Stojąc pionowo, stopy na szerokość bioder-barków, kolana miękkie. Po jednym hantlu w każdej ręce, nachwyt: dłonie zwrócone do ud, gryfy hantli poziomo i w poprzek ciała. Obie ręce unoszą się RÓWNOCZEŚNIE.",
+  "start": "Klatka 1 = ręce w dole, hantle tuż PRZED udami (1-2 cm, nie oparte), łokieć 165-170°, dłonie do ud, tułów pionowo, barki w dole.",
+  "peak": "Klatka 24 = ręce prosto przed siebie, równolegle do podłogi, hantle na wysokości barków. Łokieć dalej 165-170°, dłonie w DÓŁ, gryfy poziomo. Dłonie na szerokość barków, między hantlami kilka centymetrów odstępu. Krótka pauza.",
+  "hold": "Tułów, biodra i nogi nieruchome, bez odchylania w tył. Kąt łokcia stały, obrót tylko w barkach, hantle jadą po łuku w płaszczyźnie przód-tył. Ręce równoległe, stale na szerokość barków. Nadgarstki proste, bez skręcania hantli.",
+  "mistakes": "1) Ręce zbiegające się do środka i hantle wchodzące w siebie. 2) Hantle startujące z boku ud albo przenikające uda. 3) Unoszenie ponad barki lub odchylanie tułowia. 4) Skręcanie dłoni w trakcie ruchu.",
+  "picture": "Szczyt poprawny: wysokość barków, dłonie w dół, łokcie prawie proste, tułów pionowo. Do poprawy: ręce zbiegają się do środka i wewnętrzne głowice hantli zlewają się w jedną - mają być rozsunięte na szerokość barków, z widocznym odstępem.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 165-170° (źródła: lekko ugięty)",
+   "odstęp hantli od ud 1-2 cm i kilka cm między hantlami na górze"
+  ],
+  "disagreements": "Łokcie: StrengthLog - ręce proste, BarBend, Myprotein i ATHLEAN-X - lekko ugięte; przyjęta większość. Wysokość: wszyscy wysokość barków; Myprotein pisze też o linii oczu, ATHLEAN-X dopuszcza minimalnie wyżej. Chwyt: BarBend i Myprotein - nachwyt; ATHLEAN-X niespójnie: 'dłonie do środka', a dalej neutralny lub nachwyt. Obie ręce naraz: BarBend, StrengthLog i ATHLEAN-X; Myprotein dopuszcza naprzemiennie.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do startu z przodu ud lub bioder i wysokości barków; kąt łokcia szacowany",
+  "sources": [
+   {
+    "url": "https://barbend.com/dumbbell-front-raise/",
+    "says": "Hantle przed udami, dłonie w dół, miękkie łokcie, unieść do barków na szerokość barków, pauza, nie opierać o uda."
+   },
+   {
+    "url": "https://www.myprotein.com/thezone/training/dumbbell-front-raise-exercise-proper-form-technique/",
+    "says": "Nachwyt, dłonie do ciała, kolana i łokcie lekko ugięte, dłonie na wysokość barków; razem lub naprzemiennie; bez bujania."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/shoulders-for-men/how-to-do-front-raises",
+    "says": "Hantle przed udami, stałe lekkie ugięcie łokci, ręce równolegle do podłogi; nie odchylać się i nie skręcać dłoni."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-front-raise/",
+    "says": "Hantle przed biodrami, proste ręce, unieść do wysokości barków, opuścić z kontrolą, lekki ciężar."
+   }
+  ]
+ },
+ {
+  "slug": "lateral-raise-dumbbell",
+  "setup": "Stojąc PIONOWO, stopy na szerokość bioder-barków, kolana miękkie. Po jednym hantlu w każdej ręce, chwyt neutralny: na dole dłonie zwrócone do ud, gryfy przód-tył. Obie ręce równocześnie.",
+  "start": "Klatka 1 = ręce w dole po BOKACH ciała, łokieć 160-165°, hantle 1-3 cm od bocznej strony ud, kciuki do przodu, barki w dole.",
+  "peak": "Klatka 24 = ręce na boki w kształcie T, równolegle do podłogi, dłonie na wysokości barków i nie wyżej. Ramiona 10-20° przed płaszczyzną tułowia. Łokieć dalej 160-165°, łokieć i nadgarstek na tej samej wysokości, dłonie w dół, kciuki do przodu, poziomo lub minimalnie w górę. Krótka pauza.",
+  "hold": "Tułów, głowa i nogi nieruchome, pionowo. Kąt łokcia STAŁY, obrót tylko w barkach, prowadzą łokcie. Barki nie idą do uszu. Nadgarstki proste, gryfy hantli cały czas poziomo, w kierunku przód-tył. Ruch symetryczny.",
+  "mistakes": "1) Ręce powyżej linii barków lub barki podciągnięte do uszu. 2) Dłonie wyżej niż łokcie. 3) Łokcie zginane w trakcie ruchu. 4) Hantle skręcone kciukami w dół lub przenikające uda na dole.",
+  "picture": "ok - wysokość barków, dłonie w dół, tułów pionowo. Drobna uwaga: łokcie wyglądają na prawie całkiem proste; dać widoczne, stałe ugięcie 15-20° i ręce minimalnie przed tułowiem.",
+  "app_text": "Krok 2 'Pochyl tułów minimalnie do przodu i napnij brzuch.' nie zgadza się z poradnikami: Gymshark i Garage Gym Reviews - tułów pionowo, Peloton wprost odradza pochylanie. Poprawnie: 'Stój prosto z uniesioną klatką i napnij brzuch.' Reszta ok.",
+  "estimated": [
+   "łokieć 160-165° (źródła: lekko ugięty)",
+   "10-20° przed płaszczyzną tułowia (Gravitus: 0-30°)",
+   "odstęp hantli od ud 1-3 cm"
+  ],
+  "disagreements": "Tor: Gravitus - prosto w bok lub do 30° w przód, pozostałe kąta nie podają. Wysokość: StrengthLog w jednym miejscu dopuszcza minimalnie wyżej niż poziom, ale nie ponad barki; reszta - do barków. Dłonie na górze: Gravitus - w dół, kciuki do przodu; Peloton - kciuki lekko w górę; Experience Life - od dłoni w dół po kciuki w górę. Gravitus i Peloton odradzają kciuki w dół.",
+  "confidence": "high - 6 otwartych poradników zgodnych co do wysokości barków, lekkiego ugięcia łokci i nieruchomego tułowia",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/dumbbell-lateral-raise",
+    "says": "Na dole dłonie do ciała, na górze w dół, kciuki do przodu; stałe ugięcie łokci; w bok lub do 30° w przód; stop przy barkach."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-lateral-raise/",
+    "says": "Ręce prawie proste po bokach, lekkie stałe ugięcie łokci, do poziomu, nie ponad barki; bez bujania, kręgosłup neutralnie."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/how-to-do-lateral-raises",
+    "says": "Chwyt neutralny, tułów pionowo, ręce do kształtu T, nadgarstki na wysokości łokci, prowadzić łokciami, nie ponad barki."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/lateral-raises",
+    "says": "Chwyt neutralny, miękkie łokcie, wyprostowana i stabilna sylwetka, do wysokości barków i nie wyżej."
+   },
+   {
+    "url": "https://www.onepeloton.com/blog/lateral-raises",
+    "says": "Stać prosto, nie pochylać się w przód, łokcie lekko ugięte, ręce równolegle do podłogi, kciuki lekko w górę, nigdy w dół."
+   },
+   {
+    "url": "https://experiencelife.lifetime.life/article/break-it-down-the-lateral-raise/",
+    "says": "Dłonie do ciała na starcie, lekkie ugięcie łokci, do poziomu i nie wyżej, klatka uniesiona, reszta ciała nieruchoma."
+   }
+  ]
+ }
+]

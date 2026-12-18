@@ -4,6 +4,7 @@
 cd "$(dirname "$0")/.." || exit 1
 s=$1; d=out/bridge
 cat "$d/frames/$s/done.txt"; echo
+python tools/make_brief.py --steps "$s"  # compare every step with the frames, one by one
 python tools/pack_bridge.py "$s" 2>&1 | grep -a "touches\|expected\|empty\|Error" &
 "/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b "$d/$s.blend" --python tools/check_form.py 2>&1 | grep -a "^VT\|Error" &
 wait

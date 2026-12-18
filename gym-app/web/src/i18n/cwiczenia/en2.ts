@@ -14,7 +14,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       mistakes: [
         'Lifting your back off the pad — turns the movement into an incline press and loads the lower back.',
         'Fully locking out your elbows at the top — takes tension off the shoulders and stresses the elbow joints.',
-        'Setting the seat too low — forces an excessive range of motion and puts needless stress on the shoulder joints.',
+        'Setting the seat too high — the handles start too low, which forces an excessive range of motion and puts needless stress on the shoulder joints.',
         'Dropping the weight — slamming the plates means losing control and raises the risk of injury.',
       ],
       tips: [

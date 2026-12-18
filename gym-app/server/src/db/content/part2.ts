@@ -12,7 +12,7 @@ export const contentPart2: Record<string, ExerciseContent> = {
     mistakes: [
       'Odrywanie pleców od oparcia — zamienia ruch w wyciskanie skośne i obciąża odcinek lędźwiowy.',
       'Pełne blokowanie łokci w górze — zdejmuje napięcie z barków i obciąża stawy łokciowe.',
-      'Zbyt nisko ustawione siedzisko — wymusza nadmierny zakres i niepotrzebnie obciąża stawy barkowe.',
+      'Zbyt wysoko ustawione siedzisko — uchwyty startują za nisko, co wymusza nadmierny zakres i niepotrzebnie obciąża stawy barkowe.',
       'Gwałtowne opuszczanie ciężaru — uderzanie płytami traci kontrolę i zwiększa ryzyko urazu.',
     ],
     tips: [

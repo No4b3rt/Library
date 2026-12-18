@@ -16,6 +16,21 @@ T = os.path.join(ROOT, 'out', 'bridge', 'technika')
 RAW = os.path.join(APP, 'tools', 'thumbs-ai', 'work', 'raw')
 lib = {m[0]: m[1:] for m in re.findall(r"^\s+\['([a-z0-9-]+)', '([^']+)', '(\w+)', '(\w+)'(?:, \[([^\]]*)\])?",
        open(os.path.join(APP, 'server', 'src', 'db', 'exercise-library.ts'), encoding='utf-8').read(), re.M)}
+
+
+def app_steps(slug):
+    """The steps the user reads in the app next to the loop."""
+    for n in (1, 2, 3):
+        t = open(os.path.join(APP, 'server', 'src', 'db', 'content', f'part{n}.ts'), encoding='utf-8').read()
+        m = re.search(r"^  '" + re.escape(slug) + r"': \{\s+steps: \[(.*?)\n    \],", t, re.M | re.S)
+        if m:
+            return re.findall(r"^\s+'(.*)',$", m[1], re.M)
+    return []
+
+
+if sys.argv[1] == '--steps':
+    print('\n'.join(f'APP {i}. {k}' for i, k in enumerate(app_steps(sys.argv[2]), 1)) or '!! no steps in the app')
+    sys.exit()
 font = ImageFont.truetype('arial.ttf', 20)
 n = int(os.environ.get('START', 1))
 for name in sys.argv[1:]:
@@ -32,7 +47,8 @@ for name in sys.argv[1:]:
         md += [f"## {n}. {x['slug']} ({pl})", f"- Podswietlenie: hp = {prim}; hs = {sec.replace(chr(39), '') or 'brak'}",
                f"- Sprzet i ustawienie: {x['setup']}", f"- Klatka 1: {x['start']}", f"- Klatka 24: {x['peak']}",
                f"- Stale w kazdej klatce: {x['hold']}", f"- Typowe bledy animacji: {x['mistakes']}",
-               f"- Obraz docelowy: {x['picture']}", '']
+               f"- Obraz docelowy: {x['picture']}",
+               '- Kroki w aplikacji, obok petli (kazdy musi byc widoczny w ruchu): ' + ' '.join(app_steps(x['slug'])), '']
         c, r = i % cols * 480, i // cols * 520
         p = os.path.join(RAW, x['slug'] + '.png')
         if os.path.exists(p):

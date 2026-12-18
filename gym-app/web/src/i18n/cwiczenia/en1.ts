@@ -83,7 +83,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
       tips: [
         'Dumbbells allow a greater range of motion than a barbell, but only go as deep as your shoulders are comfortable.',
-        'Slightly rotated dumbbells (thumbs toward each other) are often easier on the shoulders.',
+        'Slightly rotated dumbbells (palms partly facing each other) are often easier on the shoulders.',
       ],
     },
   },
@@ -135,7 +135,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       steps: [
         'Set the pulleys to the high position, grab the handles and stand in the middle with one foot slightly forward.',
         'Lean your torso slightly forward, bend your elbows and open your arms to the sides.',
-        'Breathe out and bring your hands together in an arc in front of you at lower-chest height.',
+        'Breathe out and bring your hands together in an arc down and in front of you, to navel or hip height.',
         'Hold for a second and squeeze your pecs hard.',
         'Breathe in and slowly open your arms back to the starting position, controlling the pull of the cables.',
       ],
@@ -394,7 +394,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
       mistakes: [
         'Twisting your torso as you lift — momentum replaces the work of the back.',
-        'Pulling the dumbbell to your chest instead of your hip — the work shifts to the shoulders.',
+        'Pulling the dumbbell to your shoulder instead of your hip — the biceps take over and the back works less.',
         'Rounding your back — stresses the spine.',
       ],
       tips: [
@@ -477,7 +477,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Breathe in and slowly guide the handle up to head height.',
       ],
       mistakes: [
-        'Bending your elbows — the movement turns into a pulldown with triceps involvement.',
+        'Bending and straightening your elbows — the movement turns into a triceps pushdown.',
         'Swinging your torso — momentum replaces the work of the back.',
         'Too much weight — makes it impossible to keep your arms straight and stay in control.',
       ],
@@ -616,7 +616,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Stand tall with the dumbbells at your sides and bend your elbows slightly.',
-        'Lean your torso forward just a little and brace your abs.',
+        'Stand upright with your chest up and brace your abs.',
         'Breathe out and raise the dumbbells out to the sides to shoulder height, leading with your elbows.',
         'Hold briefly at the top.',
         'Breathe in and slowly lower the dumbbells back to the starting position.',
@@ -685,7 +685,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Breathe in and slowly lower the dumbbells back to the starting position.',
       ],
       mistakes: [
-        'Squeezing your shoulder blades hard — the work shifts to the mid-back muscles.',
+        'Shrugging your shoulders toward your ears — the traps take over and your neck tenses up.',
         'Raising your torso during the set — momentum replaces the work of the shoulders.',
         'Rounding your back — increases the load on the spine.',
       ],
@@ -699,7 +699,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Face Pull',
     content: {
       steps: [
-        'Attach a rope to the cable at face height and grab it overhand.',
+        'Attach a rope to the cable at face height and grab the ends with your palms facing each other and thumbs toward you.',
         'Step back so your arms are straight and the rope is taut.',
         'Breathe out and pull the rope toward your face, pulling its ends apart.',
         'At the end of the movement, rotate your arms outward so your hands end up next to your ears.',
@@ -707,7 +707,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
       mistakes: [
         'Leaning back — momentum replaces the work of the shoulders.',
-        'Dropping your elbows below your hands — the work shifts to the back muscles.',
+        'Dropping your elbows below your shoulders — the work shifts to the back muscles.',
         'Too much weight — prevents full external rotation.',
       ],
       tips: [

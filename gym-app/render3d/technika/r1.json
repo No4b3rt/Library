@@ -1,0 +1,405 @@
+[
+ {
+  "slug": "bench-press-barbell",
+  "setup": "Ławka PŁASKA (0°), stojaki ze sztangą za głową, oczy pod odłożonym gryfem. Leżenie na plecach: głowa, łopatki i pośladki na ławce, łopatki ściągnięte, mały naturalny łuk w lędźwiach. Stopy płasko na podłodze po obu stronach ławki, pod kolanami. Nachwyt z kciukiem owiniętym wokół gryfu, dłonie skierowane w stronę stóp, rozstaw nieco szerszy niż barki (ok. 1,5x szerokość barków), symetrycznie.",
+  "start": "Klatka 1 = gryf lekko dotyka klatki na wysokości środka lub dolnej części mostka (linia sutków). Przedramiona PIONOWE z przodu i z boku, nadgarstki nad łokciami. Łokieć 70-85°, ramiona 45-70° od tułowia (ustawić ok. 60°).",
+  "peak": "Klatka 24 = ręce wyprostowane, łokieć 172-178°, gryf nad stawami barkowymi, ręce prostopadle do podłogi w widoku z boku.",
+  "hold": "Łopatki, pośladki i głowa nie odrywają się od ławki, stopy nieruchome. Dłonie nie ślizgają się po gryfie, gryf poziomy. Tor UKOŚNY: od środka klatki w górę i w stronę głowy (ok. 8-12 cm w poziomie), w dół tą samą drogą. Łokcie stale pod gryfem, nadgarstki proste.",
+  "mistakes": "1) Gryf opuszczany na szyję lub obojczyki. 2) Łokcie na 90° od tułowia. 3) Gryf wchodzący w klatkę albo zatrzymany wysoko nad nią. 4) W górze sztanga nad brzuchem lub twarzą zamiast nad barkami; przedramiona pochylone na dole.",
+  "picture": "Faza końcowa (proste ręce), płaska ławka i nachwyt są poprawne. Brak: nie ma stojaków, więc nie wiadomo, skąd sztanga - dodać je za głową. Tułów wygląda na uniesiony przy barkach; ma leżeć płasko, z małym łukiem. Talerze po obu stronach mają być identyczne (po prawej widać dodatkowy mały talerz).",
+  "app_text": "ok (dolna część klatki i 45-70° mieszczą się w zakresie źródeł; StrongLifts i StrengthLog mówią dokładniej o środku lub okolicy mostka)",
+  "estimated": [
+   "rozstaw 1,5x barki (źródła: nieco szerzej niż barki)",
+   "łokieć 70-85° na dole i 172-178° w górze",
+   "ramię ok. 60° jako środek między 45° a 75°",
+   "przesunięcie gryfu w stronę głowy 8-12 cm"
+  ],
+  "disagreements": "Łokcie: StrengthLog ok. 45°, StrongLifts ok. 75°, NASM tylko nie za szeroko i nie za wąsko. Dół: NASM zatrzymuje tuż nad klatką, pozostali dotykają. Wyprost: NASM bez blokowania, StrongLifts pełny. Tor: StrongLifts, StrengthLog i BarBend zgodnie ukośny, w stronę głowy.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do chwytu, łopatek, stóp i toru; dokładne kąty łokcia szacowane",
+  "sources": [
+   {
+    "url": "https://stronglifts.com/bench-press/",
+    "says": "Gryf do środka mostka, przedramiona pionowo, łokcie ok. 75°, tor ukośny nad barki, oczy pod gryfem, stopy pod kolanami, pełny wyprost."
+   },
+   {
+    "url": "https://www.strengthlog.com/bench-press/",
+    "says": "Chwyt nieco szerszy niż barki, łokcie ok. 45°, dotknięcie blisko mostka, tor skośny, łopatki w tył i w dół, stopy nieruchome."
+   },
+   {
+    "url": "https://barbend.com/bench-press/",
+    "says": "Start nad barkami, gryf do klatki, wyciskanie w górę i w stronę głowy, pośladki i górne plecy na ławce, bez odbijania."
+   },
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bench-press",
+    "says": "Dłonie nieco szerzej niż barki, stop tuż nad klatką, stopy płasko, łopatki ściągnięte, wyprost bez pełnej blokady."
+   }
+  ]
+ },
+ {
+  "slug": "decline-bench-press-barbell",
+  "setup": "Ławka ze skosem UJEMNYM 15-30° (ustawić 20°): głowa NIŻEJ niż biodra. Ćwiczący leży na PLECACH, twarzą i klatką do góry. Kolana zgięte ok. 90° na wyższym końcu ławki, podudzia zaczepione pod wałkami, wałki opierają się o przód podudzi tuż nad stopami. Stojaki przy głowie, oczy pod gryfem. Nachwyt z kciukiem wokół gryfu, nieco szerszy niż barki, łopatki ściągnięte.",
+  "start": "Klatka 1 = gryf lekko dotyka DOLNEJ części klatki, na linii sutków lub tuż pod nią. Przedramiona pionowo względem podłogi, łokieć 70-85°, ramiona ok. 45-60° od tułowia.",
+  "peak": "Klatka 24 = ręce wyprostowane, łokieć 172-178°, prostopadle do PODŁOGI (nie do ławki). Przez pochylenie tułowia gryf wypada wtedy nad dolną częścią klatki / mostkiem, a nie nad twarzą.",
+  "hold": "Plecy, głowa i pośladki na ławce. Nogi nieruchome, podudzia cały czas pod wałkami. Gryf poziomy, dłonie nie przesuwają się po nim. Tor prawie pionowy względem podłogi, zawsze do tego samego miejsca na dolnej klatce. Kąt ławki stały.",
+  "mistakes": "1) Postać leżąca na brzuchu (tak jak na obrazku!). 2) Głowa wyżej niż biodra - to skos dodatni. 3) Gryf opuszczany na szyję. 4) Nogi luźno nad wałkami lub stopy na podłodze, więc ciało zjechałoby z ławki.",
+  "picture": "CAŁKOWICIE ŹLE, nie kopiować: mężczyzna leży na BRZUCHU, twarzą w dół, a sztanga znajduje się nad jego górnymi plecami i karkiem. Klatka jest podświetlona na plecach postaci. Ma leżeć na plecach, twarzą do góry, gryf nad dolną klatką. Z obrazka można wziąć tylko skos ławki, wałki i stojaki; wałki mają leżeć na przodzie podudzi, nie na łydkach.",
+  "app_text": "ok",
+  "estimated": [
+   "skos 20° (w zakresie 15-30° ze źródeł)",
+   "łokieć 70-85° na dole i 172-178° w górze",
+   "ramiona 45-60° (Healthline: ok. 45°)",
+   "ręce pionowo względem podłogi w górze (z równowagi sztangi; BarBend: nad mostkiem, a nie nad barkami)"
+  ],
+  "disagreements": "Miejsce dotknięcia: BOXROX tuż pod linią sutków, SWEAT dolna klatka, Healthline środek klatki; przyjęto dolną klatkę. Skos: Healthline i BOXROX 15-30°, BarBend ok. 15°. SWEAT dopuszcza zatrzymanie tuż nad klatką. SWEAT prowadzi łokcie na zewnątrz, Healthline ok. 45°.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do leżenia na plecach, zaczepienia nóg, skosu i chwytu; kąty łokcia szacowane",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/decline-bench",
+    "says": "Skos 15-30°, stopy zabezpieczone, oczy pod gryfem, chwyt nieco szerszy niż barki, łokcie ok. 45°, gryf do środka klatki, wyprost."
+   },
+   {
+    "url": "https://www.boxrox.com/decline-bench-p82443663/",
+    "says": "Skos 15-30°, stopy zaczepione, chwyt szerszy niż barki, gryf tuż pod linię sutków, w górze ręce proste nad klatką."
+   },
+   {
+    "url": "https://sweat.com/exercises/decline-bench-press",
+    "says": "Wałek na przodzie kostek, kolana 90°, nachwyt nieco szerszy niż barki, gryf do dolnej klatki, w górze łokcie proste nad klatką."
+   },
+   {
+    "url": "https://barbend.com/decline-bench-press/",
+    "says": "Skos ok. 15°, stopy najlepiej zabezpieczone, łokcie pod ciężarem na dole, w górze gryf nad mostkiem, a nie nad barkami."
+   }
+  ]
+ },
+ {
+  "slug": "bench-press-dumbbell",
+  "setup": "Ławka PŁASKA, leżenie na plecach, głowa, łopatki i pośladki na ławce, łopatki ściągnięte, lekki łuk w lędźwiach. Stopy płasko na podłodze po bokach ławki. Po jednym hantlu w dłoni, nachwyt: wnętrza dłoni w stronę STÓP, kciuki do środka, trzonki w jednej linii w poprzek ciała (dozwolony lekki obrót do środka, max 20-30°).",
+  "start": "Klatka 1 = hantle na dole, po obu bokach klatki, trzonki na wysokości środka klatki / linii sutków. Ramiona równolegle do podłogi lub minimalnie niżej, ok. 45-60° od tułowia. Łokieć 80-90°, przedramiona pionowe, nadgarstki nad łokciami.",
+  "peak": "Klatka 24 = ręce wyprostowane, łokieć 172-178°, hantle nad stawami barkowymi, zbliżone do siebie, ale NIE stykają się (odstęp głowic ok. 5-10 cm).",
+  "hold": "Łopatki, głowa i pośladki na ławce, stopy nieruchome. Przedramiona pionowo przez cały ruch, nadgarstki proste. Hantle poziomo, nie kołyszą się i nie obracają w dłoni. Tor po lekkim łuku: w górę i do środka, w dół tą samą drogą. Obie ręce równo.",
+  "mistakes": "1) Hantle wchodzące w klatkę na dole - mają być OBOK niej. 2) Łokcie na 90° od tułowia, na wysokości barków. 3) Hantle zderzające się w górze. 4) Przedramiona rozchylone na boki jak w rozpiętkach.",
+  "picture": "ok - faza końcowa: płaska ławka, nachwyt, proste ręce nad barkami, hantle się nie stykają. Dolnej pozycji obrazek nie pokazuje.",
+  "app_text": "Błąd w drugiej wskazówce: kciuki skierowane do siebie to zwykły pełny nachwyt, a nie hantle obrócone; wygodniejszy dla barków jest chwyt zbliżony do neutralnego (BarBend, PureGym). Jest: „Lekko obrócone hantle (kciuki do siebie) często są wygodniejsze dla barków.” Ma być: „Lekko obrócone hantle (wnętrza dłoni częściowo zwrócone do siebie) często są wygodniejsze dla barków.” Ten sam błąd jest w wersji angielskiej (en1.ts): (thumbs toward each other) zmienić na (palms partly facing each other). Kroki i błędy ok.",
+  "estimated": [
+   "ramiona 45-60° od tułowia (źródła: nie rozstawiać, kształt strzałki)",
+   "łokieć 80-90° na dole i 172-178° w górze",
+   "odstęp hantli 5-10 cm",
+   "obrót do środka max 20-30°"
+  ],
+  "disagreements": "Głębokość: BarBend ramię równolegle lub niżej, Legion do mocnego rozciągnięcia z trzonkami na linii sutków, ACE lekkie dotknięcie klatki, StrengthLog do barków. Łokcie: PureGym i BarBend przy ciele, ACE pozwala je rozstawić dla klatki. Chwyt: ACE i PureGym dłonie w stronę stóp, Legion dowolny wygodny.",
+  "confidence": "high - 5 otwartych poradników zgodnych co do toru, wyprostu i pozycji na ławce; kąt ramion od tułowia szacowany",
+  "sources": [
+   {
+    "url": "https://legionathletics.com/dumbbell-bench-press/",
+    "says": "Trzonki na linii sutków na dole, w górze wyprost nad barkami, hantle zbliżają się, ale nie muszą się stykać, stopy płasko."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/chest/bench-press/dumbbell-bench-press/",
+    "says": "Dłonie w stronę stóp, hantle po bokach środka klatki, łokcie jak strzałka, pełny wyprost; chwyt neutralny odciąża barki."
+   },
+   {
+    "url": "https://barbend.com/dumbbell-bench-press/",
+    "says": "Ramię równolegle do podłogi lub niżej, łokcie nie na boki, wyciskać w górę i do środka, chwyt neutralny łagodniejszy dla stawów."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/",
+    "says": "Nachwyt, dłonie w przód, nadgarstki neutralne, hantle do środka klatki nieco szerzej przy pachach, w górze pełny wyprost."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-chest-press/",
+    "says": "Hantle kontrolowanie w dół do barków, potem w górę do prostych rąk."
+   }
+  ]
+ },
+ {
+  "slug": "chest-fly-dumbbell",
+  "setup": "Ławka PŁASKA (0°), leżenie na plecach, głowa, łopatki i pośladki na ławce, łopatki ściągnięte, klatka uniesiona. Stopy płasko na podłodze po obu stronach ławki. Po jednym hantlu w dłoni, chwyt neutralny: w górze wnętrza dłoni zwrócone DO SIEBIE, trzonki równolegle do tułowia.",
+  "start": "Klatka 1 = ręce rozłożone szeroko na boki, na linii środka klatki. Dłonie na wysokości klatki, NIE niżej niż barki. Łokieć 150-160°, lekko poniżej lub na poziomie dłoni, wnętrza dłoni do sufitu. Wyraźne rozciągnięcie klatki.",
+  "peak": "Klatka 24 = hantle nad klatką, wnętrza dłoni do siebie, łokieć dalej 150-160°, odstęp hantli 5-10 cm (bez zetknięcia). Ręce prawie pionowo.",
+  "hold": "Kąt w łokciu STAŁY w każdej klatce (max +/-5°); ruch tylko w stawach barkowych. Dłonie jadą po szerokim łuku jak przy obejmowaniu beczki, nie po prostej. Nadgarstki proste. Tułów, głowa i stopy nieruchome, łopatki na ławce. Obie ręce symetrycznie.",
+  "mistakes": "1) Zginanie i prostowanie łokci - robi się wyciskanie. 2) Ławka skośna zamiast płaskiej. 3) Ręce opadające poniżej barków. 4) Chwyt jak do wyciskania (dłonie w stronę stóp) albo hantle zderzające się w górze.",
+  "picture": "ŹLE: oparcie jest podniesione na ok. 40-50°, to rozpiętki na skosie dodatnim, czyli inne ćwiczenie. Ławka ma być PŁASKA. Szeroko rozłożone ręce z lekko ugiętymi łokciami i dłonie do góry są poprawne jako klatka 1 (start), nie 24.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 150-160° (źródła: lekko ugięty, prawie prosty)",
+   "odstęp hantli 5-10 cm w górze",
+   "tolerancja kąta łokcia +/-5°",
+   "kąt oparcia na obrazku oceniony wzrokowo"
+  ],
+  "disagreements": "Głębokość: StrengthLog tak nisko, jak się da; Healthline i PureGym nie niżej niż barki / klatka - przyjęto granicę barków. Góra: StrengthLog nad klatką, PureGym na linii uszu i bez stykania, Healthline nad głową; przyjęto nad klatką, jak w aplikacji.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do stałego lekkiego ugięcia łokci, łuku i stóp, a 2 z nich podają dłonie do siebie",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/exercise-fitness/dumbbell-chest-fly",
+    "says": "Płaska ławka, dłonie do siebie, łokcie lekko ugięte, łuk do linii klatki, ręce nie niżej niż barki, stopy po bokach ławki."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/chest/chest-fly/dumbbell-chest-fly/",
+    "says": "Dłonie do siebie, miękkie łokcie, łuk aż ręce prawie równoległe do podłogi, nie niżej niż klatka, hantle się nie stykają."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-chest-fly/",
+    "says": "Łokcie lekko ugięte i w stałej pozycji, ruch z barku, łuk na boki i z powrotem nad klatkę, łopatki ściągnięte."
+   }
+  ]
+ },
+ {
+  "slug": "cable-crossover",
+  "setup": "Brama z dwoma wyciągami, OBA bloczki wysoko (nad głową, co najmniej na wysokości głowy). Ćwiczący stoi pośrodku, TYŁEM do linii wyciągów, o krok przed nią, więc bloczki są po bokach i lekko z tyłu. Postawa wykroczna: jedna stopa z przodu, kolano lekko ugięte. Tułów pochylony w przód 10-15° z prostymi plecami. Uchwyt w każdej dłoni: lewa ręka - lewy wyciąg, prawa - prawy.",
+  "start": "Klatka 1 = ręce otwarte na boki i lekko w górę, dłonie na wysokości barków, minimalnie za linią tułowia (do 10°). Łokieć 150-160°, skierowany w tył i na bok, wnętrza dłoni w przód / w dół. Linka, dłoń i przedramię mniej więcej w jednej linii do bloczka. Płytki stosu uniesione.",
+  "peak": "Klatka 24 = dłonie spotykają się przed ciałem, na wysokości pępka lub bioder, 20-30 cm przed tułowiem, wnętrza dłoni do siebie lub lekko w dół. Łokieć dalej 150-160°. Krótka pauza z napiętą klatką. Bez krzyżowania (wersja podstawowa).",
+  "hold": "Kąt w łokciu stały, ruch tylko w barkach, dłonie jadą po łuku w dół i do środka. Tułów i stopy nieruchome, pochylenie stałe, barki ściągnięte w dół. Linki zawsze napięte i PROSTE od bloczka do uchwytu, biegną na zewnątrz rąk, nigdy przez tułów ani głowę. Stosy jadą w górę, gdy dłonie się schodzą.",
+  "mistakes": "1) Prostowanie łokci w dół jak w prostowaniu na triceps. 2) Linka przechodząca przez ramię lub tułów. 3) Postać ustawiona twarzą do wyciągów lub dokładnie w ich linii. 4) Kołysanie tułowiem, stosy nieruchome mimo ruchu rąk.",
+  "picture": "ok - faza końcowa: wysokie wyciągi, wykrok, lekkie pochylenie, dłonie razem na wysokości bioder. Poprawić szczegóły: podwójne taśmy uchwytów są splątane (zrobić jeden prosty uchwyt na linkę), postać ustawić o krok przed linią wyciągów.",
+  "app_text": "Drobna różnica, nie błąd: przy górnych wyciągach FitnessVolt i SWEAT prowadzą dłonie do bioder, tak pokazuje też obrazek, a aplikacja (jak OriGym) kończy na dolnej klatce. Jeśli tekst ma pasować do animacji - jest: „Z wydechem zbliż dłonie łukiem przed sobą na wysokości dolnej części klatki.” Może być: „Z wydechem zbliż dłonie łukiem w dół i przed siebie, na wysokość pępka lub bioder.” Reszta ok.",
+  "estimated": [
+   "łokieć 150-160°",
+   "pochylenie 10-15° (źródła: lekko)",
+   "dłonie 20-30 cm przed tułowiem (OriGym: ok. 30 cm)",
+   "cofnięcie rąk do 10° za tułów"
+  ],
+  "disagreements": "Bloczki: StrengthLog na samej górze, SWEAT wysokość głowy, FitnessVolt i BarBend barki lub wyżej, Legion barki. Koniec: FitnessVolt i SWEAT biodra, OriGym dolna klatka lub brzuch, BarBend mostek, Legion klatka (przy niższych bloczkach). Pochylenie: FitnessVolt odradza, StrengthLog, OriGym i BarBend lekko w przód. Krzyżowanie dłoni: tylko BarBend i Legion.",
+  "confidence": "medium - 6 otwartych poradników zgodnych co do ustawienia, wykroku i stałych łokci, ale różnią się wysokością końca ruchu",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/standing-cable-chest-fly/",
+    "says": "Uchwyty na górze, krok w przód, bloczki lekko z tyłu, lekkie pochylenie, łokcie stale lekko ugięte, dłonie spotykają się przed ciałem."
+   },
+   {
+    "url": "https://fitnessvolt.com/high-to-low-crossover-guide/",
+    "says": "Bloczki na barkach lub wyżej, wykrok, start na wysokości barków, łuk, dłonie razem przed biodrami, bez pochylania."
+   },
+   {
+    "url": "https://sweat.com/exercises/cable-cross-over.md",
+    "says": "Bloczki na wysokości głowy, tyłem do nich, wykrok, dłonie do środka, stykają się na wysokości bioder, łokcie lekko ugięte."
+   },
+   {
+    "url": "https://www.origym.co.uk/blog/cable-crossover/",
+    "says": "Wysokie bloczki, postawa wykroczna, lekkie pochylenie, łokcie ugięte, dłonie ok. 30 cm przed dolną klatką lub brzuchem."
+   },
+   {
+    "url": "https://barbend.com/cable-crossover/",
+    "says": "Bloczki na barkach lub nieco wyżej, mały krok, lekkie pochylenie, ręka startuje tuż za tułowiem, dłonie krzyżują się przy mostku."
+   },
+   {
+    "url": "https://legionathletics.com/cable-crossover/",
+    "says": "Bloczki na wysokości barków, 1-2 kroki w przód, ręce lekko za tułowiem, stałe lekkie ugięcie, dłonie krzyżują się przed klatką."
+   }
+  ]
+ },
+ {
+  "slug": "chest-press-machine",
+  "setup": "Maszyna siedząca do wyciskania POZIOMEGO. Siedzisko tak wysoko, by uchwyty były na środku klatki / linii sutków. Głowa, łopatki i pośladki przy oparciu, łopatki ściągnięte w tył i w dół, stopy płasko na podłodze. Chwyt neutralny na pionowych uchwytach (kciuki w górę, wnętrza dłoni do siebie), nadgarstki proste. Ramiona maszyny obracają się wokół osi POZIOMEJ (nad głową lub pod siedziskiem) i jadą w przód.",
+  "start": "Klatka 1 = uchwyty przy klatce, najdalej na równi z jej przodem. Łokieć 80-90°, ramiona ok. 45° od tułowia, przedramiona poziomo w kierunku wyciskania. Płytki tuż nad resztą stosu, nie odłożone.",
+  "peak": "Klatka 24 = ręce wypchnięte w przód na wysokości klatki, łokieć 165-172° (prawie proste, bez blokady). Łopatki zostają na oparciu.",
+  "hold": "Plecy, głowa i pośladki przy oparciu, stopy nieruchome. Barki nie wysuwają się do przodu ani nie idą do uszu. Dłonie nie ślizgają się, nadgarstki w linii przedramion. Uchwyty jadą razem z ramionami maszyny po łuku wokół osi. Stos idzie w górę przy wypychaniu i w dół przy powrocie.",
+  "mistakes": "1) Ramiona maszyny rozchodzące się na boki jak w butterfly. 2) Uchwyty na wysokości barków lub brzucha. 3) Plecy odrywające się od oparcia przy wyproście. 4) Łokcie zablokowane na 180° albo uniesione na 90° od tułowia.",
+  "picture": "Poza ok (faza końcowa, plecy przy oparciu, uchwyty na wysokości klatki). ŹLE jest mechanizm: ramiona wiszą na PIONOWYCH sworzniach u góry, jak w maszynie butterfly, więc mogłyby tylko zataczać łuk na boki, a nie jechać w przód. Dać oś poziomą, poprzeczną, nad głową lub pod siedziskiem.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 80-90° na starcie i 165-172° na końcu",
+   "oś ramion pozioma, poprzeczna (z geometrii wyciskania; Breaking Muscle mówi tylko, że oś bywa nad lub pod siedziskiem)",
+   "ocena sworzni na obrazku wzrokowo"
+  ],
+  "disagreements": "Głębokość: ACE uchwyty nie dalej niż przód klatki, NASM zatrzymuje tuż przed pełnym zgięciem, Breaking Muscle do mocnego rozciągnięcia lub lekkiego dotknięcia ogranicznika. Wyprost: NASM i ACE bez blokady, Breaking Muscle prosto lub prawie, StrengthLog proste. Chwyt: tylko NASM podaje neutralny.",
+  "confidence": "high - 3 szczegółowe poradniki zgodne co do wysokości uchwytów, pleców i braku blokady; chwyt i 45° podaje tylko NASM",
+  "sources": [
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/chest-press-machine",
+    "says": "Uchwyty na środku klatki, chwyt neutralny, łokcie ok. 45° od ciała, plecy na oparciu, wyprost bez blokady, stop przed pełnym zgięciem."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/",
+    "says": "Uchwyty na linii sutków i nie głębiej niż przód klatki, nadgarstki neutralne, łopatki na oparciu, wyprost bez blokowania."
+   },
+   {
+    "url": "https://breakingmuscle.com/chest-press-machine/",
+    "says": "Uchwyty na wysokości sutków, głowa, łopatki i pośladki na podparciu, stopy płasko, łokcie prawie proste, nie odbijać od ograniczników."
+   },
+   {
+    "url": "https://www.strengthlog.com/machine-chest-press/",
+    "says": "Wypychać uchwyty do prostych rąk i wracać kontrolowanie; szczegółów ustawienia brak."
+   }
+  ]
+ },
+ {
+  "slug": "pec-deck",
+  "setup": "Maszyna butterfly z pionowymi UCHWYTAMI (wersja z obrazka i aplikacji, bez poduszek na łokcie). Siedzisko tak, by uchwyty były na wysokości klatki, a dłonie, łokcie i barki prawie na jednym poziomie. Plecy i pośladki przy oparciu, klatka uniesiona, łopatki ściągnięte, stopy płasko. Chwyt neutralny, wnętrza dłoni do siebie. Ramiona maszyny obracają się wokół PIONOWYCH osi nad barkami.",
+  "start": "Klatka 1 = ręce rozłożone na boki, dłonie na linii barków lub minimalnie za nią (max 5-10°), wyraźne rozciągnięcie klatki. Łokieć 150-160°, ramiona prawie poziomo. Płytki uniesione tuż nad resztą stosu.",
+  "peak": "Klatka 24 = uchwyty SPOTYKAJĄ SIĘ przed środkiem klatki (odstęp 0-5 cm), ręce wyciągnięte w przód, łokieć dalej 150-160°. Krótka pauza.",
+  "hold": "Kąt w łokciu stały, ruch tylko w barkach, po szerokim poziomym łuku. Łokcie na wysokości dłoni, skierowane na boki, nie opadają. Plecy przy oparciu, barki w tyle i w dole. Dłonie stale na uchwytach, ramiona maszyny obracają się razem z nimi wokół osi. Stos w górę przy schodzeniu się rąk.",
+  "mistakes": "1) Zginanie i prostowanie łokci, czyli wyciskanie zamiast łuku. 2) Uchwyty zatrzymane na szerokość barków zamiast razem. 3) Ręce cofnięte daleko za plecy. 4) Barki wysuwające się do przodu lub uchwyty przesuwane po prostej bez obrotu ramion maszyny.",
+  "picture": "Częściowo źle: maszyna, oparcie i wysokość uchwytów ok, ale to środek ruchu - uchwyty są na szerokość barków, a na szczycie mają się zejść przed mostkiem. Łokcie opadają poniżej dłoni i są przy tułowiu, więc poza wygląda jak wyciskanie; mają być na boki, prawie na wysokości dłoni.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 150-160°",
+   "cofnięcie rąk max 5-10° za barki",
+   "odstęp uchwytów 0-5 cm",
+   "chwyt neutralny (wynika z pionowych uchwytów na obrazku)"
+  ],
+  "disagreements": "Wersja: StrengthLog (pec deck) opisuje poduszki na łokcie z poziomymi ramionami, Legion obie wersje, BarBend i StrengthLog (machine fly) uchwyty. Wysokość: klatka u Legion i StrengthLog, pachy u BarBend. Start: Legion pozwala na łokcie lekko za tułowiem, BarBend do mocnego rozciągnięcia. Chwyt: Legion woli dłonie w dół, jeśli maszyna pozwala.",
+  "confidence": "high - 4 otwarte strony z 3 serwisów zgodne co do pleców, stałego ugięcia łokci i spotkania uchwytów przed klatką",
+  "sources": [
+   {
+    "url": "https://legionathletics.com/pec-deck/",
+    "says": "Uchwyty na wysokości klatki, stałe lekkie ugięcie łokci, start łokciami lekko za tułowiem, uchwyty razem przed klatką, plecy na oparciu."
+   },
+   {
+    "url": "https://www.strengthlog.com/machine-chest-fly/",
+    "says": "Uchwyty na wysokości klatki, lekko ugięte łokcie w stałej pozycji, uchwyty spotykają się przed ciałem, plecy stale na oparciu."
+   },
+   {
+    "url": "https://barbend.com/chest-flye-machine/",
+    "says": "Uchwyty na wysokości pach, ręce długie z lekkim ugięciem, złączyć przed klatką, wracać do mocnego rozciągnięcia, plecy na oparciu."
+   },
+   {
+    "url": "https://www.strengthlog.com/pec-deck/",
+    "says": "Wersja z poduszkami: ramiona poziomo, łokcie przy poduszkach, poduszki spotykają się przed ciałem."
+   }
+  ]
+ },
+ {
+  "slug": "push-up",
+  "setup": "Podłoga, bez sprzętu. Podpór przodem na dłoniach i palcach stóp. Dłonie płasko, nieco szerzej niż barki, palce w przód, nadgarstki pod barkami w górnej pozycji. Nogi proste, stopy razem lub na szerokość bioder, pięty nad podłogą. Ciało w jednej linii od głowy do pięt.",
+  "start": "Klatka 1 = DÓŁ: klatka 2-5 cm nad podłogą, ciało proste i prawie równoległe do podłogi. Łokieć 70-85°, łokcie nad nadgarstkami, ramiona ok. 45° od tułowia (z góry kształt strzałki, nie litery T), przedramiona pionowe.",
+  "peak": "Klatka 24 = GÓRA: ręce wyprostowane, łokieć 172-178°, barki pionowo nad nadgarstkami, ciało dalej proste (biodro i kolano 175-180°).",
+  "hold": "Dłonie i palce stóp przyklejone do podłogi, nie ślizgają się i nie obracają. Głowa, łopatki, miednica i pięty w jednej linii w każdej klatce; całe ciało obraca się jak deska wokół palców stóp. Klatka i biodra wznoszą się równocześnie. Głowa neutralnie, wzrok na podłogę tuż przed dłońmi.",
+  "mistakes": "1) Biodra opadające lub uniesione. 2) Łokcie na 90° od tułowia. 3) Opuszczanie samej głowy zamiast klatki. 4) Ślizgające się dłonie lub stopy i klatka wchodząca w podłogę.",
+  "picture": "ok - górna pozycja: proste ręce, proste ciało, palce w przód. Drobne: głowa uniesiona i wzrok za daleko w przód, ma być w linii kręgosłupa; dłonie ustawić nieco szerzej niż barki.",
+  "app_text": "Kroki i błędy ok. Wskazówka brzmi dwuznacznie, jakby dłonie miały leżeć na kolanach. Jest: „Wersja łatwiejsza: pompki z dłońmi na ławce lub na kolanach.” Ma być: „Wersja łatwiejsza: pompki z dłońmi na ławce albo w podporze na kolanach.” Wersja angielska jest poprawna.",
+  "estimated": [
+   "ramiona ok. 45° od tułowia (z aplikacji; Legion podaje 15-20 cm od tułowia, Nerd Fitness kształt strzałki)",
+   "łokieć 70-85° na dole i 172-178° w górze",
+   "klatka 2-5 cm nad podłogą (Legion: 2,5-5 cm)"
+  ],
+  "disagreements": "Pętla: powtórzenie zaczyna się w górze, ale przyjęto zasadę start = dół, szczyt = koniec wysiłku. Głębokość: StrengthLog, BarBend, ACE i Nerd Fitness do dotknięcia podłogi, Legion 2,5-5 cm nad nią, aplikacja tuż nad. Dłonie: ACE na szerokość barków, StrengthLog, Legion i Nerd Fitness nieco szerzej. Łokcie: ACE na zewnątrz, Nerd Fitness blisko ciała, Legion pośrednio.",
+  "confidence": "high - 5 otwartych poradników zgodnych co do linii ciała, zakresu i prostych rąk w górze; kąt łokci w stopniach szacowany",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/push-up/",
+    "says": "Dłonie nieco szerzej niż barki, prosta linia od głowy do stóp, w dół do podłogi, w górę do prostych rąk."
+   },
+   {
+    "url": "https://legionathletics.com/push-up/",
+    "says": "Dłonie nieco szerzej niż barki, łokcie 15-20 cm od tułowia na dole, klatka 2,5-5 cm nad podłogą, ciało proste."
+   },
+   {
+    "url": "https://barbend.com/push-up/",
+    "says": "Barki nad nadgarstkami, łokcie nad nadgarstkami, klatka lekko dotyka podłogi, sztywna deska, wzrok tuż przed dłonie."
+   },
+   {
+    "url": "https://www.nerdfitness.com/blog/proper-push-up/",
+    "says": "Dłonie nieco szerzej niż barki, z góry kształt strzałki, łokcie 90° lub mniej, biodra nie opadają, w górze ręce proste."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/",
+    "says": "Dłonie ok. szerokości barków, palce w przód lub lekko do środka, sztywny tułów, głowa w linii, klatka do podłogi."
+   }
+  ]
+ },
+ {
+  "slug": "dips-chest",
+  "setup": "Dwie równoległe poręcze, rozstaw na szerokość barków lub minimalnie szerzej. Chwyt neutralny: wnętrza dłoni do siebie, kciuki owinięte, nasady dłoni na poręczach. Ciało wisi między poręczami, stopy nie dotykają podłogi. Tułów pochylony w przód 20-30° (wersja na klatkę), kolana ugięte ok. 90°, stopy za sobą, kostki skrzyżowane.",
+  "start": "Klatka 1 = DÓŁ: barki na wysokości łokci lub 1-3 cm niżej, ramiona równolegle do podłogi. Łokieć 80-90°, skierowany w tył i lekko na zewnątrz (do 45° od tułowia), przedramiona pionowe. Tułów pochylony 25-30°.",
+  "peak": "Klatka 24 = GÓRA: ręce prawie proste, łokieć 170-175°, barki nad dłońmi, odsunięte od uszu. Tułów dalej pochylony ok. 15-20°.",
+  "hold": "Dłonie i poręcze nieruchome. Pochylenie w przód widoczne w każdej klatce. Nogi nie bujają się, kąt kolan i skrzyżowanie kostek stałe. Przedramiona możliwie pionowe. Ciało jedzie w górę i w dół prawie pionowo. Barki w tyle i w dole, głowa w linii z tułowiem, wzrok w dół przed siebie.",
+  "mistakes": "1) Pionowy tułów - to dipy na triceps. 2) Barki dużo poniżej łokci. 3) Łokcie mocno na boki. 4) Poręcze lub nogi przechodzące przez siebie albo stopy oparte o ramę czy podłogę; barki podciągnięte do uszu.",
+  "picture": "ok - dolna faza, czyli klatka 1 (nie 24): pochylenie ok. 25-30°, łokcie w tył, chwyt i ugięte nogi poprawne. Drobne: kostki nie są skrzyżowane (aplikacja każe je skrzyżować), głowa nieco zadarta.",
+  "app_text": "ok",
+  "estimated": [
+   "tułów 15-20° w górze i 25-30° na dole (PureGym: 20-30°)",
+   "łokieć 170-175° w górze",
+   "barki 1-3 cm poniżej łokci",
+   "kolana ok. 90°"
+  ],
+  "disagreements": "Pętla: powtórzenie zaczyna się w górze, przyjęto start = dół. Głębokość: StrongLifts i StrengthLog barki poniżej łokci, PureGym łokieć ok. 90° z barkami poniżej łokci, The Manual do rozciągnięcia. Wyprost: StrongLifts pełny, PureGym i The Manual bez blokady. Rozstaw: StrengthLog szerokość barków, The Manual szerzej. Pochylenie: StrongLifts lekkie, PureGym 20-30°.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do chwytu, głębokości i ugiętych nóg; 20-30° w stopniach podaje tylko PureGym",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/chest/dips/",
+    "says": "Dłonie do środka, pochylenie 20-30°, łokcie ok. 90°, barki poniżej łokci, kolana ugięte, stopy za ciałem, bez pełnej blokady."
+   },
+   {
+    "url": "https://stronglifts.com/dips/",
+    "says": "Łokcie ok. 45°, przedramiona pionowo, barki poniżej łokci, kolana ugięte i stopy skrzyżowane, lekkie pochylenie, w górze wyprost."
+   },
+   {
+    "url": "https://www.strengthlog.com/bar-dip/",
+    "says": "Poręcze ok. szerokości barków, łokcie w tył, nie na boki, bark poniżej łokcia, skrzyżowane kostki, lekko ugięte kolana."
+   },
+   {
+    "url": "https://themanual.com/fitness/how-to-do-chest-dips",
+    "says": "Dłonie do środka, mocniejsze pochylenie to więcej klatki, łokcie nie na boki, kolana ugięte, w górze lekko ugięte łokcie."
+   }
+  ]
+ },
+ {
+  "slug": "bench-press-smith",
+  "setup": "Suwnica Smitha z PŁASKĄ ławką (0°) na środku, między prowadnicami. Ławka przesunięta tak, by gryf schodził na środek lub dół klatki (linia sutków). Leżenie na plecach: głowa, łopatki i pośladki na ławce, łopatki ściągnięte, stopy płasko na podłodze. Nachwyt z kciukiem wokół gryfu, nieco szerszy niż barki, symetrycznie. Haki odwrócone od kołków, ograniczniki tuż poniżej najniższej pozycji gryfu.",
+  "start": "Klatka 1 = gryf lekko dotyka klatki na linii sutków lub tuż pod nią. Przedramiona pionowe, nadgarstki nad łokciami, łokieć 75-90°, ramiona ok. 45-60° od tułowia.",
+  "peak": "Klatka 24 = ręce wyprostowane, łokieć 170-175°. Przy pionowych prowadnicach gryf zostaje nad tym samym miejscem klatki, więc ręce są w widoku z boku pochylone ok. 10° w stronę stóp.",
+  "hold": "Gryf porusza się WYŁĄCZNIE po prostej wzdłuż prowadnic, bez łuku, przechyłu i obrotu na boki; tuleje zostają na prowadnicach. Ławka, rama i ograniczniki nieruchome. Łopatki i pośladki na ławce, stopy w miejscu. Haki nie zahaczają w czasie powtórzeń. Nadgarstki proste.",
+  "mistakes": "1) Ławka skośna zamiast płaskiej. 2) Tor gryfu po łuku jak przy wolnej sztandze. 3) Gryf schodzący na szyję lub obojczyki, bo ławka jest źle ustawiona. 4) Gryf oderwany od prowadnic; przy skośnych prowadnicach tor odchodzący w górę od głowy zamiast w jej stronę.",
+  "picture": "ŹLE: oparcie ławki jest podniesione na ok. 30-40°, to wyciskanie na skosie dodatnim. Ławka ma być PŁASKA, a gryf nad linią sutków. Suwnica, pionowe prowadnice, nachwyt i proste ręce (faza końcowa) ok. Dodać widoczne haki i ograniczniki.",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 75-90° na dole (SET FOR SET: ok. 90°) i 170-175° w górze",
+   "ramiona 45-60° od tułowia (źródła: ok. 45°)",
+   "pochylenie rąk ok. 10° w górze (z geometrii pionowego toru)",
+   "kąt oparcia na obrazku oceniony wzrokowo"
+  ],
+  "disagreements": "Prowadnice: pionowe albo skośne 5-12°; przy skośnych SET FOR SET i REP Fitness każą ułożyć się tak, by gryf w górę szedł w stronę głowy. Przyjęto pionowe, jak na obrazku. Dotknięcie: REP środek lub dół klatki, FitnessVolt sutki lub tuż pod, SET FOR SET sutki albo kilka cm nad klatką. Łokcie: REP i SET FOR SET ok. 45°, FitnessVolt ustawia chwyt przy ramionach 70-75°.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do ustawienia ławki, chwytu i miejsca dotknięcia",
+  "sources": [
+   {
+    "url": "https://ca.repfitness.com/blogs/training/smith-machine-bench-press",
+    "says": "Gryf nad środkiem lub dołem klatki, na dole tuż pod sutkami, łokcie ok. 45°, chwyt nieco szerszy niż barki, ograniczniki przy klatce."
+   },
+   {
+    "url": "https://www.setforset.com/blogs/news/smith-machine-bench-press",
+    "says": "Ławka wyśrodkowana, gryf na linii sutków, łokcie ok. 45°, przedramiona pionowo, skośny tor w stronę głowy, haki przez ruch nadgarstków."
+   },
+   {
+    "url": "https://fitnessvolt.com/smith-bench-press/",
+    "says": "Płaska ławka na środku między prowadnicami, gryf na dolną klatkę przy sutkach, pełny wyprost, ramiona zabezpieczające nisko."
+   },
+   {
+    "url": "https://www.strengthlog.com/smith-machine-bench-press/",
+    "says": "Chwyt nieco szerszy niż barki, łopatki w tył i w dół, gryf dotyka klatki, tor całkowicie prosty."
+   }
+  ]
+ },
+ {
+  "slug": "floor-press-dumbbell",
+  "setup": "Leżenie na plecach na PODŁODZE, bez ławki. Głowa, łopatki i pośladki na podłodze, łopatki ściągnięte. Kolana ugięte ok. 90°, stopy płasko na podłodze na szerokość bioder. Po jednym hantlu w dłoni, nachwyt jak przy wyciskaniu leżąc: wnętrza dłoni w stronę stóp, dopuszczalny lekki obrót do środka.",
+  "start": "Klatka 1 = tył ramion (triceps) lekko leży na podłodze i to on ogranicza zakres. Ramiona ok. 45° od tułowia, łokieć 80-90°, przedramiona PIONOWE, hantle nad łokciami, po bokach klatki, wyraźnie nad podłogą.",
+  "peak": "Klatka 24 = ręce wyprostowane, łokieć 172-178°, hantle nad barkami / górną klatką, odstęp 5-10 cm, bez zderzania.",
+  "hold": "Głowa, łopatki, pośladki i stopy nie odrywają się od podłogi, kolana nieruchome. Ramiona dotykają podłogi, ale w nią NIE wchodzą; krótka pauza bez odbicia. Przedramiona pionowo przez cały ruch, nadgarstki proste. Obie ręce równo.",
+  "mistakes": "1) Łokcie lub ramiona przechodzące przez podłogę. 2) Hantle opuszczone do podłogi lub przedramiona położone. 3) Łokcie na 90° od tułowia. 4) Dodana ławka albo biodra uniesione jak w mostku.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "łokieć 80-90° na dole i 172-178° w górze",
+   "kolana ok. 90°, stopy na szerokość bioder",
+   "chwyt: wnętrza dłoni w stronę stóp (otwarte źródła nie podają; przyjęto jak w bench-press-dumbbell)",
+   "pionowe przedramiona (z równowagi hantli)",
+   "odstęp hantli 5-10 cm"
+  ],
+  "disagreements": "Nogi: StrengthLog i Myprotein ugięte, Garage Gym Reviews ugięte lub wyprostowane (trudniej). Łokcie: Garage Gym Reviews ok. 45°, Myprotein przy ciele na triceps, szerzej na klatkę. Dół: wszyscy lekki dotyk podłogi ramionami; Myprotein dodaje pauzę ok. 2 s.",
+  "confidence": "medium - 3 otwarte poradniki zgodne co do podłogi, dotknięcia ramionami i wyprostu, ale żaden nie podaje kierunku dłoni, a 45° podaje jeden",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/dumbbell-floor-press/",
+    "says": "Na plecach na podłodze, kolana ugięte, stopy płasko, w dół aż ramiona dotkną podłogi, w górę do prostych rąk."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/floor-press-exercise",
+    "says": "Łokcie ok. 45° od tułowia, triceps i łokcie lekko dotykają podłogi, pełny wyprost, bez odbijania, nogi ugięte lub proste."
+   },
+   {
+    "url": "https://us.myprotein.com/thezone/training/dumbbell-floor-press-form-benefits",
+    "says": "Kolana ugięte, ramiona tylko dotykają podłogi, pauza na dwa, wyprost łokci; łokcie szerzej angażują klatkę."
+   }
+  ]
+ }
+]

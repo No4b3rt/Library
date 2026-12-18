@@ -1,0 +1,26 @@
+# Render Blueprint for the TANQ gym app (gym-app/): one Node web service that serves the API and the PWA.
+# Database: an external PostgreSQL (e.g. Neon free tier); paste its connection string as DATABASE_URL
+# when Render asks for it. Migrations and the exercise library are applied on start.
+services:
+  - type: web
+    name: tanq
+    runtime: node
+    plan: free
+    rootDir: gym-app
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - gym-app/server/**
+        - gym-app/web/**
+        - gym-app/package.json
+        - gym-app/package-lock.json
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        sync: false

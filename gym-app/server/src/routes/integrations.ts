@@ -40,11 +40,12 @@ export async function integrationRoutes(app: FastifyInstance) {
     const polaczone = (p: 'strava' | 'whoop' | 'dropbox') => lista.find((x) => x.provider === p)?.connected === true;
     const e = await integ.eksport(id, 'strava');
     const d = await integ.eksport(id, 'dropbox');
-    let whoop = null;
+    let whoop: Awaited<ReturnType<typeof integ.whoopDlaTreningu>> = null;
+    let whoopPo: Awaited<ReturnType<typeof integ.whoopPoTreningu>> = null;
     let whoopError: string | null = null;
     if (polaczone('whoop')) {
       try {
-        whoop = await integ.whoopDlaTreningu(req.userId, id);
+        [whoop, whoopPo] = await Promise.all([integ.whoopDlaTreningu(req.userId, id), integ.whoopPoTreningu(req.userId, id).catch(() => null)]);
       } catch (err) {
         whoopError = (err as Error).message;
       }
@@ -53,7 +54,7 @@ export async function integrationRoutes(app: FastifyInstance) {
       strava: polaczone('strava') || e
         ? { connected: polaczone('strava'), status: e?.status ?? null, activityId: e?.externalId ?? null, url: e?.externalId ? `https://www.strava.com/activities/${e.externalId}` : null, error: e?.error ?? null }
         : null,
-      whoop: polaczone('whoop') ? { workout: whoop, error: whoopError } : null,
+      whoop: polaczone('whoop') ? { workout: whoop, nextMorning: whoopPo, error: whoopError } : null,
       dropbox: polaczone('dropbox') || d ? { connected: polaczone('dropbox'), status: d?.status ?? null, path: d?.externalId ?? null, error: d?.error ?? null } : null,
     };
   });
@@ -77,4 +78,5 @@ export async function integrationRoutes(app: FastifyInstance) {
   });
 
   app.get('/whoop/summary', async (req) => integ.whoopPodsumowanie(req.userId));
+  app.get('/whoop/insights', async (req) => integ.whoopAnaliza(req.userId));
 }

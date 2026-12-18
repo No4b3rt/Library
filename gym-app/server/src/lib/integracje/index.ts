@@ -2,10 +2,12 @@ import crypto from 'node:crypto';
 import { and, eq, lt, or } from 'drizzle-orm';
 import type { DB } from '../../db/index.js';
 import type { Config } from '../../config.js';
-import { integrations, oauthStates, workoutExports, type IntegrationSettings, type Provider } from '../../db/schema.js';
+import { integrations, oauthStates, workoutExports, workouts, type IntegrationSettings, type Provider } from '../../db/schema.js';
 import { HttpError } from '../http.js';
 import { zapiszDziennik } from '../auth.js';
 import { loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
+import { loadUserSets } from '../queries.js';
+import { analizuj, poranekPo, poranekPrzed, type Analiza, type Dzien, type Poranek } from './analiza.js';
 import { BladUslugi, DOSTAWCY, DROPBOX_API, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
 import { tcxTreningu } from './plik.js';
 import { Szyfr } from './szyfr.js';
@@ -17,6 +19,10 @@ const STATE_MIN = 10;
 const ZAPAS_MS = 5 * 60_000;
 const CACHE_MS = 5 * 60_000;
 const MAKS_CACHE = 2000;
+/** okres analizy „WHOOP a trening” */
+const ANALIZA_MS = 120 * 24 * 3600_000;
+/** strony po 25 wpisów (limit WHOOP) */
+const MAKS_STRON = 12;
 
 const sha = (s: string) => crypto.createHash('sha256').update(s).digest('hex');
 
@@ -499,6 +505,78 @@ export class Integracje {
         start: String(najlepszy.start),
         end: String(najlepszy.end),
       };
+    });
+  }
+
+  /** Wszystkie wpisy z okresu (WHOOP oddaje po 25 na stronę). */
+  private async strony(userId: string, sciezka: string, od: number, doo: number): Promise<Record<string, unknown>[]> {
+    const wynik: Record<string, unknown>[] = [];
+    let nextToken = '';
+    for (let i = 0; i < MAKS_STRON; i++) {
+      const q = new URLSearchParams({ start: new Date(od).toISOString(), end: new Date(doo).toISOString(), limit: '25', ...(nextToken ? { nextToken } : {}) });
+      const o = await this.api(userId, 'whoop', { url: `${WHOOP_API}${sciezka}?${q}`, method: 'GET' });
+      wynik.push(...this.rekordy(o));
+      if (typeof o.next_token !== 'string' || !o.next_token) break;
+      nextToken = o.next_token;
+    }
+    return wynik;
+  }
+
+  /** Ocenione poranki (regeneracja + sen przed nią), od najstarszego; bez dni kalibracji WHOOP. */
+  private async poranki(userId: string, od: number, doo: number): Promise<Poranek[]> {
+    const [rec, slp] = await Promise.all([this.strony(userId, '/v2/recovery', od, doo), this.strony(userId, '/v2/activity/sleep', od, doo)]);
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+    const sny = new Map(slp.map((s) => [String(s.id), s]));
+    const wynik: Poranek[] = [];
+    for (const r of rec) {
+      const sc = (r.score_state === 'SCORED' ? r.score : null) as Record<string, unknown> | null;
+      const s = sny.get(String(r.sleep_id));
+      const regeneracja = num(sc?.recovery_score);
+      const kiedy = Date.parse(String(s?.end));
+      const cykl = num(r.cycle_id);
+      if (!sc || !s || regeneracja === null || cykl === null || !Number.isFinite(kiedy) || sc.user_calibrating === true) continue;
+      const st = (s.score_state === 'SCORED' ? (s.score as Record<string, unknown>).stage_summary : null) as Record<string, unknown> | null;
+      const sen = st ? (num(st.total_light_sleep_time_milli) ?? 0) + (num(st.total_slow_wave_sleep_time_milli) ?? 0) + (num(st.total_rem_sleep_time_milli) ?? 0) : 0;
+      wynik.push({ cykl, kiedy, regeneracja: Math.round(regeneracja), sen: sen > 0 ? sen / 3600_000 : null });
+    }
+    return wynik.sort((a, b) => a.kiedy - b.kiedy);
+  }
+
+  /** „WHOOP a trening” z ostatnich 120 dni. Z WHOOP nic nie trafia do bazy — tylko 5 min w pamięci. */
+  async whoopAnaliza(userId: string): Promise<Analiza> {
+    if (!(await this.wiersz(userId, 'whoop'))) throw new HttpError(409, 'WHOOP: konto nie jest połączone');
+    const teraz = Date.now();
+    const od = teraz - ANALIZA_MS;
+    const w = await this.zCache(`${userId}:whoop:historia`, async () => {
+      const [poranki, cykle] = await Promise.all([this.poranki(userId, od, teraz), this.strony(userId, '/v2/cycle', od, teraz)]);
+      const dni: Dzien[] = [];
+      for (const c of cykle) {
+        const strain = (c.score_state === 'SCORED' ? (c.score as Record<string, unknown>).strain : null) as unknown;
+        const start = Date.parse(String(c.start));
+        // trwający dzień nie ma jeszcze końca — w następnym kroku liczy się tylko jego poranek
+        const koniec = c.end ? Date.parse(String(c.end)) : Infinity;
+        if (typeof c.id === 'number' && typeof strain === 'number' && Number.isFinite(start)) dni.push({ cykl: c.id, start, koniec, strain });
+      }
+      return { poranki, dni };
+    });
+    const treningi = await this.db
+      .select({ id: workouts.id, name: workouts.name, startedAt: workouts.startedAt, endedAt: workouts.endedAt })
+      .from(workouts)
+      .where(eq(workouts.userId, userId)); // całość: starsze treningi są punktem odniesienia dla wyników
+    return analizuj(w.poranki, w.dni, treningi, await loadUserSets(this.db, userId), teraz);
+  }
+
+  /** Regeneracja i sen pierwszego ranka po treningu oraz zmiana względem ranka przed nim (null = jeszcze nie ma). */
+  async whoopPoTreningu(userId: string, workoutId: string): Promise<{ regeneracja: number; zmiana: number | null; sen: number | null } | null> {
+    const w = await loadWorkout(this.db, userId, workoutId);
+    if (!w) throw new HttpError(404, 'Nie znaleziono treningu');
+    const start = new Date(w.startedAt).getTime();
+    const koniec = new Date(w.endedAt).getTime();
+    return this.zCache(`${userId}:whoop:po:${workoutId}`, async () => {
+      const p = await this.poranki(userId, start - 36 * 3600_000, koniec + 48 * 3600_000);
+      const po = poranekPo(p, koniec);
+      const przed = poranekPrzed(p, start);
+      return po && { regeneracja: po.regeneracja, zmiana: przed ? po.regeneracja - przed.regeneracja : null, sen: po.sen === null ? null : Math.round(po.sen * 10) / 10 };
     });
   }
 

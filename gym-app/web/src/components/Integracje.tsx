@@ -32,8 +32,11 @@ const WYNIKI: Record<string, string> = {
   blad: t('{nazwa}: nie udało się połączyć — spróbuj później.'),
 };
 
+/** zmiana ze znakiem: +5, −9, 0 */
+export const zeZnakiem = (n: number) => (n > 0 ? `+${fmtNum(n)}` : n < 0 ? `−${fmtNum(-n)}` : '0');
+
 /** kolor wyniku regeneracji jak w WHOOP: ≥ 67 % zielony, 34–66 % żółty, ≤ 33 % czerwony */
-const kolorRegeneracji = (s: number) => (s >= 67 ? 'var(--whoop-recovery-high)' : s >= 34 ? 'var(--whoop-recovery-medium)' : 'var(--whoop-recovery-low)');
+export const kolorRegeneracji = (s: number) => (s >= 67 ? 'var(--whoop-recovery-high)' : s >= 34 ? 'var(--whoop-recovery-medium)' : 'var(--whoop-recovery-low)');
 
 /** Karta „Połączenia” w profilu: Strava (wysyłanie treningów) i WHOOP (regeneracja, sen, obciążenie). */
 export function PolaczeniaCard() {
@@ -292,6 +295,13 @@ export function TreningIntegracje({ id }: { id: string }) {
               {w.workout.avgHr != null && <Kafel label={t('Śr. tętno')} value={fmtNum(Math.round(w.workout.avgHr))} />}
               {w.workout.maxHr != null && <Kafel label={t('Maks. tętno')} value={fmtNum(Math.round(w.workout.maxHr))} />}
               {w.workout.kcal != null && <Kafel label="kcal" value={fmtNum(w.workout.kcal)} />}
+            </div>
+          )}
+          {w.nextMorning && (
+            <div className="small">
+              <span className="muted">{t('Następny ranek:')}</span> <b>{t('regeneracja {n}%', { n: w.nextMorning.regeneracja })}</b>
+              {w.nextMorning.zmiana !== null && <span className="muted"> ({t('{n} względem ranka przed treningiem', { n: zeZnakiem(w.nextMorning.zmiana) })})</span>}
+              {w.nextMorning.sen !== null && <>{' · '}{t('sen {h} h', { h: fmtNum(w.nextMorning.sen) })}</>}
             </div>
           )}
         </div>

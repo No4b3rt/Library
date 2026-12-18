@@ -256,6 +256,57 @@ test('integracje: WHOOP — podsumowanie dnia i dane treningu', async () => {
   assert.equal((await c.call('GET', '/api/whoop/summary')).status, 409);
 });
 
+test('integracje: WHOOP a trening — stronicowanie, następny ranek, tylko po połączeniu', async () => {
+  const s = udawanaSiec();
+  const zap: URL[] = [];
+  const dzis = Math.floor(Date.now() / 86400_000) * 86400_000;
+  const rano = (i: number) => dzis - i * 86400_000 + 5 * 3600_000; // i dni temu, 5:00 UTC
+  const siec = async (z: ZapytanieHttp) => {
+    const u = new URL(z.url);
+    const m = /^\/developer\/v2\/(recovery|cycle|activity\/sleep)$/.exec(u.pathname);
+    if (!m || u.searchParams.get('limit') !== '25') return s.siec(z);
+    zap.push(u);
+    const od = Date.parse(u.searchParams.get('start')!);
+    const doo = Date.parse(u.searchParams.get('end')!);
+    const wszystkie = Array.from({ length: 40 }, (_, k) => k + 1).filter((i) => rano(i) >= od && rano(i) <= doo);
+    const str = Number(u.searchParams.get('nextToken') ?? 0);
+    const records = wszystkie.slice(str * 25, (str + 1) * 25).map((i) =>
+      m[1] === 'recovery'
+        ? { cycle_id: 1000 - i, sleep_id: `s${i}`, score_state: i === 3 ? 'PENDING_SCORE' : 'SCORED', score: { user_calibrating: i > 38, recovery_score: i === 9 ? 44 : 70 } }
+        : m[1] === 'cycle'
+          ? { id: 1000 - i, start: new Date(rano(i) - 8 * 3600_000).toISOString(), end: new Date(rano(i - 1) - 8 * 3600_000).toISOString(), score_state: 'SCORED', score: { strain: 12 } }
+          : { id: `s${i}`, nap: false, start: new Date(rano(i) - 8 * 3600_000).toISOString(), end: new Date(rano(i)).toISOString(), score_state: 'SCORED', score: { stage_summary: { total_light_sleep_time_milli: 7.25 * 3600_000 } } },
+    );
+    return { status: 200, body: JSON.stringify({ records, next_token: wszystkie.length > (str + 1) * 25 ? String(str + 1) : null }) };
+  };
+  const ctx = await newApp(KLUCZE, { siec });
+  apps.push(ctx.app);
+  const c = new Client(ctx.app);
+  await c.register({ email: `i${crypto.randomBytes(4).toString('hex')}@example.com`, password: 'mocne-haslo-42', displayName: 'Ina' });
+  assert.equal((await c.call('GET', '/api/whoop/insights')).status, 409, 'bez WHOOP nie ma analizy');
+  assert.equal(zap.length, 0);
+
+  await polacz(c, 'whoop');
+  const ex = (await c.call('GET', '/api/exercises')).body as { id: string; type: string }[];
+  const wk = await c.call('POST', '/api/workouts', {
+    name: 'Lower', startedAt: new Date(rano(10) + 10 * 3600_000).toISOString(), endedAt: new Date(rano(10) + 11 * 3600_000).toISOString(),
+    exercises: [{ exerciseId: ex.find((e) => e.type === 'weight_reps')!.id, sets: [{ weightKg: 60, reps: 8 }] }],
+  });
+  const a = await c.call('GET', '/api/whoop/insights');
+  assert.equal(a.status, 200);
+  assert.ok(zap.some((u) => u.searchParams.get('nextToken') === '1'), 'pobiera drugą stronę');
+  assert.deepEqual(a.body.koszt.treningi, [{ nazwa: 'Lower', n: 1, regeneracja: null, zmiana: null, sen: null }]);
+  assert.equal(a.body.koszt.bezTreningu.n, 7, 'poranki 8…1 dni temu bez nieocenionego');
+  const ile = zap.length;
+  await c.call('GET', '/api/whoop/insights');
+  assert.equal(zap.length, ile, '5 min z pamięci');
+
+  const i = await c.call('GET', `/api/workouts/${wk.body.id}/integrations`);
+  assert.deepEqual(i.body.whoop.nextMorning, { regeneracja: 44, zmiana: -26, sen: 7.3 });
+  await c.call('DELETE', '/api/integrations/whoop');
+  assert.equal((await c.call('GET', '/api/whoop/insights')).status, 409);
+});
+
 test('integracje: cudzy trening i nieznana usługa', async () => {
   const a = await uzytkownik();
   const b = await uzytkownik();

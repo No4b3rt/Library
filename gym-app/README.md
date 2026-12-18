@@ -146,6 +146,9 @@ Zrobione (grudzień 2026). Kod: `server/src/lib/integracje/`, trasy `server/src/
   Strava przekazuje go dalej do WHOOP. Do tego przy każdym treningu „Pobierz plik” do ręcznego wgrania.
 * **WHOOP** — regeneracja, HRV, tętno spoczynkowe, sen i obciążenie dnia w profilu, a przy treningu strain i tętno
   z aktywności WHOOP z tego czasu (API v2, zakresy `offline read:recovery read:cycles read:sleep read:workout read:profile`).
+  Okienko „WHOOP a trening” w profilu (tylko po połączeniu; `server/src/lib/integracje/analiza.ts`): siła a regeneracja i sen,
+  ranek po każdym rodzaju treningu i po ciężkim dniu, sugestia lżejszego tygodnia. Historia WHOOP (120 dni) jest pobierana
+  na żądanie i trzymana 5 min w pamięci — nigdy w bazie (regulamin API WHOOP).
 * OAuth: `POST /api/integrations/:provider/start` → ekran zgody → `GET /oauth/:provider/callback` (poza `/api`,
   użytkownika wskazuje jednorazowy `state`, 10 min). Tokeny w bazie zaszyfrowane AES-256-GCM kluczem z `PASSWORD_PEPPER`.
 * Sieć: usługa TANQ nie ma dostępu do internetu (zapora + `IPAddressDeny`), więc zapytania idą przez osobną usługę

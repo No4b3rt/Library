@@ -228,6 +228,15 @@ tr.done .set-input { background: transparent; }
 .hbar .fill { height: 10px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .hbar .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 
+.whoop-tabela { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.whoop-tabela th, .whoop-tabela td { padding: 6px 0 6px 8px; text-align: right; font-weight: 400; color: var(--text-secondary); white-space: nowrap; }
+.whoop-tabela th:first-child { text-align: left; padding-left: 0; white-space: normal; overflow-wrap: anywhere; }
+.whoop-tabela thead th { font-size: .75rem; }
+.whoop-tabela tbody tr { border-top: 1px solid var(--border); }
+.whoop-tabela tbody th, .whoop-tabela td.glowna { color: var(--text-primary); }
+.whoop-tabela td.glowna { font-weight: 650; }
+.whoop-tabela .kropka { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+
 .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--surface-1); border-radius: 10px; padding: 3px; border: 1px solid var(--border); }
 .tabs button { border: 0; background: transparent; padding: 8px 4px; font-size: .85rem; border-radius: 8px; color: var(--text-secondary); font-weight: 600; }
 .tabs button.active { background: var(--surface-3); color: var(--text-primary); }

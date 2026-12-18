@@ -13,6 +13,7 @@ import { Link } from 'react-router';
 import { locale, t } from '../lib/i18n';
 import { JezykWybor } from '../components/JezykWybor';
 import { PolaczeniaCard } from '../components/Integracje';
+import { WhoopTreningCard } from '../components/WhoopTrening';
 
 const WEEK_METRICS: { key: keyof Stats['weekly'][number]; label: string; format: (v: number) => string }[] = [
   { key: 'workouts', label: t('Treningi'), format: (v) => fmtNum(v) },
@@ -92,6 +93,7 @@ export function Profile() {
         </>
       )}
 
+      <WhoopTreningCard />
       <PlanCard />
       <PolaczeniaCard />
       <Settings />

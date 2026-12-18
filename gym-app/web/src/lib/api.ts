@@ -381,6 +381,30 @@ export interface WhoopSummary {
   cycle: { strain: number; kcal: number | null; start: string } | null;
 }
 
+export interface WhoopGrupa {
+  klucz: string;
+  n: number;
+  /** null, gdy pomiarów jest za mało */
+  srednia: number | null;
+}
+export interface WhoopWniosek {
+  stan: 'malo' | 'brak' | 'roznica';
+  roznica: number | null;
+}
+/** „WHOOP a trening” (server/src/lib/integracje/analiza.ts) */
+export interface WhoopAnaliza {
+  minSrednia: number;
+  minWniosek: number;
+  sila: { n: number; strefy: WhoopGrupa[]; strefyWniosek: WhoopWniosek; sen: WhoopGrupa[]; senWniosek: WhoopWniosek };
+  koszt: {
+    treningi: { nazwa: string; n: number; regeneracja: number | null; zmiana: number | null; sen: number | null }[];
+    bezTreningu: { n: number; regeneracja: number | null; sen: number | null };
+    obciazenie: WhoopGrupa[];
+    obciazenieWniosek: WhoopWniosek;
+  };
+  lzej: { sygnal: boolean; slabePoranki: number };
+}
+
 export interface WhoopWorkout {
   sport: string;
   strain: number | null;
@@ -401,7 +425,7 @@ export interface StravaExport {
 
 export interface WorkoutIntegracje {
   strava: StravaExport | null;
-  whoop: { workout: WhoopWorkout | null; error: string | null } | null;
+  whoop: { workout: WhoopWorkout | null; nextMorning?: { regeneracja: number; zmiana: number | null; sen: number | null } | null; error: string | null } | null;
   dropbox?: { connected: boolean; status: 'pending' | 'ok' | 'error' | null; path: string | null; error: string | null } | null;
 }
 
@@ -469,6 +493,7 @@ export const api = {
   sendToDropbox: (id: string) => request<{ status: string; path: string }>('POST', `/workouts/${id}/dropbox`),
   stravaFile: (id: string) => request<{ fileName: string; content: string }>('GET', `/workouts/${id}/strava-file`),
   whoopSummary: () => request<WhoopSummary>('GET', '/whoop/summary'),
+  whoopInsights: () => request<WhoopAnaliza>('GET', '/whoop/insights'),
 
   stats: (weeks = 12) => request<Stats>('GET', `/stats?weeks=${weeks}&tzOffset=${new Date().getTimezoneOffset()}`),
 };

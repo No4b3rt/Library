@@ -151,6 +151,7 @@ Zrobione (grudzień 2026). Kod: `server/src/lib/integracje/`, trasy `server/src/
   na żądanie i trzymana 5 min w pamięci — nigdy w bazie (regulamin API WHOOP).
   Biegi i inne aktywności z WHOOP są w historii i kalendarzu (`lib/integracje/aktywnosci.ts`); trening TANQ, który wrócił
   przez Stravę do WHOOP, jest rozpoznawany po czasie i nie pokazuje się drugi raz.
+  Dochodzą też do liczby treningów i czasu na wykresie tygodniowym w profilu (objętość i serie są tylko z TANQ).
 * OAuth: `POST /api/integrations/:provider/start` → ekran zgody → `GET /oauth/:provider/callback` (poza `/api`,
   użytkownika wskazuje jednorazowy `state`, 10 min). Tokeny w bazie zaszyfrowane AES-256-GCM kluczem z `PASSWORD_PEPPER`.
 * Sieć: usługa TANQ nie ma dostępu do internetu (zapora + `IPAddressDeny`), więc zapytania idą przez osobną usługę

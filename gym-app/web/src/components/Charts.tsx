@@ -96,13 +96,19 @@ export function LineChart({ points, format, height = 180, table }: { points: Poi
   );
 }
 
-/** Single-series column chart with per-bar tooltip; bars separated by a 2px+ gap, rounded at the data end. */
-export function BarChart({ bars, format, height = 160, table }: { bars: { label: string; value: number; tip?: string }[]; format: (v: number) => string; height?: number; table?: { label: string } }) {
+/**
+ * Column chart with per-bar tooltip; bars separated by a 2px+ gap, rounded at the data end.
+ * `axis` relabels the scale in a bigger unit (e.g. seconds as hours).
+ * With `stack` each bar also carries `extra`, drawn on top of `value`; scale, tooltip and table then show the sum and both parts.
+ */
+export function BarChart({ bars, format, height = 160, table, axis, stack }: { bars: { label: string; value: number; extra?: number; tip?: string }[]; format: (v: number) => string; height?: number; table?: { label: string }; axis?: { unit: number; suffix: string }; stack?: { base: string; extra: string; color: string } }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const [showTable, setShowTable] = useState(false);
-  const max = Math.max(...bars.map((b) => b.value), 0);
-  const ticks = niceTicks(0, max || 1, 3);
+  const sum = (b: { value: number; extra?: number }) => b.value + (stack ? (b.extra ?? 0) : 0);
+  const max = Math.max(...bars.map(sum), 0);
+  const unit = axis?.unit ?? 1;
+  const ticks = niceTicks(0, max / unit || 1, 3).map((t) => t * unit);
   const top = ticks.at(-1)!;
   const innerW = width - PAD.left - PAD.right;
   const innerH = height - PAD.top - PAD.bottom;
@@ -117,31 +123,50 @@ export function BarChart({ bars, format, height = 160, table }: { bars: { label:
         <svg height={height}>
           <g className="grid">{ticks.map((t) => <line key={t} x1={PAD.left} x2={width - PAD.right} y1={y(t)} y2={y(t)} />)}</g>
           <g className="axis">
-            {ticks.map((t) => <text key={t} x={PAD.left - 6} y={y(t) + 4} textAnchor="end">{compact.format(t)}</text>)}
+            {ticks.map((t) => <text key={t} x={PAD.left - 6} y={y(t) + 4} textAnchor="end">{compact.format(t / unit)}{axis?.suffix}</text>)}
             {bars.map((b, i) => (i % labelEvery === 0 ? <text key={i} x={PAD.left + slot * i + slot / 2} y={height - 6} textAnchor="middle">{b.label}</text> : null))}
           </g>
           {bars.map((b, i) => {
             const cx = PAD.left + slot * i + slot / 2;
-            const h = b.value > 0 ? Math.max(2, innerH - (y(b.value) - PAD.top)) : 0;
-            const r = Math.min(4, bw / 2, h);
             const x0 = cx - bw / 2;
-            const y0 = PAD.top + innerH - h;
-            const d = h > 0 ? `M${x0},${PAD.top + innerH} V${y0 + r} Q${x0},${y0} ${x0 + r},${y0} H${x0 + bw - r} Q${x0 + bw},${y0} ${x0 + bw},${y0 + r} V${PAD.top + innerH} Z` : '';
+            const floor = PAD.top + innerH;
+            const extra = stack ? (b.extra ?? 0) : 0;
+            const total = sum(b);
+            const gap = b.value > 0 && extra > 0 ? 2 : 0;
+            const column = (bottom: number, h: number, round: boolean) => {
+              const r = round ? Math.min(4, bw / 2, h) : 0;
+              const y0 = bottom - h;
+              return `M${x0},${bottom} V${y0 + r} Q${x0},${y0} ${x0 + r},${y0} H${x0 + bw - r} Q${x0 + bw},${y0} ${x0 + bw},${y0 + r} V${bottom} Z`;
+            };
+            const baseH = b.value > 0 ? Math.max(2, floor - y(b.value)) : 0;
+            const extraH = extra > 0 ? Math.max(2, floor - y(total) - baseH - gap) : 0;
+            const opacity = hover === null || hover === i ? 1 : 0.55;
             return (
               <g key={i} onPointerEnter={() => setHover(i)} onPointerDown={() => setHover(i)}>
                 <rect x={PAD.left + slot * i} y={PAD.top} width={slot} height={innerH} fill="transparent" />
-                {d && <path d={d} fill="var(--series-1)" opacity={hover === null || hover === i ? 1 : 0.55} />}
+                {baseH > 0 && <path d={column(floor, baseH, extraH === 0)} fill="var(--series-1)" opacity={opacity} />}
+                {extraH > 0 && <path d={column(floor - baseH - gap, extraH, true)} fill={stack!.color} opacity={opacity} />}
               </g>
             );
           })}
         </svg>
         {hover !== null && (
-          <div className="tooltip" style={{ left: Math.min(Math.max(PAD.left + slot * hover + slot / 2, 70), width - 70), top: y(bars[hover].value) }}>
-            <span className="muted">{bars[hover].tip ?? bars[hover].label}</span> · <b>{format(bars[hover].value)}</b>
+          <div className="tooltip" style={{ left: Math.min(Math.max(PAD.left + slot * hover + slot / 2, stack ? 100 : 70), width - (stack ? 100 : 70)), top: y(sum(bars[hover])) }}>
+            <span className="muted">{bars[hover].tip ?? bars[hover].label}</span> · <b>{format(sum(bars[hover]))}</b>
+            {stack && <div className="muted">{stack.base}: {format(bars[hover].value)}</div>}
+            {stack && <div className="muted">{stack.extra}: {format(bars[hover].extra ?? 0)}</div>}
           </div>
         )}
       </div>
-      {table && <TableToggle show={showTable} setShow={setShowTable} rows={bars.map((b) => [b.tip ?? b.label, format(b.value)])} head={['', table.label]} />}
+      {stack && (
+        <div className="small muted row" style={{ gap: 14, flexWrap: 'wrap' }}>
+          <span className="row" style={{ gap: 6 }}><span aria-hidden className="legenda" style={{ background: 'var(--series-1)' }} />{stack.base}</span>
+          <span className="row" style={{ gap: 6 }}><span aria-hidden className="legenda" style={{ background: stack.color }} />{stack.extra}</span>
+        </div>
+      )}
+      {table && (stack
+        ? <TableToggle show={showTable} setShow={setShowTable} rows={bars.map((b) => [b.tip ?? b.label, format(sum(b)), format(b.value), format(b.extra ?? 0)])} head={['', table.label, stack.base, stack.extra]} />
+        : <TableToggle show={showTable} setShow={setShowTable} rows={bars.map((b) => [b.tip ?? b.label, format(b.value)])} head={['', table.label]} />)}
     </div>
   );
 }

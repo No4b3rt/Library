@@ -52,6 +52,7 @@
   --muscle-secondary: #9a633b;
   --muscle-primary: #f98924;
   /* partnerzy – tylko w ich kartach */
+  --whoop: #00f19f;
   --whoop-recovery-high: #16ec06;
   --whoop-recovery-medium: #ffde00;
   --whoop-recovery-low: #ff0026;
@@ -221,9 +222,10 @@ tr.done .set-input { background: transparent; }
 .calendar .day { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: .85rem; color: var(--text-secondary); }
 .calendar .day.on { background: var(--heat-4); color: var(--accent-ink); font-weight: 700; }
 .calendar .day.whoop { position: relative; }
-.calendar .day.whoop::after { content: ''; position: absolute; bottom: 3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #00f19f; }
+.calendar .day.whoop::after { content: ''; position: absolute; bottom: 3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--whoop); }
 .calendar .day.on.whoop::after { box-shadow: 0 0 0 1.5px #000; }
-.kropka-whoop { width: 8px; height: 8px; border-radius: 50%; background: #00f19f; flex: none; }
+.kropka-whoop { width: 8px; height: 8px; border-radius: 50%; background: var(--whoop); flex: none; }
+.legenda { width: 10px; height: 10px; border-radius: 3px; flex: none; }
 .calendar .day.today { outline: 1px solid var(--text-secondary); }
 
 /* Muscle bars */

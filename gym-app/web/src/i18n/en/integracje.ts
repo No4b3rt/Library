@@ -107,6 +107,8 @@ export const slownik: Record<string, string> = {
   // biegi i inne aktywności z WHOOP (components/AktywnoscCard.tsx, lib/sporty.ts)
   '{n} – aktywność z WHOOP': '{n} – WHOOP activity',
   '{n} – trening i aktywność z WHOOP': '{n} – workout and WHOOP activity',
+  'Biegi i inne (WHOOP)': 'Runs and other (WHOOP)',
+  'Nie udało się pobrać aktywności z WHOOP — wykres pokazuje tylko treningi z TANQ.': 'Couldn’t load WHOOP activities — the chart shows TANQ workouts only.',
   'Bieg lub inna aktywność z WHOOP': 'Run or other WHOOP activity',
   'Bieganie': 'Running',
   'Rower': 'Cycling',

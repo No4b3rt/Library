@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, type Me, type Sesja, type Stats } from '../lib/api';
+import { api, type Me, type Sesja, type Stats, type WhoopAktywnosc } from '../lib/api';
 import { fmtClock, fmtDuration, fmtNum, fmtShortDate, fmtVolume, plural } from '../lib/format';
 import { muscle } from '../lib/labels';
 import { toast, useMe } from '../lib/hooks';
@@ -23,6 +23,24 @@ const WEEK_METRICS: { key: keyof Stats['weekly'][number]; label: string; format:
   { key: 'sets', label: t('Serie'), format: (v) => fmtNum(v) },
 ];
 
+/** Biegi i inne aktywności z WHOOP w tygodniach wykresu (poniedziałek, to samo przesunięcie strefy co w GET /stats). */
+function tygodnieWhoop(aktywnosci: WhoopAktywnosc[]) {
+  const przesuniecie = new Date().getTimezoneOffset() * 60_000;
+  const tygodnie = new Map<string, { workouts: number; durationS: number }>();
+  for (const a of aktywnosci) {
+    if (a.lekka) continue;
+    const start = Date.parse(a.start);
+    const d = new Date(start - przesuniecie);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    const klucz = d.toISOString().slice(0, 10);
+    const w = tygodnie.get(klucz) ?? { workouts: 0, durationS: 0 };
+    w.workouts++;
+    w.durationS += Math.round((Date.parse(a.koniec) - start) / 1000);
+    tygodnie.set(klucz, w);
+  }
+  return tygodnie;
+}
+
 export function Profile() {
   const { data: me } = useMe();
   const qc = useQueryClient();
@@ -30,9 +48,14 @@ export function Profile() {
   const [metric, setMetric] = useState(0);
   const logout = useMutation({ mutationFn: () => wyloguj(qc) });
   const [confirmLogout, setConfirmLogout] = useState(false);
+  const { aktywnosci, blad: bladWhoop } = useAktywnosci();
+  const whoop = useMemo(() => tygodnieWhoop(aktywnosci), [aktywnosci]);
   if (!me) return null;
   const s = stats.data;
   const m = WEEK_METRICS[metric];
+  // objętość i serie są tylko z siłowni; biegi dokładają się do liczby treningów i czasu
+  const zWhoop = m.key === 'workouts' || m.key === 'durationS' ? m.key : null;
+  const biegi = zWhoop !== null && (s?.weekly.some((w) => whoop.has(w.weekStart)) ?? false);
 
   return (
     <div className="page">
@@ -68,10 +91,13 @@ export function Profile() {
               {WEEK_METRICS.map((x, i) => <button key={x.key} className={`chip${i === metric ? ' active' : ''}`} onClick={() => setMetric(i)}>{x.label}</button>)}
             </div>
             <BarChart
-              bars={s.weekly.map((w) => ({ label: fmtShortDate(w.weekStart), tip: t('Tydzień od {data}', { data: fmtShortDate(w.weekStart) }), value: w[m.key] as number }))}
+              bars={s.weekly.map((w) => ({ label: fmtShortDate(w.weekStart), tip: t('Tydzień od {data}', { data: fmtShortDate(w.weekStart) }), value: w[m.key] as number, extra: zWhoop ? (whoop.get(w.weekStart)?.[zWhoop] ?? 0) : 0 }))}
               format={m.format}
+              axis={m.key === 'durationS' ? { unit: 3600, suffix: ' h' } : undefined}
               table={{ label: m.label }}
+              stack={biegi ? { base: 'TANQ', extra: t('Biegi i inne (WHOOP)'), color: 'var(--whoop)' } : undefined}
             />
+            {zWhoop && bladWhoop && <p className="tiny muted" style={{ margin: 0 }}>{t('Nie udało się pobrać aktywności z WHOOP — wykres pokazuje tylko treningi z TANQ.')}</p>}
           </div>
 
           <div className="card stack">

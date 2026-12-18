@@ -8,7 +8,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 MUSCLES = ('chest', 'shoulders', 'triceps', 'biceps', 'forearms', 'abs', 'back', 'lats', 'traps', 'lower_back',
            'glutes', 'quads', 'hamstrings', 'adductors', 'abductors', 'calves')
@@ -17,6 +17,21 @@ H = 800
 
 def load(folder, name):
     return np.asarray(Image.open(os.path.join(folder, name + '.png')).convert('RGBA')).astype(np.float32)
+
+
+def big_patches(mask):
+    """The patch around the densest spot of each half (left, right), without thin strips next to it."""
+    im = Image.fromarray(mask.astype(np.uint8) * 255).copy()  # copy: floodfill cannot write to a shared buffer
+    im = im.filter(ImageFilter.MinFilter(7))  # cut thin bridges to the strips on the ribs
+    mask = np.asarray(im) > 0
+    dense = np.asarray(im.filter(ImageFilter.BoxBlur(25))).astype(np.float32) * mask
+    w = mask.shape[1] // 2
+    for x0 in (0, w):
+        y, x = np.unravel_index(dense[:, x0:x0 + w].argmax(), (mask.shape[0], w))
+        if mask[y, x0 + x]:
+            ImageDraw.floodfill(im, (int(x0 + x), int(y)), 128)
+    keep = Image.fromarray((np.asarray(im) == 128).astype(np.uint8) * 255)
+    return np.asarray(keep.filter(ImageFilter.MaxFilter(9))) > 0
 
 
 def main(folder, dst):
@@ -30,6 +45,8 @@ def main(folder, dst):
         t = np.clip((d - 14) / 70, 0, 1)
         if m == 'abs':  # stop at the waistband
             t = t * (np.abs(base[..., :3] - under[..., :3]).max(axis=-1) < 24)
+        if m == 'chest':  # without the serratus strips on the ribs: keep the two big patches
+            t = t * big_patches(t > 0.3) if 'front' in os.path.basename(os.path.normpath(folder)) else t * 0
         if m == 'adductors':  # inner thigh only, faded out towards the groin
             y = np.linspace(0, 1, t.shape[0])[:, None]
             t = t * np.clip((y - 0.545) / 0.05, 0, 1)

@@ -1,6 +1,6 @@
 import { ExerciseFigure } from '../lib/figure/Figure';
 import { ANIM_BY_SLUG } from '../lib/figure/anims';
-import { MuscleMap } from '../lib/figure/MuscleMap';
+import { BodyMap } from '../lib/figure/BodyMap';
 
 /** Dev-only sheet of every exercise animation (start + end pose) for visual review. */
 export default function FigureGallery() {
@@ -13,7 +13,7 @@ export default function FigureGallery() {
     const sets: [string, string[]][] = [['chest', ['triceps', 'shoulders']], ['back', ['lats', 'biceps', 'traps']], ['quads', ['glutes', 'adductors', 'hamstrings']], ['glutes', ['hamstrings', 'lower_back', 'abductors']], ['abs', ['forearms', 'calves']], ['full_body', []]];
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: 6, background: 'var(--bg)' }}>
-        {sets.map(([pm, sec]) => <div key={pm} style={{ background: 'var(--surface-1)', color: 'var(--text-secondary)', fontSize: 10 }}>{pm}<MuscleMap primary={pm} secondary={sec} size={200} /></div>)}
+        {sets.map(([pm, sec]) => <div key={pm} style={{ background: 'var(--surface-1)', color: 'var(--text-secondary)', fontSize: 10 }}>{pm}<BodyMap primary={pm} secondary={sec} crop labels /></div>)}
       </div>
     );
   }

@@ -14,7 +14,7 @@ import { ExercisePicker } from '../components/ExercisePicker';
 import { RestTimerBar } from '../components/RestTimer';
 import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconLink, IconNote, IconPlus, IconSwap, IconTimer, IconTrash } from '../components/Icons';
 import { ExerciseThumb } from '../components/ExerciseThumb';
-import { MuscleMap } from '../lib/figure/MuscleMap';
+import { BodyMap } from '../lib/figure/BodyMap';
 import { fillFor, suggestProgression } from '../lib/progression';
 import { t } from '../lib/i18n';
 import { supersetColor, supersetInfo } from '../lib/superset';
@@ -138,7 +138,7 @@ function WorkoutMuscles({ workout }: { workout: AW }) {
   if (primary.length === 0) return null;
   return (
     <div className="workout-muscles" aria-label={t('Pracujące mięśnie')}>
-      <MuscleMap primary={primary} secondary={secondary} size={46} labels={false} />
+      <BodyMap primary={primary} secondary={secondary} className="mini" />
     </div>
   );
 }

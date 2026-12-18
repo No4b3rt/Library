@@ -5,7 +5,7 @@ import { api, type Exercise } from '../lib/api';
 import { equipment, muscle } from '../lib/labels';
 import { ExerciseFigure } from '../lib/figure/Figure';
 import { animFor } from '../lib/figure/anims';
-import { MuscleMap } from '../lib/figure/MuscleMap';
+import { BodyMap } from '../lib/figure/BodyMap';
 import { Sheet } from './Sheet';
 import { HowTo } from './HowTo';
 import { t } from '../lib/i18n';
@@ -69,21 +69,23 @@ export function ExerciseHero({ e }: { e: Pick<Exercise, 'slug' | 'muscleGroup' |
 export function MusclesSummary({ primary, secondary, equipmentKey }: { primary: string; secondary: string[]; equipmentKey?: string }) {
   return (
     <div className="muscles-summary">
-      <MuscleMap primary={primary} secondary={secondary} size={150} />
+      <BodyMap primary={primary} secondary={secondary} crop labels />
       <dl>
-        <dt>{t('Główne')}</dt>
-        <dd><span className="dot primary" />{muscle(primary)}</dd>
+        <div>
+          <dt><span className="dot primary" />{t('Główne')}</dt>
+          <dd>{muscle(primary)}</dd>
+        </div>
         {secondary.length > 0 && (
-          <>
-            <dt>{t('Pomocnicze')}</dt>
-            <dd><span className="dot secondary" />{secondary.map(muscle).join(', ')}</dd>
-          </>
+          <div>
+            <dt><span className="dot secondary" />{t('Pomocnicze')}</dt>
+            <dd>{secondary.map(muscle).join(', ')}</dd>
+          </div>
         )}
         {equipmentKey && (
-          <>
+          <div>
             <dt>{t('Sprzęt')}</dt>
             <dd>{equipment(equipmentKey)}</dd>
-          </>
+          </div>
         )}
       </dl>
     </div>

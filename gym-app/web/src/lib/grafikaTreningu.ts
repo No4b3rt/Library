@@ -1,18 +1,15 @@
 /**
  * Grafika podsumowująca trening (1500 × 1000 px, PNG) do udostępnienia, np. jako zdjęcie aktywności w Stravie:
  * logo TANQ, liczby i sylwetka 3D z pracującymi mięśniami. Rysowana na telefonie — nic nie trafia na serwer.
- *
- * Sylwetka: public/share/body-{front,back}.webp — pasek 17 pól (render3d/tools/body_map_layers.py): 0 = ciało bez
- * podświetlenia, dalej po jednej przezroczystej warstwie na grupę mięśni w kolejności WARSTWY.
+ * Sylwetka i warstwy mięśni: patrz figure/BodyMap.tsx.
  */
 import type { Workout } from './api';
-import { muscleLevels } from './figure/MuscleMap';
+import { KRYCIE_POMOCNICZE, muscleLevels, OBRAZY, WARSTWY } from './figure/BodyMap';
 import { fmtDate, fmtDuration, fmtVolume } from './format';
 import { t } from './i18n';
 
 const W = 1500;
 const H = 1000;
-const WARSTWY = ['chest', 'shoulders', 'triceps', 'biceps', 'forearms', 'abs', 'back', 'lats', 'traps', 'lower_back', 'glutes', 'quads', 'hamstrings', 'adductors', 'abductors', 'calves'];
 const KOL = { tlo: '#1f2125', pasek: '#17181b', tekst: '#efefef', szary: '#b0b4ba', akcent: '#f98924', rekord: '#ffc53d' };
 
 /** litery z public/tanq-wordmark.svg (viewBox 1439 × 372) */
@@ -53,7 +50,7 @@ function dopasuj(c: CanvasRenderingContext2D, tekst: string, szer: number, max: 
 }
 
 export async function grafikaTreningu(w: Workout): Promise<Blob> {
-  const [przod, tyl] = await Promise.all([obraz('/share/body-front.webp'), obraz('/share/body-back.webp')]);
+  const [przod, tyl] = await Promise.all([obraz(OBRAZY.front), obraz(OBRAZY.back)]);
   const plotno = document.createElement('canvas');
   plotno.width = W;
   plotno.height = H;
@@ -72,7 +69,7 @@ export async function grafikaTreningu(w: Workout): Promise<Blob> {
     const rysuj = (n: number) => c.drawImage(img, n * pole, 0, pole, img.naturalHeight, x, 80, szer, wys);
     rysuj(0);
     for (const p of ['secondary', 'primary'] as const) {
-      c.globalAlpha = p === 'primary' ? 1 : 0.5;
+      c.globalAlpha = p === 'primary' ? 1 : KRYCIE_POMOCNICZE;
       WARSTWY.forEach((m, n) => poziomy.get(m) === p && rysuj(n + 1));
     }
     c.globalAlpha = 1;

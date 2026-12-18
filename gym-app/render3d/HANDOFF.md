@@ -80,7 +80,7 @@ Linux/macOS equivalents: `./setup.sh`, `./render-sample.sh [--quick] [--v3] [--d
   none 1. The sample exercise here is `shoulder-press-dumbbell` ("Wyciskanie hantli nad głową siedząc",
   primary `shoulders`, secondary `triceps`).
 * Today the app shows **animated SVG figures**: `gym-app/web/src/lib/figure/{Figure.tsx,anims.ts,engine.ts,
-  MuscleMap.tsx}`, used by `web/src/components/ExerciseThumb.tsx` (list thumbnails),
+  BodyMap.tsx}`, used by `web/src/components/ExerciseThumb.tsx` (list thumbnails),
   `web/src/components/ExercisePreview.tsx` (`ExerciseHero`, `animate`) and `web/src/dev/FigureGallery.tsx`.
   `animFor(look)` maps slug -> animation. **Goal: replace them with 3D-rendered loops + thumbnails** (keep
   the SVG as fallback for slugs without renders).

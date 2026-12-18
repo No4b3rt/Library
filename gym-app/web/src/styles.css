@@ -46,10 +46,8 @@
   --heat-2: #8b4a0f;
   --heat-3: #bd6614;
   --heat-4: #f98924;
-  /* mapa mięśni SVG (zsynchronizowane z MAP_COLORS w lib/figure/MuscleMap.tsx) */
-  --muscle-body: #3b3d41;
-  --muscle-idle: #55585e;
-  --muscle-secondary: #9a633b;
+  /* legenda mapy mięśni: kolory z postaci 3D (lib/figure/BodyMap.tsx) */
+  --muscle-secondary: #e3ac7c;
   --muscle-primary: #f98924;
   /* partnerzy – tylko w ich kartach */
   --whoop: #00f19f;
@@ -264,10 +262,21 @@ textarea.input { resize: vertical; min-height: 80px; font: inherit; }
 .hero-figure { display: grid; place-items: center; background: var(--surface-2); border-radius: var(--radius); padding: 6px 0; }
 .hero-video { padding: 0; overflow: hidden; }
 .hero-video video { display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; object-fit: cover; }
-.muscles-summary { display: flex; gap: 14px; align-items: center; }
-.muscles-summary dl { margin: 0; display: grid; gap: 2px; min-width: 0; }
-.muscles-summary dt { font-size: .75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; }
-.muscles-summary dd { margin: 0; font-weight: 600; display: flex; align-items: baseline; gap: 6px; }
+.muscles-summary { display: grid; gap: 12px; }
+.muscles-summary .body-map { background: var(--surface-2); border-radius: var(--radius); padding: 12px 8px 8px; }
+.muscles-summary dl { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.muscles-summary dl > div { min-width: 0; }
+.muscles-summary dt { font-size: .8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+.muscles-summary dd { margin: 2px 0 0; font-weight: 600; }
+.body-map { display: flex; justify-content: center; }
+.body-map-side { flex: 0 1 170px; min-width: 0; text-align: center; font-size: .8rem; color: var(--text-muted); }
+.body-map-view { overflow: hidden; }
+.body-map-fig { position: relative; aspect-ratio: 448 / 800; }
+.body-map-fig i { position: absolute; inset: 0; background-size: 1700% 100%; background-repeat: no-repeat; }
+.body-map-fig.front i { background-image: url('/share/body-front.webp'); }
+.body-map-fig.back i { background-image: url('/share/body-back.webp'); }
+.body-map.gora .body-map-view { aspect-ratio: 448 / 500; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
+.body-map.mini .body-map-side { flex: none; width: 30px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
 .dot.primary { background: var(--muscle-primary); }
 .dot.secondary { background: var(--muscle-secondary); }

@@ -463,6 +463,11 @@ def build_scene(args, W, H):
     else:
         body, rig = body_v2.build(extra=look.face_targets())
     _log('body', len(body.data.vertices), 'verts', round(time.time() - t0, 1), 's')
+    if args.pre:
+        # look experiments that change the rest shape (e.g. limb proportions) must run before any
+        # rest-space attribute, the shorts and the IK staging read it
+        import runpy
+        runpy.run_path(args.pre)['pre'](bpy.context.scene, body, rig, args)
     sec = set(filter(None, args.secondary.split(','))) if args.secondary is not None else SECONDARY
     r, nb = muscle_attributes(body, rig, args.disp, PRIMARY, sec)
     add_delt_bulge(body, r, args.bulge)
@@ -474,8 +479,9 @@ def build_scene(args, W, H):
         hm['limb'] = look.limb_mask(body)
     for k, v in hm.items():
         look.write_attr(body, k, v)
-    so, smask = look.make_shorts(body, rig, **SHORTS)
-    look.write_attr(body, 'shorts', smask)
+    if not args.no_shorts:
+        so, smask = look.make_shorts(body, rig, **SHORTS)
+        look.write_attr(body, 'shorts', smask)
     lk = dict(LOOK_DEFAULTS, **json.loads(args.look))
     look.SEC_TINT = tuple(lk.pop('sec_tint', SEC_TINT))
     look.SEC_EMIT = tuple(lk.pop('sec_emit', SEC_EMIT))
@@ -637,6 +643,9 @@ def main():
     ap.add_argument('--look', default='{}', help='body_material kwargs + gw/shoulder/shoulder_k/sec_tint')
     ap.add_argument('--border', default='', help='x0,y0,x1,y1 render-border fractions (iteration crops)')
     ap.add_argument('--shared-cam', action='store_true', help='stills: keep the motion camera (no per-still fit)')
+    ap.add_argument('--pre', default='', help='python file with pre(scene, body, rig, args), run right after the body '
+                    'is built, before muscle attributes, shorts and staging (rest-shape experiments)')
+    ap.add_argument('--no-shorts', action='store_true', help='skip make_shorts (a --post hook builds its own garment)')
     ap.add_argument('--post', default='', help='python file with post(scene, body, rig, stage, cam, W, H, args), '
                     'run once after the scene is built (look experiments, e.g. an external preset)')
     args = ap.parse_args(argv)

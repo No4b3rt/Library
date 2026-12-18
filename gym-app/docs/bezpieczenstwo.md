@@ -123,7 +123,7 @@ ustawienia `/etc/tanq/tanq.env` (`root:tanq` 0640), nasłuch tylko `127.0.0.1:80
 tunel Cloudflare (`tanq.magshift.men`), bez otwierania portów w ufw.
 
 - `tanq.service`: pełne utwardzenie systemd jak MagShift (+ `ProtectProc=invisible`, puste `CapabilityBoundingSet`,
-  `UMask=0077`, `InaccessiblePaths` na dane MagShift/Orbity/cloudflared/kopie), `OOMScoreAdjust=500`, `MemoryHigh`,
+  `UMask=0077`, `InaccessiblePaths` na dane MagShift/Orbity/cloudflared/kopie), `OOMScoreAdjust=500` (TANQ ginie pierwszy przy braku pamięci),
   `RuntimeDirectory=tanq` (gniazdo admina), limity restartów i logów.
 - `tanq-zapora`: łańcuch iptables `TANQ` — do portu 8093 może łączyć się tylko root (cloudflared), użytkownik `tanq`
   nie ma żadnego ruchu wychodzącego (ani do internetu, ani nowych połączeń TCP na loopback, IPv4 i IPv6),

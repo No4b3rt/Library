@@ -111,7 +111,18 @@ export async function createDb(opts: { databaseUrl?: string; pgliteDir?: string 
   }
   let client: PGlite | null = null;
   try {
-    client = new PGlite(dir);
+    // Mniej pamięci na współdzielonym serwerze (2 GB): domyślne shared_buffers=128MB dawało ~450 MB RSS,
+    // z 16MB ~290 MB. Parametry startowe PGlite + nasze nadpisania (wersja PGlite przypięta w package.json).
+    client = new PGlite(dir, {
+      initialMemory: 128 * 1024 * 1024,
+      startParams: [
+        ...PGlite.defaultStartParams,
+        '-c', 'shared_buffers=16MB',
+        '-c', 'work_mem=2MB',
+        '-c', 'maintenance_work_mem=16MB',
+        '-c', 'temp_buffers=2MB',
+      ],
+    });
     const db = drizzle(client, { schema });
     await migrate(db, { migrationsFolder });
     const c = client;

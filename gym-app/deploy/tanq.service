@@ -69,9 +69,10 @@ InaccessiblePaths=-/var/log/magshift-wdrozenia.log -/var/log/magshift-kopie.log 
 # a zapytania DNS byłyby kanałem wyprowadzania danych mimo zapory (UDP na loopback blokuje tanq-zapora)
 InaccessiblePaths=-/run/systemd/resolve -/run/dbus -/run/nscd
 
-# zasoby: przy braku pamięci earlyoom/jądro ubija najpierw TANQ, nie MagShift
+# zasoby: przy braku pamięci earlyoom/jądro ubija najpierw TANQ, nie MagShift.
+# Bez MemoryHigh/MemoryMax: PGlite (WASM) przy starcie chwilowo zajmuje do ~1 GB (pierwsze initdb), a dławienie
+# przez MemoryHigh zawieszało start. Na co dzień ~300 MB (shared_buffers=16MB w server/src/db/index.ts).
 OOMScoreAdjust=500
-MemoryHigh=350M
 TasksMax=64
 LogRateLimitIntervalSec=30s
 LogRateLimitBurst=200

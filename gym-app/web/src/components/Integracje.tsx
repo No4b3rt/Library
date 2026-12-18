@@ -60,7 +60,8 @@ export function PolaczeniaCard() {
       <h2>{t('Połączenia')}</h2>
       {lista.isLoading && <p className="muted small">{t('Ładowanie…')}</p>}
       {lista.error && <p className="error small">{lista.error.message}</p>}
-      {lista.data?.map((i) => <Usluga key={i.provider} i={i} />)}
+      {/* usługa nieznana tej wersji aplikacji (serwer nowszy niż zapamiętana wersja PWA) — pomijamy zamiast pokazać ją jako WHOOP */}
+      {lista.data?.filter((i) => i.provider in NAZWA).map((i) => <Usluga key={i.provider} i={i} />)}
     </div>
   );
 }

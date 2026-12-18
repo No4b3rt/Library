@@ -425,7 +425,7 @@ export const contentPart2: Record<string, ExerciseContent> = {
   'hack-squat': {
     steps: [
       'Oprzyj plecy o oparcie maszyny, a barki pod poduszkami.',
-      'Ustaw stopy na platformie na szerokość bioder, palce lekko na zewnątrz.',
+      'Ustaw stopy na środku platformy na szerokość barków, palce lekko na zewnątrz.',
       'Odblokuj zabezpieczenia i z wdechem zejdź w przysiad, kontrolując ruch.',
       'Zejdź co najmniej do równoległości ud z platformą, kolana prowadź w linii palców.',
       'Z wydechem wypchnij się w górę, napierając całą stopą.',
@@ -436,7 +436,7 @@ export const contentPart2: Record<string, ExerciseContent> = {
       'Blokowanie kolan na górze — zdejmuje napięcie z mięśni i obciąża stawy.',
     ],
     tips: [
-      'Węższe ustawienie stóp niżej na platformie mocniej angażuje mięśnie czworogłowe.',
+      'Niższe ustawienie stóp na platformie mocniej angażuje mięśnie czworogłowe, ale pilnuj, by pięty nie odrywały się od platformy.',
       'Kontroluj zakres — schodź tylko tak nisko, jak pozwalają ci kolana bez dyskomfortu.',
     ],
   },
@@ -460,10 +460,10 @@ export const contentPart2: Record<string, ExerciseContent> = {
   },
   'bulgarian-split-squat': {
     steps: [
-      'Stań przodem, ok. dużego kroku przed ławką, i połóż na niej grzbiet stopy tylnej nogi.',
+      'Stań tyłem do ławki, ok. jednego dużego kroku przed nią, i połóż na niej grzbiet stopy tylnej nogi.',
       'Chwyć hantle w opuszczone ramiona, napnij brzuch i wyprostuj tułów.',
       'Z wdechem opuść biodra w dół, uginając przednie kolano.',
-      'Zejdź, aż udo przedniej nogi znajdzie się mniej więcej równolegle do podłoża.',
+      'Zejdź, aż tylne kolano znajdzie się tuż nad podłogą, a udo przedniej nogi mniej więcej równolegle do podłoża.',
       'Z wydechem wypchnij się w górę, napierając na piętę przedniej stopy.',
     ],
     mistakes: [
@@ -563,13 +563,13 @@ export const contentPart2: Record<string, ExerciseContent> = {
     ],
     tips: [
       'Opuszczaj ciężar wolniej niż go podnosisz, np. przez 3 sekundy.',
-      'Stopy zgięte w stronę goleni (palce do siebie) zwiększają zaangażowanie dwugłowych.',
+      'Trzymaj stopy w jednej, wygodnej pozycji przez całą serię — zginanie ich w stronę goleni nie daje większych przyrostów.',
     ],
   },
   'seated-leg-curl': {
     steps: [
       'Ustaw oparcie tak, aby kolana były na wysokości osi obrotu maszyny.',
-      'Oprzyj łydki na dolnym wałku, a górny wałek dociśnij do ud tuż nad kolanami.',
+      'Oprzyj dół łydek, tuż nad piętami, na dolnym wałku, a górny wałek dociśnij do ud tuż nad kolanami.',
       'Chwyć uchwyty i z wydechem ugnij nogi, przyciągając wałek pod siedzisko.',
       'W końcowej pozycji zatrzymaj się na chwilę i napnij mięśnie dwugłowe.',
       'Z wdechem powoli wróć do wyprostu, kontrolując ciężar.',

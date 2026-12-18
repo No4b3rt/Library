@@ -53,7 +53,7 @@ for name in sys.argv[1:]:
         p = os.path.join(RAW, x['slug'] + '.png')
         if os.path.exists(p):
             sheet.paste(Image.open(p).convert('RGB').resize((480, 480), Image.LANCZOS), (c, r + 40))
-        d.text((c + 8, r + 8), f"{n}. {x['slug']}" + ('  OBRAZ Z BLEDEM' if bad and os.path.exists(p) else ''),
+        d.text((c + 8, r + 8), f"{n}. {x['slug']}" + ('  BRAK OBRAZU' if not os.path.exists(p) else '  OBRAZ Z BLEDEM' if bad else ''),
                fill=(255, 120, 90) if bad else (230, 230, 230), font=font)
         n += 1
     open(os.path.join(T, name + '.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(md))

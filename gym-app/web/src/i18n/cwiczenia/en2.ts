@@ -496,7 +496,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Rest your back against the machine’s pad with your shoulders under the shoulder pads.',
-        'Set your feet hip-width apart on the platform, toes turned out a little.',
+        'Set your feet shoulder-width apart in the middle of the platform, toes turned out a little.',
         'Release the safety catches and, inhaling, squat down with control.',
         'Descend at least until your thighs are parallel to the platform, keeping your knees in line with your toes.',
         'Exhale and drive up, pressing through your whole foot.',
@@ -507,7 +507,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Locking your knees at the top — takes tension off the muscles and stresses the joints.',
       ],
       tips: [
-        'A narrower stance lower on the platform works the quads harder.',
+        'Placing your feet lower on the platform works the quads harder, but keep your heels down.',
         'Control the range — go only as low as your knees allow without discomfort.',
       ],
     },
@@ -540,7 +540,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Stand facing away from a bench, about one big step in front of it, and rest the top of your back foot on it.',
         'Hold dumbbells with your arms hanging down, brace your abs and straighten your torso.',
         'Inhale and lower your hips, bending your front knee.',
-        'Go down until your front thigh is roughly parallel to the floor.',
+        'Go down until your back knee is just above the floor and your front thigh is roughly parallel to it.',
         'Exhale and drive up, pushing through the heel of your front foot.',
       ],
       mistakes: [
@@ -655,7 +655,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
       tips: [
         'Lower the weight more slowly than you lift it, e.g. over 3 seconds.',
-        'Feet flexed toward your shins (toes pulled up) increase hamstring involvement.',
+        'Keep your feet in one comfortable position for the whole set — pulling your toes up does not build more muscle.',
       ],
     },
   },
@@ -664,7 +664,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Adjust the backrest so your knees are level with the machine’s pivot point.',
-        'Rest your calves on the lower pad and lower the upper pad onto your thighs just above your knees.',
+        'Rest your lower calves, just above your heels, on the lower pad and lower the upper pad onto your thighs just above your knees.',
         'Grip the handles and, exhaling, bend your legs, pulling the pad under the seat.',
         'Pause briefly in the end position and squeeze your hamstrings.',
         'Inhale and slowly return to the straight-leg position, controlling the weight.',

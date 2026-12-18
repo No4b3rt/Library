@@ -1,0 +1,471 @@
+[
+ {
+  "slug": "hip-thrust",
+  "setup": "Płaska ławka ustawiona W POPRZEK za plecami, wysokość ok. 40 cm, nieruchoma. Krawędź ławki pod dolną krawędzią łopatek. Sztanga z talerzami (45 cm) i podkładką w zgięciu bioder, nie na brzuchu, gryf prostopadle do ciała. Obie dłonie na gryfie nachwytem, tuż poza biodrami - tylko go stabilizują. Stopy płasko, na szerokość bioder do barków, palce prosto lub lekko na zewnątrz, tak daleko, by na górze piszczele były pionowe.",
+  "start": "Klatka 1 = biodra NISKO: pośladki ok. 5 cm nad podłogą, talerze 2-5 cm nad podłogą (nie leżą). Biodro 95-110°, kolano 78-85°, tułów 35-45° do poziomu, łopatki na krawędzi ławki, broda lekko przyciągnięta, wzrok w stronę kolan.",
+  "peak": "Klatka 24 = barki, biodra i kolana w JEDNEJ linii prostej, poziomo (odchyłka max 5°): biodro 180°, kolano 90°, uda równolegle do podłogi, piszczele pionowe. Gryf ok. 25-30 cm wyżej niż w klatce 1. Pośladki napięte, miednica lekko podwinięta, krótka pauza.",
+  "hold": "Stopy płasko i nieruchomo, pięty dociśnięte. Plecy OBRACAJĄ się na krawędzi ławki, nie zjeżdżają. Gryf cały czas w zgięciu bioder, poziomy, jedzie z biodrami po łuku. Dłonie nie puszczają gryfu i nie pchają go. Żebra w dół, lędźwie bez mostka. Głowa idzie razem z tułowiem, broda lekko przy klatce. Kolana w linii palców.",
+  "mistakes": "1) Biodra nie dochodzą do linii barki-kolana albo idą ponad nią przez wygięcie lędźwi. 2) Gryf na brzuchu lub przesuwający się po udach. 3) Głowa odrzucona na ławkę, wzrok w sufit. 4) Barki ślizgają się po ławce albo stopy stoją za daleko i piszczele są skośne.",
+  "picture": "Prawie dobrze: linia barki-kolana, kolana ok. 90° i stopy ok. Źle: gryf leży na podbrzuszu, powyżej spodenek, zamiast w zgięciu bioder; głowa odchylona, wzrok w górę zamiast brody lekko przyciągniętej; nie widać dłoni na gryfie ani podkładki.",
+  "app_text": "ok",
+  "estimated": [
+   "biodro 95-110°, kolano 78-85° i tułów 35-45° na dole (policzone z długości ciała i ławki 40 cm)",
+   "pośladki ok. 5 cm i talerze 2-5 cm nad podłogą (Breaking Muscle: talerze tuż nad ziemią)",
+   "skok gryfu 25-30 cm",
+   "odchyłka max 5°"
+  ],
+  "disagreements": "Oparcie: PureGym, REP i Contreras - dół łopatek; Healthline - tuż pod łopatkami; Breaking Muscle - środek łopatek. Stopy: PureGym - biodra; StrengthLog i Healthline - barki; Breaking Muscle - pomiędzy. Głowa: Healthline każe przyciągnąć brodę, Contreras trzymać szyję neutralnie; przyjęte: broda tylko lekko przyciągnięta. Dół: Contreras dopuszcza dotknięcie podłogi lub zawrócenie w powietrzu; aplikacja i animacja - w powietrzu.",
+  "confidence": "high - 6 otwartych poradników bez sprzeczności co do pozycji górnej: kolano 90° podają 4 z nich, pionowe piszczele 2, prostą linię lub poziom 5; kąty dolnej pozycji szacowane",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/glutes/hip-thrusts/barbell-hip-thrust/",
+    "says": "Dół łopatek na krawędzi, gryf w zgięciu bioder, chwyt nieco szerzej niż biodra, stopy na szerokość bioder, piszczele pionowe i linia barki-kolana na górze."
+   },
+   {
+    "url": "https://bretcontreras.com/how-to-hip-thrust/",
+    "says": "Ławka ok. 16 cali, dół łopatek, plecy obracają się i nie ślizgają, gryf w zgięciu bioder, piszczele pionowe, tułów równolegle do podłogi, szyja neutralna."
+   },
+   {
+    "url": "https://breakingmuscle.com/hip-thrust/",
+    "says": "Na górze blat stołu: kolana ok. 90°, uda równolegle; na dole biodra prawie przy podłodze, talerze tuż nad nią; dłonie nachwytem."
+   },
+   {
+    "url": "https://www.healthline.com/health/fitness-exercise/hip-thrusts",
+    "says": "Ławka tuż pod łopatkami, stopy na szerokość barków, uda równolegle do podłogi, 90° w kolanach na górze, broda przyciągnięta."
+   },
+   {
+    "url": "https://repfitness.com/blogs/training/barbell-hip-thrust",
+    "says": "Dół łopatek na krawędzi, kolana nad kostkami i 90° na górze, linia prosta do kolan, bez wyginania się w łuk pod gryfem."
+   },
+   {
+    "url": "https://www.strengthlog.com/hip-thrust/",
+    "says": "Stopy na szerokość barków, dłonie stabilizują gryf, na górze kolana ok. 90°, podkładka między gryfem a miednicą."
+   }
+  ]
+ },
+ {
+  "slug": "glute-bridge",
+  "setup": "BEZ ławki i BEZ sztangi: leżenie na plecach na podłodze (może być mata). Głowa, barki i łopatki na podłodze. Kolana ugięte, stopy płasko na szerokość bioder, palce do przodu, pięty 15-30 cm od pośladków - tak, by na górze piszczele były pionowe. Ręce proste wzdłuż tułowia, dłonie na podłodze wnętrzem w dół.",
+  "start": "Klatka 1 = pośladki lekko dotykają podłogi, lędźwie płasko: biodro 115-130°, kolano 50-60°, piszczele pochylone kolanami lekko ku głowie.",
+  "peak": "Klatka 24 = barki, biodra i kolana w JEDNEJ linii prostej, skośnej ok. 25° do podłogi (kolana wyżej niż barki): biodro 180°, kolano 65-75°, piszczele pionowe (max 10° odchyłki). Staw biodrowy ok. 30 cm nad podłogą, pośladki uniesione ok. 20 cm. Pauza 1 s.",
+  "hold": "Łopatki, barki, głowa, ręce i stopy nie ruszają się i nie odrywają od podłogi. Pięty dociśnięte. Kolana na szerokość bioder, w linii stóp. Miednica lekko podwinięta, lędźwie bez łuku. Ruch symetryczny, wyłącznie w biodrach i kolanach.",
+  "mistakes": "1) Skopiowanie ławki i sztangi z obrazka - to inne ćwiczenie (hip thrust). 2) Biodra wyżej niż linia barki-kolana, mostek w lędźwiach. 3) Odrywanie łopatek lub ślizganie barków po podłodze. 4) Stopy za daleko, piszczele mocno skośne, albo pięty w powietrzu.",
+  "picture": "ŹLE - pokazuje INNE ćwiczenie: hip thrust ze sztangą, z plecami na ławce. Mostek biodrowy w aplikacji jest bez sprzętu: plecy na podłodze, żadnej ławki ani sztangi, ręce wzdłuż tułowia, tułów skośnie ok. 25°, a nie poziomo. Nie wzorować się na tym obrazku.",
+  "app_text": "ok",
+  "estimated": [
+   "nachylenie linii ok. 25°, kolano 65-75° na górze i 50-60° na dole, biodro 115-130° (policzone z długości ciała przy pionowych piszczelach)",
+   "wysokość bioder ok. 30 cm i uniesienie ok. 20 cm",
+   "pięty 15-30 cm od pośladków (Peloton: ok. 30 cm lub bliżej)"
+  ],
+  "disagreements": "Kolano: Gravitus podaje naraz ok. 90° na górze i pionowe piszczele, Healthline 90° na starcie. Przy barkach na podłodze i prostej linii pionowy piszczel daje z geometrii ok. 65-75°, a 90° wymagałoby stóp wyraźnie dalej. Pierwszeństwo mają pionowe piszczele. Szerokość stóp: Cleveland Clinic, Gravitus i ACE - biodra; Peloton - ok. 15 cm odstępu.",
+  "confidence": "high - 6 otwartych stron zgodnych co do leżenia na podłodze i linii barki-kolana; kąt kolana to wybór z geometrii, nie wprost ze źródeł",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/glute-bridge",
+    "says": "Stopy na szerokość bioder, piszczele pionowe na górze, kolano ok. 90°, ręce po bokach dłońmi w dół, linia barki-kolana, pauza 1-2 s."
+   },
+   {
+    "url": "https://health.clevelandclinic.org/glute-bridges",
+    "says": "Stopy płasko na szerokość bioder, pięty blisko pośladków, ręce po bokach, prosta skośna linia kolana-barki, łopatki cały czas na podłodze."
+   },
+   {
+    "url": "https://onepeloton.com/blog/glute-bridge",
+    "says": "Stopy ok. 30 cm od pośladków, ręce przy ciele, prosta skośna linia od barków do kolan, nie unosić bioder za wysoko."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/",
+    "says": "Stopy na szerokość bioder, pięty dociśnięte, lędźwie płasko; za wysokie biodra oznaczają przeprost lędźwi."
+   },
+   {
+    "url": "https://www.strengthlog.com/glute-bridge/",
+    "says": "Leżenie, stopy na podłodze, podwinięta miednica, biodra w górę do linii prostej do kolan, napięte pośladki."
+   },
+   {
+    "url": "https://www.healthline.com/health/fitness-exercise/glute-bridge-variations",
+    "says": "Leżenie na plecach, kolana zgięte do 90° na starcie, na górze barki, biodra i kolana w linii prostej."
+   }
+  ]
+ },
+ {
+  "slug": "cable-kickback",
+  "setup": "Bloczek wyciągu w NAJNIŻSZEJ pozycji, tuż nad podłogą. Ćwiczący stoi PRZODEM do wyciągu, 60-90 cm od niego. Mankiet na kostce nogi pracującej, linka zapięta z PRZODU kostki i biegnie do przodu i w dół, do bloczka. Obie dłonie trzymają słup na wysokości pasa lub brzucha. Tułów pochylony z bioder 30-40°, plecy proste. Noga podporowa lekko ugięta, stopa płasko.",
+  "start": "Klatka 1 = noga pracująca prawie prosta, 10-15° PRZED pionem, stopa 2-5 cm nad podłogą, przed stopą podporową od strony wyciągu. Linka napięta, stos minimalnie uniesiony. Kolano pracujące 165-175°, biodro 125-140°, kolano podporowe 160-165°.",
+  "peak": "Klatka 24 = noga wyprowadzona w tył ruchem z biodra, pięta prowadzi: noga jako przedłużenie tułowia lub max 10-15° dalej (biodro 180-195°), czyli 40-50° od pionu. Kostka kończy 25-40 cm nad podłogą, nie wyżej niż kolano nogi podporowej. Kolano bez zmian 165-175°. Pauza 1 s.",
+  "hold": "Tułów, głowa, dłonie, miednica i noga podporowa nieruchome; pochylenie tułowia takie samo w każdej klatce. Biodra równo, bez skrętu. Kąt kolana pracującego stały - rusza się tylko biodro. Linka zawsze prosta i napięta od kostki do bloczka, mija nogę podporową z boku i przez nią nie przechodzi. Stos jedzie proporcjonalnie do drogi kostki.",
+  "mistakes": "1) Noga wyrzucona za wysoko, a ruch dokończony wygięciem lędźwi. 2) Linka idąca od tyłu albo z góry - ma ciągnąć od przodu i z dołu. 3) Zginanie i prostowanie kolana zamiast ruchu w biodrze. 4) Tułów bujający się w przód, gdy noga idzie w tył.",
+  "picture": "Wyciąg nisko, przodem do maszyny, mankiet na kostce i dłonie na słupie są OK. Źle: noga ZA WYSOKO - ok. 70° od pionu przy tułowiu ok. 35°, czyli ok. 35° za linią tułowia, kostka powyżej kolana podporowego, co wymaga wygięcia lędźwi. Kostka ma skończyć poniżej tego kolana. Noga podporowa prawie prosta, ma być lekko ugięta.",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie kąty stawów poza pochyleniem tułowia ok. 45° podanym przez PureGym",
+   "przeprost biodra max 10-15° i kostka 25-40 cm nad podłogą (źródła: tak daleko, jak się da bez wyginania lędźwi)",
+   "odległość od wyciągu 60-90 cm",
+   "kąty na obrazku odczytane z pikseli"
+  ],
+  "disagreements": "Tułów: PureGym ok. 45° w przód, BarBend lekkie pochylenie, Liftosaur plecy prosto i bez pochylania; przyjęte 30-40°. Kolano pracujące: BarBend lekko ugięte, Liftosaur proste. Zasięg: PureGym jak najdalej, StrengthLog jak najwyżej bez skrętu bioder, Liftosaur ostrzega przed kopaniem za wysoko. Bloczek nisko i przodem do maszyny - zgodnie.",
+  "confidence": "high co do ustawienia (4 otwarte strony), medium co do wysokości nogi - żadne źródło nie podaje kąta",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/glutes/glute-kickbacks/cable-kickbacks/",
+    "says": "Mankiet na najniższym ustawieniu, przodem do wyciągu, pochylenie z bioder ok. 45°, noga w tył jak najdalej, plecy neutralne, bez zamachu."
+   },
+   {
+    "url": "https://barbend.com/glute-kickbacks/",
+    "says": "Bloczek najniżej, pasek na kostce, przodem do maszyny, lekkie pochylenie, ciężar na nodze podporowej, kolano pracujące lekko ugięte, bez wyginania lędźwi."
+   },
+   {
+    "url": "https://liftosaur.com/exercises/cable-glute-kickback",
+    "says": "Najniższe ustawienie, przodem, noga pracująca prosta, podporowa lekko ugięta; błędy: wyginanie pleców i kopanie za wysoko."
+   },
+   {
+    "url": "https://www.strengthlog.com/cable-glute-kickback/",
+    "says": "Pasek na kostce, przodem do wyciągu, ciało nieruchome, noga w tył i w górę jak najwyżej bez skrętu bioder."
+   }
+  ]
+ },
+ {
+  "slug": "kettlebell-swing",
+  "setup": "Swing oburącz, wersja rosyjska (do klatki). Stopy na szerokość barków lub nieco szerzej, palce prosto lub lekko na zewnątrz. JEDEN odważnik, obie dłonie nachwytem obok siebie na uchwycie. Ramiona długie i luźne. Ruch to zawias w biodrach, nie przysiad. Pętla bez odkładania odważnika na podłogę.",
+  "start": "Klatka 1 = koniec zamachu w tył: odważnik MIĘDZY nogami, za linią kolan, uchwyt POWYŻEJ kolan, przedramiona przy wewnętrznej stronie ud. Biodra cofnięte, wyżej niż kolana i niżej niż barki. Biodro 80-95°, kolano 140-150°, piszczele prawie pionowe, tułów pochylony 50-60° od pionu, plecy płaskie.",
+  "peak": "Klatka 24 = pełny stojący wyprost: kostki, kolana, biodra i barki w pionie, kolana i biodra 180°, pośladki i brzuch napięte. Dłonie na wysokości KLATKI, max barków, ramiona 80-90° od tułowia, łokcie 170-180°. Odważnik jest przedłużeniem ramion, nie zwisa i nie stoi nad dłońmi. Na moment zawisa.",
+  "hold": "Cykl bez szwu: tył -> klatka -> tył po tym samym łuku. Stopy płasko i nieruchomo, pięty na ziemi. Plecy proste w każdej klatce, szyja w linii z nimi. Biodra prostują się PRZED uniesieniem ramion; w dół ramiona opadają do tułowia, dopiero potem cofają się biodra. Dłonie nie ślizgają się po uchwycie.",
+  "mistakes": "1) Przysiad z pionowym tułowiem zamiast cofania bioder. 2) Podnoszenie odważnika rękami, ugięte łokcie, dłonie powyżej barków. 3) Odważnik schodzący nisko, pod kolana lub do podłogi, albo przechodzący przez uda. 4) Odchylenie tułowia za pion na górze.",
+  "picture": "no picture",
+  "app_text": "Niezgodne: 'Stań na szerokość bioder, kettlebell ustaw ok. 30 cm przed sobą na podłodze.' Żaden otwarty poradnik nie podaje samej szerokości bioder, a pięć z sześciu podaje barki lub szerzej. Poprawnie: 'Stań na szerokość barków lub nieco szerzej, kettlebell ustaw ok. 30 cm przed sobą na podłodze.' Reszta ok.",
+  "estimated": [
+   "biodro 80-95°, kolano 140-150°, tułów 50-60° od pionu (źródła: lekko ugięte kolana, biodra między kolanami a barkami)",
+   "przedramiona przy udach na dole - żadna otwarta strona nie pisze tego wprost",
+   "ramiona 80-90° od tułowia na górze"
+  ],
+  "disagreements": "Wysokość: StrengthLog i Human Kinetics - klatka; Nike - klatka lub barki; Experience Life - nie wyżej niż nos; Gymshark - barki lub oczy. Przyjęta klatka, jak w aplikacji. Stopy: Human Kinetics, Experience Life i Gymshark - barki; Nike - szerzej niż barki; StrengthLog - szeroko; BarBend - nieco szerzej niż biodra. Dół: Human Kinetics i Experience Life - powyżej kolan, Nike - ok. kolan. Łokcie: Human Kinetics proste, BarBend i Gymshark lekko ugięte.",
+  "confidence": "high - 6 otwartych poradników zgodnych co do zawiasu, napędu z bioder i pionowej pozycji na górze; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://us.humankinetics.com/blogs/excerpt/here-s-how-to-do-a-kettlebell-swing",
+    "says": "Stopy ok. na barki, 30 cm za odważnikiem; biodra między kolanami a barkami; odważnik w trójkącie nad kolanami; łokcie proste; góra na wysokości klatki."
+   },
+   {
+    "url": "https://experiencelife.lifetime.life/article/break-it-down-the-kettlebell-swing/",
+    "says": "Stopy na barki, uchwyt na dole w całości powyżej kolan, dłonie prowadzą, nie ciągną; na górze pionowa deska, bez odchylania barków."
+   },
+   {
+    "url": "https://barbend.com/kettlebell-swings/",
+    "says": "Stopy nieco szerzej niż biodra, kolana tylko lekko ugięte, odważnik wysoko między udami, na górze stawy jeden nad drugim."
+   },
+   {
+    "url": "https://www.nike.com/a/kettlebell-swings",
+    "says": "Stopy nieco szerzej niż barki, ruch z bioder, odważnik do klatki lub barków, na dole ok. kolan, bez odchylania w tył."
+   },
+   {
+    "url": "https://www.strengthlog.com/kettlebell-swing/",
+    "says": "Szeroka postawa, odważnik 1-2 stopy przed sobą, kolana tylko lekko ugięte, napęd z bioder, do wysokości klatki."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/how-to-do-kettlebell-swings",
+    "says": "Stopy na szerokość barków, zawias z lekkim ugięciem kolan; błędy: przysiad, podnoszenie rękami, zaokrąglone plecy."
+   }
+  ]
+ },
+ {
+  "slug": "single-leg-glute-bridge",
+  "setup": "Leżenie na plecach na podłodze, bez sprzętu. Łopatki, barki i głowa na podłodze, ręce proste wzdłuż tułowia, dłonie w dół. Noga podporowa ugięta, stopa płasko w linii swojego biodra, pięta 15-30 cm od pośladka. Druga noga WYPROSTOWANA w powietrzu, jej udo równolegle do uda nogi podporowej. W całej pętli pracuje ta sama noga.",
+  "start": "Klatka 1 = pośladki lekko dotykają podłogi, lędźwie płasko: biodro podporowe 115-130°, kolano podporowe 50-60°. Noga wolna prosta (kolano 175-180°), uniesiona ok. 55-60° nad podłogę, równolegle do uda podporowego.",
+  "peak": "Klatka 24 = barki, biodra i kolano podporowe w JEDNEJ linii, ok. 25° do podłogi: biodro 180°, kolano podporowe 65-75°, piszczel pionowy. Noga wolna przedłuża tę linię: uda równoległe, kolana na tej samej wysokości, pięta ok. 60-70 cm nad podłogą. Staw biodrowy ok. 30 cm nad podłogą. Pauza 1 s.",
+  "hold": "Oba biodra na TEJ SAMEJ wysokości - miednica nie opada po stronie nogi wolnej i się nie skręca. Uda równoległe w każdej klatce, kolano wolnej nogi nie zgina się. Stopa podporowa, łopatki, głowa i ręce nieruchome. Lędźwie bez łuku.",
+  "mistakes": "1) Miednica przechylona w stronę nogi uniesionej. 2) Wolna noga kopie w górę, robiąc zamach, albo opada. 3) Stopa podporowa na środku lub daleko od pośladka, piszczel skośny. 4) Biodra ponad linią barki-kolano, mostek w lędźwiach.",
+  "picture": "no picture",
+  "app_text": "Nieprecyzyjne: 'Drugą nogę unieś prosto lub przyciągnij kolano do klatki piersiowej.' Nie wiadomo, jak wysoko, a kolana przy klatce nie podaje żaden otwarty poradnik; łatwiejsza wersja to kolano zgięte do 90°. Poprawnie: 'Drugą nogę wyprostuj tak, aby oba uda były równoległe (łatwiej: zegnij ją w kolanie do 90°), i trzymaj ją tak przez cały ruch.' Reszta ok.",
+  "estimated": [
+   "kąty bioder i kolan, nachylenie ok. 25° i wysokość bioder (policzone z geometrii jak w glute-bridge)",
+   "kąt nogi wolnej 55-60° na starcie i wysokość pięty 60-70 cm (z warunku równoległych ud)",
+   "pięta 15-30 cm od pośladka"
+  ],
+  "disagreements": "Noga wolna: PureGym - prosta, uda równolegle (łatwiej: kolano 90°); StrengthLog i Cleveland Clinic - wyprostowana, StrengthLog z linią prostą aż do stopy; FitnessVolt, Peloton i Healthline - prosto w górę; Onnit - zgięta 90°. Większość: prosta. Wybrane uda równolegle, bo tylko PureGym i StrengthLog podają położenie względem tułowia. Ręce: Onnit każe zgiąć łokcie, pozostali wzdłuż ciała.",
+  "confidence": "high co do linii barki-kolano i równych bioder; medium co do kąta wolnej nogi - źródła się różnią",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/glutes/glute-bridge/single-leg-glute-bridges/",
+    "says": "Wolna noga prosta, uda na równym poziomie przez cały ruch, barki-biodra-kolana w linii, biodra równo; łatwiej z kolanem 90°."
+   },
+   {
+    "url": "https://www.strengthlog.com/one-legged-glute-bridge/",
+    "says": "Jedna noga wyprostowana, podwinięta miednica, biodra w górę do linii prostej od głowy do stopy, pośladki napięte."
+   },
+   {
+    "url": "https://fitnessvolt.com/single-leg-hip-bridge/",
+    "says": "Wolna noga prosto w górę, 90° do podłogi; ręce po bokach; pchać piętą; bez przeprostu lędźwi i przesuwania bioder."
+   },
+   {
+    "url": "https://onnit.com/academy/how-to-do-the-single-leg-glute-bridge-like-a-pro",
+    "says": "Piszczel prawie pionowy, wolne kolano zgięte 90°, biodra bez przechyłu i skrętu, żebra w dół, bez przeprostu."
+   },
+   {
+    "url": "https://onepeloton.com/blog/glute-bridge",
+    "says": "Wersja jednonóż: noga wyprostowana w powietrzu, biodra równo, ok. 1 s na górze."
+   },
+   {
+    "url": "https://health.clevelandclinic.org/glute-bridges",
+    "says": "Wersja jednonóż: jedno kolano ugięte ze stopą płasko, druga noga wyprostowana i nieruchoma, pchanie stopą podporową."
+   }
+  ]
+ },
+ {
+  "slug": "hip-adduction",
+  "setup": "Maszyna siedząca na PRZYWODZICIELE. Plecy i pośladki przy oparciu, biodra nad osiami obrotu ramion maszyny. Poduszki dotykają WEWNĘTRZNEJ strony kolan - są MIĘDZY nogami. Stopy na podnóżkach połączonych z ramionami, dłonie na uchwytach po bokach siedziska. Stos podnosi się, gdy nogi się schodzą.",
+  "start": "Klatka 1 = nogi ROZSUNIĘTE do lekkiego rozciągnięcia: każde udo 35-40° od osi ciała (razem 70-80° między udami), poduszki daleko od siebie. Biodra i kolana ok. 90°, tułów pionowo przy oparciu, stos tuż nad resztą płyt.",
+  "peak": "Klatka 24 = poduszki ściągnięte do środka, odstęp między nimi 1-3 cm (nie uderzają o siebie). Uda prawie równoległe, 5-10° od osi. Kolana się NIE stykają, bo są między nimi dwie poduszki (odstęp kolan ok. 12-18 cm). Biodra i kolana dalej ok. 90°. Pauza 1 s.",
+  "hold": "Tułów, miednica, głowa i dłonie nieruchome, pośladki na siedzisku. Uda poziomo, obracają się tylko w biodrach. Poduszki stale stykają się z wewnętrzną stroną kolan i jadą po łuku razem z ramionami maszyny. Stopy na podnóżkach idą razem z kolanami, podudzia pionowe. Obie nogi symetrycznie.",
+  "mistakes": "1) Poduszki po ZEWNĘTRZNEJ stronie - to odwodziciele (hip-abduction). 2) Odwrócona pętla: start z nogami razem. 3) Kolana wchodzące w siebie lub w poduszki na szczycie. 4) Stopy nieruchome, gdy kolana się schodzą - podudzia się skręcają.",
+  "picture": "Strona poduszek POPRAWNA (wewnętrzna), plecy i dłonie ok. Źle: nogi rozsunięte tylko w połowie - to ani start (70-80° między udami), ani szczyt (poduszki prawie razem). Brak podnóżków: stopy wiszą przy nieruchomej belce ramy i nie mogłyby jechać razem z kolanami.",
+  "app_text": "ok",
+  "estimated": [
+   "35-40° na stronę na starcie (źródła: do lekkiego rozciągnięcia)",
+   "5-10° i odstęp kolan 12-18 cm na szczycie (z grubości poduszek)",
+   "odstęp poduszek 1-3 cm (źródła: prawie się stykają, nie uderzają)",
+   "biodra i kolana ok. 90°",
+   "podnóżki połączone z ramionami (zależy od modelu)"
+  ],
+  "disagreements": "Szczyt: Gravitus - poduszki stykają się lub prawie; PureGym - nie powinny uderzać o siebie; StrengthLog - do siebie. Aplikacja: prawie się zetkną - zgodnie. Strona poduszek: Gravitus wprost wewnętrzna strona kolan; PureGym i StrengthLog opisują to samo od strony nóg (nogi na zewnątrz poduszek).",
+  "confidence": "high - 3 otwarte poradniki zgodne co do strony poduszek i kierunku; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/seated-hip-adduction",
+    "says": "Poduszki po wewnętrznej stronie kolan, biodra nad osiami, start w lekkim rozciągnięciu, ściskać aż poduszki się zetkną lub prawie, pauza 1 s."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-adduction/",
+    "says": "Plecy na oparciu, stopy na podnóżkach, rozsunąć do lekkiego rozciągnięcia, ścisnąć uda do środka, poduszki nie uderzają o siebie."
+   },
+   {
+    "url": "https://www.strengthlog.com/hip-adduction-machine/",
+    "says": "Usiąść z nogami na zewnątrz poduszek, chwycić uchwyty, zbliżyć poduszki do siebie, wrócić z kontrolą."
+   }
+  ]
+ },
+ {
+  "slug": "standing-calf-raise",
+  "setup": "Maszyna stojąca z dwiema poduszkami na barkach i podestem. Na TYLNEJ krawędzi podestu stoi tylko przednia część stóp (poduszka pod palcami), śródstopie i pięty wystają ZA krawędź, w powietrzu. Stopy na szerokość bioder, palce do przodu. Tułów pionowo, dłonie na uchwytach. Podest tak wysoki, by pięty miały pod sobą min. 8-10 cm wolnego miejsca.",
+  "start": "Klatka 1 = pięty NISKO, 4-5 cm PONIŻEJ poziomu podestu: stopa skośnie piętą w dół 15-20°, kąt podudzie-stopa 70-75°. Kolana 175° (proste, nie zablokowane), biodra 180°. Ciężar już uniesiony, nie leży na ograniczniku.",
+  "peak": "Klatka 24 = pięty najwyżej, 9-11 cm PONAD poziomem podestu: stopa 35-40° od poziomu, kąt podudzie-stopa 125-130°, ciężar na poduszce pod palcami, zwłaszcza przy dużym palcu. Całe ciało i poduszki barkowe ok. 13-15 cm wyżej niż w klatce 1. Pauza 1 s.",
+  "hold": "Rusza się TYLKO staw skokowy. Kolana, biodra i tułów bez zmian, ciało jedzie pionowo jako całość. Poduszka pod palcami przyklejona do krawędzi podestu. Poduszki maszyny stale na barkach, ramię maszyny rusza się razem z nimi. Kostki nie uciekają na zewnątrz. Dłonie tylko trzymają równowagę.",
+  "mistakes": "1) Całe stopy na podeście - pięty nie mają gdzie opaść. 2) Start z piętami na poziomie podestu zamiast poniżej. 3) Praca kolanami jak w małym przysiadzie. 4) Poduszki maszyny nieruchome, gdy ciało idzie w górę (wchodzą w barki).",
+  "picture": "Górna faza, poduszki na barkach, proste nogi i tułów ok. Źle: stopy stoją za daleko w przód, pięty są NAD podestem, a nie za jego tylną krawędzią, więc nie da się ich opuścić poniżej. Trzeba cofnąć ciało, aby na krawędzi została tylko przednia część stóp.",
+  "app_text": "ok",
+  "estimated": [
+   "pięty 4-5 cm poniżej i 9-11 cm powyżej podestu oraz skok 13-15 cm (policzone z ok. 16 cm odległości pięty od palców)",
+   "kąty podudzie-stopa 70-75° i 125-130°",
+   "kolano 175°",
+   "wolne miejsce pod piętami 8-10 cm"
+  ],
+  "disagreements": "Rozstaw stóp: Gravitus - biodra, Breaking Muscle - barki. Kolana: Gravitus proste, ale nie mocno zablokowane; Breaking Muscle proste. Pauza na dole: Gravitus ok. 1 s, Breaking Muscle krótka. Zasada 'pięty poniżej palców, potem jak najwyżej' zgodna.",
+  "confidence": "high - Gravitus i Breaking Muscle szczegółowe i zgodne, StrengthLog i Wikipedia potwierdzają część; centymetry szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/standing-calf-raise",
+    "says": "Poduszki pod palcami na krawędzi, szerokość bioder, palce prosto, kolana proste, pięty do końca w dół z pauzą, potem jak najwyżej, nacisk na duży palec."
+   },
+   {
+    "url": "https://breakingmuscle.com/calf-raise/",
+    "says": "Tylko przednie połowy stóp na stopniu, pięty poza krawędzią i poniżej palców na dole, nogi proste, tułów pionowo, pauza 1 s na górze."
+   },
+   {
+    "url": "https://www.strengthlog.com/standing-calf-raise/",
+    "says": "Palce i poduszka stopy na podeście, poduszki na barkach, stać prosto, opuszczać przez zgięcie w kostkach i wypychać się w górę."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Calf_raise",
+    "says": "Często na podwyższeniu: pięta najpierw niżej niż palce, potem jak najwyżej; wyprostowane kolano bardziej rozciąga brzuchaty łydki."
+   }
+  ]
+ },
+ {
+  "slug": "seated-calf-raise",
+  "setup": "Maszyna siedząca. Poduszka leży na UDACH tuż NAD kolanami (nie na rzepkach), ściśle dociśnięta, na ramieniu dźwigni. Przednia część stóp na TYLNEJ krawędzi podestu (od strony siedziska), pięty wystają za krawędź, w powietrzu. Stopy na szerokość bioder, palce do przodu. Kolana ok. 90°, uda poziomo, piszczele pionowe. Tułów prosto, dłonie na poduszce lub uchwytach. Blokada odsunięta.",
+  "start": "Klatka 1 = pięty NISKO, 4-5 cm PONIŻEJ podestu: stopa skośnie piętą w dół 15-20°, kąt podudzie-stopa 70-75°. Kolano 90-95°, kolana na wysokości bioder lub 2-4 cm niżej. Dźwignia niesie ciężar, nie leży na ograniczniku.",
+  "peak": "Klatka 24 = pięty najwyżej, 9-11 cm PONAD podestem: stopa 35-40° od poziomu, kąt podudzie-stopa 125-130°. Kolana i poduszka ok. 12-14 cm wyżej niż w klatce 1, kolano 75-85°, uda lekko wznoszą się ku kolanom. Pauza 1 s.",
+  "hold": "Biodra, tułów, głowa i dłonie nieruchome, bez odchylania i ciągnięcia rękami. Poduszka pod palcami przyklejona do krawędzi. Poduszka maszyny stale styka się z udami tuż nad kolanami, jedzie w górę razem z nimi i obraca się z ramieniem wokół jednej osi. Obie nogi równo.",
+  "mistakes": "1) Stopy wsunięte w głąb podestu - pięty uderzają w niego i ruch jest o połowę krótszy. 2) Poduszka wisząca nad udami, leżąca na rzepkach lub w połowie uda. 3) Kolana nieruchome, gdy pięty idą w górę - muszą się unieść. 4) Bujanie tułowiem.",
+  "picture": "Faza górna, tułów i dłonie ok. Źle: całe stopy są nad podestem, pięty nie wystają za tylną krawędź, więc nie zejdą poniżej - trzeba je cofnąć. Poduszka nie dociska wyraźnie obu ud: wygląda, jakby wisiała nad udem i kończyła się przed kolanem; ma leżeć w poprzek obu ud tuż nad kolanami.",
+  "app_text": "ok",
+  "estimated": [
+   "pięty 4-5 cm poniżej i 9-11 cm powyżej podestu, skok kolan 12-14 cm (policzone z długości stopy)",
+   "kąty podudzie-stopa",
+   "kolano 90-95° na dole i 75-85° na górze (źródła podają tylko ok. 90°)"
+  ],
+  "disagreements": "Poduszka: Legion i Gravitus - tuż nad kolanami, Gravitus wprost nie na rzepkach; Physitrack - na udach; Breaking Muscle - na kolanach. Przyjęta większość. Dłonie: tylko Legion je opisuje (na poduszce lub siedzisku).",
+  "confidence": "high - Gravitus i Legion szczegółowe i zgodne, 4 kolejne strony potwierdzają część faktów; centymetry szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/seated-calf-raise",
+    "says": "Poduszka tuż nad rzepkami, kolana ok. 90°, uda poziomo, piszczele pionowo, pięty wolne i poniżej podestu na dole, potem jak najwyżej; stopy nie za daleko."
+   },
+   {
+    "url": "https://legionathletics.com/seated-calf-raise",
+    "says": "Poduszka tuż nad kolanami, przednia część stóp na płycie, jak najniżej i jak najwyżej z pauzami, dłonie na poduszce lub siedzisku, bez bujania."
+   },
+   {
+    "url": "https://us.physitrack.com/home-exercise-video/seated-calf-raise-in-a-machine",
+    "says": "Dźwignie z poduszkami na udach, przednia część stóp przy krawędzi stopnia, pięty poza nią, biodra, kolana i palce w linii do przodu."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Calf_raise",
+    "says": "Wersja siedząca: kolana zwykle ok. 90°, ciężar na udzie tuż nad kolanem, wypychanie przednią częścią stóp."
+   },
+   {
+    "url": "https://breakingmuscle.com/calf-raise/",
+    "says": "Wersja siedząca: kolana ugięte, poduszka na kolanach, nacisk na mięsień płaszczkowaty."
+   },
+   {
+    "url": "https://www.strengthlog.com/seated-calf-raise/",
+    "says": "Palce i poduszka stopy na podeście, poduszka na odpowiedniej wysokości, opuszczać i wypychać ruchem w kostkach."
+   }
+  ]
+ },
+ {
+  "slug": "calf-raise-bodyweight",
+  "setup": "Bez obciążenia, obunóż, na krawędzi stopnia lub stabilnego podestu wysokości min. 10-15 cm. Na krawędzi tylko przednia część stóp, pięty wystają w powietrzu. Stopy na szerokość bioder, palce do przodu. Ćwiczący stoi przodem do ściany lub poręczy i dotyka jej lekko jedną lub obiema dłońmi na wysokości klatki. Ciało pionowo.",
+  "start": "Klatka 1 = pięty 4-5 cm PONIŻEJ krawędzi stopnia: stopa skośnie piętą w dół 15-20°, kąt podudzie-stopa 70-75°. Kolana 175° (proste, nie zablokowane), biodra 180°.",
+  "peak": "Klatka 24 = pięty 9-11 cm PONAD krawędzią stopnia: stopa 35-40° od poziomu, kąt podudzie-stopa 125-130°, ciężar na poduszkach pod palcami. Całe ciało ok. 13-15 cm wyżej niż w klatce 1. Pauza 1 s.",
+  "hold": "Rusza się tylko staw skokowy; kolana, biodra i tułów bez zmian. Ciało jedzie pionowo, bez pochylania się do ściany. Przednia część stóp nie ślizga się po krawędzi. Kostki w linii, nie uciekają na zewnątrz. Dłoń zostaje w jednym miejscu podpory, a łokieć dopasowuje się do ruchu ciała.",
+  "mistakes": "1) Całe stopy na stopniu albo stopień tak niski, że pięty dotykają podłogi. 2) Start z piętami na poziomie krawędzi. 3) Uginanie kolan. 4) Dłoń sunąca po ścianie razem z ciałem albo całe ciało oparte o ścianę.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "pięty 4-5 cm poniżej i 9-11 cm powyżej krawędzi, skok 13-15 cm (policzone z długości stopy)",
+   "kąty podudzie-stopa",
+   "stopień 10-15 cm",
+   "wysokość dłoni na podporze"
+  ],
+  "disagreements": "Podłoże: Hinge Health i Liftosaur opisują podstawową wersję na podłodze, a stopień jako wariant o większym zakresie; AthleanX i Wikipedia zaczynają z podwyższenia, pięty niżej niż palce. Przyjęty stopień, bo tak każe aplikacja. Rozstaw: Hinge Health - biodra, Liftosaur - barki. AthleanX opisuje wersję na jednej nodze z pauzą 4 s.",
+  "confidence": "high co do ruchu; medium co do wyboru stopnia zamiast podłogi - źródła dopuszczają obie wersje",
+  "sources": [
+   {
+    "url": "https://www.hingehealth.com/gb/en/resources/articles/calf-raises/",
+    "says": "Stopy na szerokość bioder, dłonie na ścianie, stole lub krześle, jak najwyżej na przednią część stóp; wersja ze stopniem: pięty poza krawędzią."
+   },
+   {
+    "url": "https://liftosaur.com/exercises/bodyweight-standing-calf-raise",
+    "says": "Palce prosto lub lekko na zewnątrz, kolana proste, niezablokowane, krótka pauza na górze; podwyższenie zwiększa zakres; bez odbijania."
+   },
+   {
+    "url": "https://learn.athleanx.com/?p=63202",
+    "says": "Stopień lub platforma, przednia część stopy na powierzchni, najgłębsze rozciągnięcie na dole, pełny szczyt, podpora z krzesła, bez sprężynowania."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Calf_raise",
+    "says": "Na podwyższeniu pięta najpierw niżej niż palce, potem jak najwyżej; równowaga z ręką na ścianie."
+   }
+  ]
+ },
+ {
+  "slug": "superman",
+  "setup": "Leżenie na BRZUCHU na podłodze (może być mata), bez sprzętu. Ręce wyciągnięte prosto przed głowę, na szerokość barków, dłonie w dół. Nogi proste do tyłu, na szerokość bioder lub węższą, stopy luźno wyciągnięte, bez mocnego obciągania palców. Głowa w linii z kręgosłupem, twarz do podłogi.",
+  "start": "Klatka 1 = wszystko na podłodze: dłonie, przedramiona, klatka, brzuch, uda i stopy; czoło na macie. Ramiona w przedłużeniu tułowia 170-180°, łokcie i kolana 170-175° (proste, ale nie zablokowane), biodra 180°.",
+  "peak": "Klatka 24 = JEDNOCZEŚNIE uniesione ręce, klatka i nogi: dłonie i stopy ok. 15 cm nad podłogą, mostek 5-8 cm nad podłogą, kolana i uda nad podłogą. Na ziemi zostają brzuch i przód miednicy. Uda ok. 10° nad poziomem, łagodny, równy łuk całego ciała. Pauza 2-3 s.",
+  "hold": "Miednica i dolny brzuch nie ruszają się z miejsca. Ręce i nogi cały czas długie, łokcie i kolana nie zginają się bardziej niż do 170°. Szyja w linii z plecami, wzrok w podłogę w każdej klatce. Ręce i nogi startują i kończą razem, lewa strona równo z prawą, ruch powolny.",
+  "mistakes": "1) Głowa zadarta, wzrok przed siebie. 2) Przesadny łuk: stopy lub dłonie 30-40 cm nad podłogą. 3) Kolana zgięte, stopy w górę zamiast uniesionych ud. 4) Unoszenie tylko rąk i nóg, gdy klatka leży na ziemi.",
+  "picture": "no picture",
+  "app_text": "Drobna różnica: 'Przytrzymaj górną pozycję 1–2 sekundy.' Healthline podaje 2-3 s, Torokhtiy kilka sekund. Poprawnie: 'Przytrzymaj górną pozycję 2–3 sekundy.' Warto też dopisać miarę ruchu, np. 'na wysokość ok. 15 cm', bo kroki nie mówią, jak wysoko. Reszta ok.",
+  "estimated": [
+   "mostek 5-8 cm nad podłogą",
+   "uda ok. 10° (policzone ze stóp 15 cm nad podłogą)",
+   "łokcie i kolana 170-175° (źródła: proste, bez blokowania)",
+   "rozstaw rąk i nóg"
+  ],
+  "disagreements": "Wysokość: Healthline ok. 15 cm lub do napięcia lędźwi; Hinge Health tak wysoko, jak wygodnie; Torokhtiy w krokach najwyżej jak się da, ale w błędach ostrzega przed zbyt wysokim unoszeniem. Oddech: Healthline wdech w górę, Torokhtiy i aplikacja wydech w górę. Healthline zaleca nogi proste i zarazem lekkie ugięcie kolan; przyjęte 170-175°.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do ręce-klatka-nogi razem i wzroku w podłogę; wysokość w cm podaje tylko Healthline",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/fitness/superman-exercise",
+    "says": "Ręce i nogi ok. 15 cm w górę lub do napięcia lędźwi, głowa neutralnie, pępek lekko uniesiony, 2-3 s, bez patrzenia w górę."
+   },
+   {
+    "url": "https://hingehealth.com/resources/articles/superman-exercise",
+    "says": "Start z czołem na macie i rękami wyciągniętymi; unieść ręce, klatkę i nogi tak, jak wygodnie; wzrok w podłogę."
+   },
+   {
+    "url": "https://torokhtiy.com/blogs/exercises/superman-exercise",
+    "says": "Ręce, klatka i nogi razem, proste bez blokowania łokci i kolan, kilka sekund, szyja neutralna, bez przesadnego łuku."
+   }
+  ]
+ },
+ {
+  "slug": "crunch",
+  "setup": "Leżenie na plecach na podłodze (może być mata), bez sprzętu. Kolana ugięte 80-90°, stopy płasko, na szerokość bioder, pięty 30-45 cm od kości ogonowej, niczym nie przytrzymane. Opuszki palców lekko za uszami, palce nie splecione, łokcie szeroko na boki. (Wariant: ręce skrzyżowane na klatce.)",
+  "start": "Klatka 1 = łopatki, barki i głowa na podłodze (głowa może być 1-2 cm nad nią), łokcie szeroko, lędźwie w naturalnym ułożeniu. Między brodą a klatką odstęp na pięść (8-10 cm).",
+  "peak": "Klatka 24 = górna część pleców ZWINIĘTA, łopatki oderwane w całości: dolny kąt łopatek 2-4 cm, barki 10-15 cm nad podłogą, górny tułów 25-30° od poziomu. Lędźwie, kość ogonowa i stopy DALEJ na podłodze. Odstęp brody na pięść bez zmian. Krótka pauza.",
+  "hold": "Miednica, uda, kolana i stopy nieruchome, kąt bioder się nie zmienia. Lędźwie stale na podłodze. Kręgosłup zwija się kolejno od góry, a nie unosi jak deska. Dłonie tylko dotykają głowy; łokcie szeroko, w tym samym ustawieniu względem głowy. Szyja przedłuża łuk pleców.",
+  "mistakes": "1) Pełny siad: lędźwie odrywają się od podłogi. 2) Prosty tułów zginany w biodrach zamiast zwijania kręgosłupa. 3) Dłonie ciągną głowę, łokcie schodzą się przed twarzą, broda na klatce. 4) Stopy odrywają się lub kolana się ruszają.",
+  "picture": "Faza górna zasadniczo dobra: łopatki w górze, lędźwie na ziemi, broda z odstępem. Do poprawy: łokcie wysunięte do przodu, a dłonie przy skroniach - mają być za uszami, łokcie szeroko na boki. Kolana mocno zgięte (ok. 65°), powinno być 80-90°.",
+  "app_text": "ok",
+  "estimated": [
+   "dolny kąt łopatek 2-4 cm, barki 10-15 cm, tułów 25-30° (źródła: tylko łopatki od podłogi)",
+   "odstęp na pięść przeliczony na 8-10 cm",
+   "kolano 80-90° (StrengthLog i Garage Gym Reviews: 90°; pięty 30-45 cm od kości ogonowej według ACE dają nieco mniej)",
+   "kolano ok. 65° na obrazku odczytane z pikseli"
+  ],
+  "disagreements": "Dłonie: Gravitus - za uszami lub na klatce, bez splatania; ACE - za głową; Garage Gym Reviews - splecione za głową; StrengthLog - przed klatką; Healthline - na klatce. Lędźwie: Garage Gym Reviews dociskać, ACE i StrengthLog trzymać na podłodze, Gravitus same się układają. Broda: Gravitus i Garage Gym Reviews odstęp, ACE lekko w dół, Experience Life neutralnie.",
+  "confidence": "high - 6 otwartych poradników bez sprzeczności: kolana ugięte u wszystkich, 4 mówią wprost, że odrywa się tylko głowa i łopatki lub górna część pleców",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/crunch",
+    "says": "Opuszki za uszami, łokcie szeroko, stopy na szerokość bioder i wolne, zwinąć tylko do oderwania łopatek, odstęp pięści pod brodą."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+    "says": "Pięty 12-18 cali od kości ogonowej, łokcie odwiedzione w tył przez cały ruch, unosi się górna część pleców, lędźwie i stopy zostają."
+   },
+   {
+    "url": "https://garagegymreviews.com/crunches-exercise",
+    "says": "Kolana 90°, stopy na podłodze, odrywają się tylko głowa i łopatki, lędźwie dociśnięte, broda nie dotyka klatki."
+   },
+   {
+    "url": "https://experiencelife.lifetime.life/article/break-it-down-how-to-do-the-crunch/",
+    "says": "Kolana ugięte, stopy płasko, unoszą się głowa i łopatki, szyja neutralna, nie ciągnąć za kark."
+   },
+   {
+    "url": "https://www.strengthlog.com/crunch/",
+    "says": "Kolana ok. 90°, zgięcie w przód tak daleko, jak się da, dopóki lędźwie zostają na podłodze."
+   },
+   {
+    "url": "https://www.healthline.com/health/exercise-fitness/how-to-do-crunches",
+    "says": "Kolana ugięte, stopy na szerokość bioder, ręce na klatce, unieść górną część ciała z rozluźnioną szyją."
+   }
+  ]
+ },
+ {
+  "slug": "hanging-leg-raise",
+  "setup": "Zwis na drążku NACHWYTEM (dłonie wnętrzem do przodu), na szerokość barków, kciuki wokół drążka. Łokcie proste, barki ściągnięte W DÓŁ, od uszu. Drążek tak wysoko, by proste nogi nie dotykały podłogi. Nogi proste i złączone, stopy luźno wyciągnięte. Wersja podstawowa pętli: proste nogi.",
+  "start": "Klatka 1 = nieruchomy zwis: ręce, tułów i nogi w jednej linii, nogi pionowo w dół lub 5-10° przed ciałem (nigdy za nim). Biodro 170-180°, kolana 175-180°, łokcie 175-180°, barki pod drążkiem, odsunięte od uszu.",
+  "peak": "Klatka 24 = nogi proste, uniesione do poziomu bioder i 10-20° wyżej (pięty na wysokości bioder lub do 30 cm nad nimi), bo na końcu miednica PODWIJA się ku żebrom, a lędźwie się zaokrąglają. Biodro 75-90°, kolana 170-180°. Tułów odchylony 10-15° w tył, biodra 15-20 cm za pionem drążka. Pauza 1 s.",
+  "hold": "Dłonie nieruchome na drążku, łokcie proste. Barki stale w dole. Ciało się nie huśta: tułów przesuwa się tylko tyle, ile wymaga równowaga, i wraca pod drążek. Nogi złączone, kąt kolan stały. Głowa neutralnie, wzrok przed siebie. Opuszczanie wolne, do pełnego bezruchu, nogi nie lecą za ciało.",
+  "mistakes": "1) Nogi tylko do poziomu bez podwinięcia miednicy - sama praca zginaczy bioder. 2) Biodra zawieszone dokładnie pod drążkiem przy nogach z przodu - postać wygląda na przyklejoną w powietrzu. 3) Zamach i nogi za ciałem na dole. 4) Ugięte łokcie lub barki przy uszach.",
+  "picture": "Nachwyt, proste ręce i proste nogi ok. Braki: nogi kończą w poziomie, a miednica NIE jest podwinięta (brzuch prosty, lędźwie niezaokrąglone) - na szczycie ma być widoczne podwinięcie i nogi 10-20° wyżej. Głowa odchylona, wzrok w górę - ma być neutralnie.",
+  "app_text": "Nieprecyzyjne: 1) 'Napnij brzuch i lekko ściągnij łopatki, by ustabilizować ciało i nie bujać się.' Poradniki każą ściągać barki i łopatki W DÓŁ, nie do siebie. Poprawnie: 'Napnij brzuch i lekko ściągnij łopatki w dół, by ustabilizować ciało i nie bujać się.' 2) 'Z wydechem unieś nogi przed siebie, podwijając miednicę na końcu ruchu.' Brak celu. Poprawnie: 'Z wydechem unieś nogi przed siebie co najmniej do wysokości bioder i na końcu ruchu podwiń miednicę w stronę żeber.'",
+  "estimated": [
+   "nogi 10-20° powyżej poziomu (źródła: do wysokości bioder, potem podwinięcie miednicy)",
+   "biodro 75-90°",
+   "tułów 10-15° w tył i biodra 15-20 cm za drążkiem (policzone z równowagi ciała w zwisie)",
+   "pięty do 30 cm nad biodrami"
+  ],
+  "disagreements": "Wysokość: BarBend ok. 90° w biodrach; Gravitus uda na poziomie bioder plus podwinięcie, a samo zatrzymanie na tej wysokości uznaje za błąd; StrengthLog jak najwyżej; AthleanX nie tak wysoko jak do drążka. Kolana: BarBend i StrengthLog proste, Gravitus zaczyna od ugiętych jako łatwiejszych. Łokcie: AthleanX wspomina lekkie ugięcie, a zarazem każe trzymać proste. Podwinięcie miednicy podają Gravitus i AthleanX, BarBend i StrengthLog milczą.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do braku zamachu i wysokości co najmniej bioder; kąt ponad poziom i wychylenie tułowia szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/hanging-leg-raises",
+    "says": "Nachwyt na szerokość barków, ręce proste, barki w dół, uda do poziomu bioder, potem miednica ku żebrom, 1 s, opuszczanie 2-3 s."
+   },
+   {
+    "url": "https://barbend.com/hanging-leg-raises/",
+    "says": "Nachwyt na szerokość barków, kolana wyprostowane, nogi do ok. 90° zgięcia bioder, na dole linia od głowy do pięt, bez zamachu."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/abs-for-men/hanging-leg-raise-how-to",
+    "says": "Nachwyt ok. szerokości barków, łopatki w dół, nogi na starcie lekko przed ciałem, podwinąć miednicę, bez rozpędu i bez dochodzenia do drążka."
+   },
+   {
+    "url": "https://www.strengthlog.com/hanging-leg-raise/",
+    "says": "Zwis z prostymi nogami, bez bujania unieść je przed sobą jak najwyżej, opuścić z kontrolą; ugięte kolana to łatwiejszy wariant."
+   }
+  ]
+ }
+]

@@ -1,0 +1,457 @@
+[
+ {
+  "slug": "front-squat",
+  "setup": "Sztanga z talerzami na PRZEDNICH aktonach barków i obojczykach, tuż przy gardle. Chwyt zarzutowy: dłonie tuż poza barkami, 2-4 palce POD gryfem, dłoń skierowana w górę, nadgarstek odgięty - palce tylko przytrzymują, ciężar leży na barkach. Łokcie wysoko, ramiona skierowane w przód. Stopy na szerokość barków, palce 15-25° na zewnątrz. Stojak był PRZED ćwiczącym (wyszedł dwa kroki w tył); można go pominąć.",
+  "start": "Klatka 1 = stanie: kolana i biodra 175-180°, tułów 0-5° od pionu, ramiona (bark-łokieć) prawie równolegle do podłogi, gryf nad środkiem stóp.",
+  "peak": "Klatka 24 = DÓŁ: fałd biodrowy 2-5 cm PONIŻEJ górnej krawędzi kolan. Kolano 45-55° (kąt wewnętrzny), biodro 60-70°, tułów tylko 15-25° od pionu (bardziej pionowo niż w squat-barbell), piszczel 30-38° od pionu, kolana mijają palce stóp. Łokcie dalej wysoko: ramię najwyżej 15° poniżej poziomu. Potem powrót do stania.",
+  "hold": "Gryf poziomy, styka się z barkami w każdej klatce, jedzie pionowo nad środkiem stopy (odchyłka do 2-3 cm). Kąt łokci i rozstaw dłoni stałe. Stopy nieruchome, pięty na podłodze. Plecy proste, także górna część. Kolana w kierunku palców. Biodra i barki wznoszą się razem, głowa neutralnie.",
+  "mistakes": "1) Łokcie opadają na dole - gryf stacza się w przód. 2) Gryf trzymany w dłoniach przed ciałem, z przerwą od barków, albo wchodzący w szyję. 3) Pochylenie i cofnięcie bioder jak w przysiadzie ze sztangą na plecach. 4) Za płytko lub z oderwanymi piętami.",
+  "picture": "Poza ogólna ok: gryf na przodzie barków, tułów pionowo. Źle: (a) dłonie leżą NA gryfie od góry, nadgarstki zgięte, palce zwisają w dół - palce mają być pod gryfem, nadgarstek odgięty; (b) łokcie ok. 25-30° poniżej poziomu - mają być wyżej; (c) uda mniej więcej poziomo, a nie poniżej równoległości. Wzrok za wysoko.",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie kąty kolan, bioder, tułowia i piszczeli (policzone z równowagi gryfu nad środkiem stopy)",
+   "tolerancja łokci 15° i toru gryfu 2-3 cm",
+   "palce stóp 15-25° (kompromis między źródłami)",
+   "odczyt 25-30° z obrazka"
+  ],
+  "disagreements": "Palce stóp: Legion ok. 45°, Gravitus tylko lekko. Głębokość: Gravitus poniżej równoległości; Legion równolegle lub nieco niżej (fałd 1-2 cale poniżej szczytu kolan); StrengthLog jak najgłębiej. Biodra: Legion cofać biodra i zginać kolana razem, Gravitus schodzić prosto w dół. Chwyt skrzyżowany i z paskami to dozwolone warianty. Pętla stanie -> dół -> stanie, jak squat-barbell.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do ułożenia gryfu i głębokości, Gravitus i Legion wprost o wysokich łokciach; kąty stawów szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/front-squat/",
+    "says": "Gryf na obojczykach, ciasno przy gardle, chwyt nieco szerszy niż barki, dwa kroki w tył, przysiad jak najgłębiej z dobrą techniką."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/front-squat",
+    "says": "Ciężar na przednich barkach, palce pod gryfem, ramiona skierowane w przód, tułów pionowo, gryf nad środkiem stóp, zwykle poniżej równoległości."
+   },
+   {
+    "url": "https://legionathletics.com/front-squat/",
+    "says": "Gryf u podstawy gardła, 2-3 palce pod nim, łokcie wysoko przez całe powtórzenie, fałd biodrowy 1-2 cale poniżej szczytu kolan."
+   }
+  ]
+ },
+ {
+  "slug": "goblet-squat",
+  "setup": "Jeden hantel trzymany PIONOWO przy klatce. Obie dłonie obejmują GÓRNY talerz od spodu jak puchar: nasady dłoni pod jego wewnętrzną krawędzią, palce po bokach; dolny talerz wisi swobodnie. Górny talerz dotyka mostka. Łokcie w dół, blisko tułowia. Stopy na szerokość barków, palce 10-30° na zewnątrz, pięty na podłodze.",
+  "start": "Klatka 1 = stanie: kolana i biodra 175-180°, tułów 0-5° od pionu, pośladki napięte, bez odchylania w tył. Łokcie zgięte ok. 40-50°, hantel dotyka klatki.",
+  "peak": "Klatka 24 = DÓŁ: fałd biodrowy 0-5 cm poniżej górnej krawędzi kolan. Kolano 50-60°, biodro 65-75°, tułów 15-25° od pionu, piszczel 28-35° od pionu. Łokcie kończą WEWNĄTRZ kolan (między udami, 0-3 cm od nich), skierowane w dół. Potem powrót do stania.",
+  "hold": "Hantel pionowo i w kontakcie z mostkiem w każdej klatce, dłonie nie ślizgają się, kąt łokci stały. Stopy nieruchome, pięty na podłodze, nacisk na środek stopy. Plecy proste, miednica nie zawija się na dole. Kolana w kierunku palców stóp.",
+  "mistakes": "1) Dłonie na gryfie hantla albo tylko ściskające boki talerza - bez podparcia od spodu hantel by wypadł. 2) Hantel odsunięty od klatki. 3) Łokcie na zewnątrz kolan lub przenikające przez uda. 4) Uda powyżej poziomu.",
+  "picture": "Ogólnie ok: hantel pionowo, dłonie przy górnym talerzu, tułów pionowo. Do poprawy: dłonie trzymają głównie boki talerza - nasady dłoni mają podpierać go od spodu; hantel wisi przed klatką, ma dotykać mostka; uda nieco powyżej poziomu i łokcie wysoko nad udami, czyli to nie pełny dół. Wzrok w górę - ma być przed siebie.",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie kąty kolan, bioder, tułowia, piszczeli i łokci",
+   "odstęp łokci od ud 0-3 cm",
+   "dokładny układ palców na talerzu (źródła: obie dłonie objęte wokół górnego końca)"
+  ],
+  "disagreements": "Głębokość: Gravitus i Breaking Muscle poniżej równoległości; Gymshark uda równolegle lub niżej, ale w FAQ odradza głębiej; StrengthLog im głębiej, tym lepiej. Stopy: Breaking Muscle start wąsko, na szerokość bioder, pozostali na szerokość barków lub nieco szerzej. Biodra: Gymshark w tył i w dół, Gravitus prosto w dół. Breaking Muscle opisuje wersję z kettlem.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do ciężaru przy klatce i prostych pleców, 3 z nich co do łokci wewnątrz kolan; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/goblet-squat",
+    "says": "Hantel pionowo za górny koniec, dotyka klatki, łokcie w dół i na dole wewnątrz kolan, stopy na szerokość barków, zwykle poniżej równoległości."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/goblet-squats",
+    "says": "Obie dłonie objęte wokół górnego talerza, palce stóp 10-30°, łokcie na dole między udami, uda równolegle lub niżej."
+   },
+   {
+    "url": "https://www.strengthlog.com/goblet-squat/",
+    "says": "Stopy ok. szerokości barków, palce lekko na zewnątrz, ciężar blisko klatki, tułów wyprostowany, schodzić jak najgłębiej."
+   },
+   {
+    "url": "https://breakingmuscle.com/fitness/how-to-do-the-perfect-goblet-squat",
+    "says": "Łokcie wewnątrz kolan, fałd biodrowy poniżej kolan, plecy płasko, stopy płasko, kolana w kierunku palców."
+   }
+  ]
+ },
+ {
+  "slug": "hack-squat",
+  "setup": "Maszyna hack: wózek z oparciem i poduszkami barkowymi jedzie po prowadnicach 45°. Oparcie RÓWNOLEGŁE do prowadnic; plecy, głowa i biodra całe na oparciu, barki pod poduszkami. Dłonie na uchwytach przy poduszkach. Płyta pod stopy NIERUCHOMA, prawie prostopadła do prowadnic (ok. 35-42° od podłogi, palce wyżej niż pięty). Stopy na szerokość barków, na środku płyty, palce 5-15° na zewnątrz, całe podeszwy na płycie, pięty 20-30 cm przed linią oparcia.",
+  "start": "Klatka 1 = wózek na GÓRZE, nogi prawie proste: kolano 165-170° (NIE zablokowane), biodro 155-165°, haki bezpieczeństwa odsunięte.",
+  "peak": "Klatka 24 = wózek na DOLE: uda co najmniej równolegle do płyty pod stopami, kolano 65-80° (poniżej 90°), biodro 80-90°, kolana nad palcami lub tuż przed nimi, pośladki dalej na oparciu. Potem wyciśnięcie do startu.",
+  "hold": "Wózek, oparcie, poduszki i talerze jadą razem WYŁĄCZNIE wzdłuż prowadnic 45°, bez obrotu. Tułów nieruchomy względem wózka: plecy i biodra na oparciu, barki pod poduszkami. Stopy i płyta nieruchome, pięty przyklejone. Kolana w kierunku palców.",
+  "mistakes": "1) Wózek poruszany pionowo lub oparcie pod innym kątem niż prowadnice. 2) Rusza się płyta ze stopami zamiast wózka (to byłaby suwnica). 3) Pośladki odrywają się lub zawijają na dole. 4) Kolana 180° na górze albo stopy w powietrzu i pięty poza płytą.",
+  "picture": "Typ maszyny, poduszki na barkach, uchwyty i talerze ok. Źle: pośladki zwisają poza dolną krawędź oparcia zamiast na nim leżeć; stopy stoją na samym dolnym brzegu płyty, pięta bliższej nogi poza nim, podeszwy nie leżą płasko na skosie - mają być na środku płyty. Kolano ok. 90°, czyli granica - klatka 24 ma być nieco głębiej.",
+  "app_text": "BŁĄD w kroku 2. Jest: 'Ustaw stopy na platformie na szerokość bioder, palce lekko na zewnątrz.' Powinno być: 'Ustaw stopy na środku platformy na szerokość barków, palce lekko na zewnątrz.' (StrengthLog, Gravitus i Legion: szerokość barków). Także wskazówka. Jest: 'Węższe ustawienie stóp niżej na platformie mocniej angażuje mięśnie czworogłowe.' Powinno być: 'Niższe ustawienie stóp na platformie mocniej angażuje mięśnie czworogłowe, ale pilnuj, by pięty nie odrywały się od platformy.' (Gravitus: węższy rozstaw nie zwiększa pracy czworogłowych).",
+  "estimated": [
+   "kolano 165-170° na górze i 65-80° na dole",
+   "kąty bioder",
+   "płyta 35-42° od podłogi (wniosek z danych Life Fitness: 3-10° od prostopadłej do toru 45°)",
+   "pięty 20-30 cm przed linią oparcia",
+   "palce 5-15°"
+  ],
+  "disagreements": "Głębokość: Legion 90° między łydką a udem lub nieco mniej; Gravitus wyraźnie poza 90°; StrengthLog jak najgłębiej. Kąt wózka zależy od modelu (Life Fitness 45°, inne maszyny także mniej); przyjęto 45°. Blokada kolan: Gravitus zatrzymać się tuż przed, pozostali tylko prostują nogi. Legion we wskazówce dopuszcza stopy nieco szerzej niż barki.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do stóp, pleców i głębokości; medium dla kąta płyty i położenia stóp w cm",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/hack-squat",
+    "says": "Całe plecy i biodra na oparciu, stopy na szerokość barków na środku płyty, wyraźnie poza 90° w kolanach, stop tuż przed zablokowaniem."
+   },
+   {
+    "url": "https://legionathletics.com/hack-squat/",
+    "says": "Barki i plecy przy poduszkach, stopy na szerokość barków, w dół do 90° między łydką a udem lub nieco mniej."
+   },
+   {
+    "url": "https://www.strengthlog.com/hack-squat/",
+    "says": "Stopy nieco przed podstawą wózka, na szerokość barków; zwolnić blokady, zejść jak najgłębiej, wrócić do wyprostu."
+   },
+   {
+    "url": "https://www.lifefitness.com/en-us/catalog/strength-training/plate-loaded/hack-squat",
+    "says": "Tor wyciskania 45°, platforma stóp regulowana o 8°, odpowiednik klinów pod pięty 3° i 10°."
+   }
+  ]
+ },
+ {
+  "slug": "bulgarian-split-squat",
+  "setup": "Pracuje noga PRZEDNIA (bliższa kamery). Ćwiczący stoi TYŁEM do płaskiej ławki o wysokości 40-45 cm (wysokość kolana lub nieco niżej). Grzbiet tylnej stopy leży na ławce, podeszwa do góry. Przednia stopa cała na podłodze, kostka 70-85 cm od krawędzi ławki. Stopy na szerokość bioder, nie w jednej linii. Hantel w każdej dłoni, ręce proste po bokach, chwyt neutralny.",
+  "start": "Klatka 1 = góra: przednie kolano 165-175°, tułów 5-10° w przód, tylna stopa już na ławce, tylne kolano zgięte ok. 120-140° i przed ławką, hantle wiszą pionowo pod barkami.",
+  "peak": "Klatka 24 = DÓŁ: tylne kolano 3-8 cm nad podłogą, przednie udo równolegle do podłogi (±5°). Przednie kolano 75-90°, piszczel 0-15° w przód, kolano nad środkiem stopy lub palcami, tylne kolano 45-65°, tułów 5-15° w przód. Biodra opadają ok. 40 cm, prawie pionowo. Potem powrót do klatki 1.",
+  "hold": "Przednia stopa i ławka nieruchome, przednia pięta na podłodze. Grzbiet tylnej stopy zostaje w tym samym miejscu ławki, noga obraca się wokół niego. Miednica poziomo i przodem, plecy proste. Łokcie proste, hantle tylko opadają razem z tułowiem. Przednie kolano w kierunku palców.",
+  "mistakes": "1) Postać przodem do ławki. 2) Za mała odległość: przednia pięta się odrywa, a tylne kolano wchodzi w ławkę. 3) Tylna stopa ślizga się po ławce lub w nią wnika. 4) Ruch w przód i w tył zamiast w dół albo stopy w jednej linii.",
+  "picture": "Ustawienie ok: tyłem do ławki, grzbiet stopy na niej, hantle po bokach, przednia pięta na podłodze. Za PŁYTKO na klatkę 24: tylne kolano ok. 15-20 cm nad podłogą, a przednie udo jeszcze pochylone. Obniżyć biodra do wartości z 'peak'. Wzrok lekko w górę.",
+  "app_text": "BŁĄD w kroku 1. Jest: 'Stań przodem, ok. dużego kroku przed ławką, i połóż na niej grzbiet stopy tylnej nogi.' Powinno być: 'Stań tyłem do ławki, ok. jednego dużego kroku przed nią, i połóż na niej grzbiet stopy tylnej nogi.' Drobna uwaga do kroku 4. Jest: 'Zejdź, aż udo przedniej nogi znajdzie się mniej więcej równolegle do podłoża.' Proponowane: 'Zejdź, aż tylne kolano znajdzie się tuż nad podłogą, a udo przedniej nogi mniej więcej równolegle do podłoża.'",
+  "estimated": [
+   "wszystkie kąty kolan, piszczeli i tułowia",
+   "tylne kolano 3-8 cm nad podłogą (źródła: tuż nad podłogą)",
+   "kostka 70-85 cm od ławki (policzone dla wzrostu 180 cm, mieści się w 60-90 cm z Legion)",
+   "opadanie bioder ok. 40 cm",
+   "odczyt 15-20 cm z obrazka",
+   "ustawienie tyłem do ławki wynika z opisu: przed ławką, tylna stopa na niej"
+  ],
+  "disagreements": "Dół: StrengthLog i Gravitus tuż nad podłogą; Legion aż tylne kolano dotknie podłogi lub udo będzie równolegle. Tułów: StrengthLog i Gravitus pionowo, Legion lekko w przód - przyjęto 5-15°. Odległość: StrengthLog jeden długi krok, Gravitus ok. długości nogi, Legion 60-90 cm.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do ławki, stopy i głębokości; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/bulgarian-split-squat/",
+    "says": "Ławka na wysokości kolana, jeden długi krok przed nią, grzbiet stopy w dół, tułów pionowo, stop tuż przed dotknięciem podłogi kolanem."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/bulgarian-split-squat",
+    "says": "Ławka 40-45 cm, ok. długości nogi przed nią, stopy na szerokość bioder, kolano tuż nad podłogą, przednia pięta w dole."
+   },
+   {
+    "url": "https://legionathletics.com/bulgarian-split-squat/",
+    "says": "60-90 cm przed ławką, grzbiet stopy na niej, lekkie pochylenie, do dotknięcia kolanem lub uda równolegle, hantel w każdej dłoni."
+   }
+  ]
+ },
+ {
+  "slug": "lunge-dumbbell",
+  "setup": "Wykrok W PRZÓD z powrotem do stania. Pracuje noga PRZEDNIA, zawsze ta sama (bliższa kamery). Druga noga stoi w miejscu. Hantel w każdej dłoni, ręce proste po bokach ud, chwyt neutralny, dłonie do ciała. Start: stopy obok siebie na szerokość bioder, palce prosto.",
+  "start": "Klatka 1 = stanie na obu stopach: kolana i biodra 175-180°, tułów pionowo, hantle po bokach ud. Klatki 2-10: noga pracująca unosi się i robi duży krok. Klatki 10-12: pięta ląduje, potem cała stopa. Klatki 12-24: biodra opadają.",
+  "peak": "Klatka 24 = DÓŁ: oba kolana ok. 90° (85-95°), przednie udo równolegle do podłogi, przedni piszczel 0-10° w przód, przednia stopa płasko. Tylne kolano pod biodrem, 2-5 cm nad podłogą, bez dotknięcia; tylna stopa na przodostopiu, pięta w górze. Przednia pięta 75-85 cm przed palcami tylnej stopy. Biodra ok. 40 cm niżej niż w klatce 1, tułów 0-10° w przód. Potem odepchnięcie przednią nogą i powrót.",
+  "hold": "Przodostopie tylnej nogi stoi w jednym punkcie przez całą pętlę, tylko pięta się unosi. Stopy na dwóch torach na szerokość bioder. Przednia stopa po lądowaniu nie ślizga się. Łokcie proste, hantle bez wahania. Miednica poziomo. Po powrocie obie stopy dokładnie tam, gdzie w klatce 1.",
+  "mistakes": "1) Cała postać jedzie do przodu, a tylna stopa się ślizga. 2) Za krótki krok: pięta przednia się odrywa, kolano daleko przed palcami. 3) Tylne kolano w podłodze lub noga tylna wyprostowana. 4) Przednia stopa sunie po podłodze, zamiast przejść 5-10 cm nad nią.",
+  "picture": "Dobra klatka 24: oba kolana ok. 90°, tylne tuż nad podłogą, przodostopie, hantle po bokach, tułów pionowo. Drobiazg: głowa zadarta, wzrok ma być prosto przed siebie. Pozycji startowej obrazek nie pokazuje.",
+  "app_text": "ok",
+  "estimated": [
+   "rozkład faz na klatki 1-24",
+   "odległość 75-85 cm (z długości uda i podudzia przy 180 cm wzrostu i kolanach 90°)",
+   "tylne kolano 2-5 cm nad podłogą (StrengthLog: bez dotykania)",
+   "opadanie bioder ok. 40 cm, tułów 0-10°, piszczel 0-10°",
+   "tylna stopa na przodostopiu (dla wykroku w przód nie podaje tego żadna otwarta strona, wynika z geometrii)"
+  ],
+  "disagreements": "Tułów: Nike - klatka wysoko; ACE - lekkie pochylenie w biodrach z prostymi plecami; przyjęto 0-10°. Kolano przednie: Nike nie poza palce, ACE piszczel lekko w przód. Tylne kolano: StrengthLog bez dotykania, BarBend (wersja chodzona) delikatne dotknięcie. Można też ćwiczyć naprzemiennie; pętla pokazuje jedną nogę.",
+  "confidence": "high - StrengthLog, ACE i Nike zgodne co do kroku, powrotu i głębokości; kąt 90° obu kolan podaje Nike, ACE podaje udo równolegle",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/dumbbell-lunge/",
+    "says": "Hantel w każdej dłoni, duży krok w przód, jak najgłębiej bez dotykania podłogi tylnym kolanem, powrót odepchnięciem przednią nogą."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/",
+    "says": "Najpierw pięta, udo równolegle do podłogi, piszczel lekko w przód, proste plecy, mocne odepchnięcie przednią nogą."
+   },
+   {
+    "url": "https://www.nike.com/a/the-perfect-forward-lunge",
+    "says": "Stopy na szerokość bioder, obie nogi do 90°, klatka wysoko, ciężar na przedniej nodze, kolano nie poza palce."
+   }
+  ]
+ },
+ {
+  "slug": "walking-lunge",
+  "setup": "RUCH CYKLICZNY, nogi na zmianę. Wersja w kadrze: miednica w jednym miejscu kadru (w osi przód-tył), a stopa podporowa jedzie w TYŁ jak na bieżni; podłoże bez wzoru. Hantel w każdej dłoni, ręce proste po bokach, chwyt neutralny, stopy na dwóch torach na szerokość bioder. Cykl = 2 kroki, najlepiej 48 klatek; wersja 24-klatkowa: te same pozy w klatkach 1, 7, 13, 19 i ok. 10-12 kl./s. Kodować TYLKO w przód: core/encode_loop.py --cycle, bez odbicia.",
+  "start": "Klatka 1 (0%) = DÓŁ, PRAWA noga z przodu: oba kolana ok. 90° (85-95°), prawe udo równolegle do podłogi, prawa stopa płasko, lewe kolano 2-5 cm nad podłogą pod biodrem, lewa stopa na przodostopiu, tułów pionowo. Klatki 2-12: prawa noga prostuje się, lewa odrywa się od podłogi. Klatka 13 (25%) = przejście: stoi na prawej, kolano 165-175°, lewa przenoszona obok, kolano ok. 90°, stopa 10-15 cm nad podłogą, nie stawiana.",
+  "peak": "W pętli 48-klatkowej klatka 24 jest tuż przed dołem. Klatki 18-19 (37%): LEWA pięta ląduje 75-85 cm przed palcami prawej. Klatka 25 (50%) = DÓŁ, dokładne LUSTRO klatki 1: lewa z przodu, prawe kolano 2-5 cm nad podłogą. Klatka 37 (75%) = przejście na lewej nodze, lustro klatki 13. Klatka 49 byłaby identyczna z 1 i się jej NIE renderuje.",
+  "hold": "Druga połowa cyklu = lustro pierwszej. Stopa na podłodze przesuwa się względem miednicy płynnie, bez skoków i ślizgania; przy dole przesuw prawie staje, najszybszy jest przy przenoszeniu nogi. Tułów pionowo (0-5°), barki poziomo, bez kołysania na boki. Hantle wiszą pionowo pod barkami. Biodra opadają i wznoszą się o ok. 40 cm na każdy krok. Przednia pięta na podłodze.",
+  "mistakes": "1) Odbicie ping-pong - postać idzie do tyłu. 2) Skok na złączeniu: klatka ostatnia identyczna z pierwszą lub stopy w innym miejscu. 3) Stopy w jednej linii. 4) Zwykły chód z ugiętymi kolanami zamiast pełnego dołu w każdym kroku.",
+  "picture": "To FAZA POŚREDNIA, nie dół: przednie kolano ok. 120-130°, udo skośnie, tylne kolano ok. 15-20 cm nad podłogą. Do klatki 1 zejść do obu kolan 90°. Poprawne: hantle po bokach, tylna stopa na przodostopiu, tułów pionowo. Wzrok za wysoko.",
+  "app_text": "ok",
+  "estimated": [
+   "rozkład faz na klatki i procenty",
+   "długość kroku 75-85 cm (geometria przy 180 cm wzrostu i kolanach 90°)",
+   "tylne kolano 2-5 cm nad podłogą",
+   "kąty nogi przenoszonej, prześwit stopy 10-15 cm, ruch bioder ok. 40 cm",
+   "odczyt kątów z obrazka"
+  ],
+  "disagreements": "Tylne kolano: BarBend - lekko dotknąć podłogi; Peloton - blisko lub dotknąć, a w błędach: zawisa nad podłogą; przyjęto tuż nad podłogą, jak w aplikacji. Między krokami: Healthline i Coach - tylna noga idzie od razu w następny wykrok; BarBend - najpierw stanąć prosto; Coach dopuszcza stanie dla początkujących. Przyjęto przejście bez stawiania stopy, ale z prawie prostą nogą podporową. Odepchnięcie: Peloton i Coach - tylną stopą, BarBend - przednią nogą.",
+  "confidence": "high co do dołu, hantli i tułowia (4 otwarte poradniki); medium co do faz przejścia i czasu, bo to własny podział cyklu",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/exercise-fitness/walking-lunges",
+    "says": "Przednia noga stoi, druga przechodzi od razu w następny wykrok; tułów pionowo, hantle luźno po bokach."
+   },
+   {
+    "url": "https://barbend.com/dumbbell-lunges/",
+    "says": "Udo prawie równolegle, tylne kolano lekko muska podłogę, przednia pięta w dole, hantle nie bujają się, wstać prosto przed kolejnym krokiem."
+   },
+   {
+    "url": "https://www.onepeloton.com/blog/how-to-do-walking-lunge",
+    "says": "Oba kolana 90° na dole, stopy na szerokość bioder, nie w jednej linii, przednie kolano nad kostką, tułów pionowo."
+   },
+   {
+    "url": "https://www.coachweb.com/bodyweight-exercises/6349/how-to-do-walking-lunges",
+    "says": "Duży krok, oba kolana 90°, udo równolegle; tylna stopa odpycha się i idzie prosto w następny wykrok; ręce proste."
+   }
+  ]
+ },
+ {
+  "slug": "bodyweight-squat",
+  "setup": "Bez sprzętu. Stopy na szerokość barków, palce 10-20° na zewnątrz, cała stopa na podłodze. Ręce dla równowagi: w staniu luźno po bokach, w zejściu unoszą się prosto przed siebie, dłońmi w dół lub do siebie.",
+  "start": "Klatka 1 = stanie: kolana i biodra 175-180°, pełny wyprost bez przeprostu, tułów pionowo, ręce po bokach ud.",
+  "peak": "Klatka 24 = DÓŁ: fałd biodrowy 0-5 cm poniżej górnej krawędzi kolan. Kolano 55-65°, biodro 50-65°, tułów 25-35° od pionu, mniej więcej równolegle do piszczeli (25-35°). Ręce wyprostowane w przód na wysokości barków, poziomo (±10°). Potem powrót do stania z opuszczeniem rąk.",
+  "hold": "Stopy nieruchome, pięty na podłodze, kostki nie zapadają się. Kolana w kierunku drugiego palca stopy. Plecy proste, biodra i barki wznoszą się w tym samym tempie. Łokcie 175-180°. Środek ciężkości nad środkiem stopy. Ręce poruszają się płynnie, zsynchronizowane z biodrami.",
+  "mistakes": "1) Uda nad poziomem lub pięty w górze. 2) Pionowy tułów z biodrami daleko w tyle - postać przewróciłaby się do tyłu. 3) Ręce kończące nad głową lub opadające na dole. 4) Zaokrąglone lędźwie i kolana do środka.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie kąty stawów i tułowia (ACE: piszczel i tułów równolegle)",
+   "palce 10-20° (źródła: lekko na zewnątrz)",
+   "ręce na wysokości barków i ich ruch z boków w górę (StrengthLog: można trzymać przed sobą; ACE: po bokach)"
+  ],
+  "disagreements": "Głębokość: CrossFit i Healthline biodra poniżej kolan, StrengthLog jak najgłębiej, ACE uda równolegle lub prawie. Palce stóp: Healthline prosto, ACE i CrossFit lekko na zewnątrz. Szerokość: ACE nieco szerzej niż biodra, pozostali barki. Kolana: Healthline nie poza palce, ACE dopuszcza kontrolowany ruch w przód; przy tej głębokości lekko miną palce. Ręce: ACE po bokach, StrengthLog w przód.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do postawy, pięt i głębokości ok. równoległości lub niżej; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/air-squat/",
+    "says": "Stopy ok. szerokości barków, przysiad jak najgłębiej, dla równowagi można trzymać ręce przed sobą."
+   },
+   {
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/",
+    "says": "Uda równolegle lub prawie, piszczel i tułów równolegle z boku, kolana nad drugim palcem, pięty płasko, biodra i tułów wstają razem."
+   },
+   {
+    "url": "https://www.crossfit.com/essentials/essential-air-squat",
+    "says": "Pięty ok. szerokości barków, palce lekko na zewnątrz, fałd biodrowy poniżej szczytu kolan, na górze pełny wyprost bioder i kolan."
+   },
+   {
+    "url": "https://www.healthline.com/health/air-squats",
+    "says": "Biodra w dół i w tył, niżej niż kolana, pięty płasko, zachowana krzywizna lędźwi, wzrok przed siebie."
+   }
+  ]
+ },
+ {
+  "slug": "reverse-lunge-bodyweight",
+  "setup": "Bez sprzętu. Pracuje noga PRZEDNIA, która stoi w miejscu (bliższa kamery); druga robi krok W TYŁ i wraca. Start: stopy na szerokość bioder, palce prosto, dłonie na biodrach, łokcie na boki.",
+  "start": "Klatka 1 = stanie na obu stopach: kolana i biodra 175-180°, tułów pionowo, dłonie na biodrach. Klatki 2-10: noga dalsza od kamery unosi się i cofa. Klatki 10-12: ląduje PRZODOSTOPIEM. Klatki 12-24: biodra opadają w dół.",
+  "peak": "Klatka 24 = DÓŁ: oba kolana ok. 90° (85-95°), przednie udo równolegle do podłogi, przedni piszczel pionowo (0-5°), kolano nad kostką. Tylne kolano pod biodrem, 2-5 cm nad podłogą, bez dotknięcia. Palce tylnej stopy 75-85 cm za przednią piętą, tylna pięta w górze. Biodra ok. 40 cm niżej niż w klatce 1. Potem wypchnięcie przednią nogą i powrót do stania.",
+  "hold": "Przednia stopa przyklejona płasko do podłogi przez CAŁĄ pętlę. Dłonie zostają na biodrach. Tułów pionowo (0-10°), miednica poziomo i przodem. Tylna noga porusza się prosto w tył po swoim torze, stopy nie w jednej linii. Po powrocie tylna stopa dokładnie w miejscu z klatki 1.",
+  "mistakes": "1) Krok w przód zamiast w tył lub przednia stopa przesuwająca się po podłodze. 2) Tylna stopa ląduje płasko albo na pięcie. 3) Tylne kolano w podłodze. 4) Za krótki krok: przednie kolano ucieka przed palce, tylne nie dochodzi do 90°.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "rozkład faz na klatki 1-24",
+   "odległość 75-85 cm (geometria przy 180 cm wzrostu i kolanach 90°)",
+   "tylne kolano 2-5 cm nad podłogą (Liftosaur: tuż nad, bez dotykania)",
+   "opadanie bioder ok. 40 cm, tułów 0-10°"
+  ],
+  "disagreements": "Długość kroku: Peloton ok. dwóch stóp (60 cm), tak by oba kolana miały 90°; dla figury 180 cm ten kąt wymaga ok. 75-85 cm, dlatego pierwszeństwo ma kąt, nie centymetry. Peloton nazywa cofającą się nogę pracującą, ale Hinge Health każe trzymać ciężar na przedniej. Dłonie: Hinge Health po bokach lub na biodrach, Liftosaur po bokach.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do przedniego kolana 90° nad kostką, Peloton i Liftosaur podają 90° w obu; przodostopie wprost podaje tylko Hinge Health",
+  "sources": [
+   {
+    "url": "https://www.hingehealth.com/de/de/resources/articles/reverse-lunges/",
+    "says": "Dłonie na biodrach lub po bokach, lądowanie na przodostopiu, przednie kolano ok. 90° nad kostką, ciężar na przedniej nodze, powrót przez przednią stopę."
+   },
+   {
+    "url": "https://onepeloton.com/blog/reverse-lunge",
+    "says": "Stopy na szerokość bioder, krok prosto w tył ok. 60 cm, oba kolana 90°, przedni piszczel prostopadle do podłogi, biodra poziomo."
+   },
+   {
+    "url": "https://www.liftosaur.com/exercises/bodyweight-reverse-lunge",
+    "says": "Oba kolana ok. 90°, tylne tuż nad podłogą bez dotykania, przednie nad kostką, plecy prosto, powrót przez przednią piętę."
+   }
+  ]
+ },
+ {
+  "slug": "step-up-dumbbell",
+  "setup": "Pracuje JEDNA noga: ta na skrzyni, bliższa kamery. Stabilna skrzynia o wysokości 40-45 cm (tuż poniżej kolana). Przodem do skrzyni, CAŁA stopa pracująca na skrzyni i zostaje tam przez całą pętlę. Druga stopa na podłodze, palce ok. 10-15 cm od skrzyni, stopy na szerokość bioder. Hantel w każdej dłoni, ręce proste po bokach, chwyt neutralny.",
+  "start": "Klatka 1 = stopa pracująca JUŻ na skrzyni: kolano i biodro ok. 90° (kolano 85-95°), udo prawie poziomo, piszczel 0-10° w przód. Druga noga na podłodze, kolano 170-175°. Tułów 10-15° w przód z bioder, plecy proste.",
+  "peak": "Klatka 24 = stanie na skrzyni: kolano i biodro nogi pracującej 175-180°, tułów pionowo, bez odchylenia w tył. Druga stopa dostawiona lekko obok, na szerokość bioder, ciężar dalej na nodze pracującej. Biodra podniosły się o wysokość skrzyni (40-45 cm). Potem powrót tą samą drogą: noga dostawiona schodzi PIERWSZA.",
+  "hold": "Stopa pracująca i skrzynia nieruchome, pięta nie odrywa się. Kolano w kierunku palców, miednica poziomo. Klatki 1-6: ciężar przechodzi nad stopę na skrzyni; klatki 7-8: druga stopa odrywa się bez wybicia; klatki 8-21: mija krawędź skrzyni z zapasem 3-5 cm; klatki 22-24: staje obok. Hantle wiszą pionowo, bez zamachu.",
+  "mistakes": "1) Wybicie z dolnej nogi (zgięcie kolana i skok) - ma być tylko bierna. 2) Na skrzyni same palce, pięta w powietrzu. 3) Ciało idzie pionowo w górę bez przeniesienia nad stopę - postać spadłaby do tyłu. 4) Przenoszona stopa przechodzi przez krawędź skrzyni.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "skrzynia 40-45 cm (źródła: wysokość kolana lub poniżej; biodro i kolano ok. 90°)",
+   "palce dolnej stopy 10-15 cm od skrzyni (z geometrii dla kolana 90°)",
+   "tułów 10-15°",
+   "podział na klatki i zapas 3-5 cm",
+   "kąty wyprostu na górze jako zapis pełnego wyprostu"
+  ],
+  "disagreements": "Wysokość: Legion ok. kolana, FitnessVolt zacząć niżej niż kolano, Gymnation tak, by kolano i biodro miały ok. 90°. Na górze: Gymnation i Generation Iron dostawiają drugą stopę, FitnessVolt dopuszcza dostawienie lub zawis; przyjęto dostawienie. Tułów: FitnessVolt i Gymnation lekko w przód, Generation Iron pionowo, Legion bez dużego pochylenia. Odległość: Legion 20-30 cm od skrzyni, ale przed postawieniem stopy.",
+  "confidence": "high - 5 otwartych poradników zgodnych co do całej stopy na skrzyni i wyprostu na górze; odległości i fazy szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/step-up/",
+    "says": "Cała stopa na podwyższeniu, wejść aż noga będzie prosta, opuszczać z kontrolą; stopa może zostać na podwyższeniu między powtórzeniami."
+   },
+   {
+    "url": "https://legionathletics.com/dumbbell-step-up/",
+    "says": "Skrzynia ok. wysokości kolana, pchać piętą stopy na skrzyni, pełny wyprost nogi, nie machać rękami, zejście kontrolowane."
+   },
+   {
+    "url": "https://fitnessvolt.com/exercises/dumbbell-step-up/",
+    "says": "Cała stopa na skrzyni, lekkie pochylenie z bioder, noga dolna prawie nie pomaga, na górze dostawiona lub w zawisie, schodzi pierwsza."
+   },
+   {
+    "url": "https://gymnation.com/exercise-library/dumbbell-step-up",
+    "says": "Biodro i kolano ok. 90°, pchać piętą, druga stopa dołącza na górze, tułów wysoko, powolne zejście."
+   },
+   {
+    "url": "https://generationiron.com/dumbbell-step-ups-exercise-guide/",
+    "says": "Prawa pięta unosi ciało, lewa stopa dołącza na platformie, w dół lewa noga schodzi pierwsza."
+   }
+  ]
+ },
+ {
+  "slug": "romanian-deadlift",
+  "setup": "Sztanga z talerzami w prostych rękach, obie dłonie NACHWYTEM (grzbiety dłoni do przodu), tuż na zewnątrz ud. Stopy na szerokość bioder, palce prosto lub lekko na zewnątrz. Ruch zaczyna się ze STANIA, sztanga nie wraca na podłogę.",
+  "start": "Klatka 1 = stanie: kolana miękko ugięte 165-170°, biodra 175-180°, tułów pionowo bez odchylenia w tył, gryf oparty o przód ud, łokcie 180°.",
+  "peak": "Klatka 24 = DÓŁ: gryf 5-15 cm PONIŻEJ rzepek (górna część do połowy goleni), 0-2 cm od piszczeli, nad środkiem stopy, talerze w powietrzu. Kolano 155-165°, biodro 75-90°, tułów 75-85° od pionu (prawie poziomo), piszczele prawie pionowe (0-5°), biodra wyraźnie za piętami. Potem biodra w przód, powrót do stania.",
+  "hold": "Ruch z BIODER: kąt kolan zmienia się najwyżej o 5-10°. Plecy proste od miednicy do karku w każdej klatce. Gryf dotyka ud i goleni lub jest do 2 cm od nich, jedzie pionowo nad środkiem stóp. Łokcie 180°, dłonie nie ślizgają się. Stopy nieruchome, całe na podłodze. Głowa w linii z kręgosłupem, wzrok w podłogę kilka kroków przed sobą.",
+  "mistakes": "1) Gryf zwisa pionowo pod barkami daleko przed nogami - ręce mają być lekko cofnięte, gryf przy nogach. 2) Przysiad zamiast cofania bioder. 3) Zaokrąglone plecy dla większej głębokości. 4) Odkładanie talerzy na podłogę lub odchylenie w tył na górze.",
+  "picture": "Proste plecy, cofnięte biodra i miękkie kolana ok. Źle: gryf ok. 15 cm PRZED nogami, na wysokości kolan - ma dotykać goleni 5-15 cm poniżej rzepek. Tułów ok. 60-65° od pionu, czyli jeszcze nie pełny dół. Głowa zadarta, wzrok przed siebie - szyja ma być przedłużeniem pleców.",
+  "app_text": "ok",
+  "estimated": [
+   "gryf 5-15 cm poniżej rzepek (przeliczenie opisów: tuż poniżej kolan do połowy goleni)",
+   "kolano 155-165° na dole",
+   "biodro 75-90°, tułów 75-85°, piszczele 0-5°",
+   "odległości i kąty odczytane z obrazka"
+  ],
+  "disagreements": "Głębokość: Gravitus zwykle połowa goleni; Legion tuż poniżej kolan, u bardzo gibkich połowa goleni; StrengthLog jak najniżej bez zaokrąglania, dotknięcie podłogi dozwolone. Kolana: StrengthLog ok. 15° zgięcia (165°), Gravitus stały miękki kąt, Legion pozwala ugiąć trochę bardziej na dole. Kierunek pętli: stanie -> dół -> stanie, bo wszystkie trzy opisują start ze stania.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do startu ze stania, zawiasu w biodrach i prostych pleców; tor przy nogach podają Gravitus i Legion; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/romanian-deadlift/",
+    "says": "Kolana prawie proste, ok. 15° zgięcia; pochylać się z bioder jak najdalej bez zaokrąglania; zaczyna i kończy się w staniu."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/romanian-deadlift",
+    "says": "Nachwyt tuż na zewnątrz ud, stopy na szerokość bioder, gryf na nogach lub do cala od nich, zwykle do połowy goleni."
+   },
+   {
+    "url": "https://legionathletics.com/romanian-deadlift/",
+    "says": "Gryf prosto w dół, płaskie plecy, tuż poniżej kolan lub do połowy goleni; wzrok na podłogę kilka stóp przed sobą."
+   }
+  ]
+ },
+ {
+  "slug": "romanian-deadlift-dumbbell",
+  "setup": "Dwa hantle PRZED udami, dłonie skierowane DO UD (grzbiety dłoni do przodu), uchwyty w poprzek ciała, prawie w jednej linii jak gryf sztangi, między hantlami kilka centymetrów. Ręce proste. Stopy na szerokość bioder, palce lekko na zewnątrz.",
+  "start": "Klatka 1 = stanie: kolana miękko ugięte 160-170°, biodra 175-180°, tułów pionowo bez odchylenia w tył, hantle dotykają przodu ud, łokcie 180°.",
+  "peak": "Klatka 24 = DÓŁ: uchwyty hantli 5-15 cm PONIŻEJ rzepek (między kolanami a połową goleni), 0-3 cm przed goleniami. Kolano 155-165°, biodro 75-90°, tułów 75-85° od pionu, piszczele prawie pionowe, biodra wyraźnie za piętami. Potem biodra w przód, powrót do stania.",
+  "hold": "Kąt kolan ustawiony na górze i prawie stały (zmiana do 5-10°). Plecy proste w każdej klatce. Hantle suną po przodzie ud i goleni, oba na tej samej wysokości, bez obracania dłoni. Łokcie 180°. Stopy nieruchome. Szyja w linii z plecami.",
+  "mistakes": "1) Hantle po BOKACH nóg lub uchwyty ustawione przód-tył. 2) Hantle zwisające daleko przed goleniami. 3) Zginanie kolan jak w przysiadzie. 4) Talerze hantli wchodzące w uda i kolana albo w siebie nawzajem.",
+  "picture": "Plecy proste i zawias w biodrach ok. Źle: hantle wiszą ok. 15-20 cm PRZED nogami i są ustawione uchwytami przód-tył (dłonie do siebie). Mają być w poprzek, dłonie do ud, 0-3 cm od goleni, 5-15 cm poniżej rzepek. Głowa zadarta, szyja ma być w linii z plecami.",
+  "app_text": "ok",
+  "estimated": [
+   "uchwyty 5-15 cm poniżej rzepek (przeliczenie opisów)",
+   "kolano 155-165°, biodro 75-90°, tułów 75-85°",
+   "odstęp między hantlami i 0-3 cm od goleni",
+   "odległości odczytane z obrazka"
+  ],
+  "disagreements": "Kolana: Gravitus ok. 30° zgięcia (150°), StrengthLog prawie proste, Legion miękko i bez zmian; przyjęto 155-165°. Głębokość: Legion zwykle tuż poniżej kolan, Gravitus między kolanami a połową goleni, StrengthLog jak najniżej z prostymi plecami. Stopy: Gravitus biodra, Legion nieco węziej niż barki. Chwyt: Gravitus i Legion dłonie do ud, StrengthLog nie podaje.",
+  "confidence": "high - Gravitus i Legion zgodne co do dłoni do ud, toru przy nogach i głębokości; StrengthLog potwierdza zawias i kolana; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/dumbbell-romanian-deadlift",
+    "says": "Hantle przed udami, dłonie do siebie (do ciała), kolana ok. 30° stale, suną po nogach, zwykle między kolanami a połową goleni."
+   },
+   {
+    "url": "https://legionathletics.com/dumbbell-romanian-deadlift/",
+    "says": "Dłonie do ud, stały miękki kąt kolan, tor prosto w dół przy nogach, zwykle tuż poniżej rzepek, płaskie plecy."
+   },
+   {
+    "url": "https://www.strengthlog.com/dumbbell-romanian-deadlift/",
+    "says": "Start w staniu, kolana prawie proste, pochylenie z bioder jak najdalej bez zaokrąglania pleców."
+   }
+  ]
+ },
+ {
+  "slug": "lying-leg-curl",
+  "setup": "Maszyna leżąca, ćwiczący na BRZUCHU. Biodra i uda na ławce, rzepki tuż ZA jej końcem (w powietrzu), bok kolana dokładnie na osi obrotu ramienia maszyny. JEDEN wałek na TYLE nóg, na dole łydek tuż nad piętami, prostopadle do obu nóg. Dłonie na uchwytach z przodu ławki, głowa nisko, szyja neutralnie.",
+  "start": "Klatka 1 = nogi prawie proste: kolano 165-175°, podudzia w przedłużeniu ud, wałek na dole, płyty tuż nad resztą stosu (nie dotykają).",
+  "peak": "Klatka 24 = pięty podciągnięte w stronę pośladków: kolano 60-70° (kąt wewnętrzny, czyli 110-120° zgięcia), podudzia minęły pion, wałek ok. 20-25 cm od pośladków, NIE dotyka ich. Biodra dalej na ławce, pauza ok. 1 s.",
+  "hold": "Tułów, biodra, uda i dłonie nieruchome, biodra dociśnięte. Podudzie i ramię maszyny obracają się razem wokół TEJ SAMEJ osi w kolanie, wałek zachowuje stałą odległość od kolana i styk z tyłem nogi. Obie nogi równo, stopy w stałej pozycji. Stos jedzie pionowo, proporcjonalnie do kąta.",
+  "mistakes": "1) Oś ramienia obok kolana - wałek ślizga się po łydce. 2) Wałek w połowie łydki, na piętach lub z przodu piszczeli. 3) Biodra unoszą się na szczycie. 4) Rzepki leżą na ławce.",
+  "picture": "Strona wałka (tył nogi) i leżenie na brzuchu ok. Źle: wałek w górnej części łydki zamiast tuż nad piętami i prawie jej nie dotyka; ramię maszyny wychodzi zza pośladków, a nie z osi przy kolanie; kolana leżą NA ławce, rzepki mają być tuż za jej końcem. Kolano ok. 90° to nie koniec ruchu. Głowa i klatka lekko uniesione - opuścić.",
+  "app_text": "Kroki ok. Wątpliwa wskazówka. Jest: 'Stopy zgięte w stronę goleni (palce do siebie) zwiększają zaangażowanie dwugłowych.' Gravitus podaje badanie: po 10 tygodniach ta sama aktywność, siła i przyrost przy obu ustawieniach; PureGym zaleca zginać stopy. Proponowane: 'Trzymaj stopy w jednej, wygodnej pozycji przez całą serię - zgięcie ich w stronę goleni nie daje większych przyrostów.'",
+  "estimated": [
+   "kolano 165-175° na starcie (źródła: prawie proste)",
+   "kolano 60-70° na szczycie (źródła: jak najdalej, jak pozwala wałek)",
+   "wałek 20-25 cm od pośladków (z geometrii tego kąta)"
+  ],
+  "disagreements": "Szczyt: StrengthLog i Gravitus jak najdalej, jak pozwala wałek; FitnessVolt 90° nie jest uniwersalnym końcem, ale nie dociskać wałka do pośladków. Start: PureGym pełny wyprost, Gravitus i FitnessVolt prawie prosto. Wałek: PureGym tył kostek, Gravitus i FitnessVolt dół łydki tuż nad piętą. Stopy: PureGym zgięte, Gravitus bez znaczenia, FitnessVolt stała wygodna pozycja.",
+  "confidence": "high - 4 otwarte poradniki; oś przy kolanie potwierdzają StrengthLog, Gravitus i FitnessVolt; kąt szczytowy szacowany",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/lying-leg-curl/",
+    "says": "Kolana w linii ze stawem maszyny, zginać jak najdalej, opuszczać powoli."
+   },
+   {
+    "url": "https://gravitus.com/guides/exercises/lying-leg-curl",
+    "says": "Rzepki tuż za końcem ławki, kolano na osi, wałek na dole łydek tuż nad piętami, biodra dociśnięte, pauza 1 s, powrót 2-3 s."
+   },
+   {
+    "url": "https://puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/lying-leg-curl",
+    "says": "Kolana tuż za dolnym brzegiem ławki, wałek na tyle kostek, uchwyty z przodu, biodra w ławkę, pięty do pośladków."
+   },
+   {
+    "url": "https://fitnessvolt.com/24561/lying-leg-curl/",
+    "says": "Wałek na dole łydki tuż nad piętą, oś przy kolanie, start prawie prosto, miednica na ławce, nie dociskać wałka do pośladków."
+   }
+  ]
+ },
+ {
+  "slug": "seated-leg-curl",
+  "setup": "Maszyna siedząca do UGINANIA. Plecy na pionowym oparciu, biodra na siedzisku, kolana tuż za jego przednią krawędzią i dokładnie na osi obrotu ramienia maszyny. DWA wałki: (1) ruchomy POD / ZA nogami, na tyle dołu łydek tuż nad piętami; (2) stały udowy NA udach, tuż nad kolanami, dociśnięty. Dłonie na uchwytach, palce stóp w górę.",
+  "start": "Klatka 1 = nogi prawie proste PRZED ćwiczącym: kolano 160-170°, podudzia prawie poziomo, leżą na ruchomym wałku. Biodro 90-100°, tułów pionowo, płyty tuż nad resztą stosu.",
+  "peak": "Klatka 24 = wałek ściągnięty w dół i w tył POD siedzisko: kolano 70-80°, kostki 8-15 cm ZA pionem opuszczonym z kolan, podudzia skierowane lekko do tyłu. Pauza ok. 1 s, potem powolny powrót.",
+  "hold": "Tułów, biodra, uda, wałek udowy i dłonie nieruchome; uda poziomo, nie odrywają się od siedziska. Podudzie i ramię maszyny obracają się razem wokół osi w kolanie, wałek stale dotyka TYŁU nogi w tym samym miejscu. Obie nogi równo. Stos idzie W GÓRĘ, gdy nogi się uginają.",
+  "mistakes": "1) Wałek z PRZODU piszczeli - to prostowanie nóg (leg-extension), przeciwne ćwiczenie. 2) Brak wałka udowego. 3) Pętla odwrócona: wysiłek to zginanie, nie prostowanie. 4) Oś ramienia poza kolanem albo uda unoszące się z siedziska.",
+  "picture": "ŹLE: wałek jest z PRZODU piszczeli, jak w maszynie do prostowania nóg - ma być z TYŁU, tuż nad piętami, i ciągnąć pod siedzisko. Brak wałka dociskającego uda nad kolanami; ramię maszyny ma oś przed kolanem i nad nim, nie w kolanie. Kolano ok. 90-100° to połowa ruchu. Siad, oparcie i uchwyty ok. NIE kopiować maszyny z obrazka.",
+  "app_text": "Krok 2 nieprecyzyjny. Jest: 'Oprzyj łydki na dolnym wałku, a górny wałek dociśnij do ud tuż nad kolanami.' Powinno być: 'Oprzyj dół łydek, tuż nad piętami, na dolnym wałku, a górny wałek dociśnij do ud tuż nad kolanami.' Wałek na środku łydki to złe ustawienie. Reszta ok.",
+  "estimated": [
+   "kolano 160-170° na starcie (źródła: prawie proste)",
+   "kolano 70-80° na szczycie (Rep Fitness: ok. 90°, pozostali: jak najdalej pod siedzisko)",
+   "kostki 8-15 cm za pionem z kolan (z geometrii)",
+   "biodro 90-100°"
+  ],
+  "disagreements": "Szczyt: Rep Fitness ok. 90° w kolanach; StrengthLog i Gravitus jak najdalej; PureGym pięty do pośladków. Start: Gravitus i PureGym prawie prosto; NASM opisuje ustawienie z kolanami ok. 90°, ale powrót każe kończyć tuż przed pełnym wyprostem - przyjęto prawie prosto. Wałek: Gravitus dół łydek nad piętami, NASM tuż nad kostkami, Rep Fitness przy kostkach. Wałek udowy w niektórych maszynach leży na górze piszczeli.",
+  "confidence": "high - 5 otwartych stron zgodnych co do kierunku ruchu i pleców na oparciu; wałek pod nogami i docisk ud wprost opisują Gravitus i PureGym; kąt szczytowy szacowany",
+  "sources": [
+   {
+    "url": "https://gravitus.com/guides/exercises/seated-leg-curl",
+    "says": "Kolana na osi, wałek na dole łydek tuż nad piętami, poduszka tuż nad kolanami, pięty w dół i w tył pod siedzisko."
+   },
+   {
+    "url": "https://www.strengthlog.com/seated-leg-curl/",
+    "says": "Kolana w linii ze stawem maszyny, plecy płasko na oparciu, ciężar w dół przez zgięcie kolan jak najdalej, powolny powrót."
+   },
+   {
+    "url": "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/seated-leg-curl/",
+    "says": "Kolana tuż za krawędzią siedziska, kostki na wierzchu wałka, poduszka dociska uda, start z lekko miękkimi kolanami."
+   },
+   {
+    "url": "https://repfitness.com/blogs/training/seated-leg-curls",
+    "says": "Kolana na osi maszyny, dolny wałek przy kostkach, pięty w wałek, zginać do ok. 90°, plecy na oparciu."
+   },
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl",
+    "says": "Plecy mocno na oparciu, wałek tuż nad kostkami, pięty ku pośladkom, powrót kończyć tuż przed pełnym wyprostem."
+   }
+  ]
+ }
+]

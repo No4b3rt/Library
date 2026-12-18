@@ -150,8 +150,8 @@ export const contentPart3: Record<string, ExerciseContent> = {
   'hanging-leg-raise': {
     steps: [
       'Zawiśnij na drążku nachwytem na szerokość barków, ręce wyprostowane.',
-      'Napnij brzuch i lekko ściągnij łopatki, by ustabilizować ciało i nie bujać się.',
-      'Z wydechem unieś nogi przed siebie, podwijając miednicę na końcu ruchu.',
+      'Napnij brzuch i lekko ściągnij łopatki w dół, by ustabilizować ciało i nie bujać się.',
+      'Z wydechem unieś nogi przed siebie co najmniej do wysokości bioder i na końcu ruchu podwiń miednicę w stronę żeber.',
       'Zatrzymaj się na moment w górnej pozycji.',
       'Z wdechem powoli opuść nogi, zachowując kontrolę i nie rozbujając ciała.',
     ],
@@ -222,7 +222,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
   },
   'kettlebell-swing': {
     steps: [
-      'Stań na szerokość bioder, kettlebell ustaw ok. 30 cm przed sobą na podłodze.',
+      'Stań na szerokość barków lub nieco szerzej, kettlebell ustaw ok. 30 cm przed sobą na podłodze.',
       'Cofnij biodra, chwyć odważnik oburącz, wyprostuj plecy i napnij korpus.',
       'Przerzuć kettlebell między nogami do tyłu, jak przy podaniu piłki.',
       'Dynamicznie wypchnij biodra do przodu z wydechem, napinając pośladki, aby odważnik poleciał na wysokość klatki.',
@@ -246,7 +246,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Dynamicznie wyprostuj biodra i kolana, podciągnij sztangę wzdłuż ciała i szybko wsuń łokcie pod gryf.',
       'Przyjmij sztangę na przednią część barków z lekko ugiętymi kolanami i wstań stabilnie.',
       'Z napiętym brzuchem wyciśnij sztangę nad głowę, przesuwając głowę lekko w tył i z powrotem pod gryf.',
-      'Kontrolowanie opuść sztangę na barki, potem do bioder i na podłogę.',
+      'Z kontrolą opuść sztangę na barki, potem do bioder i na podłogę.',
     ],
     mistakes: [
       'Ciągnięcie sztangi rękami — ruch ma wychodzić z wybuchowego wyprostu bioder.',
@@ -265,7 +265,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Zrób przysiad i oprzyj dłonie na podłodze przed stopami.',
       'Wyrzuć nogi do tyłu do pozycji podporu przodem z napiętym brzuchem.',
       'Wykonaj pompkę, utrzymując ciało w jednej linii.',
-      'Przyciągnij stopy do dłoni skokiem i wyskocz w górę, klaszcząc nad głową.',
+      'Przyciągnij stopy do dłoni skokiem i wyskocz w górę, wyciągając ręce nad głowę.',
       'Wyląduj miękko na lekko ugiętych nogach i płynnie przejdź do kolejnego powtórzenia.',
     ],
     mistakes: [
@@ -335,7 +335,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
   'single-leg-glute-bridge': {
     steps: [
       'Połóż się na plecach, ugnij jedną nogę i oprzyj stopę płasko na podłodze blisko pośladków.',
-      'Drugą nogę unieś prosto lub przyciągnij kolano do klatki piersiowej.',
+      'Drugą nogę wyprostuj tak, aby oba uda były równoległe (łatwiej: zegnij ją w kolanie do 90°), i trzymaj ją tak przez cały ruch.',
       'Napnij brzuch i dociśnij piętę nogi podporowej do podłogi.',
       'Z wydechem unieś biodra, aż ciało utworzy linię od barków do kolana.',
       'Zatrzymaj się na sekundę na górze i z wdechem powoli opuść biodra.',
@@ -355,7 +355,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Połóż się na brzuchu, wyciągnij ręce przed siebie i nogi prosto do tyłu.',
       'Ustaw głowę neutralnie, wzrok kieruj w podłogę.',
       'Napnij pośladki i z wydechem unieś jednocześnie ręce, klatkę piersiową i nogi nad podłogę.',
-      'Przytrzymaj górną pozycję 1–2 sekundy.',
+      'Przytrzymaj górną pozycję 2–3 sekundy.',
       'Z wdechem powoli opuść ręce i nogi na podłogę.',
     ],
     mistakes: [
@@ -442,7 +442,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
   'mountain-climber': {
     steps: [
       'Przyjmij pozycję podporu przodem, dłonie pod barkami, ciało w jednej linii.',
-      'Napnij brzuch i utrzymuj biodra na wysokości barków.',
+      'Napnij brzuch i trzymaj biodra w linii między barkami a piętami, nie wyżej niż barki.',
       'Przyciągnij jedno kolano dynamicznie do klatki piersiowej.',
       'Szybko zamień nogi, wyprowadzając jedną do tyłu i przyciągając drugą.',
       'Utrzymuj rytmiczny oddech i stałe tempo przez całą serię.',
@@ -538,7 +538,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Ustaw siodełko tak, by przy najniższym położeniu pedału noga była prawie wyprostowana.',
       'Wyreguluj kierownicę, aby plecy były proste, a barki rozluźnione.',
       'Zacznij od 5 minut lekkiego pedałowania przy niskim oporze.',
-      'Utrzymuj kadencję ok. 80–100 obrotów na minutę, pracując płynnie całą stopą.',
+      'Utrzymuj kadencję ok. 80–100 obrotów na minutę; trzymaj najszerszą część stopy nad osią pedału i naciskaj płynnie.',
       'Zwiększ opór do poziomu, w którym możesz mówić, ale z wysiłkiem, lub wykonuj interwały.',
       'Na koniec zmniejsz opór i pedałuj spokojnie przez kilka minut.',
     ],

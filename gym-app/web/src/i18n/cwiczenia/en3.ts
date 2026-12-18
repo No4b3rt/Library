@@ -177,7 +177,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       steps: [
         'Hang from the bar with an overhand grip at shoulder width, arms straight.',
         'Brace your abs and pull your shoulder blades down slightly to stabilise your body and avoid swinging.',
-        'As you exhale, raise your legs in front of you, tucking your pelvis under at the end of the movement.',
+        'As you exhale, raise your legs in front of you to at least hip height, then tuck your pelvis toward your ribs at the end.',
         'Pause briefly in the top position.',
         'As you inhale, slowly lower your legs, staying in control without setting your body swinging.',
       ],
@@ -260,7 +260,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Kettlebell Swing',
     content: {
       steps: [
-        'Stand with your feet hip-width apart and place the kettlebell on the floor about 30 cm in front of you.',
+        'Stand with your feet shoulder-width apart or slightly wider and place the kettlebell on the floor about 30 cm in front of you.',
         'Push your hips back, grab the kettlebell with both hands, straighten your back and brace your core.',
         'Hike the kettlebell back between your legs, like snapping a football.',
         'Drive your hips forward explosively as you exhale, squeezing your glutes so the kettlebell floats up to chest height.',
@@ -309,7 +309,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Squat down and place your hands on the floor in front of your feet.',
         'Kick your legs back into a high plank position with your abs braced.',
         'Do a push-up, keeping your body in a straight line.',
-        'Jump your feet back to your hands and jump up, clapping overhead.',
+        'Jump your feet back to your hands and jump up, reaching your arms overhead.',
         'Land softly on slightly bent legs and flow smoothly into the next rep.',
       ],
       mistakes: [
@@ -391,7 +391,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Lie on your back, bend one leg and place your foot flat on the floor close to your glutes.',
-        'Raise your other leg straight or pull its knee to your chest.',
+        'Straighten your other leg so both thighs are parallel (easier: bend that knee to 90°) and hold it there for the whole movement.',
         'Brace your abs and press the heel of your standing leg into the floor.',
         'As you exhale, lift your hips until your body forms a line from your shoulders to your knee.',
         'Hold for a second at the top, then inhale and slowly lower your hips.',
@@ -414,7 +414,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Lie on your stomach, stretch your arms out in front of you and your legs straight back.',
         'Keep your head neutral, with your eyes on the floor.',
         'Squeeze your glutes and, as you exhale, lift your arms, chest and legs off the floor at the same time.',
-        'Hold the top position for 1–2 seconds.',
+        'Hold the top position for 2–3 seconds.',
         'As you inhale, slowly lower your arms and legs to the floor.',
       ],
       mistakes: [
@@ -516,7 +516,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Get into a high plank position, hands under your shoulders, body in a straight line.',
-        'Brace your abs and keep your hips at shoulder height.',
+        'Brace your abs and keep your hips in line between your shoulders and heels, no higher than your shoulders.',
         'Drive one knee explosively toward your chest.',
         'Quickly switch legs, extending one back while pulling the other in.',
         'Keep your breathing rhythmic and your pace steady for the whole set.',
@@ -627,7 +627,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Set the saddle so your leg is almost straight when the pedal is at its lowest point.',
         'Adjust the handlebars so your back is straight and your shoulders relaxed.',
         'Start with 5 minutes of easy pedalling at low resistance.',
-        'Keep a cadence of about 80–100 revolutions per minute, pedalling smoothly with your whole foot.',
+        'Keep a cadence of about 80–100 revolutions per minute, with the ball of your foot over the pedal axle and smooth, even pressure.',
         'Increase the resistance to a level at which you can talk, but with effort, or do intervals.',
         'Finish by lowering the resistance and pedalling easily for a few minutes.',
       ],

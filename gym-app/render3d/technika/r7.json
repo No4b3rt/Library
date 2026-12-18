@@ -1,0 +1,475 @@
+[
+ {
+  "slug": "plank",
+  "setup": "Deska na PRZEDRAMIONACH, bez sprzętu, cienka mata na podłodze. Łokcie dokładnie pod barkami (widok z boku: bark nad łokciem, tolerancja 2 cm), przedramiona płasko i równolegle do siebie na szerokość barków, dłonie płasko lub w luźnych pięściach, nie splecione. Nogi proste, na palcach stóp, stopy na szerokość bioder. Kamera z boku, lekko z przodu (15-25°), na wysokości bioder, cała postać w kadrze.",
+  "start": "Klatka 1 = wydech, pozycja już ustawiona: ramię pionowo, łokieć 90°, biodro 175-180°, kolano 175-180°, stopa ok. 90° do podudzia, pięty nad palcami. Linia ucho-bark-biodro-kostka prosta, nachylona ok. 10° do podłogi (barki wyżej niż kostki).",
+  "peak": "Klatka 24 = szczyt spokojnego wdechu, ta sama poza: dolne żebra rozszerzają się na boki o 0,5-1 cm, klatka pogłębia się o maks. 0,5 cm. Nic więcej się nie zmienia. Klatki 24-46 = wydech (odbicie), łagodne przejście na obu końcach.",
+  "hold": "Przedramiona i palce stóp nieruchome (0 cm przesunięcia). Środek biodra stale w odległości maks. 2 cm od linii bark-kostka. Bark nad łokciem. Łopatki szeroko, klatka nie wisi między nimi. Kark neutralny, wzrok w podłogę na wysokości dłoni. Brzuch, pośladki i uda napięte.",
+  "mistakes": "1) Biodra opadają lub unoszą się przy oddechu - mają stać. 2) Łokcie wysunięte przed barki. 3) Głowa zadarta do kamery lub zwieszona. 4) Przedramiona albo palce zatopione w podłodze lub wiszące nad nią.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "nachylenie linii ciała ok. 10° (policzone z długości ramienia i stopy)",
+   "tolerancje 2 cm",
+   "ruch żeber 0,5-1 cm i tempo oddechu (pełny oddech w 1,9 s jest szybszy niż w spoczynku, wymusza to długość pętli)",
+   "przedramiona na szerokość barków"
+  ],
+  "disagreements": "Wzrok: StrengthLog - nieco przed dłonie, Nike - na dłonie, REP - w podłogę; przyjęte: podłoga przy dłoniach. Stopy: StrengthLog - szerokość bioder, Nike - szerzej = stabilniej. Dłonie: Nike - pięści lub płasko.",
+  "confidence": "high - 3 otwarte poradniki zgodne: łokcie pod barkami, prosta linia głowa-pięty, biodra nie opadają ani nie idą w górę",
+  "sources": [
+   {
+    "url": "https://www.strengthlog.com/plank/",
+    "says": "Łokcie pod barkami, stopy na szerokość bioder, prosta linia od głowy do pięt, biodra nie opadają ani się nie unoszą, kark neutralny."
+   },
+   {
+    "url": "https://www.nike.com/a/how-to-do-a-proper-forearm-plank",
+    "says": "Łokcie bezpośrednio pod barkami, dłonie płasko lub w pięściach, biodra w linii z barkami, wzrok na dłonie, głęboki oddech."
+   },
+   {
+    "url": "https://repfitness.com/blogs/training/how-to-plank",
+    "says": "Ciężar na przedramionach i palcach, łokcie pod barkami, linia głowa-pięty, biodra ani nisko, ani wysoko, wzrok w podłogę."
+   }
+  ]
+ },
+ {
+  "slug": "side-plank",
+  "setup": "Deska bokiem na PRZEDRAMIENIU, mata, bez sprzętu. Dolny łokieć dokładnie pod dolnym barkiem, przedramię prostopadle do tułowia i skierowane przed ćwiczącego, dłoń płasko lub w pięści. Nogi proste, stopy JEDNA NA DRUGIEJ, ciężar na zewnętrznej krawędzi dolnej stopy. Górna ręka prosto w górę, dłoń nad barkiem. Kamera od przodu ciała (widać klatkę, brzuch i obie nogi), na wysokości bioder.",
+  "start": "Klatka 1 = wydech, biodra już uniesione: dolne ramię pionowo, łokieć 90°, biodra i kolana 175-180°. Linia głowa-mostek-miednica-kostki prosta, nachylona ok. 15° do podłogi. Dolne biodro w powietrzu, 15-25 cm nad podłogą. Barki jeden nad drugim i biodra jedno nad drugim.",
+  "peak": "Klatka 24 = szczyt wdechu, ta sama poza: górne żebra unoszą się o 0,5-1 cm, dłoń górnej ręki maks. 1 cm. Klatki 24-46 = wydech (odbicie).",
+  "hold": "Łokieć, przedramię i stopy nieruchome. Środek miednicy stale maks. 2 cm od linii barki-kostki (z przodu i z góry). Linia barków i linia bioder pionowe, obrót tułowia maks. 3°. Dolny bark odsunięty od ucha, nie zapada się. Głowa w linii kręgosłupa, wzrok przed siebie.",
+  "mistakes": "1) Biodra opadnięte w kierunku podłogi lub wypchnięte do tyłu. 2) Łokieć wysunięty poza bark w stronę głowy. 3) Przedramię położone wzdłuż tułowia zamiast prostopadle. 4) Tułów obrócony klatką do podłogi albo do sufitu.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "nachylenie ok. 15° i wysokość biodra 15-25 cm (z długości ramienia i tułowia)",
+   "tolerancje 2 cm i 3°",
+   "ruch żeber 0,5-1 cm i tempo oddechu wymuszone długością pętli"
+  ],
+  "disagreements": "Stopy: NASM - jedna na drugiej lub jedna przed drugą; Healthline i Garage Gym Reviews - jedna na drugiej. Górna ręka: Peloton - w stronę sufitu, pozostali nie podają; aplikacja dopuszcza biodro lub górę. Dłoń: Healthline - pięść małym palcem do podłogi, Peloton - palce do przodu.",
+  "confidence": "high - 4 otwarte poradniki zgodne co do linii i bioder bez rotacji, 3 z nich co do łokcia pod barkiem; ręka w górę tylko z Peloton",
+  "sources": [
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/side-plank",
+    "says": "Łokieć bezpośrednio pod barkiem, stopy jedna na drugiej lub rozstawione, biodra uniesione, bez rotacji; błąd: wstrzymywanie oddechu."
+   },
+   {
+    "url": "https://www.healthline.com/health/side-plank",
+    "says": "Łokieć pod barkiem, przedramię od ciała, ciężar na łokciu i krawędzi dolnej stopy, biodra jedno nad drugim, kark neutralny."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/side-plank",
+    "says": "Przedramię prostopadle do ciała, nogi jedna na drugiej, linia prosta, wzrok w przód lub lekko w dół, biodra nie opadają."
+   },
+   {
+    "url": "https://www.onepeloton.com/en-AU/blog/side-planks",
+    "says": "Na przedramieniu palce do przodu; górna ręka do sufitu; górne biodro i bark dokładnie nad dolnymi; nie zapadać się w barku."
+   }
+  ]
+ },
+ {
+  "slug": "russian-twist",
+  "setup": "Bez sprzętu, na macie. Siad na pośladkach, kolana ugięte, PIĘTY NA PODŁODZE na szerokość bioder (wersja podstawowa z aplikacji). Tułów odchylony, plecy proste. Dłonie splecione przed mostkiem, łokcie lekko ugięte. Kamera z przodu pod kątem ok. 35-45°, lekko z góry, żeby było widać obrót barków względem miednicy i dłonie przy obu biodrach.",
+  "start": "Klatka 1 = pełny obrót w PRAWO: linia barków obrócona ok. 45° względem miednicy, splecione dłonie przy prawym biodrze, 5-10 cm nad podłogą i 10-15 cm na zewnątrz biodra. Tułów odchylony do 45° od podłogi, biodro ok. 80-90°, kolano ok. 90°, łokcie 120-140°.",
+  "peak": "Klatka 24 = lustrzane odbicie klatki 1: obrót w LEWO ok. 45°, dłonie przy lewym biodrze. Klatki 12-13 = środek: barki równo, dłonie przed mostkiem. Klatki 24-46 wracają przez środek w prawo, więc pętla pokazuje obie strony.",
+  "hold": "Odchylenie tułowia stałe 45° ±3° także w środku ruchu. Miednica, kolana i pięty nieruchome: kolana na boki maks. 2 cm. Dłonie stale na wprost mostka, odchylenie rąk względem klatki maks. 15° - obraca się klatka, nie same ręce. Kręgosłup prosty. Głowa obraca się z tułowiem, wzrok za dłońmi.",
+  "mistakes": "1) Machanie samymi rękami przy barkach skierowanych na wprost. 2) Tułów prostuje się w środku ruchu zamiast trzymać 45°. 3) Kolana kołyszą się na boki. 4) Zaokrąglone plecy lub dłonie przechodzące przez udo.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "obrót barków ok. 45° (źródła: barki skierowane w bok, bez stopni)",
+   "biodro 80-90°, kolano 90°, łokieć 120-140°",
+   "odległości dłoni od podłogi i biodra",
+   "tolerancje"
+  ],
+  "disagreements": "Odchylenie: Healthline ok. 45°; NASM i Peloton tylko 'lekko', bez liczby; przyjęte 45° jak w aplikacji. Stopy: Healthline - klasycznie uniesione, początkujący na podłodze; NASM i Peloton - na podłodze, uniesienie utrudnia. Wzrok: Healthline - za dłońmi.",
+  "confidence": "high - 3 otwarte poradniki zgodne: obrót z tułowia, proste plecy, ugięte kolana; 45° tylko w Healthline, zakres rotacji szacowany",
+  "sources": [
+   {
+    "url": "https://www.healthline.com/health/russian-twist",
+    "says": "Tułów ok. 45° od podłogi, V z udami, kolana ugięte; skręt w prawo, środek, w lewo; kręgosłup prosty, oczy za dłońmi."
+   },
+   {
+    "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist",
+    "says": "Kolana ugięte, stopy na podłodze lub lekko uniesione, lekkie odchylenie, prowadzić barkami, kontrolowany łuk, nie zaokrąglać pleców."
+   },
+   {
+    "url": "https://www.onepeloton.com/blog/russian-twist",
+    "says": "Stopy na macie, dłonie splecione, barki skierowane w prawo, dłonie schodzą przy prawym biodrze; błąd: machanie rękami."
+   }
+  ]
+ },
+ {
+  "slug": "ab-wheel",
+  "setup": "Kółko na osi z dwoma uchwytami (średnica ok. 18 cm), mata POD KOLANAMI, kółko toczy się po podłodze. Klęk, kolana na szerokość bioder, palce stóp na podłodze. Nachwyt, obie dłonie na uchwytach po bokach kółka, nadgarstki proste. Kamera dokładnie z boku, szeroki kadr: w najdalszym punkcie od kolan do dłoni jest ok. 150 cm.",
+  "start": "Klatka 1 = klęk podparty: barki pionowo nad kółkiem, ramiona pionowe, łokcie 175-180°, biodra nad kolanami, udo pionowo, biodro 105-115°, tułów nachylony 15-25° do poziomu (barki wyżej niż biodra), plecy płaskie, miednica lekko podwinięta.",
+  "peak": "Klatka 24 = najdalszy wyjazd (powrót i praca brzucha w klatkach 24-46): kolana, biodra i barki w jednej linii nachylonej 10-12° do podłogi, biodro 170-180°, ręce proste wyciągnięte nad głowę, kąt ramię-tułów 150-160°. Klatka piersiowa kilka cm nad podłogą, nie dotyka jej. Kółko przejechało ok. 100 cm.",
+  "hold": "Kolana i stopy nieruchome. Łokcie proste w każdej klatce. Lędźwie nigdy nie zapadają się poniżej linii barki-biodra. Biodra i barki jadą w przód razem. Kółko stale styka się z podłogą i obraca się zgodnie z drogą: 100 cm = ok. 640° przy średnicy 18 cm, w powrocie w przeciwną stronę. Wzrok w podłogę 30-60 cm przed sobą.",
+  "mistakes": "1) Same ręce jadą w przód, a biodra zostają nad kolanami. 2) Powrót zaczęty cofnięciem pośladków do siadu na piętach. 3) Kółko ślizga się bez obrotu lub kręci w złą stronę. 4) Lędźwie w łuk, biodra niżej niż linia kolana-barki.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "średnica kółka 18 cm, droga ok. 100 cm i obrót 640° (z geometrii ciała)",
+   "tułów 15-25° i biodro 105-115° na starcie",
+   "linia ciała 10-12° i kąt barku 150-160° w najdalszym punkcie",
+   "odległość klatki od podłogi"
+  ],
+  "disagreements": "Głębokość: PureGym - do rozciągnięcia brzucha lub równolegle do podłogi z rękami nad głową; AthleanX - jak najdalej z utrzymaną techniką; ScienceInsights - tylko do punktu, gdzie lędźwie zaczynają opadać. Przyjęty prawie pełny wyjazd z neutralnymi plecami. Wzrok: Experience Life - lekko w przód, ScienceInsights - podłoga 30-60 cm przed sobą.",
+  "confidence": "high - 5 otwartych poradników, zgodne: proste plecy przez cały ruch; większość też: proste ręce, linia od kolan do głowy, zakres do utraty neutralnych pleców; kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.puregym.com/exercises/abs/ab-wheel-rollouts/",
+    "says": "Dłonie, łokcie i barki w pionie, kolana pod biodrami; proste ręce i plecy; stop przy rozciągnięciu lub równolegle do podłogi; pauza 1 s."
+   },
+   {
+    "url": "https://experiencelife.lifetime.life/article/break-it-down-the-ab-rollout/",
+    "says": "Kółko pod barkami; wyprost bioder toczy kółko; ręce proste; powrót aż biodra są nad kolanami, a kółko pod barkami."
+   },
+   {
+    "url": "https://scienceinsights.org/how-to-use-the-ab-wheel-with-proper-form/",
+    "says": "Podwinięta miednica, linia prosta od kolan do głowy, ręce proste, nie zginać bioder przy powrocie, nie uginać łokci."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/abs-for-men/top-5-ab-rollout-mistakes-fixed",
+    "says": "Linia od kolan do głowy, ręce proste, krótka pauza na końcu; błędy: opadające lędźwie, za krótki zakres, ugięte łokcie."
+   },
+   {
+    "url": "https://www.strengthlog.com/kneeling-ab-wheel-roll-out/",
+    "says": "Kolana na miękkim podłożu, kółko z przodu, wyjazd jak najdalej z prostymi plecami, powrót z kontrolą."
+   }
+  ]
+ },
+ {
+  "slug": "mountain-climber",
+  "setup": "Bez sprzętu, podłoga lub mata. Wysoki podpór: dłonie płasko na podłodze na szerokość barków, nadgarstki dokładnie pod barkami, łokcie proste, palce stóp na podłodze, stopy na szerokość bioder. Kamera dokładnie z boku, na wysokości bioder, cała postać w kadrze.",
+  "start": "Klatka 1 = PRAWE kolano z przodu pod klatką (między dolnymi żebrami a łokciami, nie za łokciem), prawe biodro 55-70°, prawe kolano 60-80°, prawa stopa w powietrzu 3-8 cm nad podłogą. LEWA noga prosta: biodro i kolano 170-180°, oparta na palcach. Tułów nachylony ok. 15-20° (barki wyżej niż biodra).",
+  "peak": "cykl 46 klatek = 2 pełne obiegi po 23 klatki, 4 przyciągnięcia (ok. 125 na minutę). Kl. 1: prawe kolano w przodzie, lewa noga prosta. Kl. 6-7: zmiana, obie nogi w połowie drogi. Kl. 12-13 (dokładnie 12,5): lewe kolano w przodzie, prawa noga prosta na palcach. Kl. 18: druga zmiana. Kl. 24 = kl. 1. Kl. 35-36: znów lewe. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Dłonie nieruchome, bark nad nadgarstkiem ±3 cm. Łokcie proste. Biodra w linii bark-kostka tylnej nogi (tolerancja 3 cm), czyli ok. 12-20 cm NIŻEJ niż barki; ruch góra-dół miednicy maks. 2 cm, obrót maks. 5°. Kręgosłup neutralny, głowa w linii, wzrok w podłogę. Stopa ląduje z tyłu w tej samej klatce (±1), w której odrywa się druga.",
+  "mistakes": "1) Biodra wypychane w górę w kształt odwróconego V. 2) Kolano dochodzi tylko pod biodra zamiast pod klatkę. 3) Stopa szura lub przechodzi przez podłogę w drodze w przód. 4) Barki cofają się za dłonie albo tułów podskakuje przy każdej zmianie.",
+  "picture": "no picture",
+  "app_text": "Zdanie 'Napnij brzuch i utrzymuj biodra na wysokości barków.' kłóci się z prostą linią ciała z kroku 1: w podporze na prostych rękach barki są wyżej niż biodra, a biodra na równi z barkami to już lekkie V. Poprawnie: 'Napnij brzuch i trzymaj biodra w linii między barkami a piętami, nie wyżej niż barki.'",
+  "estimated": [
+   "tempo 4 przyciągnięcia w 1,9 s",
+   "biodro 55-70°, kolano 60-80°, stopa 3-8 cm nad podłogą",
+   "biodra 12-20 cm niżej niż barki (z długości rąk i tułowia)",
+   "tolerancje"
+  ],
+  "disagreements": "Przednia stopa: Experience Life - w powietrzu, dotknięcie palcami to osobny wariant; pozostali nie podają wprost; przyjęte: w powietrzu. Kolano: Peloton - do klatki; Today - pod klatkę w stronę łokcia; Experience Life - klatka lub łokieć po tej samej stronie. Tempo: wolno lub szybko, byle z kontrolą.",
+  "confidence": "high - 4 otwarte poradniki zgodne: dłonie pod barkami, prosta linia, biodra nisko, kolano do klatki; kąty i tempo szacowane",
+  "sources": [
+   {
+    "url": "https://experiencelife.lifetime.life/article/break-it-down-the-mountain-climber/",
+    "says": "Barki nad nadgarstkami, biodra nie wyżej niż barki, kolano do klatki lub łokcia, stopa w powietrzu, druga wraca jednocześnie."
+   },
+   {
+    "url": "https://www.today.com/health/diet-fitness/mountain-climbers-exercise-rcna25346",
+    "says": "Nadgarstki pod barkami, prosta linia od głowy do palców, biodra nisko, kolano pod klatkę w stronę łokcia, stałe tempo."
+   },
+   {
+    "url": "https://learn.athleanx.com/articles/abs-for-men/how-to-do-mountain-climbers",
+    "says": "Barki nad dłońmi, biodra poziomo; kolano tylko do bioder to błąd; w szybkiej wersji zmiana nóg, gdy kolano zbliża się do klatki."
+   },
+   {
+    "url": "https://onepeloton.com/blog/mountain-climbers",
+    "says": "Dłonie pod barkami, kolano do klatki, kręgosłup neutralny, lędźwie i biodra nie unoszą się przy żadnym powtórzeniu."
+   }
+  ]
+ },
+ {
+  "slug": "clean-and-press",
+  "setup": "Sztanga z talerzami 45 cm (gryf 22-23 cm nad podłogą), bez stojaka i ławki. Stopy na szerokość bioder, palce 5-15° na zewnątrz, gryf nad środkiem stóp, ok. 3-5 cm od piszczeli. Nachwyt obiema dłońmi, tuż poza nogami, nieco szerzej niż barki. Wyciskanie SIŁOWE (bez pomocy nóg), jak w aplikacji. Kamera z boku pod kątem 30-45° od przodu, stała, wysoki kadr: gryf na górze (ok. 205-215 cm) i talerze na podłodze stale widoczne.",
+  "start": "Klatka 1 = talerze na podłodze: biodra wyżej niż kolana i niżej niż barki, barki 2-5 cm przed gryfem, łokcie 180°, kolano 80-100°, biodro 55-70°, tułów 45-55° od pionu, plecy proste, całe stopy na podłodze. Poza stoi nieruchomo w klatkach 45-46 i 1-2 (nowe ustawienie przed każdym powtórzeniem).",
+  "peak": "cykl, jedno powtórzenie w 46 klatkach. Kl. 1: gryf na podłodze. Kl. 7: gryf na wysokości kolan, kąt tułowia ten sam (±5°), ręce proste. Kl. 10: gryf w połowie uda, kolana pod gryfem. Kl. 12: potrójny wyprost - kolana i biodra 175-180°, pięty w górze 5-8 cm, ręce wciąż proste. Kl. 15: przyjęcie na przednią część barków, łokcie wysoko do przodu, kolana 120-140°, stopy płasko. Kl. 18: stanie, kolana 180°, łokcie opuszczone, przedramiona prawie pionowe. Kl. 20: start wyciskania, głowa cofnięta 2-4 cm. Kl. 27-29: łokcie 175-180°, gryf nad barkami i środkiem stóp, głowa między ramionami. Kl. 34: gryf z powrotem na barkach, kolana miękkie 165-170°. Kl. 39: gryf przy biodrach, ręce proste. Kl. 42: gryf przy kolanach, biodra cofnięte. Kl. 45: talerze na podłodze. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Gryf stale poziomy, maks. 3-5 cm od ciała w drodze w górę i w dół, w widoku z boku nad środkiem stopy ±4 cm. Łokcie proste do końca potrójnego wyprostu (kl. 12). Rozstaw dłoni stały. Biodra i barki od podłogi do kolan wznoszą się w tym samym tempie. Plecy proste. W wyciskaniu (kl. 20-29) kolana i biodra 180° i nieruchome, tułów odchylony maks. 5°. Stopy płasko poza kl. 11-13.",
+  "mistakes": "1) Uginanie łokci przed pełnym wyprostem bioder i kolan (podciąganie rękami). 2) Gryf zataczający łuk daleko przed ciałem albo przechodzący przez uda, brodę lub nos. 3) Gryf trzymany w dłoniach przed barkami zamiast leżeć na barkach. 4) Odwrócenie fazy w górę przy opuszczaniu: w dół nie ma wspięcia na palce.",
+  "picture": "no picture",
+  "app_text": "Technika ok, błąd językowy w kroku 6: 'Kontrolowanie opuść sztangę na barki, potem do bioder i na podłogę.' Poprawnie: 'Z kontrolą opuść sztangę na barki, potem do bioder i na podłogę.'",
+  "estimated": [
+   "wszystkie numery klatek (prawdziwe powtórzenie trwa ok. 3,5-4 s, 46 klatek to ok. 2x przyspieszenie)",
+   "kąty stawów na starcie i przy przyjęciu",
+   "wysokości gryfu i odległość od piszczeli",
+   "odchylenie maks. 5° i tolerancje toru",
+   "palce 5-15°"
+  ],
+  "disagreements": "Czas: 46 klatek to mało na całe powtórzenie; jeśli cykl może być dłuższy, użyć 92 klatek (klucz z klatki n przenieść na 2n-1) - ruch będzie naturalny. Stopy: FitnessVolt - między biodrami a barkami, Torokhtiy - barki, a w części o błędach biodra. Przyjęcie: oba - power clean albo pełny przysiad; aplikacja: lekko ugięte kolana. Wyciskanie: FitnessVolt opisuje wersję siłową i z nóg; aplikacja siłową. Chwyt hakowy: Torokhtiy tak, FitnessVolt opcjonalnie.",
+  "confidence": "medium - tylko 2 otwarte poradniki (trzeci, StrengthLog, odrzucił połączenie), oba szczegółowe i zgodne co do kolejności, prostych rąk i pozycji na barkach; czas i kąty szacowane",
+  "sources": [
+   {
+    "url": "https://fitnessvolt.com/barbell-clean-and-press/",
+    "says": "Gryf nad środkiem stopy, barki lekko przed nim; potrójny wyprost, potem łokcie; przyjęcie na barki; wyciskanie w górę i lekko w tył."
+   },
+   {
+    "url": "https://store.torokhtiy.com/blogs/guides/clean-and-press-exercise",
+    "says": "Biodra i barki wznoszą się razem, ręce proste do pełnego wyprostu, łokcie do przodu, pełny wyprost nad głową, opuszczanie przez barki."
+   }
+  ]
+ },
+ {
+  "slug": "burpee",
+  "setup": "Bez sprzętu, podłoga lub mata. Wersja z aplikacji: przysiad, podpór, pompka, wyskok. Stopy na szerokość bioder, dłonie w podporze na szerokość barków. Kamera z boku (maks. 20° od profilu), STAŁA, kadr obejmuje wyskok z rękami w górze (ok. 235 cm) i całą długość podporu (ok. 180 cm).",
+  "start": "Klatka 1 = stanie: kolana i biodra 175-180°, tułów pionowo, ręce wzdłuż tułowia, całe stopy na podłodze.",
+  "peak": "cykl, jedno powtórzenie w 46 klatkach. Kl. 1: stanie. Kl. 7: głęboki przysiad, dłonie płasko na podłodze 10-20 cm przed stopami, kolana 50-70°. Kl. 11: stopy lądują z tyłu, wysoki podpór, ręce proste, linia barki-pięty. Kl. 16: dół pompki, łokcie 75-90°, klatka 3-8 cm nad podłogą, ciało nadal w linii. Kl. 20: ręce proste, podpór. Kl. 25: stopy lądują płasko tuż za dłońmi, przysiad. Kl. 26: dłonie odrywają się. Kl. 30: wybicie - kostki, kolana i biodra proste, palce odrywają się. Kl. 34: szczyt lotu, stopy 13-14 cm nad podłogą, ręce proste nad głową na szerokość barków. Kl. 38: lądowanie na przedniej części stóp. Kl. 41: amortyzacja, kolana 130-140°, pięty na podłodze. Kl. 47 = kl. 1. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Dłonie nie przesuwają się od kl. 7 do 26. W podporze i pompce bark-biodro-kostka w linii ±3 cm, nadgarstki pod barkami w podporze. Łokcie w pompce 30-45° od tułowia. Środek masy w locie porusza się po paraboli: 8 klatek lotu (kl. 30-38) = 13-14 cm. Stopy po lądowaniu w tym samym miejscu co w kl. 1 (cofają się i wracają o tę samą odległość).",
+  "mistakes": "1) Biodra opadają przy lądowaniu w podporze lub na dole pompki. 2) Wyskok z przechylonego tułowia albo z prostych nóg, bez przysiadu. 3) Lądowanie na sztywnych, prostych kolanach. 4) Ślizganie się stóp lub dłoni po podłodze i przeskok między kl. 46 a 1.",
+  "picture": "no picture",
+  "app_text": "Drobna różnica: 'Przyciągnij stopy do dłoni skokiem i wyskocz w górę, klaszcząc nad głową.' - żaden z otwartych poradników nie podaje klaśnięcia, trzy każą tylko wyciągnąć ręce nad głowę. Proponowane: 'Przyciągnij stopy do dłoni skokiem i wyskocz w górę, wyciągając ręce nad głowę.' Pętla bez klaśnięcia będzie wtedy zgodna z tekstem.",
+  "estimated": [
+   "wszystkie numery klatek (szybkie powtórzenie, naturalne trwa ok. 2,5-3 s)",
+   "wysokość lotu 13-14 cm policzona z 8 klatek (0,33 s)",
+   "kąty stawów, odległość klatki od podłogi",
+   "łokcie 30-45° od tułowia (Peloton: blisko żeber, bez liczby)"
+  ],
+  "disagreements": "Stopy: Peloton - szerokość bioder, Cleveland Clinic i Experience Life - barków. Pompka: Cleveland Clinic i Peloton w ruchu podstawowym, Experience Life jako utrudnienie, Wikipedia w wersji na cztery tempa bez pompki i wyskoku. Klaśnięcie tylko w aplikacji. Dłuższy cykl (64-70 klatek) byłby naturalniejszy; klucze skalować proporcjonalnie, ale lot zostawić 8 klatek.",
+  "confidence": "high - 3 otwarte poradniki zgodne co do kolejności faz, prostej linii i rąk nad głową; miękkie lądowanie wprost tylko Peloton; tempo i kąty szacowane",
+  "sources": [
+   {
+    "url": "https://health.clevelandclinic.org/how-to-do-burpee/",
+    "says": "Przysiad z piętami na podłodze, dłonie przed stopami, podpór z barkami nad nadgarstkami, opuszczenie, skok stóp do przysiadu, wyskok z rękami w górę."
+   },
+   {
+    "url": "https://onepeloton.com/blog/how-to-do-a-burpee",
+    "says": "Stopy na szerokość bioder, łokcie blisko żeber w pompce, stopy skokiem do dłoni, wyskok z rękami nad głową, lądowanie na miękkich kolanach."
+   },
+   {
+    "url": "https://experiencelife.lifetime.life/article/fitness-fix-how-to-do-the-perfect-burpee/",
+    "says": "Podpór w linii głowa-pięty, stopy do dłoni, wyskok z pełnym wyprostem bioder i rękami nad głową; błąd: opadające biodra."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Burpee_(exercise)",
+    "says": "Wersja na cztery tempa: przysiad z dłońmi na ziemi, podpór na prostych rękach, powrót do przysiadu, wstanie; bez wzmianki o klaśnięciu."
+   }
+  ]
+ },
+ {
+  "slug": "running",
+  "setup": "Bieg w spokojnym tempie, bez sprzętu i bez maszyny, buty biegowe. Postać biegnie W MIEJSCU kadru (kamera jedzie razem z nią), a podłoże przesuwa się do tyłu. Kamera dokładnie z boku, na wysokości bioder, cała postać z zapasem nad głową.",
+  "start": "Klatka 1 = kontakt PRAWEJ stopy: lądowanie na śródstopiu, kostka maks. 20 cm przed biodrem, podudzie 5-8° od pionu, kolano 165-170° (nigdy zablokowane). Lewa noga z tyłu, stopa w powietrzu, kolano ok. 110-120°. Tułów pochylony ok. 5° w przód od kostek, nie w pasie. Lewa ręka z przodu, prawa z tyłu, łokcie 90°.",
+  "peak": "cykl 46 klatek = 3 pełne cykle biegu po 15,33 klatki (6 kontaktów stóp, ok. 188 kroków/min). Klucze prawej nogi: kl. 1 kontakt, kolano 165-170°; kl. 3,5 środek podporu, kolano ok. 140°, kostka pod biodrem, miednica najniżej; kl. 6,4 odbicie z palców, kolano 155-165°, udo 15-20° za pionem; kl. 6,4-8,7 LOT, obie stopy w powietrzu; kl. 10,5 najmocniejsze zgięcie, kolano 80-95°, pięta za pośladkiem; kl. 14 udo najwyżej, 30-40° przed pionem; kl. 16,33 = kl. 1. Lewa noga to samo 7,67 klatki później (kontakt kl. 8,67 i kl. 24). Kl. 24 = lustrzane odbicie kl. 1, więc kl. 24-46 = kl. 1-23 z zamienionymi stronami. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Stopa podporowa ma stałą prędkość: 11,7 cm na klatkę do tyłu, razem z podłożem, bez ślizgania (podłoże przesuwa się o ok. 540 cm na pętlę, jego wzór musi się w tym domykać). Głowa góra-dół 6-8 cm łącznie. Łokcie 90° ±10°, ręce przód-tył z barku, dłonie między biodrem a dolną częścią klatki, nie przekraczają linii środka ciała. Barki luźne, dłonie otwarte, wzrok przed siebie. Ręka zawsze przeciwna do nogi.",
+  "mistakes": "1) Stopa ląduje daleko przed ciałem na pięcie, z prostym kolanem. 2) Brak fazy lotu - wychodzi marsz. 3) Ręka i noga po tej samej stronie idą razem. 4) Pochylenie z pasa, zgarbione plecy lub stopa ślizgająca się po podłożu.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "tempo 188 kroków/min (3 cykle w 46 klatkach)",
+   "czas podporu ok. 35% cyklu i wszystkie ułamkowe numery klatek",
+   "kolano przy odbiciu i w przenoszeniu, kąty ud i podudzia",
+   "pochylenie w stopniach (źródła: 'lekko')",
+   "kostka maks. 20 cm przed biodrem przy kontakcie (policzone z kątów nogi)",
+   "prędkość 11,7 cm na klatkę (ok. 10 km/h)"
+  ],
+  "disagreements": "Lądowanie: Peloton i Healthline (trucht) - śródstopie, Healthline przy sprincie przodostopie. Pochylenie: Peloton - od kostek, lekko; Healthline - przy sprincie od pasa. Kadencja: Peloton 170-180 ogólnie, 170-190 przy biegu; badanie PMC4297621 średnio 173; pętla 188 mieści się w górnej granicy. Kolano przy kontakcie: badanie PMC7872453 ok. 11° zgięcia; przyjęte 10-15°.",
+  "confidence": "high - 2 otwarte poradniki zgodne co do sylwetki, rąk i lądowania pod ciałem, kolano w podporze z badania; kąty w przenoszeniu szacowane",
+  "sources": [
+   {
+    "url": "https://www.onepeloton.com/en-GB/blog/running-form",
+    "says": "Lekkie pochylenie od kostek, łokcie 90°, lądowanie na śródstopiu pod ciałem, kolano nad stopą, 170-190 kroków na minutę."
+   },
+   {
+    "url": "https://www.healthline.com/health/exercise-fitness/proper-running-form",
+    "says": "Łokcie 90°, ręce nie przekraczają środka ciała, stopa pod biodrem, śródstopie, wzrok do przodu, bez skręcania tułowia."
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872453",
+    "says": "Dorośli biegacze na bieżni: zgięcie kolana przy kontakcie ok. 11°, maksymalne w podporze ok. 41°, pionowy ruch środka masy ok. 8 cm."
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4297621",
+    "says": "Preferowana kadencja biegaczy średnio 173 kroki na minutę (odchylenie ok. 9)."
+   },
+   {
+    "url": "https://www.healthline.com/health/fitness/running-gait",
+    "says": "Fazy: kontakt, środek podporu, odbicie z wyprostem biodra, kolana i kostki, przenoszenie z fazą lotu; ręce równoważą przeciwną nogę."
+   }
+  ]
+ },
+ {
+  "slug": "treadmill",
+  "setup": "Bieżnia elektryczna: czarny pas na pokładzie, boczne listwy, dwie poręcze, pionowa konsola z przodu. Nachylenie 1% (pokład praktycznie poziomy, ok. 0,6°). Biegacz twarzą do konsoli, na ŚRODKU pasa, ok. 30-50 cm od konsoli do tułowia, NIE trzyma poręczy. Kamera z boku, lekko z przodu (10-20°), na wysokości bioder; bliższa poręcz nie może zasłaniać bioder i kolan.",
+  "start": "Klatka 1 = kontakt PRAWEJ stopy na środku pasa: śródstopie, kostka maks. 20 cm przed biodrem, podudzie 5-8° od pionu, kolano 165-170°. Lewa noga z tyłu, stopa w powietrzu, kolano ok. 110-120°. Tułów wyprostowany, pochylenie 3-5°, barki nad biodrami. Lewa ręka z przodu, prawa z tyłu, łokcie 90°.",
+  "peak": "cykl 46 klatek = 3 pełne cykle biegu po 15,33 klatki (6 kontaktów stóp, ok. 188 kroków/min). Klucze prawej nogi: kl. 1 kontakt, kolano 165-170°; kl. 3,5 środek podporu, kolano ok. 140°, kostka pod biodrem, miednica najniżej; kl. 6,4 odbicie z palców, kolano 155-165°, udo 15-20° za pionem; kl. 6,4-8,7 LOT, obie stopy w powietrzu; kl. 10,5 najmocniejsze zgięcie, kolano 80-95°, pięta za pośladkiem; kl. 14 udo najwyżej, 30-40° przed pionem; kl. 16,33 = kl. 1. Lewa noga to samo 7,67 klatki później (kontakt kl. 8,67 i kl. 24). Kl. 24 = lustrzane odbicie kl. 1, więc kl. 24-46 = kl. 1-23 z zamienionymi stronami. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Maszyna i biodra w stałym miejscu kadru (biodra przód-tył maks. 3 cm, góra-dół 6-8 cm). Pas jedzie do TYŁU, od konsoli, ze stałą prędkością 11,7 cm na klatkę; stopa w podporze jedzie dokładnie z nim. Pas przesuwa się o ok. 540 cm na pętlę - to musi być całkowita liczba długości wzoru pasa. Dłonie nigdy nie dotykają poręczy ani konsoli (min. 10 cm odstępu). Wzrok przed siebie, nie w dół.",
+  "mistakes": "1) Pas jedzie w złą stronę albo stoi. 2) Stopa ślizga się względem pasa. 3) Dłonie na poręczach lub przechodzące przez nie. 4) Bieg przy samej konsoli albo stopa wystająca poza pas lub zatopiona w nim.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "tempo 188 kroków/min (3 cykle w 46 klatkach)",
+   "czas podporu ok. 35% cyklu i wszystkie ułamkowe numery klatek",
+   "kolano przy odbiciu i w przenoszeniu, kąty ud i podudzia",
+   "pochylenie w stopniach (źródła: 'lekko')",
+   "kostka maks. 20 cm przed biodrem przy kontakcie (policzone z kątów nogi)",
+   "odległość 30-50 cm od konsoli i środek pasa (z tekstu aplikacji; otwarte poradniki nie podają miejsca na pasie)",
+   "prędkość pasa 11,7 cm na klatkę (ok. 10 km/h)",
+   "wymiary maszyny"
+  ],
+  "disagreements": "Pochylenie: Healthline - lekko w przód z barkami nad biodrami; ASICS - nie pochylać się; Garage Gym Reviews - nie za bardzo; przyjęte 3-5°. Krok: ASICS - naturalny, długi; Healthline - krótki. Nachylenie: ASICS i Garage Gym Reviews 1-2%, aplikacja 1%. Wejście na pas: ASICS odradza przy jadącym pasie, Garage Gym Reviews dopuszcza wejście na wolny pas po jednej stopie, jak w aplikacji.",
+  "confidence": "high - 3 otwarte poradniki zgodne: bez trzymania poręczy, wzrok przed siebie, wyprostowana sylwetka; miejsce na pasie i część kątów szacowane",
+  "sources": [
+   {
+    "url": "https://www.asics.com/at/en-at/running-advice/running-on-a-treadmill/",
+    "says": "Barki nad biodrami, nie pochylać się, wzrok przed siebie, nie trzymać poręczy, nachylenie 1-2%, biegać jak na zewnątrz."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/how-to-use-a-treadmill",
+    "says": "Wyprostowana sylwetka, łokcie ok. 90° blisko ciała, śródstopie, bez trzymania poręczy, nachylenie co najmniej 1-2%."
+   },
+   {
+    "url": "https://www.healthline.com/health/exercise-fitness/proper-running-form",
+    "says": "Na bieżni: lekkie pochylenie, prosty kręgosłup, barki nad biodrami, krótki krok, wzrok na wprost, nie trzymać poręczy."
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872453",
+    "says": "Bieg na bieżni: kolano ok. 11° zgięcia przy kontakcie i ok. 41° maksymalnie w podporze."
+   }
+  ]
+ },
+ {
+  "slug": "cycling",
+  "setup": "Rower stacjonarny PIONOWY (spinningowy): koło zamachowe z przodu, korby 17 cm, siodełko poziome, kierownica na wysokości siodełka lub do 5 cm wyżej. Siodełko na wysokości bioder stojącego. Najszersza część stopy nad osią pedału, stopa w nosku lub pasku. Pośladki na tylnej części siodełka, dłonie luźno na kierownicy. Kamera dokładnie z boku, od strony prawej korby, na wysokości bioder.",
+  "start": "Klatka 1 = prawa korba pionowo w GÓRZE (godz. 12), lewa na dole (godz. 6). Prawe kolano 70-75°, lewe 145-150° (30-35° zgięcia, nigdy proste). Tułów pochylony z bioder 35-45° od pionu, plecy proste, łokcie 160-165°.",
+  "peak": "cykl 46 klatek = 3 pełne obroty korby DO PRZODU ze stałą prędkością (ok. 94 obr./min). Kąt korby = 360° x 3 x (klatka-1)/46, czyli 23,48° na klatkę, bez zwalniania. Prawa korba: kl. 1 góra; kl. 4,8 przód (godz. 3), kolano nad osią pedału; kl. 8,7 dół, kolano 145-150°; kl. 12,5 tył (godz. 9); kl. 16,3 góra; kl. 31,7 góra. Kl. 24 = prawa na dole, lewa w górze, czyli lustrzane odbicie kl. 1. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Miednica nieruchoma na siodełku, kołysanie na boki 0 cm. Tułów, głowa i dłonie nieruchome (maks. 0,5 cm). Korby zawsze 180° względem siebie. Pedał stale równoległy do podeszwy, pięta 0-15° wyżej niż palce, kostka zmienia kąt maks. 15°. Stopa nie odrywa się od pedału. Kolana prowadzone prosto w przód, nad stopą. Koło zamachowe obraca się w tę samą stronę co korby i domyka pętlę.",
+  "mistakes": "1) Kolano prostuje się do 180° na dole albo biodra kołyszą się - siodełko za wysoko. 2) Korby kręcą się do tyłu (z prawej strony roweru mają iść zgodnie z zegarem). 3) Pedał obraca się razem z korbą i stopa robi salto. 4) Pedał pod piętą lub środkiem stopy zamiast pod jej najszerszą częścią.",
+  "picture": "no picture",
+  "app_text": "Nieprecyzyjne: 'Utrzymuj kadencję ok. 80–100 obrotów na minutę, pracując płynnie całą stopą.' - cztery poradniki ustawiają nad osią pedału przednią, najszerszą część stopy, a 'całą stopą' sugeruje pedał pod środkiem stopy. Proponowane: 'Utrzymuj kadencję ok. 80–100 obrotów na minutę; trzymaj najszerszą część stopy nad osią pedału i naciskaj płynnie, bez opuszczania palców.' Reszta ok.",
+  "estimated": [
+   "kolano 70-75° na górze (z geometrii korby 17 cm)",
+   "tułów 35-45° od pionu",
+   "pięta 0-15° i zmiana kąta kostki",
+   "wymiary roweru i kierownica do 5 cm wyżej"
+  ],
+  "disagreements": "Kolano na dole: Cycling Weekly, Spinning.com i Garage Gym Reviews 25-35° zgięcia (dynamicznie 30-40°); HSS tylko 5-10°; przyjęta większość. Łokcie: UPMC ok. 15° zgięcia, Spinning.com i HSS 'lekko'. Kadencja: Peloton podaje 85-100 jako wyższą, aplikacja 80-100, pętla 94. Stopa: Peloton - płasko, bez opuszczania palców.",
+  "confidence": "high - 6 otwartych stron, większość zgodna co do kolana nad osią pedału, ustawienia stopy i lekkiego ugięcia na dole; kąt tułowia szacowany",
+  "sources": [
+   {
+    "url": "https://cyclingweekly.com/fitness/bike-fit/set-saddle-height-how-to-25379",
+    "says": "Kolano na dole 25-35° zgięcia statycznie, 30-40° dynamicznie; stabilna miednica; przednia część stopy nad osią pedału."
+   },
+   {
+    "url": "https://spinning.com/spinlife/get-ready-to-ride-bike-setup/",
+    "says": "Kolano 25-35° na dole; przy poziomych korbach rzepka nad osią; kierownica na wysokości siodełka lub wyżej; łokcie lekko ugięte."
+   },
+   {
+    "url": "https://www.hss.edu/health-library/move-better/set-up-exercise-bike",
+    "says": "Kolano nad środkiem pedału przy korbach na 3 i 9; przednia część stopy na pedale; prosty kręgosłup; zgięcie 5-10°."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/bike-seat-height",
+    "says": "25-35° zgięcia na dole, kołysanie bioder oznacza za wysokie siodełko, kolano nad osią pedału na godzinie 3."
+   },
+   {
+    "url": "https://www.upmc.com/healthbeat/sports-medicine/proper-indoor-cycling-form",
+    "says": "Plecy proste, łokcie ok. 15° ugięte, biodra nad siodełkiem bez kołysania, pedał pod kolanem przy poziomych korbach."
+   },
+   {
+    "url": "https://www.onepeloton.com/blog/indoor-cycling-tips",
+    "says": "Plecy płaskie, barki nisko, luźny chwyt bez opierania się, stopy płasko, wyższa kadencja 85-100."
+   }
+  ]
+ },
+ {
+  "slug": "rowing-machine",
+  "setup": "Ergometr typu Concept2: koło zamachowe z przodu, długa pozioma szyna, ruchome siodełko, podnóżki z paskami przez najszerszą część stopy, uchwyt na łańcuchu wychodzącym z koła. Nachwyt obiema dłońmi na szerokość barków, chwyt luźny. Kamera dokładnie z boku, na wysokości uchwytu, widoczna cała szyna i koło.",
+  "start": "Klatka 1 = CHWYT WODY (catch): podudzia pionowo, nie dalej niż 90° do podłogi, kolano 50-60°, pięty uniesione 0-4 cm, siodełko najbliżej koła, tułów pochylony 20-25° W PRZÓD z bioder, barki przed biodrami, ręce proste 180°, plecy proste.",
+  "peak": "cykl, jedno pociągnięcie (ok. 31 na minutę), napęd do powrotu 1:2. NAPĘD: kl. 1-10 prostują się nogi, ręce proste, do kl. 7 tułów bez zmian; kl. 7-13 tułów przechodzi przez pion do 15-20° W TYŁ; kl. 12-16 ręce dociągają uchwyt. Kl. 16 = KONIEC: kolana 170-175°, uchwyt na dolnych żebrach, łokcie za tułowiem, nadgarstki proste. POWRÓT: kl. 16-22 tylko ręce do 180°; kl. 22-29 tułów z bioder do 20-25° w przód, uchwyt mija kolana, nogi nadal proste; kl. 29-47 uginają się kolana, siodełko wraca, tułów bez zmian. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Stopy stale na podnóżkach. Uchwyt i łańcuch poruszają się po jednej poziomej linii (góra-dół maks. 3 cm), łańcuch zawsze napięty i prosty od koła do uchwytu. Siodełko jedzie tylko wzdłuż szyny, ok. 45-50 cm; uchwyt ok. 130-140 cm. Plecy proste, barki nisko, głowa neutralnie. Siodełko i barki ruszają od kl. 1 razem.",
+  "mistakes": "1) Wszystko naraz: ręce uginają się, zanim nogi się wyprostują. 2) Kolana uginają się w powrocie, zanim uchwyt je minie - uchwyt przechodzi przez kolana lub skacze nad nimi. 3) Pętla odbita lustrzanie: powrót to ręce-tułów-nogi i trwa 2x dłużej. 4) Odchylenie w tył ponad 30° lub uchwyt pod brodą.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "wszystkie numery klatek poza proporcją 1:2",
+   "kolano 50-60° na starcie",
+   "tułów 20-25° w przód i 15-20° w tył (źródła: 'lekko'; godzina 11 i 1 dosłownie to 30°)",
+   "droga siodełka i uchwytu (z geometrii ciała)",
+   "nachwyt na szerokość barków (otwarte strony mówią tylko o luźnym chwycie)"
+  ],
+  "disagreements": "Tułów na końcu: Peloton - ok. godz. 1, Gymshark - ok. godz. 11 (prawdopodobnie ta sama poza widziana z drugiej strony), Concept2 - 'lekko'. Pięty: Concept2 i Peloton - mogą się unieść. Uchwyt: Concept2 - pod żebrami, Gymshark - dolne żebra, Peloton - tuż pod klatką. Opór: Concept2 3-5 (jak w aplikacji), Gymshark 5-6 dla Hyrox.",
+  "confidence": "high - instrukcja producenta i 2 poradniki zgodne co do kolejności, podudzi, prostych rąk i pozycji końcowej; klatki i kąty tułowia szacowane",
+  "sources": [
+   {
+    "url": "https://www.concept2.com/technique",
+    "says": "Start: ręce proste, podudzia pionowo, barki przed biodrami; napęd nogi-plecy-ręce; koniec: lekko w tył, uchwyt pod żebrami; powrót odwrotnie."
+   },
+   {
+    "url": "https://onepeloton.com/en-GB/blog/proper-rowing-machine-form",
+    "says": "Tułów od godz. 11 do 1, uchwyt do dolnej części klatki, powrót dwa razy dłuższy, ręce mijają kolana przed ich ugięciem."
+   },
+   {
+    "url": "https://www.gymshark.com/blog/article/how-to-use-a-rowing-machine",
+    "says": "Podudzia pionowo, nogi-tułów-ręce, uchwyt do dolnych żeber, łokcie za ciałem; za wczesne uniesienie kolan blokuje uchwyt."
+   },
+   {
+    "url": "https://www.concept2.com/training/articles/damper-setting",
+    "says": "Producent zaleca na początek ustawienie oporu 3-5."
+   }
+  ]
+ },
+ {
+  "slug": "stair-climber",
+  "setup": "Maszyna SCHODOWA z obrotowymi stopniami (typ StairMaster), nie stepper z pedałami: 3-4 widoczne stopnie, wysokość stopnia 20 cm, głębokość ok. 25 cm, dwie poręcze, konsola z przodu. Postać twarzą do konsoli, w środkowej części schodów. Opuszki palców LEKKO na poręczach. Kamera z boku, lekko z tyłu (15-25°), na wysokości bioder; widać całe stopy na stopniach.",
+  "start": "Klatka 1 = PRAWA stopa właśnie stanęła na wyższym stopniu, CAŁA podeszwa z piętą: prawe kolano 100-110°, prawe biodro 100-115°. Lewa noga stopień niżej, prawie prosta, kolano 160-170°. Tułów pochylony 5-10° w przód z bioder, plecy proste.",
+  "peak": "cykl 46 klatek = 2 kroki (ok. 63 stopnie/min), schody zjeżdżają o 2 stopnie. Kl. 1: prawa stopa na wyższym stopniu. Kl. 1-7: obie stopy stoją, ciężar przechodzi na prawą. Kl. 7: lewa odrywa się. Kl. 15-16: lewe kolano mija prawe, lewa stopa min. 5 cm nad krawędzią stopnia. Kl. 24: LEWA stopa staje całą podeszwą na wyższym stopniu - lustrzane odbicie kl. 1. Kl. 30: prawa odrywa się. Kl. 38-39: prawa mija lewą. Prawa noga prostuje się od 100-110° (kl. 1) do 160-170° (kl. 24-30). Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Maszyna i poręcze nieruchome, a stopnie jadą ciągle w DÓŁ i do TYŁU po skosie: 20 cm w dół i 25 cm w tył na 23 klatki, stała prędkość. Stopa podporowa jedzie ze stopniem, 0 cm ślizgu, cała podeszwa na stopniu aż do odrywania. Miednica na stałej wysokości: góra-dół maks. 3 cm. Kolano nad stopą, nie schodzi do środka. Dłonie bez ciężaru: łokcie ugięte 100-130°, barki nisko. Wzrok przed siebie.",
+  "mistakes": "1) Postać wspina się w górę kadru, a schody stoją - ma być odwrotnie. 2) Na stopniu same palce, pięta wisi. 3) Postać wisi na poręczach z prostymi rękami lub przedramionami, zgarbiona. 4) Stopa przechodzi przez krawędź stopnia albo stopnie jadą do góry.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "wymiary stopni 20 x 25 cm",
+   "tempo 2 kroki w 1,9 s i klatki odrywania stóp",
+   "kąty kolan, bioder i łokci (kolano z wysokości stopnia)",
+   "pochylenie 5-10° jako zapis 'lekko'",
+   "ruch miednicy maks. 3 cm"
+  ],
+  "disagreements": "Tułów: Dummies, O2 Fitness i Steel Supplements - lekkie pochylenie z bioder dozwolone lub zalecane; Garage Gym Reviews - wyprostowany. Poręcze: O2 - najlepiej puścić, dotyk palcami dozwolony; Dummies i Steel - lekko; Garage Gym Reviews - trzymać lub machać rękami, ale się nie opierać. Stopa: Steel - najpierw pięta, potem cała; reszta - cała stopa.",
+  "confidence": "high - 4 otwarte poradniki zgodne: cała stopa na stopniu i bez opierania się na poręczach; Dummies opisuje pedały steppera, nie obrotowe schody; kąty i wymiary szacowane",
+  "sources": [
+   {
+    "url": "https://www.dummies.com/article/body-mind-spirit/physical-health-well-being/exercise-movement/cardio/how-to-use-a-stair-climber-198441",
+    "says": "Lekkie pochylenie z bioder, opuszki palców na poręczach, cała stopa na pedale, równe i umiarkowanie głębokie kroki."
+   },
+   {
+    "url": "https://blog.o2fitnessclubs.com/stairmaster-tips-and-tricks",
+    "says": "Stać wysoko, lekki zawias w biodrach ok, cała stopa i nacisk piętą, środek schodów, najwyżej lekki dotyk poręczy."
+   },
+   {
+    "url": "https://steelsupplements.com/blogs/steel-blog/how-to-use-the-stairmaster-machine-properly-form-benefits",
+    "says": "Cała stopa, nie same palce; klatka w górę, lekki zawias; poręcze bez opierania ciężaru; wzrok przed siebie."
+   },
+   {
+    "url": "https://www.garagegymreviews.com/beginner-stairmaster-workout",
+    "says": "Wyprostowana sylwetka, napięty korpus, cała stopa na każdym stopniu, nie opierać się przedramionami na poręczach."
+   }
+  ]
+ },
+ {
+  "slug": "jump-rope",
+  "setup": "Skakanka z cienką linką i dwoma uchwytami. Długość: stojąc na środku liny, uchwyty sięgają pod pachy. Stopy razem, 0-5 cm odstępu. Dłonie po bokach na wysokości talii, 10-20 cm od bioder i lekko przed nimi, luźny chwyt kciukiem i palcem wskazującym, łokcie przy tułowiu. Kamera z przodu pod kątem 30-45°, kadr obejmuje cały łuk liny (ok. 200-210 cm nad podłogą).",
+  "start": "Klatka 1 = lina dokładnie NAD GŁOWĄ, min. 15 cm nad czubkiem. Obie stopy na podłodze, na przedniej części, pięty 1-3 cm nad podłogą, kolana 155-160°, biodra 165-170°, tułów pionowo, łokcie 90-110°.",
+  "peak": "cykl 46 klatek = 4 skoki i 4 obroty liny (ok. 125 na minutę), jeden skok na obrót co 11,5 klatki. Kąt liny rośnie stale o 31,3° na klatkę, w kierunku: nad głową - przed ciałem - pod stopami - za plecami. Kl. 1: lina w górze, kolana ugięte. Kl. 4,9: wybicie z kostek, kolana 170-175°. Kl. 6,75: szczyt skoku, stopy 3 cm nad podłogą, lina dokładnie pod stopami. Kl. 8,6: miękkie lądowanie na przedniej części stóp. Kl. 12,5 = kl. 1. Kolejne szczyty: kl. 18,25, 29,75, 41,25; kl. 24 = kl. 1. Renderować klatki 1-46, klatka 47 = klatka 1 (nie renderować drugi raz).",
+  "hold": "Skok 2,5-5 cm, nigdy wyżej. Łokcie maks. 5 cm od żeber i nieruchome (ruch maks. 2 cm); obraca nadgarstek, dłoń zatacza kółko o średnicy 5-10 cm. Obie dłonie na tej samej wysokości i w tej samej fazie. Lina stałej długości, końce zawsze w uchwytach, muska podłogę 25-30 cm przed stopami. Lina nigdy nie przecina ciała. Wzrok przed siebie, klatka w górze.",
+  "mistakes": "1) Lina pod stopami, gdy stopy stoją na podłodze - fazy liny i skoku muszą się zgadzać. 2) Lina kręci się w złą stronę (od tyłu pod stopami do przodu). 3) Wysoki skok z podkurczonymi kolanami lub piętami do pośladków. 4) Kręcenie całymi ramionami z rękami szeroko - lina wtedy skraca się i trafia w głowę.",
+  "picture": "no picture",
+  "app_text": "ok",
+  "estimated": [
+   "tempo 125 skoków/min (Garage Gym Reviews podaje tylko 90 uderzeń/min do ćwiczenia rytmu)",
+   "czas lotu 3,75 klatki policzony z wysokości 3 cm",
+   "kąty kolan, bioder i łokci",
+   "kółko dłoni 5-10 cm, odstęp liny od głowy, dłonie 10-20 cm od bioder",
+   "kierunek obrotu liny (źródło podaje tylko, że dotyka podłogi przed stopami)"
+  ],
+  "disagreements": "Długość liny: Torokhtiy - ok. pach; Garage Gym Reviews - uchwyty między obojczykiem a brodą, koniec liny przy pachach; PopSci - dół mostka lub niżej. Dłonie: Torokhtiy - ok. 30 cm od boków, tuż nad talią; Garage Gym Reviews - przy bokach; PopSci - blisko kieszeni, nie szeroko. Łokcie: PopSci dopuszcza trochę ich pracy, pozostali nie.",
+  "confidence": "high - 3 otwarte poradniki; po 2 zgodne: ruch z nadgarstków, niski skok i lekko ugięte kolana (Garage Gym Reviews, Torokhtiy), przednia część stóp (Torokhtiy, PopSci); tempo i kąty szacowane",
+  "sources": [
+   {
+    "url": "https://www.garagegymreviews.com/how-to-jump-rope",
+    "says": "Łokcie przy ciele, ruch z nadgarstków, skok 1-2 cale z kostek, lekko ugięte kolana; błędy: wysokie skoki i rozstawione łokcie."
+   },
+   {
+    "url": "https://torokhtiy.com/blogs/guides/how-to-get-better-at-jumping-rope",
+    "says": "Lina do pach, dłonie tuż nad talią, obrót z nadgarstków, niski skok, miękkie lądowanie na przedniej części stóp, wzrok przed siebie."
+   },
+   {
+    "url": "https://www.popsci.com/story/technology/jump-rope-beginners-guide/",
+    "says": "Stopy razem, na przedniej części; lina dotyka podłogi 10-12 cali przed stopami; ręce nie szeroko, małe kółka, kształt podkowy."
+   }
+  ]
+ }
+]

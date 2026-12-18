@@ -6,7 +6,7 @@ import { integrations, oauthStates, workoutExports, type IntegrationSettings, ty
 import { HttpError } from '../http.js';
 import { zapiszDziennik } from '../auth.js';
 import { loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
-import { BladUslugi, DOSTAWCY, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
+import { BladUslugi, DOSTAWCY, DROPBOX_API, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
 import { tcxTreningu } from './plik.js';
 import { Szyfr } from './szyfr.js';
 import { BladSieci, wybierzTransport, type Transport } from './siec.js';
@@ -173,6 +173,7 @@ export class Integracje {
       .onConflictDoUpdate({ target: [integrations.userId, integrations.provider], set: { ...values, settings } });
     this.czyscCache(st.userId);
     await zapiszDziennik(this.db, st.userId, 'integracja_polaczona', p);
+    if (p === 'dropbox') await this.folderDropboxa(st.userId);
     return 'ok';
   }
 
@@ -305,6 +306,20 @@ export class Integracje {
   }
 
   /* -------------------------------------------------------------- Dropbox */
+
+  /** Folder „strength” od razu po połączeniu — żeby tapiriik miał co wskazać jako folder synchronizacji (/Apps/TANQ). */
+  private async folderDropboxa(userId: string) {
+    try {
+      await this.api(userId, 'dropbox', {
+        url: `${DROPBOX_API}/2/files/create_folder_v2`,
+        method: 'POST',
+        body: JSON.stringify({ path: '/strength', autorename: false }),
+        headers: { 'content-type': 'application/json' },
+      });
+    } catch {
+      /* już istnieje (409) albo chwilowy błąd — pierwszy wysłany trening i tak założy folder */
+    }
+  }
 
   /**
    * Plik TCX treningu do folderu aplikacji w Dropboxie: /Apps/<aplikacja>/strength/TANQ-….tcx. Stamtąd tapiriik

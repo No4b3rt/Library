@@ -79,7 +79,7 @@ async function main() {
   if (stopping) return;
 
   if (cfg.adminSocket) {
-    admin = await buildAdminApp({ db: handle.db, config: cfg, pglite: handle.pglite });
+    admin = await buildAdminApp({ db: handle.db, config: cfg, pglite: handle.pglite, integracje: app.integracje });
     await listenAdmin(admin, cfg.adminSocket);
     console.log(`[tanq] gniazdo administracyjne: ${cfg.adminSocket}`);
   }

@@ -2,12 +2,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { Readable } from 'node:stream';
 import Fastify, { type FastifyError } from 'fastify';
-import { and, count, eq, gt, inArray, isNull, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gt, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DB } from './db/index.js';
 import type { PGlite } from '@electric-sql/pglite';
 import type { Config } from './config.js';
-import { exercises, routineExercises, routines, sessions, users } from './db/schema.js';
+import { exercises, routineExercises, routines, sessions, users, workouts } from './db/schema.js';
+import type { Integracje } from './lib/integracje/index.js';
 import { routineBody, saveRoutine } from './routes/routines.js';
 import { saveWorkout, workoutBody } from './routes/workouts.js';
 import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
@@ -21,6 +22,8 @@ export interface AdminOptions {
   db: DB;
   config: Config;
   pglite: PGlite | null;
+  /** integracje działającej aplikacji (te same tokeny i brama) — do ponownego wysłania treningów */
+  integracje?: Integracje;
 }
 
 const emailBody = z.object({ email: z.string().trim().toLowerCase().min(3).max(254) });
@@ -151,6 +154,27 @@ export async function buildAdminApp(opts: AdminOptions) {
     }
     const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) }, stara);
     return { ok: true, id, login: u.email, cwiczenia: cw.length };
+  });
+
+  /**
+   * Ostatnie treningi konta (domyślnie 1) jeszcze raz do Dropboxa (plik dla tapiriik → Strava): { email, ile? }.
+   * Np. trening zapisany zanim konto połączono z Dropboxem.
+   */
+  app.post('/dropbox', async (req) => {
+    const wejscie = parse(emailBody.extend({ ile: z.number().int().min(1).max(20).default(1) }), req.body);
+    if (!opts.integracje) throw new HttpError(503, 'Integracje niedostępne');
+    const u = await userByEmail(wejscie.email);
+    const lista = await db.select({ id: workouts.id, name: workouts.name }).from(workouts).where(eq(workouts.userId, u.id)).orderBy(desc(workouts.startedAt)).limit(wejscie.ile);
+    if (!lista.length) throw new HttpError(404, 'Konto nie ma treningów');
+    const wyniki = [];
+    for (const w of lista) {
+      try {
+        wyniki.push({ trening: w.name, ...(await opts.integracje.wyslijDoDropboxa(u.id, w.id)) });
+      } catch (e) {
+        wyniki.push({ trening: w.name, status: 'error', blad: (e as Error).message });
+      }
+    }
+    return { ok: wyniki.every((x) => x.status === 'ok'), wyniki };
   });
 
   /**

@@ -140,6 +140,8 @@ musi_odmowic 'MagShift nie łączy się z bramą TANQ' magshift test -w /run/tan
 if systemctl is-active -q tanq-brama && [ -S /run/tanq-brama/brama.sock ]; then echo '  ok: tanq-brama działa (gniazdo /run/tanq-brama/brama.sock)'
 else echo '  BŁĄD: tanq-brama nie działa (journalctl -u tanq-brama)'; ZLE=1; fi
 
+# po restarcie w kroku 8 TANQ (PGlite) wstaje kilka sekund — czekamy do minuty
+for _ in $(seq 1 60); do curl -fsS -m 2 -o /dev/null http://127.0.0.1:8093/api/health 2>/dev/null && break; sleep 1; done
 NASLUCH=$(ss -Hltn 'sport = :8093' | awk '{print $4}' | sort -u || true)
 if [ "$NASLUCH" = '127.0.0.1:8093' ]; then echo '  ok: port 8093 tylko na 127.0.0.1'; else echo "  BŁĄD: port 8093 nasłuchuje na: ${NASLUCH:-nic}"; ZLE=1; fi
 ZDR=$(curl -fsS -m 5 http://127.0.0.1:8093/api/health 2>/dev/null) || ZDR=''

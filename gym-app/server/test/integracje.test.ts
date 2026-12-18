@@ -187,7 +187,7 @@ test('integracje: Strava — połączenie, automatyczne wysłanie, bez duplikat�
   assert.equal(f.get('sport_type'), 'WeightTraining');
   assert.equal(f.get('start_date_local'), '2026-12-18T17:00:00+01:00');
   assert.equal(f.get('elapsed_time'), '4200');
-  assert.match(f.get('description')!, /32,5 kg × 12, 32,5 kg × 9/);
+  assert.match(f.get('description')!, /^Zapisane w TANQ\n[\s\S]*\nSeria 1: 32,5 kg × 12\nSeria 2: 32,5 kg × 9$/);
   assert.equal(post.headers!.authorization, 'Bearer a-strava-1');
 
   const s1 = await c.call('GET', `/api/workouts/${wk.body.id}/integrations`);
@@ -337,7 +337,7 @@ test('integracje: opis treningu', () => {
         sets: [{ id: '1', type: 'warmup', weightKg: 0, reps: 5, durationS: null, distanceM: null, rpe: null, completed: true, records: [] }, { id: '2', type: 'normal', weightKg: 10, reps: 8, durationS: null, distanceM: null, rpe: null, completed: true, records: [] }, { id: '3', type: 'normal', weightKg: 10, reps: 8, durationS: null, distanceM: null, rpe: null, completed: false, records: [] }] },
     ],
   });
-  assert.equal(opis, '1 h 13 min · 1234,5 kg · serie: 3 · rekordy: 1\n\nPodciąganie\nR 5, +10 kg × 8\n\nZapisane w TANQ');
+  assert.equal(opis, 'Zapisane w TANQ\n1 h 13 min · 1234,5 kg · serie: 3 · rekordy: 1\n\nPodciąganie\nRozgrzewka: 5 powt.\nSeria 1: +10 kg × 8');
 });
 
 test('integracje: plik TCX dla Stravy bez kluczy API', async () => {
@@ -383,7 +383,7 @@ test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odśw
   assert.deepEqual([...stan.pliki.keys()], ['/strength/', sciezka]);
   assert.doesNotMatch(sciezka.replace('strength', ''), /run|row|cycl|bik|gym|workout|swim|walk|hik|ski/i);
   const tcx = stan.pliki.get(sciezka)!;
-  assert.match(tcx, /<Notes>Row &amp; Run\n\n55 min/);
+  assert.match(tcx, /<Notes>Row &amp; Run\n\nZapisane w TANQ\n55 min/);
   assert.match(tcx, /<TotalTimeSeconds>3300<\/TotalTimeSeconds>/);
   const up = zapytania.find((z) => z.url === 'https://content.dropboxapi.com/2/files/upload')!;
   assert.equal(up.headers!.authorization, 'Bearer a-dbx-1');

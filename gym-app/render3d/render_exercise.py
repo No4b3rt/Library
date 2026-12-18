@@ -32,7 +32,7 @@ def load(slug):
 
 
 def command(spec, a, out):
-    hook = os.path.join('v3', 'exercise_hook.py')
+    hook = os.path.join('v3', 'bake_hook.py' if a.bake else a.hook)
     cmd = [BLENDER, '-b', '--python-exit-code', '1', '--python', os.path.join('v3', 'render_press_v3.py'), '--',
            '--device', a.device, '--mode', a.mode, '--res', a.res, '--ss', '1', '--spp', str(a.spp),
            '--ks', a.ks, '--nf', str(a.nf), '--tag', spec['slug'], '--out', out,
@@ -42,7 +42,8 @@ def command(spec, a, out):
            '--bulge', str(spec.get('bulge', 0.0)),
            '--cam', json.dumps(spec['cam']), '--stage', json.dumps(spec['stage']),
            '--params', json.dumps(spec['params'])] + spec['args']
-    env = dict(os.environ, EXERCISE_SPEC=json.dumps(spec), FAL_PROPS=json.dumps(spec.get('fal', {})))
+    env = dict(os.environ, BAKE_OUT=os.path.abspath(os.path.join(a.bake, spec['slug'] + '.blend')) if a.bake else '',
+               EXERCISE_SPEC=json.dumps(spec), FAL_PROPS=json.dumps(spec.get('fal', {})))
     return cmd, env
 
 
@@ -56,15 +57,22 @@ def main():
     ap.add_argument('--nf', type=int, default=24)
     ap.add_argument('--ks', default='0,1')
     ap.add_argument('--device', default='gpu')
+    ap.add_argument('--hook', default='exercise_hook.py', help='hook file in v3/ (e.g. body_map_hook.py)')
+    ap.add_argument('--yaw', type=float, help='override the camera yaw')
+    ap.add_argument('--bake', default='', help='folder: also save <slug>.blend with the motion baked to keyframes')
     ap.add_argument('--out', default=os.path.join(HERE, 'out', 'ex'))
     a = ap.parse_args()
     slugs = a.slugs or []
     if a.all:
         slugs = sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SPECS, '*.json'))
                        if not os.path.basename(p).startswith('_'))
+    if a.all:  # 'base_only': the finished motion lives in a hand-made .blend, not in the spec
+        slugs = [x for x in slugs if not load(x).get('base_only')]
     bad = 0
     for slug in slugs:
         spec = load(slug)
+        if a.yaw is not None:
+            spec['cam']['yaw'] = a.yaw
         out = os.path.join(a.out, slug) if a.mode == 'stills' else os.path.join(a.out, slug, 'frames')
         os.makedirs(out, exist_ok=True)
         cmd, env = command(spec, a, out)

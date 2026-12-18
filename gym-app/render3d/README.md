@@ -33,6 +33,24 @@ Wyniki trafiają do `out\sample\v2\` (lub `v3\`):
 
 Linux/macOS: `./setup.sh`, potem `./render-sample.sh --quick` (te same opcje: `--v3`, `--device gpu`).
 
+## Ćwiczenia robione ręcznie w Blenderze (ChatGPT + Blender Bridge)
+
+1. `python render_exercise.py <slug> --bake out/bridge/base` (z `BAKE_NF=2` szybciej) zapisuje samodzielną scenę `.blend`:
+   postać, światła, kamera i wygląd TANQ.
+2. Ruch i sprzęt powstają w Blenderze; klatki 1–24 to ruch od startu do góry.
+3. `tools/render_blend.py` renderuje klatki ze sceny, potem zwykłe kodowanie do `web/public/anim/`.
+
+Spec z `"base_only": true` (np. `incline-bench-press-dumbbell`) to tylko scena startowa, więc `--all` go pomija.
+
+## Sylwetka na grafice treningu
+
+`v3/body_map_hook.py` renderuje stojącą postać (spec `_body-map`) raz na każdą grupę mięśni:
+
+    BODY_MAP_OUT=$PWD/out/bodymap/front python render_exercise.py _body-map --hook body_map_hook.py --yaw 0 --ks 0 --res 560x1000 --spp 32 --out out/bodymap/log_front
+    python tools/body_map_layers.py out/bodymap/front ../web/public/share/body-front.webp
+
+Tył tak samo z `--yaw 180` i `back`. Kolejność warstw musi się zgadzać z `WARSTWY` w `web/src/lib/grafikaTreningu.ts`.
+
 ## Ważne
 
 - Repozytorium jest publiczne. **Nie dodawaj zrzutów ekranu z Hevy.** Swój zrzut referencyjny połóż w

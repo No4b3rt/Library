@@ -1,0 +1,5 @@
+{"name": "Mapa mięśni (podsumowanie treningu)", "pose": "standing", "primary": ["chest"], "secondary": [],
+ "params": {"ankle_R": [0.08, 0.0], "ankle_L": [0.08, 0.0], "head_yaw": 0, "head_yaw_top": 0, "arm_pole": [0.0, -1.0, 0.0],
+  "arm_keys": [{"k": 0.0, "ua": [0.42, 0.0, -1.0], "fa": [0.36, 0.1, -1.0], "palm": 20, "clav": 0, "shelev": 0, "wrist_ext": 0},
+               {"k": 1.0, "ua": [0.42, 0.0, -1.0], "fa": [0.36, 0.1, -1.0], "palm": 20, "clav": 0, "shelev": 0, "wrist_ext": 0}]},
+ "bulge": 0.0, "fal": {"press_delts": false, "hem": 0.42}, "cam": {"yaw": 0, "fill": 0.96, "cam_h": 1.0, "pitch": 0}}

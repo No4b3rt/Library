@@ -113,6 +113,17 @@ export const slownik: Record<string, string> = {
   'Połącz z następnym w superserię': 'Superset with next exercise',
   'Odłącz od superserii': 'Remove from superset',
   'Superseria: przejdź do następnego ćwiczenia': 'Superset: go to the next exercise',
+  'Udostępnij grafikę': 'Share summary image',
+  'Grafika treningu': 'Workout image',
+  'Przygotowuję grafikę…': 'Preparing the image…',
+  'Nie udało się przygotować grafiki': 'Could not prepare the image',
+  'Podsumowanie treningu {nazwa}': 'Summary of workout {nazwa}',
+  'Udostępnij': 'Share',
+  'Zapisz obraz': 'Save image',
+  'Nie udało się udostępnić — zapisz obraz': 'Could not share — save the image instead',
+  'W Stravie: otwórz aktywność, wybierz edycję i dodaj ten obraz jako zdjęcie.': 'In Strava: open the activity, choose edit and add this image as a photo.',
+  'Podniesiony ciężar': 'Volume lifted',
+  'Zapisane w TANQ': 'Logged with TANQ',
 };
 
 /** Wzory dla tekstów ze zmienną częścią (np. komunikaty serwera): [wyrażenie, zamiana z $1…]. */

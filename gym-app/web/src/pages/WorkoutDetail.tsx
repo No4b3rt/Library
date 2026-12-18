@@ -11,9 +11,10 @@ import { supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
 import { setLabels } from '../components/SetsTable';
 import { WorkoutStats } from '../components/WorkoutCard';
+import { Udostepnij } from '../components/Udostepnij';
 import { TreningIntegracje } from '../components/Integracje';
 import { ActionSheet, Confirm } from '../components/Sheet';
-import { IconBack, IconCopy, IconDots, IconEdit, IconList, IconTrash, IconTrophy } from '../components/Icons';
+import { IconBack, IconCopy, IconDots, IconEdit, IconList, IconShare, IconTrash, IconTrophy } from '../components/Icons';
 
 const toTemplate = (w: Workout) =>
   w.exercises.map((e) => ({
@@ -30,6 +31,7 @@ export function WorkoutDetail() {
   const active = useActiveWorkout();
   const [menu, setMenu] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [grafika, setGrafika] = useState(false);
   const { data: w, isLoading, error } = useQuery({ queryKey: ['workout', id], queryFn: () => api.workout(id!) });
 
   const del = useMutation({
@@ -75,6 +77,7 @@ export function WorkoutDetail() {
 
       <div className="small muted" style={{ textTransform: 'capitalize' }}>{fmtDate(w.startedAt)}, {fmtTime(w.startedAt)}–{fmtTime(w.endedAt)}</div>
       <WorkoutStats w={w} />
+      <button className="btn block" onClick={() => setGrafika(true)}><IconShare width={18} height={18} /> {t('Udostępnij grafikę')}</button>
       {w.notes && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{w.notes}</p>}
       <TreningIntegracje id={w.id} />
 
@@ -116,6 +119,7 @@ export function WorkoutDetail() {
           { label: t('Usuń trening'), icon: <IconTrash />, danger: true, onClick: () => setDeleting(true) },
         ]} />
       )}
+      {grafika && <Udostepnij w={w} onClose={() => setGrafika(false)} />}
       {deleting && <Confirm title={t('Usunąć trening?')} message={t('Tej operacji nie można cofnąć.')} confirmLabel={t('Usuń')} danger onConfirm={() => del.mutate()} onClose={() => setDeleting(false)} />}
     </div>
   );

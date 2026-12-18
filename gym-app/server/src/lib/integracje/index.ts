@@ -59,10 +59,11 @@ function czasTrwania(s: number): string {
   return h ? `${h} h ${m} min` : `${m} min`;
 }
 
-/** Opis aktywności w Stravie: podsumowanie + ćwiczenia z wykonanymi seriami. */
+/** Opis aktywności w Stravie: skąd jest wpis, podsumowanie i ćwiczenia — każda wykonana seria w osobnej linii. */
 export function opisTreningu(w: ApiWorkout): string {
-  const linie = [`${czasTrwania(w.durationS)} · ${liczba(w.volumeKg)} kg · serie: ${w.setCount}${w.prCount ? ` · rekordy: ${w.prCount}` : ''}`];
+  const linie = ['Zapisane w TANQ', `${czasTrwania(w.durationS)} · ${liczba(w.volumeKg)} kg · serie: ${w.setCount}${w.prCount ? ` · rekordy: ${w.prCount}` : ''}`];
   for (const e of w.exercises) {
+    let nr = 0;
     const serie = e.sets
       .filter((s) => s.completed)
       .map((s) => {
@@ -70,14 +71,14 @@ export function opisTreningu(w: ApiWorkout): string {
         let t: string;
         if (s.durationS !== null && (e.type === 'duration' || e.type === 'distance_duration')) {
           t = [s.distanceM ? `${liczba(s.distanceM)} m` : '', `${s.durationS} s`].filter(Boolean).join(' · ');
-        } else t = [ciezar, s.reps !== null ? `${ciezar ? '× ' : ''}${s.reps}` : ''].filter(Boolean).join(' ');
-        return (s.type === 'warmup' ? 'R ' : '') + t;
+        } else t = [ciezar, s.reps !== null ? `${ciezar ? '× ' : ''}${s.reps}${ciezar ? '' : ' powt.'}` : ''].filter(Boolean).join(' ');
+        if (!t) return '';
+        return `${s.type === 'warmup' ? 'Rozgrzewka' : `Seria ${++nr}`}: ${t}`;
       })
       .filter(Boolean);
     if (!serie.length) continue;
-    linie.push('', e.name, serie.join(', '));
+    linie.push('', e.name, ...serie);
   }
-  linie.push('', 'Zapisane w TANQ');
   return linie.join('\n').slice(0, 3800);
 }
 

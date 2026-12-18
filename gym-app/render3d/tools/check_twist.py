@@ -45,6 +45,22 @@ print(f'TW {slug} biggest twist {m:.1f} deg/frame in {worst}', '<-- SKIN WILL SW
 for b in bones:
     if max(map(abs, tw[b])) > LIM(b):
         print(f'TW {slug} {b}: twist sum {sum(tw[b]):+.0f} | per frame', ' '.join(f'{t:+.0f}' for t in tw[b]), '| turn', ' '.join(f'{t:.0f}' for t in sw[b]))
-V = np.array(vel)[1:]  # the first step is left out: one hidden vertex moves 33 mm there in every scene, nothing in the picture
+V = np.array(vel)
 acc = np.abs(np.diff(V, axis=0))
-print(f'TW {slug} biggest change of skin speed {acc.max() * 1000:.0f} mm/frame2 at frame {acc.max(1).argmax() + 3}', '<-- JUMP?' if acc.max() > 0.02 else 'ok')
+print(f'TW {slug} biggest change of skin speed {acc[1:].max() * 1000:.0f} mm/frame2 at frame {acc[1:].max(1).argmax() + 3}', '<-- JUMP?' if acc[1:].max() > 0.02 else 'ok')
+# the loop turns around at its ends, so the first and last step must be the small ones; a correction keyed to another value in
+# frame 1 only (axilla, pec_flat, stg_k2_shoulder, CorrSmooth) makes the shoulders pop every time the film starts again
+for n, a, b in (('1-2', V[0], V[1]), (f'{N - 1}-{N}', V[-1], V[-2])):
+    d = (a - b).max() * 1000
+    print(f'TW {slug} step {n} is at most {d:.0f} mm bigger than its neighbour', '<-- POPS AT THE LOOP END' if d > 5 and N == 24 else 'ok')
+keys = hum.data.shape_keys.key_blocks if hum.data.shape_keys else []
+vals = {}
+for f in (1, 2, N // 2, N):
+    sc.frame_set(f)
+    for k in keys:
+        vals.setdefault(k.name, set()).add(round(k.value, 3))
+    for m in hum.modifiers:
+        if hasattr(m, 'factor'):
+            vals.setdefault(m.name, set()).add(round(m.factor, 3))
+bad = {k: sorted(v) for k, v in vals.items() if len(v) > 1 and not k.startswith('Deltoid')}
+print(f'TW {slug} corrections that change during the loop:', bad or 'none')

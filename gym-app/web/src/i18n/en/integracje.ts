@@ -44,6 +44,13 @@ export const slownik: Record<string, string> = {
   ', potem zmień typ na „Trening siłowy”.': ', then change the type to “Weight Training”.',
   'Przygotowanie…': 'Preparing…',
   'Pobierz plik': 'Download file',
+  'Zakończone treningi trafiają jako plik do Twojego Dropboxa, a tapiriik.com przenosi je do Stravy jako „Trening siłowy” (Strava dalej do WHOOP).':
+    'Finished workouts go to your Dropbox as a file, and tapiriik.com moves them to Strava as “Weight Training” (Strava passes them on to WHOOP).',
+  'Połączono — pliki trafiają do folderu Apps/TANQ/strength. W tapiriik.com połącz Dropbox (pełny dostęp, folder /Apps/TANQ) i Stravę.':
+    'Connected — files go to the Apps/TANQ/strength folder. On tapiriik.com connect Dropbox (full access, folder /Apps/TANQ) and Strava.',
+  'Strava przez Dropbox': 'Strava via Dropbox',
+  'Plik jest w Dropboxie — tapiriik przeniesie go do Stravy': 'The file is in Dropbox — tapiriik will move it to Strava',
+  'Dropbox nie jest połączony': 'Dropbox is not connected',
   'Nie znaleziono treningu': 'Workout not found',
   'Maks. tętno': 'Max HR',
 

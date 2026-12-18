@@ -139,16 +139,22 @@ Zrobione (grudzień 2026). Kod: `server/src/lib/integracje/`, trasy `server/src/
 
 * **Strava** — po zapisaniu treningu serwer tworzy aktywność `WeightTraining` (nazwa, lokalna godzina startu,
   czas, opis z ćwiczeniami i seriami); można to wyłączyć i wysyłać ręcznie z ekranu treningu. Zakres `activity:write`.
+* **Strava bez API (Dropbox + tapiriik)** — API Stravy od czerwca 2026 jest tylko dla subskrybentów. Bez subskrypcji:
+  po zapisaniu treningu serwer wrzuca plik TCX do folderu aplikacji w Dropboxie (`/Apps/TANQ/strength/TANQ-<data>_<godz>-<id>.tcx`,
+  zakres `files.content.write`), a [tapiriik](https://tapiriik.com) (Dropbox z pełnym dostępem i folderem `/Apps/TANQ`
+  + Strava) przenosi go do Stravy jako Weight Training — typ z folderu `strength`, nazwa z pierwszej linii `Notes`.
+  Strava przekazuje go dalej do WHOOP. Do tego przy każdym treningu „Pobierz plik” do ręcznego wgrania.
 * **WHOOP** — regeneracja, HRV, tętno spoczynkowe, sen i obciążenie dnia w profilu, a przy treningu strain i tętno
   z aktywności WHOOP z tego czasu (API v2, zakresy `offline read:recovery read:cycles read:sleep read:workout read:profile`).
 * OAuth: `POST /api/integrations/:provider/start` → ekran zgody → `GET /oauth/:provider/callback` (poza `/api`,
   użytkownika wskazuje jednorazowy `state`, 10 min). Tokeny w bazie zaszyfrowane AES-256-GCM kluczem z `PASSWORD_PEPPER`.
 * Sieć: usługa TANQ nie ma dostępu do internetu (zapora + `IPAddressDeny`), więc zapytania idą przez osobną usługę
   **tanq-brama** (`server/src/brama.ts`, gniazdo `/run/tanq-brama/brama.sock`), która przepuszcza tylko HTTPS do
-  `www.strava.com` i `api.prod.whoop.com`.
+  `www.strava.com`, `api.prod.whoop.com`, `api.dropboxapi.com` i `content.dropboxapi.com`.
 * Klucze aplikacji w `/etc/tanq/tanq.env`: `STRAVA_CLIENT_ID/SECRET` (https://www.strava.com/settings/api,
   „Authorization Callback Domain”: domena TANQ) i `WHOOP_CLIENT_ID/SECRET` (https://developer.whoop.com, Redirect URL
-  `https://<domena>/oauth/whoop/callback`), potem `systemctl restart tanq`. Bez kluczy usługa pokazuje się jako niedostępna.
+  `https://<domena>/oauth/whoop/callback`), `DROPBOX_CLIENT_ID/SECRET` (https://www.dropbox.com/developers/apps, App folder,
+  Redirect URI `https://<domena>/oauth/dropbox/callback`), potem `systemctl restart tanq`. Bez kluczy usługa pokazuje się jako niedostępna.
 
 ## Plan: znajomi
 

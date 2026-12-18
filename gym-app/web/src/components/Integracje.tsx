@@ -7,14 +7,19 @@ import { toast } from '../lib/hooks';
 import { t } from '../lib/i18n';
 import { Confirm } from './Sheet';
 
-const NAZWA: Record<Provider, string> = { strava: 'Strava', whoop: 'WHOOP' };
+const NAZWA: Record<Provider, string> = { strava: 'Strava', whoop: 'WHOOP', dropbox: 'Dropbox' };
 
-/** Znak usługi: Strava pomarańczowa #FC4C02, WHOOP czarny z turkusem (docs/reports/Kolory aplikacji TANQ.md). */
+/** Znak usługi: Strava pomarańczowa #FC4C02, WHOOP czarny z turkusem (docs/reports/Kolory aplikacji TANQ.md), Dropbox niebieski #0061FE. */
 export function ZnakUslugi({ p, size = 36 }: { p: Provider; size?: number }) {
-  const styl = p === 'strava' ? { background: '#FC4C02', color: '#fff' } : { background: '#000', color: '#00F19F', border: '1px solid var(--border)' };
+  const styl =
+    p === 'strava'
+      ? { background: '#FC4C02', color: '#fff' }
+      : p === 'dropbox'
+        ? { background: '#0061FE', color: '#fff' }
+        : { background: '#000', color: '#00F19F', border: '1px solid var(--border)' };
   return (
     <span aria-hidden style={{ ...styl, width: size, height: size, borderRadius: 10, display: 'inline-grid', placeItems: 'center', fontWeight: 800, fontSize: size * 0.42, flex: 'none' }}>
-      {p === 'strava' ? 'S' : 'W'}
+      {p === 'strava' ? 'S' : p === 'dropbox' ? 'D' : 'W'}
     </span>
   );
 }
@@ -40,7 +45,7 @@ export function PolaczeniaCard() {
   useEffect(() => {
     const p = params.get('integracja');
     const w = params.get('wynik');
-    if ((p === 'strava' || p === 'whoop') && w) {
+    if ((p === 'strava' || p === 'whoop' || p === 'dropbox') && w) {
       toast((WYNIKI[w] ?? WYNIKI.blad).replace('{nazwa}', NAZWA[p]));
       qc.invalidateQueries({ queryKey: ['integrations'] });
       const n = new URLSearchParams(params);
@@ -87,7 +92,9 @@ function Usluga({ i }: { i: Integracja }) {
   const opis =
     i.provider === 'strava'
       ? t('Zakończone treningi trafiają do Stravy jako „Trening siłowy” z listą ćwiczeń i serii.')
-      : t('Regeneracja, sen i obciążenie dnia z WHOOP oraz tętno i strain przy treningach.');
+      : i.provider === 'dropbox'
+        ? t('Zakończone treningi trafiają jako plik do Twojego Dropboxa, a tapiriik.com przenosi je do Stravy jako „Trening siłowy” (Strava dalej do WHOOP).')
+        : t('Regeneracja, sen i obciążenie dnia z WHOOP oraz tętno i strain przy treningach.');
 
   return (
     <div className="stack" style={{ gap: 10 }}>
@@ -101,7 +108,9 @@ function Usluga({ i }: { i: Integracja }) {
                 ? t('Bez automatycznego wysyłania: przy każdym treningu pobierzesz plik i wgrasz go na strava.com.')
                 : t('Jeszcze niedostępne na tym serwerze')
               : i.connected
-                ? t('Połączono')
+                ? i.provider === 'dropbox'
+                  ? t('Połączono — pliki trafiają do folderu Apps/TANQ/strength. W tapiriik.com połącz Dropbox (pełny dostęp, folder /Apps/TANQ) i Stravę.')
+                  : t('Połączono')
                 : opis}
           </div>
           {i.lastError && <div className="small error">{t(i.lastError)}</div>}
@@ -113,7 +122,7 @@ function Usluga({ i }: { i: Integracja }) {
           <button className="btn sm" onClick={() => setRozlacz(true)} disabled={odlacz.isPending}>{t('Rozłącz')}</button>
         )}
       </div>
-      {i.connected && i.provider === 'strava' && (
+      {i.connected && (i.provider === 'strava' || i.provider === 'dropbox') && (
         <label className="row small" style={{ gap: 10, cursor: 'pointer' }}>
           <input type="checkbox" checked={i.settings.autoUpload !== false} disabled={auto.isPending} onChange={(e) => auto.mutate(e.target.checked)} style={{ width: 20, height: 20, accentColor: 'var(--accent)' }} />
           {t('Wysyłaj każdy zakończony trening automatycznie')}
@@ -197,13 +206,41 @@ export function TreningIntegracje({ id }: { id: string }) {
     },
     onError: (e) => toast(e.message),
   });
+  const doDropboxa = useMutation({
+    mutationFn: () => api.sendToDropbox(id),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['workout-integrations', id] }),
+    onError: (e) => toast(e.message),
+  });
   const d = q.data;
   if (!d) return null;
   const s = d.strava;
   const w = d.whoop;
+  const b = d.dropbox ?? null;
   return (
     <div className="card stack" style={{ gap: 12 }}>
-      {!s && (
+      {!s && b && (
+        <div className="row" style={{ gap: 12 }}>
+          <ZnakUslugi p="strava" size={32} />
+          <div className="grow small" style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 650 }}>{t('Strava przez Dropbox')}</div>
+            <div className="muted">
+              {b.status === 'ok'
+                ? t('Plik jest w Dropboxie — tapiriik przeniesie go do Stravy')
+                : b.status === 'pending'
+                  ? t('Wysyłanie…')
+                  : b.status === 'error'
+                    ? t(b.error ?? 'Nie udało się wysłać')
+                    : t('Nie wysłano')}
+            </div>
+          </div>
+          {b.connected && b.status !== 'pending' && (
+            <button className={`btn sm${b.status === 'ok' ? '' : ' primary'}`} onClick={() => doDropboxa.mutate()} disabled={doDropboxa.isPending}>
+              {doDropboxa.isPending ? t('Wysyłanie…') : b.status === null ? t('Wyślij') : t('Wyślij ponownie')}
+            </button>
+          )}
+        </div>
+      )}
+      {!s && !b && (
         <div className="row" style={{ gap: 12 }}>
           <ZnakUslugi p="strava" size={32} />
           <div className="grow small" style={{ minWidth: 0 }}>

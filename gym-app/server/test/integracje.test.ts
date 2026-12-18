@@ -15,19 +15,35 @@ after(async () => {
   await (await sharedDb()).close();
 });
 
-const KLUCZE = { STRAVA_CLIENT_ID: '123', STRAVA_CLIENT_SECRET: 'sekret-s', WHOOP_CLIENT_ID: 'w-id', WHOOP_CLIENT_SECRET: 'sekret-w' };
+const KLUCZE = { STRAVA_CLIENT_ID: '123', STRAVA_CLIENT_SECRET: 'sekret-s', WHOOP_CLIENT_ID: 'w-id', WHOOP_CLIENT_SECRET: 'sekret-w', DROPBOX_CLIENT_ID: 'd-id', DROPBOX_CLIENT_SECRET: 'sekret-d' };
 
 /** Udawana Strava i WHOOP: zapisuje zapytania, odpowiada jak prawdziwe API. */
 function udawanaSiec() {
   const zapytania: ZapytanieHttp[] = [];
   let licznik = 0;
-  const stan = { stravaRefresh: 'r-strava-1', whoopRefresh: 'r-whoop-1', aktywnosci: 0, odwolane: [] as string[] };
+  const stan = { stravaRefresh: 'r-strava-1', whoopRefresh: 'r-whoop-1', aktywnosci: 0, odwolane: [] as string[], pliki: new Map<string, string>(), dropboxWygasl: false };
   const siec = async (z: ZapytanieHttp) => {
     sprawdzAdres(z.url);
     zapytania.push(z);
     const u = new URL(z.url);
     const f = new URLSearchParams(z.body ?? '');
     const ok = (o: unknown, status = 200) => ({ status, body: JSON.stringify(o) });
+    if (u.hostname === 'api.dropboxapi.com' && u.pathname === '/oauth2/token') {
+      if (f.get('grant_type') === 'authorization_code') return ok({ access_token: 'a-dbx-1', expires_in: 14400, token_type: 'bearer', scope: 'files.content.write', refresh_token: 'r-dbx', account_id: 'dbid:AAA' });
+      if (f.get('refresh_token') !== 'r-dbx') return ok({ error: 'invalid_grant' }, 400);
+      stan.dropboxWygasl = false;
+      return ok({ access_token: `a-dbx-${++licznik + 1}`, expires_in: 14400, token_type: 'bearer' });
+    }
+    if (u.hostname === 'api.dropboxapi.com' && u.pathname === '/2/auth/token/revoke') {
+      stan.odwolane.push('dropbox:' + z.headers!.authorization);
+      return { status: 200, body: 'null' };
+    }
+    if (u.hostname === 'content.dropboxapi.com' && u.pathname === '/2/files/upload') {
+      if (stan.dropboxWygasl) return ok({ error: 'expired_access_token' }, 401);
+      const arg = JSON.parse(z.headers!['dropbox-api-arg']) as { path: string; mode: string };
+      stan.pliki.set(arg.path, z.body ?? '');
+      return ok({ name: arg.path.split('/').pop(), path_display: arg.path, size: (z.body ?? '').length });
+    }
     if (u.pathname === '/oauth/token') {
       if (f.get('grant_type') === 'authorization_code') return ok({ access_token: 'a-strava-1', refresh_token: stan.stravaRefresh, expires_at: Math.floor(Date.now() / 1000) + 21600, athlete: { id: 777 } });
       if (f.get('refresh_token') !== stan.stravaRefresh) return ok({ message: 'Bad Request' }, 400);
@@ -82,7 +98,7 @@ async function uzytkownik(env: Record<string, string> = KLUCZE) {
 }
 
 /** Pełne „połączenie”: start → (zgoda) → callback ze state z adresu autoryzacji. */
-async function polacz(c: Client, provider: 'strava' | 'whoop', scope = 'read,activity:write') {
+async function polacz(c: Client, provider: 'strava' | 'whoop' | 'dropbox', scope = 'read,activity:write') {
   const s = await c.call('POST', `/api/integrations/${provider}/start`, { timeZone: 'Europe/Warsaw' });
   assert.equal(s.status, 200);
   const url = new URL(s.body.url);
@@ -98,7 +114,7 @@ test('integracje: bez kluczy aplikacji usługi są niedostępne', async () => {
   const { c } = await uzytkownik({});
   const l = await c.call('GET', '/api/integrations');
   assert.equal(l.status, 200);
-  assert.deepEqual(l.body.map((x: { provider: string; available: boolean }) => [x.provider, x.available]), [['strava', false], ['whoop', false]]);
+  assert.deepEqual(l.body.map((x: { provider: string; available: boolean }) => [x.provider, x.available]), [['strava', false], ['whoop', false], ['dropbox', false]]);
   assert.equal((await c.call('POST', '/api/integrations/strava/start', {})).status, 503);
 });
 
@@ -115,6 +131,8 @@ test('integracje: tylko dozwolone hosty i https', () => {
   assert.throws(() => sprawdzAdres('https://www.strava.com:444/x'));
   assert.throws(() => sprawdzAdres('https://u:p@www.strava.com/x'));
   assert.equal(sprawdzAdres('https://api.prod.whoop.com/developer/v2/cycle').hostname, 'api.prod.whoop.com');
+  assert.equal(sprawdzAdres('https://content.dropboxapi.com/2/files/upload').hostname, 'content.dropboxapi.com');
+  assert.throws(() => sprawdzAdres('https://www.dropbox.com/x'));
 });
 
 test('integracje: szyfr tokenów i czas lokalny', () => {
@@ -272,4 +290,61 @@ test('integracje: plik TCX dla Stravy bez kluczy API', async () => {
   assert.match(content, /<Time>2026-12-18T16:02:10Z<\/Time>/);
   assert.match(content, /<Notes>Push &amp; &lt;Pull&gt;\n\n/);
   assert.equal((await b.c.call('GET', `/api/workouts/${wk.body.id}/strava-file`)).status, 404);
+});
+
+test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odświeżenie i rozłączenie', async () => {
+  const { c, app, stan, zapytania } = await uzytkownik();
+  const { url, cb } = await polacz(c, 'dropbox', '');
+  assert.equal(url.origin + url.pathname, 'https://www.dropbox.com/oauth2/authorize');
+  assert.equal(url.searchParams.get('token_access_type'), 'offline');
+  assert.equal(url.searchParams.get('redirect_uri'), 'http://localhost:5173/oauth/dropbox/callback');
+  assert.equal(cb.res.headers.location, '/profile?integracja=dropbox&wynik=ok');
+  const st = (await c.call('GET', '/api/integrations')).body.find((x: { provider: string }) => x.provider === 'dropbox');
+  assert.equal(st.connected, true);
+  assert.equal(st.externalId, 'dbid:AAA');
+  assert.equal(st.settings.autoUpload, true);
+
+  const ex = (await c.call('GET', '/api/exercises')).body as { id: string }[];
+  const wk = await c.call('POST', '/api/workouts', {
+    name: 'Row & Run',
+    startedAt: '2026-12-18T14:24:00Z',
+    endedAt: '2026-12-18T15:19:00Z',
+    exercises: [{ exerciseId: ex[0].id, sets: [{ weightKg: 34, reps: 12 }] }],
+  });
+  assert.equal(wk.status, 200);
+  await Promise.all([...app.integracje.wTle]);
+  const sciezka = `/strength/TANQ-2026-12-18_14-24-${wk.body.id.slice(0, 8)}.tcx`;
+  // tapiriik bierze typ z nazwy folderu/pliku: tylko „strength”, bez nazwy treningu („Row”, „Run” zmieniłyby typ)
+  assert.deepEqual([...stan.pliki.keys()], [sciezka]);
+  assert.doesNotMatch(sciezka.replace('strength', ''), /run|row|cycl|bik|gym|workout|swim|walk|hik|ski/i);
+  const tcx = stan.pliki.get(sciezka)!;
+  assert.match(tcx, /<Notes>Row &amp; Run\n\n55 min/);
+  assert.match(tcx, /<TotalTimeSeconds>3300<\/TotalTimeSeconds>/);
+  const up = zapytania.find((z) => z.url === 'https://content.dropboxapi.com/2/files/upload')!;
+  assert.equal(up.headers!.authorization, 'Bearer a-dbx-1');
+  assert.equal(up.headers!['content-type'], 'application/octet-stream');
+  assert.equal(JSON.parse(up.headers!['dropbox-api-arg']).mode, 'overwrite');
+
+  const s1 = await c.call('GET', `/api/workouts/${wk.body.id}/integrations`);
+  assert.deepEqual(s1.body.dropbox, { connected: true, status: 'ok', path: sciezka, error: null });
+
+  // wygasły token: jedno odświeżenie i ponowienie, ten sam plik nadpisany
+  stan.dropboxWygasl = true;
+  const again = await c.call('POST', `/api/workouts/${wk.body.id}/dropbox`, {});
+  assert.equal(again.status, 200);
+  assert.equal(again.body.path, sciezka);
+  assert.equal(stan.pliki.size, 1);
+
+  // wyłączone automatyczne wysyłanie
+  assert.equal((await c.call('PATCH', '/api/integrations/dropbox', { autoUpload: false })).body.settings.autoUpload, false);
+  const wk2 = await c.call('POST', '/api/workouts', { name: 'B', startedAt: '2026-12-19T10:00:00Z', endedAt: '2026-12-19T11:00:00Z', exercises: [{ exerciseId: ex[0].id, sets: [{ weightKg: 10, reps: 5 }] }] });
+  await Promise.all([...app.integracje.wTle]);
+  assert.equal(stan.pliki.size, 1);
+  assert.equal((await c.call('GET', `/api/workouts/${wk2.body.id}/integrations`)).body.dropbox.status, null);
+
+  assert.equal((await c.call('DELETE', '/api/integrations/dropbox')).status, 200);
+  assert.equal(stan.odwolane.length, 1);
+  assert.match(stan.odwolane[0], /^dropbox:Bearer a-dbx-/);
+  const [w] = await app.db.select().from(integrations).where(and(eq(integrations.provider, 'dropbox'), eq(integrations.externalId, 'dbid:AAA')));
+  assert.equal(w, undefined);
 });

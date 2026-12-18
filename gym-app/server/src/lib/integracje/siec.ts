@@ -1,7 +1,7 @@
 import http from 'node:http';
 
 /** Jedyne adresy, z którymi TANQ rozmawia w internecie (sprawdza to też brama). */
-export const DOZWOLONE_HOSTY = ['www.strava.com', 'api.prod.whoop.com'] as const;
+export const DOZWOLONE_HOSTY = ['www.strava.com', 'api.prod.whoop.com', 'api.dropboxapi.com', 'content.dropboxapi.com'] as const;
 
 export interface ZapytanieHttp {
   url: string;

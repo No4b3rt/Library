@@ -1,7 +1,7 @@
 # tanq-brama — jedyna droga TANQ do internetu (Strava, WHOOP). Na serwerze: /etc/systemd/system/tanq-brama.service.
 # Osobny użytkownik tanq-brama: bez dostępu do bazy i ustawień TANQ (/var/lib/tanq, /etc/tanq), w sieci tylko HTTPS (443)
 # i DNS (tanq-zapora). TANQ łączy się z nią przez gniazdo /run/tanq-brama/brama.sock (grupa tanq-brama, 0660); brama
-# przepuszcza wyłącznie zapytania do www.strava.com i api.prod.whoop.com (server/src/lib/integracje/siec.ts).
+# przepuszcza wyłącznie zapytania do www.strava.com, api.prod.whoop.com, api.dropboxapi.com i content.dropboxapi.com (server/src/lib/integracje/siec.ts).
 [Unit]
 Description=TANQ brama (Strava, WHOOP)
 After=network-online.target tanq-zapora.service

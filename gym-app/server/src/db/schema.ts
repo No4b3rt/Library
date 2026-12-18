@@ -234,7 +234,7 @@ export const workoutSets = pgTable(
   (t) => [index('workout_sets_we_idx').on(t.workoutExerciseId)],
 );
 
-export type Provider = 'strava' | 'whoop';
+export type Provider = 'strava' | 'whoop' | 'dropbox';
 
 export interface IntegrationSettings {
   /** Strava: wysyłaj każdy zakończony trening */

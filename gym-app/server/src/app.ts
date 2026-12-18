@@ -236,14 +236,14 @@ export async function buildApp(opts: AppOptions) {
   );
 
   /*
-   * Powrót z ekranu zgody Stravy/WHOOP (przekierowanie z ich strony: bez podpisu urządzenia i bez ciasteczka sesji,
+   * Powrót z ekranu zgody Stravy/WHOOP/Dropboxa (przekierowanie z ich strony: bez podpisu urządzenia i bez ciasteczka sesji,
    * dlatego poza /api). Użytkownika wskazuje wyłącznie jednorazowy, krótko ważny `state`. Wynik → /profile.
    */
   app.get('/oauth/:provider/callback', async (req, reply) => {
     const s = limits.authPerIp.hit(ipKey(clientIp(req, cfg.proxyHops)));
     if (s) throw new HttpError(429, 'Za dużo żądań — spróbuj za chwilę', s);
     const provider = (req.params as { provider?: string }).provider;
-    if (provider !== 'strava' && provider !== 'whoop') return reply.status(404).send({ error: 'Nie znaleziono' });
+    if (provider !== 'strava' && provider !== 'whoop' && provider !== 'dropbox') return reply.status(404).send({ error: 'Nie znaleziono' });
     const q = (req.query ?? {}) as Record<string, unknown>;
     const tekst = (k: string) => (typeof q[k] === 'string' ? (q[k] as string) : undefined);
     const wynik = await integracje.callback(provider, { code: tekst('code'), state: tekst('state'), scope: tekst('scope'), error: tekst('error') });

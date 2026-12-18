@@ -362,7 +362,7 @@ async function withNewDeviceKey<T>(fn: (deviceKey: DeviceKey) => Promise<T>): Pr
   return result;
 }
 
-export type Provider = 'strava' | 'whoop';
+export type Provider = 'strava' | 'whoop' | 'dropbox';
 
 export interface Integracja {
   provider: Provider;
@@ -402,6 +402,7 @@ export interface StravaExport {
 export interface WorkoutIntegracje {
   strava: StravaExport | null;
   whoop: { workout: WhoopWorkout | null; error: string | null } | null;
+  dropbox?: { connected: boolean; status: 'pending' | 'ok' | 'error' | null; path: string | null; error: string | null } | null;
 }
 
 /** strefa czasowa urządzenia — Strava pokazuje godzinę startu treningu w czasie lokalnym */
@@ -465,6 +466,7 @@ export const api = {
   integrationDisconnect: (p: Provider) => request<{ ok: true }>('DELETE', `/integrations/${p}`),
   workoutIntegrations: (id: string) => request<WorkoutIntegracje>('GET', `/workouts/${id}/integrations`),
   sendToStrava: (id: string) => request<StravaExport>('POST', `/workouts/${id}/strava`),
+  sendToDropbox: (id: string) => request<{ status: string; path: string }>('POST', `/workouts/${id}/dropbox`),
   stravaFile: (id: string) => request<{ fileName: string; content: string }>('GET', `/workouts/${id}/strava-file`),
   whoopSummary: () => request<WhoopSummary>('GET', '/whoop/summary'),
 

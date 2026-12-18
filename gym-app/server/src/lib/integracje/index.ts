@@ -6,11 +6,12 @@ import { integrations, oauthStates, workoutExports, type IntegrationSettings, ty
 import { HttpError } from '../http.js';
 import { zapiszDziennik } from '../auth.js';
 import { loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
-import { BladUslugi, DOSTAWCY, WHOOP_API, json, type Tokeny } from './dostawcy.js';
+import { BladUslugi, DOSTAWCY, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
+import { tcxTreningu } from './plik.js';
 import { Szyfr } from './szyfr.js';
 import { BladSieci, wybierzTransport, type Transport } from './siec.js';
 
-export const PROVIDERS: Provider[] = ['strava', 'whoop'];
+export const PROVIDERS: Provider[] = ['strava', 'whoop', 'dropbox'];
 const STATE_MIN = 10;
 /** token odświeżamy, gdy zostało mniej niż tyle */
 const ZAPAS_MS = 5 * 60_000;
@@ -165,7 +166,7 @@ export class Integracje {
       expiresAt: tk.expiresAt,
       lastError: null,
     };
-    const settings: IntegrationSettings = p === 'strava' ? { autoUpload: true, ...st.settings } : { ...st.settings };
+    const settings: IntegrationSettings = p === 'whoop' ? { ...st.settings } : { autoUpload: true, ...st.settings };
     await this.db
       .insert(integrations)
       .values({ userId: st.userId, provider: p, settings, ...values })
@@ -259,7 +260,7 @@ export class Integracje {
   }
 
   /** Zapytanie do API usługi z tokenem; przy 401 jedno odświeżenie i ponowienie. */
-  private async api(userId: string, p: Provider, z: { url: string; method: 'GET' | 'POST'; body?: string; form?: boolean }) {
+  private async api(userId: string, p: Provider, z: { url: string; method: 'GET' | 'POST'; body?: string; form?: boolean; headers?: Record<string, string> }) {
     const t = this.siec();
     for (let proba = 0; proba < 2; proba++) {
       const access = await this.token(userId, p, proba > 0);
@@ -269,7 +270,7 @@ export class Integracje {
           url: z.url,
           method: z.method,
           body: z.body,
-          headers: { authorization: `Bearer ${access}`, accept: 'application/json', ...(z.form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
+          headers: { authorization: `Bearer ${access}`, accept: 'application/json', ...(z.form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}), ...z.headers },
         });
       } catch (e) {
         throw this.blad(p, e);
@@ -288,15 +289,55 @@ export class Integracje {
 
   /** Po zapisaniu nowego treningu: wysyłka do Stravy w tle, gdy włączona. Nigdy nie rzuca. */
   poZapisie(userId: string, workoutId: string) {
-    if (!this.dostepny('strava')) return;
-    const z = (async () => {
-      const r = await this.wiersz(userId, 'strava');
-      if (!r || r.settings.autoUpload === false) return;
-      await this.wyslijDoStravy(userId, workoutId);
-    })()
-      .catch((e) => console.error('[integracje] strava: automatyczne wysłanie nie powiodło się:', (e as Error).message))
-      .finally(() => this.wTle.delete(z));
-    this.wTle.add(z);
+    const wTle = (p: Provider, f: () => Promise<unknown>) => {
+      if (!this.dostepny(p)) return;
+      const z = (async () => {
+        const r = await this.wiersz(userId, p);
+        if (!r || r.settings.autoUpload === false) return;
+        await f();
+      })()
+        .catch((e) => console.error(`[integracje] ${p}: automatyczne wysłanie nie powiodło się:`, (e as Error).message))
+        .finally(() => this.wTle.delete(z));
+      this.wTle.add(z);
+    };
+    wTle('strava', () => this.wyslijDoStravy(userId, workoutId));
+    wTle('dropbox', () => this.wyslijDoDropboxa(userId, workoutId));
+  }
+
+  /* -------------------------------------------------------------- Dropbox */
+
+  /**
+   * Plik TCX treningu do folderu aplikacji w Dropboxie: /Apps/<aplikacja>/strength/TANQ-….tcx. Stamtąd tapiriik
+   * (tapiriik.com, folder synchronizacji = folder aplikacji) wysyła go do Stravy jako „Weight Training” — typ bierze
+   * z nazwy folderu „strength”, nazwę aktywności z pierwszej linii Notes. Nazwa pliku bez nazwy treningu, żeby
+   * żadne słowo (np. „row”, „run”) nie zmieniło typu. Ponowne wysłanie nadpisuje ten sam plik.
+   */
+  async wyslijDoDropboxa(userId: string, workoutId: string): Promise<{ status: string; path: string }> {
+    const w = await loadWorkout(this.db, userId, workoutId);
+    if (!w) throw new HttpError(404, 'Nie znaleziono treningu');
+    const r = await this.wiersz(userId, 'dropbox');
+    if (!r) throw new HttpError(409, 'Dropbox nie jest połączony');
+    const start = new Date(w.startedAt).toISOString();
+    const path = `/strength/TANQ-${start.slice(0, 10)}_${start.slice(11, 16).replace(':', '-')}-${workoutId.slice(0, 8)}.tcx`;
+    await this.db
+      .insert(workoutExports)
+      .values({ workoutId, provider: 'dropbox', status: 'pending' })
+      .onConflictDoUpdate({ target: [workoutExports.workoutId, workoutExports.provider], set: { status: 'pending', error: null, createdAt: new Date() } });
+    const gdzie = and(eq(workoutExports.workoutId, workoutId), eq(workoutExports.provider, 'dropbox'));
+    try {
+      await this.api(userId, 'dropbox', {
+        url: `${DROPBOX_PLIKI}/2/files/upload`,
+        method: 'POST',
+        body: tcxTreningu(w).content,
+        headers: { 'content-type': 'application/octet-stream', 'dropbox-api-arg': JSON.stringify({ path, mode: 'overwrite', autorename: false, mute: true }) },
+      });
+      await this.db.update(workoutExports).set({ status: 'ok', externalId: path, error: null }).where(gdzie);
+      return { status: 'ok', path };
+    } catch (e) {
+      const msg = e instanceof HttpError ? e.message : 'Nie udało się wysłać';
+      await this.db.update(workoutExports).set({ status: 'error', error: msg.slice(0, 300) }).where(gdzie);
+      throw e;
+    }
   }
 
   async eksport(workoutId: string, p: Provider) {

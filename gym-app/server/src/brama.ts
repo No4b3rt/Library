@@ -1,6 +1,6 @@
 /**
  * tanq-brama — jedyna droga TANQ do internetu (osobna usługa, osobny użytkownik). Sama aplikacja TANQ nie ma sieci
- * (IPAddressDeny=any + tanq-zapora); do Stravy i WHOOP pyta bramę przez gniazdo unix. Brama przepuszcza wyłącznie
+ * (IPAddressDeny=any + tanq-zapora); do Stravy, WHOOP i Dropboxa pyta bramę przez gniazdo unix. Brama przepuszcza wyłącznie
  * HTTPS do hostów z listy DOZWOLONE_HOSTY, bez przekierowań, z limitem czasu i rozmiaru, nie zna bazy ani pieprzu.
  *   BRAMA_SOCKET=/run/tanq-brama/brama.sock node dist/brama.js
  */
@@ -31,7 +31,7 @@ function poprawne(o: unknown): ZapytanieHttp | null {
     if (!z.headers || typeof z.headers !== 'object') return null;
     for (const [k, v] of Object.entries(z.headers as Record<string, unknown>)) {
       const kl = k.toLowerCase();
-      if (typeof v !== 'string' || !/^[a-z-]{1,40}$/.test(kl) || !['authorization', 'accept', 'content-type'].includes(kl) || /[\r\n]/.test(v)) return null;
+      if (typeof v !== 'string' || !/^[a-z-]{1,40}$/.test(kl) || !['authorization', 'accept', 'content-type', 'dropbox-api-arg'].includes(kl) || /[\r\n]/.test(v)) return null;
       headers[kl] = v;
     }
   }

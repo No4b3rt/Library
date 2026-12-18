@@ -143,4 +143,43 @@ export const whoop: Dostawca = {
   },
 };
 
-export const DOSTAWCY: Record<Provider, Dostawca> = { strava, whoop };
+/* ---------------------------------------------------------------- Dropbox */
+// https://developers.dropbox.com/oauth-guide — aplikacja z dostępem tylko do własnego folderu (/Apps/<nazwa>),
+// token dostępu ~4 h, refresh token („offline”) stały, bez rotacji. Zakresy nadaje konsola aplikacji (files.content.write).
+export const DROPBOX_API = 'https://api.dropboxapi.com';
+export const DROPBOX_PLIKI = 'https://content.dropboxapi.com';
+
+export const dropbox: Dostawca = {
+  nazwa: 'dropbox',
+  etykieta: 'Dropbox',
+  authorizeUrl: (app, redirectUri, state) =>
+    'https://www.dropbox.com/oauth2/authorize?' +
+    form({ client_id: app.clientId, redirect_uri: redirectUri, response_type: 'code', token_access_type: 'offline', state }),
+  zakresOk: () => true,
+  async wymiana(t, app, code, redirectUri) {
+    const r = await t({
+      url: `${DROPBOX_API}/oauth2/token`,
+      method: 'POST',
+      headers: FORM,
+      body: form({ grant_type: 'authorization_code', code, client_id: app.clientId, client_secret: app.clientSecret, redirect_uri: redirectUri }),
+    });
+    const o = json(r.status, r.body, 'Dropbox');
+    const tk = tokeny(o, 'Dropbox');
+    if (typeof o.account_id === 'string') tk.externalId = o.account_id;
+    return tk;
+  },
+  async odswiez(t, app, refreshToken) {
+    const r = await t({
+      url: `${DROPBOX_API}/oauth2/token`,
+      method: 'POST',
+      headers: FORM,
+      body: form({ grant_type: 'refresh_token', refresh_token: refreshToken, client_id: app.clientId, client_secret: app.clientSecret }),
+    });
+    return tokeny(json(r.status, r.body, 'Dropbox'), 'Dropbox', refreshToken);
+  },
+  async odwolaj(t, _app, accessToken) {
+    await t({ url: `${DROPBOX_API}/2/auth/token/revoke`, method: 'POST', headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json' }, body: 'null' });
+  },
+};
+
+export const DOSTAWCY: Record<Provider, Dostawca> = { strava, whoop, dropbox };

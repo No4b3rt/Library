@@ -6,7 +6,7 @@ import { tcxTreningu } from '../lib/integracje/plik.js';
 import { HttpError } from '../lib/http.js';
 import { loadWorkout } from './workouts.js';
 
-const providerParam = z.object({ provider: z.enum(['strava', 'whoop']) });
+const providerParam = z.object({ provider: z.enum(['strava', 'whoop', 'dropbox']) });
 
 export async function integrationRoutes(app: FastifyInstance) {
   const integ = app.integracje;
@@ -37,8 +37,9 @@ export async function integrationRoutes(app: FastifyInstance) {
   app.get('/workouts/:id/integrations', async (req) => {
     const { id } = parse(uuidParam, req.params);
     const lista = await integ.lista(req.userId);
-    const polaczone = (p: 'strava' | 'whoop') => lista.find((x) => x.provider === p)?.connected === true;
+    const polaczone = (p: 'strava' | 'whoop' | 'dropbox') => lista.find((x) => x.provider === p)?.connected === true;
     const e = await integ.eksport(id, 'strava');
+    const d = await integ.eksport(id, 'dropbox');
     let whoop = null;
     let whoopError: string | null = null;
     if (polaczone('whoop')) {
@@ -53,6 +54,7 @@ export async function integrationRoutes(app: FastifyInstance) {
         ? { connected: polaczone('strava'), status: e?.status ?? null, activityId: e?.externalId ?? null, url: e?.externalId ? `https://www.strava.com/activities/${e.externalId}` : null, error: e?.error ?? null }
         : null,
       whoop: polaczone('whoop') ? { workout: whoop, error: whoopError } : null,
+      dropbox: polaczone('dropbox') || d ? { connected: polaczone('dropbox'), status: d?.status ?? null, path: d?.externalId ?? null, error: d?.error ?? null } : null,
     };
   });
 
@@ -67,6 +69,11 @@ export async function integrationRoutes(app: FastifyInstance) {
   app.post('/workouts/:id/strava', async (req) => {
     const { id } = parse(uuidParam, req.params);
     return integ.wyslijDoStravy(req.userId, id);
+  });
+
+  app.post('/workouts/:id/dropbox', async (req) => {
+    const { id } = parse(uuidParam, req.params);
+    return integ.wyslijDoDropboxa(req.userId, id);
   });
 
   app.get('/whoop/summary', async (req) => integ.whoopPodsumowanie(req.userId));

@@ -29,6 +29,8 @@ export interface Config {
   /** dane aplikacji OAuth Stravy i WHOOP (null = integracja wyłączona) */
   strava: OAuthApp | null;
   whoop: OAuthApp | null;
+  /** Dropbox (folder aplikacji): pliki treningów dla tapiriik → Strava, gdy Strava nie daje dostępu do API */
+  dropbox: OAuthApp | null;
   /**
    * Gniazdo unix bramy (tanq-brama): jedyna droga TANQ do internetu na serwerze — sama usługa nie ma sieci.
    * Bez niego w dev zapytania idą wprost (fetch), a w produkcji integracje są niedostępne.
@@ -96,6 +98,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
   };
   const strava = oauth('STRAVA', env.STRAVA_CLIENT_ID, env.STRAVA_CLIENT_SECRET);
   const whoop = oauth('WHOOP', env.WHOOP_CLIENT_ID, env.WHOOP_CLIENT_SECRET);
+  const dropbox = oauth('DROPBOX', env.DROPBOX_CLIENT_ID, env.DROPBOX_CLIENT_SECRET);
   const bramaSocket = env.BRAMA_SOCKET || undefined;
   if (bramaSocket && !(bramaSocket.startsWith('/') || bramaSocket.startsWith('\\\\.\\pipe\\'))) {
     bledy.push('BRAMA_SOCKET: musi być bezwzględną ścieżką gniazda unix (np. /run/tanq-brama/brama.sock)');
@@ -126,6 +129,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     render,
     strava,
     whoop,
+    dropbox,
     bramaSocket,
   };
 }

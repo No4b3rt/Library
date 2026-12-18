@@ -32,7 +32,10 @@ for f in (1, 12, 24):
     if (arm.matrix_world @ arm.pose.bones['foot.L'].tail - P('foot.L')).dot(fwd) < 0:
         fwd = -fwd
     print(f'VT {slug} f{f}: torso from vertical {ang(torso, UP):.0f} ({"back" if torso.dot(fwd) < 0 else "forward"})'
-          f' | shoulder z {P("upperarm01.L").z:.2f} neck z {neck.z:.2f} hip z {hip.z:.2f}')
+          f' | shoulder z {P("upperarm01.L").z:.2f} neck z {neck.z:.2f} hip z {hip.z:.2f}'
+          f' | hip xyz {tuple(round(c, 3) for c in hip)} | wrist to head L {(P("wrist.L") - P("head")).length:.2f} '
+          f'R {(P("wrist.R") - P("head")).length:.2f} | spine bend '
+          f'{ang(P("spine03") - P("spine05"), neck - P("spine02")):.0f}')
     for s in 'LR':
         sh, el, wr = P('upperarm01.' + s), P('lowerarm01.' + s), P('wrist.' + s)
         hp, kn, an = P('upperleg01.' + s), P('lowerleg01.' + s), P('foot.' + s)

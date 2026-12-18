@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import { api, type Exercise } from '../lib/api';
@@ -8,6 +9,10 @@ import { MuscleMap } from '../lib/figure/MuscleMap';
 import { Sheet } from './Sheet';
 import { HowTo } from './HowTo';
 import { t } from '../lib/i18n';
+import thumbSlugs from '../lib/exerciseThumbs.json';
+
+// slugi z ilustracją: public/exercises/<slug>.webp (kafelek) i public/exercises/hero/<slug>.webp (duży obraz)
+const ILUSTROWANE = new Set<string>(thumbSlugs as string[]);
 
 /** Quick look at an exercise from the picker: animation, muscles and how-to, without leaving the workout. */
 export function ExercisePreview({ e, onClose, onAdd, addLabel = t('Dodaj') }: { e: Exercise; onClose: () => void; onAdd?: () => void; addLabel?: string }) {
@@ -30,6 +35,14 @@ export function ExercisePreview({ e, onClose, onAdd, addLabel = t('Dodaj') }: { 
 }
 
 export function ExerciseHero({ e }: { e: Pick<Exercise, 'slug' | 'muscleGroup' | 'secondaryMuscles' | 'equipment'> }) {
+  const [blad, setBlad] = useState(false);
+  if (e.slug && ILUSTROWANE.has(e.slug) && !blad) {
+    return (
+      <div className="hero-figure hero-ilustracja">
+        <img src={`/exercises/hero/${e.slug}.webp`} alt="" width={640} height={640} decoding="async" onError={() => setBlad(true)} />
+      </div>
+    );
+  }
   return (
     <div className="hero-figure">
       <ExerciseFigure anim={animFor(e)} primary={e.muscleGroup} secondary={e.secondaryMuscles} animate size={220} />

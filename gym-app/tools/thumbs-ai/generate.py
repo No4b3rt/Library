@@ -120,6 +120,9 @@ def fal_run(key, model, payload, timeout=300):
             time.sleep(wait)
 
 
+HERO_PX = 640  # bok obrazu na stronie ćwiczenia (ok. 2× szerokość kafelka na telefonie)
+
+
 def make_thumb(raw_png, out_webp, margin=0.06):
     """Square crop around the subject (the model leaves wide margins; the tile is only ~40 px) and the
     background evened out to exactly BG, so the image blends into the .thumb tile."""
@@ -142,6 +145,11 @@ def make_thumb(raw_png, out_webp, margin=0.06):
     canvas = Image.new('RGB', (int(2 * half), int(2 * half)), tuple(int(v) for v in bg))
     canvas.paste(im, (int(round(-box[0])), int(round(-box[1]))))   # outside the image stays BG
     canvas.resize((THUMB_PX, THUMB_PX), Image.LANCZOS).save(out_webp, 'WEBP', quality=82, method=6)
+    # duży obraz na stronę ćwiczenia (zamiast figurki SVG): public/exercises/hero/<slug>.webp
+    hero = Path(out_webp).parent / 'hero' / Path(out_webp).name
+    hero.parent.mkdir(exist_ok=True)
+    side = min(HERO_PX, canvas.width)
+    canvas.resize((side, side), Image.LANCZOS).save(hero, 'WEBP', quality=80, method=6)
 
 
 def write_manifest():

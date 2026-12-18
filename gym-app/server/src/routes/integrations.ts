@@ -2,6 +2,9 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { parse, uuidParam } from '../lib/http.js';
 import { poprawnaStrefa } from '../lib/integracje/index.js';
+import { tcxTreningu } from '../lib/integracje/plik.js';
+import { HttpError } from '../lib/http.js';
+import { loadWorkout } from './workouts.js';
 
 const providerParam = z.object({ provider: z.enum(['strava', 'whoop']) });
 
@@ -51,6 +54,14 @@ export async function integrationRoutes(app: FastifyInstance) {
         : null,
       whoop: polaczone('whoop') ? { workout: whoop, error: whoopError } : null,
     };
+  });
+
+  /** Plik TCX do ręcznego wgrania na Stravę (działa bez kluczy API i bez połączenia). */
+  app.get('/workouts/:id/strava-file', async (req) => {
+    const { id } = parse(uuidParam, req.params);
+    const w = await loadWorkout(app.db, req.userId, id);
+    if (!w) throw new HttpError(404, 'Nie znaleziono treningu');
+    return tcxTreningu(w);
   });
 
   app.post('/workouts/:id/strava', async (req) => {

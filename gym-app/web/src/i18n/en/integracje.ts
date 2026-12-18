@@ -38,6 +38,13 @@ export const slownik: Record<string, string> = {
   'Aktywność z czasu tego treningu': 'Activity during this workout',
   'Brak aktywności WHOOP w czasie tego treningu': 'No WHOOP activity during this workout',
   'Śr. tętno': 'Avg HR',
+  'Bez automatycznego wysyłania: przy każdym treningu pobierzesz plik i wgrasz go na strava.com.':
+    'No automatic upload: download a file from each workout and upload it on strava.com.',
+  'Pobierz plik i wgraj go na': 'Download the file and upload it on',
+  ', potem zmień typ na „Trening siłowy”.': ', then change the type to “Weight Training”.',
+  'Przygotowanie…': 'Preparing…',
+  'Pobierz plik': 'Download file',
+  'Nie znaleziono treningu': 'Workout not found',
   'Maks. tętno': 'Max HR',
 
   // komunikaty serwera (lib/integracje)

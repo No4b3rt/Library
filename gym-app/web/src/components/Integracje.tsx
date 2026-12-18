@@ -96,7 +96,13 @@ function Usluga({ i }: { i: Integracja }) {
         <div className="grow" style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 650 }}>{NAZWA[i.provider]}</div>
           <div className="small muted">
-            {!i.available ? t('Jeszcze niedostępne na tym serwerze') : i.connected ? t('Połączono') : opis}
+            {!i.available
+              ? i.provider === 'strava'
+                ? t('Bez automatycznego wysyłania: przy każdym treningu pobierzesz plik i wgrasz go na strava.com.')
+                : t('Jeszcze niedostępne na tym serwerze')
+              : i.connected
+                ? t('Połączono')
+                : opis}
           </div>
           {i.lastError && <div className="small error">{t(i.lastError)}</div>}
         </div>
@@ -177,12 +183,40 @@ export function TreningIntegracje({ id }: { id: string }) {
       toast(e.message);
     },
   });
+  const plik = useMutation({
+    mutationFn: () => api.stravaFile(id),
+    onSuccess: ({ fileName, content }) => {
+      const url = URL.createObjectURL(new Blob([content], { type: 'application/vnd.garmin.tcx+xml' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    },
+    onError: (e) => toast(e.message),
+  });
   const d = q.data;
-  if (!d || (!d.strava && !d.whoop)) return null;
+  if (!d) return null;
   const s = d.strava;
   const w = d.whoop;
   return (
     <div className="card stack" style={{ gap: 12 }}>
+      {!s && (
+        <div className="row" style={{ gap: 12 }}>
+          <ZnakUslugi p="strava" size={32} />
+          <div className="grow small" style={{ minWidth: 0 }}>
+            <div style={{ fontWeight: 650 }}>Strava</div>
+            <div className="muted">
+              {t('Pobierz plik i wgraj go na')}{' '}
+              <a href="https://www.strava.com/upload/select" target="_blank" rel="noopener noreferrer">strava.com/upload</a>
+              {t(', potem zmień typ na „Trening siłowy”.')}
+            </div>
+          </div>
+          <button className="btn sm" onClick={() => plik.mutate()} disabled={plik.isPending}>{plik.isPending ? t('Przygotowanie…') : t('Pobierz plik')}</button>
+        </div>
+      )}
       {s && (
         <div className="row" style={{ gap: 12 }}>
           <ZnakUslugi p="strava" size={32} />

@@ -256,3 +256,20 @@ test('integracje: opis treningu', () => {
   });
   assert.equal(opis, '1 h 13 min · 1234,5 kg · serie: 3 · rekordy: 1\n\nPodciąganie\nR 5, +10 kg × 8\n\nZapisane w TANQ');
 });
+
+test('integracje: plik TCX dla Stravy bez kluczy API', async () => {
+  const a = await uzytkownik({});
+  const b = await uzytkownik({});
+  const ex = (await a.c.call('GET', '/api/exercises')).body as { id: string }[];
+  const wk = await a.c.call('POST', '/api/workouts', { name: 'Push & <Pull>', startedAt: '2026-12-18T16:00:00Z', endedAt: '2026-12-18T16:02:10Z', exercises: [{ exerciseId: ex[0].id, sets: [{ weightKg: 10, reps: 8 }] }] });
+  const r = await a.c.call('GET', `/api/workouts/${wk.body.id}/strava-file`);
+  assert.equal(r.status, 200);
+  const { fileName, content } = r.body as { fileName: string; content: string };
+  assert.equal(fileName, 'TANQ-2026-12-18-Push-Pull.tcx');
+  assert.match(content, /<Activity Sport="Other">\s*<Id>2026-12-18T16:00:00Z<\/Id>/);
+  assert.match(content, /<TotalTimeSeconds>130<\/TotalTimeSeconds>/);
+  assert.equal((content.match(/<Trackpoint>/g) ?? []).length, 6); // 0, 30, … 120, 130 s
+  assert.match(content, /<Time>2026-12-18T16:02:10Z<\/Time>/);
+  assert.match(content, /<Notes>Push &amp; &lt;Pull&gt;\n\n/);
+  assert.equal((await b.c.call('GET', `/api/workouts/${wk.body.id}/strava-file`)).status, 404);
+});

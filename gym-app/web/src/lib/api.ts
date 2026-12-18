@@ -465,6 +465,7 @@ export const api = {
   integrationDisconnect: (p: Provider) => request<{ ok: true }>('DELETE', `/integrations/${p}`),
   workoutIntegrations: (id: string) => request<WorkoutIntegracje>('GET', `/workouts/${id}/integrations`),
   sendToStrava: (id: string) => request<StravaExport>('POST', `/workouts/${id}/strava`),
+  stravaFile: (id: string) => request<{ fileName: string; content: string }>('GET', `/workouts/${id}/strava-file`),
   whoopSummary: () => request<WhoopSummary>('GET', '/whoop/summary'),
 
   stats: (weeks = 12) => request<Stats>('GET', `/stats?weeks=${weeks}&tzOffset=${new Date().getTimezoneOffset()}`),

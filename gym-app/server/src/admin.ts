@@ -2,12 +2,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { Readable } from 'node:stream';
 import Fastify, { type FastifyError } from 'fastify';
-import { count, eq, gt, sql } from 'drizzle-orm';
+import { and, count, eq, gt, inArray, isNull, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { DB } from './db/index.js';
 import type { PGlite } from '@electric-sql/pglite';
 import type { Config } from './config.js';
-import { sessions, users } from './db/schema.js';
+import { exercises, sessions, users } from './db/schema.js';
+import { routineBody, saveRoutine } from './routes/routines.js';
 import { AKCJE, Auth, zapiszDziennik } from './lib/auth.js';
 import { HttpError, parse } from './lib/http.js';
 
@@ -91,6 +92,41 @@ export async function buildAdminApp(opts: AdminOptions) {
     const usuniete = await auth.deleteUserSessions(u.id);
     await zapiszDziennik(db, u.id, AKCJE.noweHasloAdmin, String(usuniete));
     return { login: u.email, haslo };
+  });
+
+  /** Zmiana wyświetlanego imienia konta. */
+  app.post('/imie', async (req) => {
+    const body = parse(emailBody.extend({ imie: z.string().trim().min(1).max(60) }), req.body);
+    const u = await userByEmail(body.email);
+    await db.update(users).set({ displayName: body.imie }).where(eq(users.id, u.id));
+    return { ok: true, login: u.email, imie: body.imie };
+  });
+
+  /**
+   * Nowa rutyna dla konta (np. przeniesiona z innej aplikacji). Ćwiczenia z biblioteki podaje się przez slug,
+   * reszta jak w POST /api/routines: { email, rutyna: { name, notes?, exercises: [{ slug, restSeconds?, notes?,
+   * supersetGroup?, sets: [{ type?, weightKg?, reps?, repsMax?, durationS?, distanceM? }] }] } }.
+   */
+  app.post('/rutyna', async (req) => {
+    const wejscie = parse(
+      emailBody.extend({
+        rutyna: routineBody.extend({
+          exercises: z.array(routineBody.shape.exercises.element.omit({ exerciseId: true }).extend({ slug: z.string().min(1).max(80) })).max(60),
+        }),
+      }),
+      req.body,
+    );
+    const u = await userByEmail(wejscie.email);
+    const slugi = [...new Set(wejscie.rutyna.exercises.map((e) => e.slug))];
+    const wiersze = slugi.length
+      ? await db.select({ id: exercises.id, slug: exercises.slug }).from(exercises).where(and(isNull(exercises.userId), inArray(exercises.slug, slugi)))
+      : [];
+    const idPoSlugu = new Map(wiersze.map((w) => [w.slug!, w.id]));
+    const brak = slugi.filter((s) => !idPoSlugu.has(s));
+    if (brak.length) throw new HttpError(400, `Nie ma w bibliotece: ${brak.join(', ')}`);
+    const { exercises: cw, ...reszta } = wejscie.rutyna;
+    const id = await saveRoutine(db, u.id, { ...reszta, exercises: cw.map(({ slug, ...e }) => ({ ...e, exerciseId: idPoSlugu.get(slug)! })) });
+    return { ok: true, id, login: u.email, cwiczenia: cw.length };
   });
 
   app.post('/reset-hasla', async (req) => {

@@ -28,6 +28,7 @@ const rows: Row[] = [
   ['chest-fly-dumbbell', 'Rozpiętki z hantlami', 'chest', 'dumbbell'],
   ['cable-crossover', 'Krzyżowanie linek wyciągu', 'chest', 'cable'],
   ['chest-press-machine', 'Wyciskanie na maszynie (klatka)', 'chest', 'machine', ['triceps']],
+  ['incline-chest-press-machine', 'Wyciskanie na skosie na maszynie (klatka)', 'chest', 'machine', ['shoulders', 'triceps']],
   ['pec-deck', 'Butterfly (pec deck)', 'chest', 'machine'],
   ['push-up', 'Pompki', 'chest', 'bodyweight', ['triceps', 'shoulders'], 'reps_only'],
   ['dips-chest', 'Pompki na poręczach (dipy)', 'chest', 'bodyweight', ['triceps'], 'weighted_bodyweight'],
@@ -63,6 +64,7 @@ const rows: Row[] = [
   ['bicep-curl-dumbbell', 'Uginanie ramion z hantlami', 'biceps', 'dumbbell', ['forearms']],
   ['hammer-curl', 'Uginanie młotkowe', 'biceps', 'dumbbell', ['forearms']],
   ['preacher-curl', 'Uginanie na modlitewniku', 'biceps', 'barbell'],
+  ['preacher-curl-dumbbell', 'Uginanie hantla na modlitewniku', 'biceps', 'dumbbell'],
   ['incline-curl-dumbbell', 'Uginanie z hantlami na skosie', 'biceps', 'dumbbell'],
   ['cable-curl', 'Uginanie ramion na wyciągu', 'biceps', 'cable'],
   ['concentration-curl', 'Uginanie w podporze o udo', 'biceps', 'dumbbell'],
@@ -103,6 +105,7 @@ const rows: Row[] = [
   // Brzuch
   ['crunch', 'Brzuszki', 'abs', 'bodyweight', [], 'reps_only'],
   ['cable-crunch', 'Allahy (spięcia na wyciągu)', 'abs', 'cable'],
+  ['v-up', 'Scyzoryki (V-up)', 'abs', 'bodyweight', [], 'reps_only'],
   ['hanging-leg-raise', 'Unoszenie nóg w zwisie', 'abs', 'bodyweight', [], 'reps_only'],
   ['plank', 'Deska (plank)', 'abs', 'bodyweight', [], 'duration'],
   ['russian-twist', 'Russian twist', 'abs', 'bodyweight', [], 'reps_only'],

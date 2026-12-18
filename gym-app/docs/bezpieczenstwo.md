@@ -111,7 +111,9 @@ od razu czyści go `history.replaceState` i pokazuje formularz rejestracji / now
 `ADMIN_SOCKET` (np. `/run/tanq/admin.sock`, chmod 0600), osobny serwer HTTP **nigdy na TCP**. Trasy (JSON):
 `POST /konto {login, imie?}` → `{ login, haslo }` (hasło generowane: 4×4 znaki bez mylących liter, ok. 93 bity; login
 `[a-z0-9][a-z0-9._-]{2,31}` albo e-mail; 409 gdy zajęty) · `POST /nowe-haslo {email}` → `{ login, haslo }` (zdejmuje blokadę,
-usuwa wszystkie sesje) · `POST /zaproszenie {notatka?}` → `{ link }` (ważny 72 h) · `POST /reset-hasla {email}` → `{ link }` (30 min) ·
+usuwa wszystkie sesje) · `POST /imie {email, imie}` · `POST /rutyna {email, rutyna: {name, notes?, exercises: [{slug, restSeconds?,
+notes?, supersetGroup?, sets: [{type?, weightKg?, reps?, repsMax?, durationS?, distanceM?}]}]}}` (ćwiczenia z biblioteki po slugu) ·
+`POST /zaproszenie {notatka?}` → `{ link }` (ważny 72 h) · `POST /reset-hasla {email}` → `{ link }` (30 min) ·
 `POST /wyloguj {email}` · `POST /usun-konto {email}` · `GET /stan` → liczba kont i sesji, rozmiar bazy, wersja ·
 `POST /kopia` → strumień `application/gzip` z `dumpDataDir('gzip')` (501 przy `DATABASE_URL`).
 Narzędzie `server/dist/kopia-sprawdz.js` czyta zrzut ze stdin, ładuje do PGlite w pamięci, wypisuje liczby wierszy

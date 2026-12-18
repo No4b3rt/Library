@@ -15,6 +15,7 @@ SCENES = {
     'chest-fly-dumbbell': ('lying on a flat bench with arms spread wide to the sides in a wide arc, elbows slightly bent, a dumbbell in each hand at chest level', 'three-quarter view from above'),
     'cable-crossover': ('standing between two tall cable towers, leaning slightly forward, pulling both cable handles down and together in front of the lower chest', 'front three-quarter view'),
     'chest-press-machine': ('sitting upright in a seated chest press machine, pushing the two handles forward to near full arm extension', 'side three-quarter view'),
+    'incline-chest-press-machine': ('sitting in an incline chest press machine with the backrest reclined, pressing the two handles up and forward at an angle to near full arm extension', 'side three-quarter view'),
     'pec-deck': ('sitting upright in a pec deck (butterfly) machine, bringing both padded arms together in front of the chest', 'front three-quarter view'),
     'push-up': ('in a push-up position on the floor, body in a straight line, arms extended at the top of the push-up', 'side view'),
     'dips-chest': ('supporting himself on parallel dip bars, torso leaning forward, elbows bent at the bottom of a dip, knees bent', 'side three-quarter view'),
@@ -50,6 +51,7 @@ SCENES = {
     'bicep-curl-dumbbell': ('standing upright curling two dumbbells up with palms facing up, elbows at the sides', 'front three-quarter view'),
     'hammer-curl': ('standing upright curling two dumbbells with a neutral grip, palms facing each other', 'front three-quarter view'),
     'preacher-curl': ('sitting at a preacher curl bench with the upper arms on the angled pad, curling an EZ bar up', 'side three-quarter view'),
+    'preacher-curl-dumbbell': ('sitting at a preacher curl bench with one upper arm on the angled pad, curling a single dumbbell up, the other hand resting on the pad', 'side three-quarter view'),
     'incline-curl-dumbbell': ('sitting back on an incline bench, arms hanging straight down, curling two dumbbells up', 'front three-quarter view'),
     'cable-curl': ('standing facing a low cable pulley, curling a straight bar up to the chest, elbows at the sides', 'side three-quarter view'),
     'concentration-curl': ('sitting on a flat bench leaning forward, elbow braced against the inner thigh, curling one dumbbell up', 'front three-quarter view'),
@@ -87,6 +89,7 @@ SCENES = {
     'seated-calf-raise': ('sitting in a seated calf raise machine, knees under the pad, heels raised high on the step', 'side view'),
     # core
     'crunch': ('lying on his back on the floor, knees bent, shoulders curled up off the floor in a crunch, hands at the temples', 'side view'),
+    'v-up': ('balancing on his glutes on a mat at the top of a V-up, straight legs and torso raised into a V shape, hands reaching toward the feet', 'side view'),
     'cable-crunch': ('kneeling in front of a high cable pulley holding a rope beside the head, crunching the torso down towards the knees', 'side view'),
     'hanging-leg-raise': ('hanging from a pull-up bar with straight arms, raising both straight legs up to hip height', 'side three-quarter view'),
     'plank': ('holding a forearm plank on the floor, body in a straight line from head to heels', 'side view'),

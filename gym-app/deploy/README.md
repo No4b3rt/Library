@@ -76,6 +76,8 @@ tail -n 10 /var/log/tanq-kopie.log        # kopie
 tanq-admin stan                           # konta, sesje, rozmiar bazy, wersja
 tanq-admin konto kasia 'Kasia'           # nowe konto: login + wygenerowane hasło (login: a–z 0–9 . _ - albo e-mail)
 tanq-admin nowe-haslo kasia              # nowe wygenerowane hasło, zdjęcie blokady, wylogowanie wszędzie
+tanq-admin imie kasia 'Kasia'            # zmiana wyświetlanego imienia
+tanq-admin rutyna kasia /root/r.json     # nowa rutyna z pliku JSON (ćwiczenia z biblioteki po slugu)
 tanq-admin zaproszenie 'dla Kasi'         # link z zaproszeniem (72 h)
 tanq-admin reset-hasla kasia             # link do ustawienia nowego hasła (30 min)
 tanq-admin wyloguj kasia                 # wylogowanie ze wszystkich urządzeń

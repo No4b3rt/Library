@@ -569,6 +569,32 @@ test('admin creates an account with a generated password and can issue a new one
   assert.equal((await c.call('GET', '/api/auth/me')).status, 401, 'sesje usunięte');
   assert.equal((await new Client(a).login(login, haslo)).status, 401, 'stare hasło nie działa');
   assert.equal((await new Client(a).login(login, n.json().haslo)).status, 200);
+
+  // imię i rutyna przez administratora
+  assert.equal((await admin.inject({ method: 'POST', url: '/imie', payload: { email: login, imie: 'Norbert' } })).statusCode, 200);
+  const c2 = new Client(a);
+  assert.equal((await c2.login(login, n.json().haslo)).status, 200);
+  assert.equal((await c2.call('GET', '/api/auth/me')).body.displayName, 'Norbert');
+  const rutyna = {
+    name: 'Góra (z Hevy)',
+    exercises: [
+      { slug: 'incline-chest-press-machine', restSeconds: 180, sets: [{ weightKg: 100, reps: 8, repsMax: 12 }] },
+      { slug: 'overhead-triceps-extension', supersetGroup: 1, notes: 'x', sets: [{ weightKg: 16, reps: 15 }] },
+      { slug: 'v-up', sets: [{ reps: 15 }] },
+    ],
+  };
+  const zly = await admin.inject({ method: 'POST', url: '/rutyna', payload: { email: login, rutyna: { ...rutyna, exercises: [{ slug: 'nie-ma', sets: [] }] } } });
+  assert.equal(zly.statusCode, 400);
+  assert.match(zly.json().error, /nie-ma/);
+  const ok = await admin.inject({ method: 'POST', url: '/rutyna', payload: { email: login, rutyna } });
+  assert.equal(ok.statusCode, 200, ok.body);
+  const rs = (await c2.call('GET', '/api/routines')).body;
+  assert.equal(rs.length, 1);
+  assert.equal(rs[0].name, 'Góra (z Hevy)');
+  assert.deepEqual(rs[0].exercises.map((e: { slug: string }) => e.slug), ['incline-chest-press-machine', 'overhead-triceps-extension', 'v-up']);
+  assert.equal(rs[0].exercises[0].sets[0].weightKg, 100);
+  assert.equal(rs[0].exercises[0].sets[0].repsMax, 12);
+  assert.equal(rs[0].exercises[1].supersetGroup, 1);
 });
 
 test('DELETE /api/me needs the password and removes the account', async () => {

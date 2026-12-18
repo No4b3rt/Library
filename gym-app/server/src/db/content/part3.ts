@@ -608,4 +608,61 @@ export const contentPart3: Record<string, ExerciseContent> = {
       'Skacz na miękkim, równym podłożu, np. na macie lub drewnianej podłodze.',
     ],
   },
+  'incline-chest-press-machine': {
+    steps: [
+      'Ustaw siedzisko tak, aby uchwyty znalazły się na wysokości górnej części klatki, tuż pod obojczykami.',
+      'Usiądź, oprzyj plecy i głowę o oparcie, ściągnij łopatki i postaw stopy stabilnie na podłodze.',
+      'Chwyć uchwyty nachwytem, łokcie trzymaj nieco poniżej linii barków.',
+      'Z wydechem wypchnij uchwyty skośnie w górę i do przodu, prawie prostując ramiona.',
+      'Z wdechem powoli wróć do pozycji wyjściowej, aż poczujesz rozciągnięcie klatki.',
+    ],
+    mistakes: [
+      'Zbyt nisko ustawione siedzisko — praca przechodzi na barki zamiast na górną część klatki.',
+      'Odrywanie łopatek od oparcia — barki wysuwają się do przodu i tracą stabilność.',
+      'Skracanie zakresu ruchu w dolnej fazie — klatka nie pracuje w pełnym rozciągnięciu.',
+    ],
+    tips: [
+      'Nie blokuj łokci w górnej fazie — zachowasz napięcie mięśni przez całą serię.',
+      'Opuszczaj uchwyty wolniej, niż je wypychasz (ok. 2–3 s).',
+      'Gdy maszyna ma osobne ramiona, możesz pracować jednorącz, by wyrównać różnice między stronami.',
+    ],
+  },
+  'preacher-curl-dumbbell': {
+    steps: [
+      'Ustaw siedzisko modlitewnika tak, aby pacha opierała się o górną krawędź podpórki.',
+      'Weź hantel podchwytem i połóż tylną część ramienia płasko na podpórce, drugą ręką przytrzymaj się poduszki.',
+      'Z wydechem ugnij rękę w łokciu, unosząc hantel w stronę barku.',
+      'Zatrzymaj ruch tuż przed pionem przedramienia, by nie stracić napięcia.',
+      'Z wdechem powoli opuść hantel, prawie prostując rękę, i powtórz drugą stroną.',
+    ],
+    mistakes: [
+      'Gwałtowne opuszczanie do pełnego wyprostu — mocno obciąża ścięgno bicepsa i staw łokciowy.',
+      'Odrywanie ramienia od podpórki — pozwala oszukiwać ruch barkiem.',
+      'Skręcanie nadgarstka — część pracy przejmuje przedramię.',
+    ],
+    tips: [
+      'Kontroluj dolną fazę ruchu — tam biceps jest najbardziej rozciągnięty.',
+      'Zacznij od słabszej ręki i zrób tyle samo powtórzeń drugą.',
+      'W superserii z prostowaniem ramion odpoczywaj dopiero po obu ćwiczeniach.',
+    ],
+  },
+  'v-up': {
+    steps: [
+      'Połóż się na plecach na macie, nogi wyprostuj, ręce wyciągnij za głowę.',
+      'Napnij brzuch i dociśnij dolny odcinek pleców do podłoża.',
+      'Z wydechem jednocześnie unieś proste nogi i tułów, sięgając dłońmi w stronę stóp.',
+      'W górnej fazie balansuj chwilę na pośladkach, tworząc z ciałem literę V.',
+      'Z wdechem powoli opuść nogi i tułów, nie odkładając ich całkiem na podłogę przed kolejnym powtórzeniem.',
+    ],
+    mistakes: [
+      'Wyrzucanie ciała zrywem — zamiast brzucha pracuje rozpęd.',
+      'Opadanie bezwładnie na matę — tracisz napięcie i obciążasz odcinek lędźwiowy.',
+      'Mocno zgięte kolana i okrągłe plecy — skracają dźwignię i zakres ruchu.',
+    ],
+    tips: [
+      'Gdy pełna wersja jest za trudna, zacznij od ugiętych kolan (tuck-up).',
+      'Patrz w stronę stóp, a nie w sufit — łatwiej utrzymasz zaokrąglenie tułowia na górze.',
+      'Jakość ważniejsza niż liczba — przerwij serię, gdy zaczynasz szarpać.',
+    ],
+  },
 };

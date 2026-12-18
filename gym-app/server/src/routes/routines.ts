@@ -10,7 +10,7 @@ import type { DB } from '../db/index.js';
 const num = z.number().finite().min(0).max(100000).nullable().default(null);
 const setTypes = ['normal', 'warmup', 'drop', 'failure'] as const;
 
-const routineBody = z.object({
+export const routineBody = z.object({
   name: z.string().trim().min(1).max(80),
   notes: z.string().max(2000).default(''),
   exercises: z
@@ -70,6 +70,31 @@ async function loadRoutines(db: DB, userId: string, routineId?: string) {
 
 export { loadRoutines };
 
+/** Creates (or, with id, replaces) a routine of userId. Also used by the admin socket (admin.ts /rutyna). */
+export async function saveRoutine(db: DB, userId: string, body: z.infer<typeof routineBody>, id?: string): Promise<string> {
+  await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
+  return db.transaction(async (tx) => {
+    let routineId = id;
+    if (routineId) {
+      const updated = await tx
+        .update(routines)
+        .set({ name: body.name, notes: body.notes, updatedAt: new Date() })
+        .where(and(eq(routines.id, routineId), eq(routines.userId, userId)))
+        .returning({ id: routines.id });
+      if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono rutyny');
+      await tx.delete(routineExercises).where(eq(routineExercises.routineId, routineId));
+    } else {
+      const [created] = await tx.insert(routines).values({ userId, name: body.name, notes: body.notes }).returning({ id: routines.id });
+      routineId = created.id;
+    }
+    if (body.exercises.length > 0) {
+      await tx.insert(routineExercises).values(body.exercises.map((e, position) => ({ ...e, routineId: routineId!, position })));
+    }
+    return routineId;
+  });
+}
+
+
 export async function routineRoutes(app: FastifyInstance) {
   const { db } = app;
 
@@ -82,28 +107,7 @@ export async function routineRoutes(app: FastifyInstance) {
     return routine;
   });
 
-  const save = async (userId: string, body: z.infer<typeof routineBody>, id?: string) => {
-    await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
-    return db.transaction(async (tx) => {
-      let routineId = id;
-      if (routineId) {
-        const updated = await tx
-          .update(routines)
-          .set({ name: body.name, notes: body.notes, updatedAt: new Date() })
-          .where(and(eq(routines.id, routineId), eq(routines.userId, userId)))
-          .returning({ id: routines.id });
-        if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono rutyny');
-        await tx.delete(routineExercises).where(eq(routineExercises.routineId, routineId));
-      } else {
-        const [created] = await tx.insert(routines).values({ userId, name: body.name, notes: body.notes }).returning({ id: routines.id });
-        routineId = created.id;
-      }
-      if (body.exercises.length > 0) {
-        await tx.insert(routineExercises).values(body.exercises.map((e, position) => ({ ...e, routineId: routineId!, position })));
-      }
-      return routineId;
-    });
-  };
+  const save = (userId: string, body: z.infer<typeof routineBody>, id?: string) => saveRoutine(db, userId, body, id);
 
   app.post('/routines', BIG_BODY, async (req) => {
     const id = await save(req.userId, parse(routineBody, req.body));

@@ -707,4 +707,70 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       ],
     },
   },
+  'incline-chest-press-machine': {
+    name: 'Incline Chest Press (Machine)',
+    content: {
+      steps: [
+        'Set the seat so the handles are level with your upper chest, just below the collarbones.',
+        'Sit with your back and head against the pad, retract your shoulder blades and plant your feet firmly.',
+        'Grip the handles overhand, keeping your elbows slightly below shoulder level.',
+        'Breathing out, press the handles up and forward at an angle until your arms are almost straight.',
+        'Breathing in, slowly return until you feel a stretch across your chest.',
+      ],
+      mistakes: [
+        'Seat set too low — the work shifts to your shoulders instead of your upper chest.',
+        'Shoulder blades coming off the pad — your shoulders roll forward and lose stability.',
+        'Cutting the bottom of the movement short — your chest never works through a full stretch.',
+      ],
+      tips: [
+        'Don’t lock your elbows at the top — keep tension in the muscles for the whole set.',
+        'Lower the handles more slowly than you press them (about 2–3 s).',
+        'If the machine has independent arms, you can work one arm at a time to even out side-to-side differences.',
+      ],
+    },
+  },
+  'preacher-curl-dumbbell': {
+    name: 'Preacher Curl (Dumbbell)',
+    content: {
+      steps: [
+        'Set the preacher bench seat so your armpit rests against the top edge of the pad.',
+        'Hold a dumbbell with an underhand grip, lay the back of your upper arm flat on the pad and steady yourself with the other hand.',
+        'Breathing out, curl the dumbbell up toward your shoulder.',
+        'Stop just before your forearm is vertical so the tension stays on.',
+        'Breathing in, slowly lower the dumbbell until your arm is almost straight, then repeat on the other side.',
+      ],
+      mistakes: [
+        'Dropping fast into full extension — puts heavy stress on the biceps tendon and the elbow.',
+        'Lifting your arm off the pad — lets your shoulder cheat the movement.',
+        'Twisting the wrist — the forearm takes over part of the work.',
+      ],
+      tips: [
+        'Control the lowering phase — that is where the biceps is most stretched.',
+        'Start with your weaker arm and match the reps with the other one.',
+        'In a superset with triceps extensions, rest only after both exercises.',
+      ],
+    },
+  },
+  'v-up': {
+    name: 'V-Up',
+    content: {
+      steps: [
+        'Lie on your back on a mat with your legs straight and your arms extended overhead.',
+        'Brace your abs and press your lower back into the floor.',
+        'Breathing out, lift your straight legs and torso at the same time, reaching your hands toward your feet.',
+        'At the top, balance briefly on your glutes so your body forms a V.',
+        'Breathing in, slowly lower your legs and torso, stopping just short of the floor before the next rep.',
+      ],
+      mistakes: [
+        'Jerking your body up — momentum does the work instead of your abs.',
+        'Dropping limply onto the mat — you lose tension and load your lower back.',
+        'Heavily bent knees and a rounded back — they shorten the lever and the range of motion.',
+      ],
+      tips: [
+        'If the full version is too hard, start with bent knees (tuck-ups).',
+        'Look toward your feet, not the ceiling — it is easier to keep your torso curled at the top.',
+        'Quality over quantity — stop the set once you start jerking.',
+      ],
+    },
+  },
 };

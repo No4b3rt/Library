@@ -66,6 +66,13 @@ export function supersetInfo(list: Groupable[], i: number): null | { first: bool
   return { first: i === start, last: i === end, index: i - start, size: end - start + 1, group: g };
 }
 
+/** Key of the exercise to move on to once `key` has every set ticked: the nearest one below with sets left to do. */
+export function nextAfterFinished(list: { key: string; sets: { completed: boolean }[] }[], key: string): string | null {
+  const i = list.findIndex((e) => e.key === key);
+  if (i < 0 || !list[i].sets.every((s) => s.completed)) return null;
+  return list.slice(i + 1).find((e) => e.sets.some((s) => !s.completed))?.key ?? null;
+}
+
 /** Accent colours for superset bars (cycled by group number). */
 const COLORS = ['#F98924', '#4EA8DE', '#9B7BEA', '#3DBE8B', '#E85D75'];
 export const supersetColor = (group: number) => COLORS[(group - 1) % COLORS.length];

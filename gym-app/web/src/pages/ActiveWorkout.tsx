@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type SetType, type SetValues } from '../lib/api';
 import {
-  setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
+  getActiveWorkout, setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
   type ActiveExercise, type ActiveSet, type ActiveWorkout as AW,
 } from '../lib/activeWorkout';
 import { clockToInput, fmtClock, fmtDuration, fmtSet, fmtVolume, numToInput } from '../lib/format';
@@ -17,11 +17,22 @@ import { ExerciseThumb } from '../components/ExerciseThumb';
 import { BodyMap } from '../lib/figure/BodyMap';
 import { fillFor, suggestProgression } from '../lib/progression';
 import { t } from '../lib/i18n';
-import { supersetColor, supersetInfo } from '../lib/superset';
+import { nextAfterFinished, supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
 
 const REST_OPTIONS = [0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300];
 let justSaved = false;
+
+/** Brings an exercise card right under the sticky header; the pause lets the tick show and the keyboard close. */
+function scrollToExercise(key: string) {
+  setTimeout(() => {
+    const card = document.getElementById(`ex-${key}`);
+    if (!card) return;
+    const header = document.querySelector('.workout-top')?.getBoundingClientRect().height ?? 0;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - header - 12, behavior: calm ? 'auto' : 'smooth' });
+  }, 400);
+}
 
 export function liveTotals(w: AW) {
   let volume = 0;
@@ -185,11 +196,15 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
       // in a superset the exercises go back to back: the rest comes only after the last one
       if (superset && !superset.last) toast(t('Superseria: przejdź do następnego ćwiczenia'));
       else workoutActions.startRest(rest);
+      // the last set done: move on to the next exercise (not when correcting a saved workout)
+      const w = getActiveWorkout();
+      const next = w && !w.editingWorkoutId ? nextAfterFinished(w.exercises, ex.key) : null;
+      if (next) scrollToExercise(next);
     }
   };
 
   return (
-    <div className={`exercise-card${superset ? ' superset' : ''}`} style={superset ? ({ '--ss': supersetColor(superset.group) } as CSSProperties) : undefined}>
+    <div id={`ex-${ex.key}`} className={`exercise-card${superset ? ' superset' : ''}`} style={superset ? ({ '--ss': supersetColor(superset.group) } as CSSProperties) : undefined}>
       {superset && <div className="superset-tag">{t('Superseria {n}', { n: superset.group })} · {superset.index + 1}/{superset.size}</div>}
       <div className="row between" style={{ gap: 10 }}>
         <Link to={`/exercises/${ex.exerciseId}`} className="row grow" style={{ gap: 10, minWidth: 0 }}>

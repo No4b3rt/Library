@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Workout } from '../lib/api';
 import { useActiveWorkout, workoutActions } from '../lib/activeWorkout';
 import { fmtDate, fmtSet, fmtTime } from '../lib/format';
-import { recordLabels } from '../lib/labels';
+import { recordLabels, shortRecord } from '../lib/labels';
 import { toast } from '../lib/hooks';
 import { t } from '../lib/i18n';
 import { supersetColor, supersetInfo } from '../lib/superset';
@@ -37,7 +37,7 @@ export function WorkoutDetail() {
   const del = useMutation({
     mutationFn: () => api.deleteWorkout(id!),
     onSuccess: () => {
-      ['workouts', 'stats', 'exercises', 'previous', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+      ['workouts', 'stats', 'exercises', 'previous', 'records', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
       navigate('/history', { replace: true });
     },
   });
@@ -125,4 +125,3 @@ export function WorkoutDetail() {
   );
 }
 
-const shortRecord: Record<string, string> = { weight: t('Ciężar'), e1rm: '1RM', set_volume: t('Objętość'), reps: t('Powt.'), duration: t('Czas'), distance: t('Dystans') };

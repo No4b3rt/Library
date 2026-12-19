@@ -1,6 +1,6 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Routine, type SetType, type SetValues } from '../lib/api';
 import {
   getActiveWorkout, setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
@@ -12,11 +12,13 @@ import { columnsFor, setLabels } from '../components/SetsTable';
 import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
 import { ExercisePicker } from '../components/ExercisePicker';
 import { RestTimerBar } from '../components/RestTimer';
-import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconLink, IconNote, IconPlus, IconSwap, IconTimer, IconTrash } from '../components/Icons';
+import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconLink, IconNote, IconPlus, IconSwap, IconTimer, IconTrash, IconTrophy } from '../components/Icons';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { BodyMap } from '../lib/figure/BodyMap';
 import { adviseSets, alignPrevious, fillFor, type SetAdvice } from '../lib/progression';
 import { routineChanges, updatedRoutine, type RoutineChange, type SessionExercise } from '../lib/routineChanges';
+import { newRecords, todaysRecords, type BestValues, type NewRecord } from '../lib/liveRecords';
+import { fmtRecord, recordLabels, shortRecord } from '../lib/labels';
 import { t } from '../lib/i18n';
 import { nextAfterFinished, supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
@@ -59,6 +61,9 @@ export function ActiveWorkout() {
   const ids = useMemo(() => [...new Set(workout?.exercises.map((e) => e.exerciseId) ?? [])].sort(), [workout?.exercises]);
   const previous = useQuery({ queryKey: ['previous', ids], queryFn: () => api.previous(ids), enabled: ids.length > 0, staleTime: Infinity });
 
+  // best results so far: a set that beats them is announced the moment it is ticked (a saved workout already has its records)
+  const best = useQuery({ queryKey: ['records', ids], queryFn: () => api.bestValues(ids), enabled: ids.length > 0 && !workout?.editingWorkoutId, staleTime: Infinity, placeholderData: keepPreviousData });
+  const [record, setRecord] = useState<RecordNews | null>(null);
   // loaded up front, so that finishing can tell at once whether the plan was changed on the way
   const routineId = workout?.fromRoutine && !workout.editingWorkoutId ? workout.routineId : null;
   const routine = useQuery({ queryKey: ['routine', routineId], queryFn: () => api.routine(routineId!), enabled: Boolean(routineId) });
@@ -105,6 +110,8 @@ export function ActiveWorkout() {
             previous={previous.data?.[ex.exerciseId] ?? []}
             defaultRest={defaultRest}
             editing={editing}
+            best={editing ? undefined : best.data?.[ex.exerciseId]}
+            onRecord={setRecord}
             onReplace={() => setPicker({ replaceKey: ex.key })}
           />
         ))}
@@ -112,6 +119,7 @@ export function ActiveWorkout() {
         <button className="btn danger block" onClick={() => setDiscarding(true)}>{editing ? t('Anuluj edycję') : t('Odrzuć trening')}</button>
       </div>
 
+      {record && <RecordBanner key={record.setId} news={record} onClose={() => setRecord(null)} />}
       <RestTimerBar />
 
       {picker && (
@@ -160,6 +168,34 @@ function WorkoutMuscles({ workout }: { workout: AW }) {
   );
 }
 
+interface RecordNews {
+  setId: string;
+  exercise: string;
+  records: NewRecord[];
+}
+
+/** "New record!" right after the set that broke it; goes away on its own or on tap. */
+function RecordBanner({ news, onClose }: { news: RecordNews; onClose: () => void }) {
+  useEffect(() => {
+    const timer = setTimeout(onClose, 6000);
+    return () => clearTimeout(timer);
+    // the parent re-renders every second (clock): only a new record may restart the countdown
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const [top, ...others] = news.records;
+  return (
+    <button className="record-banner" role="status" onClick={onClose}>
+      <IconTrophy width={30} height={30} />
+      <span className="grow">
+        <b className="record-title">{t('Nowy rekord!')}</b>
+        <span className="small muted ellipsis">{news.exercise}</span>
+        <span>{recordLabels[top.kind]}: <b>{fmtRecord(top.kind, top.value)}</b> <span className="small muted nowrap">({t('było {n}', { n: fmtRecord(top.kind, top.before) })})</span></span>
+        {others.length > 0 && <span className="small muted">{t('Także: {lista}', { lista: others.map((r) => `${shortRecord[r.kind]} ${fmtRecord(r.kind, r.value)}`).join(', ') })}</span>}
+      </span>
+    </button>
+  );
+}
+
 /** Arrow beside the weight or the reps of a set: which way to go compared with last time. */
 function AdviceArrow({ advice, column, typedWeight }: { advice: SetAdvice | null; column: string; typedWeight: number | null }) {
   if (!advice) return null;
@@ -204,7 +240,7 @@ function adviceSummary(advice: (SetAdvice | null)[], labels: string[]): { kind: 
   return { kind: up.length ? 'up' : 'down', title: parts.join(' · ') };
 }
 
-function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRest, editing, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; editing: boolean; onReplace: () => void }) {
+function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRest, editing, best, onRecord, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; editing: boolean; best: BestValues | undefined; onRecord: (r: RecordNews) => void; onReplace: () => void }) {
   const [menu, setMenu] = useState(false);
   const [restMenu, setRestMenu] = useState(false);
   const [setOptions, setSetOptions] = useState<ActiveSet | null>(null);
@@ -230,6 +266,10 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
     return p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
   };
 
+  // the same exercise can be in the workout twice: its sets compete with each other
+  const doneToday = (w: AW | null) => (w?.exercises ?? []).filter((e) => e.exerciseId === ex.exerciseId).flatMap((e) => e.sets.filter((s) => s.completed && setHasData(e.type, s)).map((s) => ({ id: s.id, values: toSetValues(e.type, s) })));
+  const records = todaysRecords(ex.type, doneToday(getActiveWorkout()), best);
+
   const onCheck = (s: ActiveSet, i: number) => {
     const p = placeholderFor(s, i);
     if (!s.completed) {
@@ -247,7 +287,10 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
     }
     const completed = workoutActions.toggleSet(ex.key, s.id, p);
     if (completed) {
-      navigator.vibrate?.(30);
+      const done = doneToday(getActiveWorkout());
+      const broken = newRecords(ex.type, done.find((d) => d.id === s.id)!.values, done.filter((d) => d.id !== s.id).map((d) => d.values), best);
+      if (broken.length) onRecord({ setId: s.id, exercise: ex.name, records: broken });
+      navigator.vibrate?.(broken.length ? [60, 50, 160] : 30);
       // in a superset the exercises go back to back: the rest comes only after the last one
       if (superset && !superset.last) toast(t('Superseria: przejdź do następnego ćwiczenia'));
       else workoutActions.startRest(rest);
@@ -302,7 +345,8 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
             const prev = previous[i];
             const ph = placeholderFor(s, i);
             return (
-              <tr key={s.id} className={s.completed ? 'done' : ''}>
+              <Fragment key={s.id}>
+              <tr className={s.completed ? 'done' : ''}>
                 <td><button className={`set-type ${s.type}`} onClick={() => setSetOptions(s)} aria-label={t('Seria {n} – opcje', { n: labels[i] })}>{labels[i]}</button></td>
                 <td>
                   {prev ? (
@@ -329,6 +373,12 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
                 ))}
                 <td><button className={`check${s.completed ? ' on' : ''}`} onClick={() => onCheck(s, i)} aria-label={s.completed ? t('Odznacz serię') : t('Zalicz serię')}><IconCheck width={18} height={18} /></button></td>
               </tr>
+              {records.has(s.id) && (
+                <tr className="records-row"><td colSpan={cols.length + 3}>
+                  {records.get(s.id)!.map((r) => <span key={r} className="badge pr" title={recordLabels[r]}><IconTrophy width={12} height={12} />{shortRecord[r]}</span>)}
+                </td></tr>
+              )}
+              </Fragment>
             );
           })}
         </tbody>
@@ -427,7 +477,7 @@ function FinishSheet({ workout, routine, defaultRest, onClose }: { workout: AW; 
     mutationFn: (_: { withRoutine: boolean }) => (editing ? api.updateWorkout(editing, input) : api.createWorkout(input)),
     onSuccess: (saved, { withRoutine }) => {
       if (withRoutine && routine) void updateRoutine(routine);
-      ['workouts', 'stats', 'exercises', 'previous', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+      ['workouts', 'stats', 'exercises', 'previous', 'records', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
       qc.setQueryData(['workout', saved.id], saved);
       // the router navigates in a transition, so this screen may still render once with no workout:
       // the flag stops it from redirecting to the start page in the meantime

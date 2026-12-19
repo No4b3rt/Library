@@ -98,6 +98,12 @@ test('routines, workouts, previous sets, history and stats', async () => {
   assert.equal(prev.body[bench.id][0].weightKg, 65);
   assert.equal(prev.body[squat.id][0].reps, 5);
 
+  const best = await call('GET', `/api/exercises/records?ids=${bench.id},${custom.body.id},zle-id`);
+  assert.deepEqual(Object.keys(best.body), [bench.id]); // never done → no entry
+  assert.equal(best.body[bench.id].weight, 65);
+  assert.equal(best.body[bench.id].reps, 8); // the warm-up's 10 reps do not count
+  assert.deepEqual((await call('GET', '/api/exercises/records')).body, {});
+
   const hist = await call('GET', `/api/exercises/${bench.id}`);
   assert.equal(hist.body.sessions.length, 2);
   assert.equal(hist.body.records.weight.value, 65);

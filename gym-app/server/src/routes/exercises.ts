@@ -115,6 +115,21 @@ export async function exerciseRoutes(app: FastifyInstance) {
     return out;
   });
 
+  /** Best result per record kind, so that the running workout can announce a record right after a set. */
+  app.get('/exercises/records', async (req) => {
+    const { ids } = parse(z.object({ ids: z.string().default('') }), req.query);
+    const exerciseIds = ids.split(',').filter((s) => z.uuid().safeParse(s).success);
+    const out: Record<string, Partial<Record<RecordKind, number>>> = {};
+    for (const s of await loadUserSets(db, req.userId, exerciseIds)) {
+      if (!s.completed || s.type === 'warmup') continue;
+      const best = (out[s.exerciseId] ??= {});
+      for (const [kind, value] of Object.entries(recordValues(s)) as [RecordKind, number][]) {
+        if (value > (best[kind] ?? 0)) best[kind] = value;
+      }
+    }
+    return out;
+  });
+
   /** Full history of one exercise: per-session sets, chart series and all-time records. */
   app.get('/exercises/:id', async (req) => {
     const { id } = parse(uuidParam, req.params);

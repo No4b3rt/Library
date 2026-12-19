@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type ExerciseHistory, type ExerciseSession } from '../lib/api';
 import { fmtClock, fmtDate, fmtDistance, fmtKg, fmtSet, fmtShortDate, fmtVolume, fmtNum } from '../lib/format';
-import { equipment, exerciseTypeLabels, muscle, recordLabels } from '../lib/labels';
+import { equipment, exerciseTypeLabels, muscle, recordLabels, fmtRecord } from '../lib/labels';
 import { LineChart } from '../components/Charts';
 import { setLabels } from '../components/SetsTable';
 import { ExerciseForm } from '../components/ExerciseForm';
@@ -140,7 +140,7 @@ export function ExerciseDetail() {
                 <div className="small muted">{fmtDate(r.date)}</div>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontWeight: 700 }}>{kind === 'e1rm' ? fmtKg(Math.round(r.value * 10) / 10) : kind === 'set_volume' || kind === 'session_volume' ? fmtVolume(r.value) : kind === 'duration' ? fmtClock(r.value) : kind === 'distance' ? fmtDistance(r.value) : kind === 'weight' ? fmtKg(r.value) : fmtNum(r.value)}</div>
+                <div style={{ fontWeight: 700 }}>{fmtRecord(kind, r.value)}</div>
                 {r.reps !== null && kind !== 'session_volume' && <div className="tiny muted">{fmtSet(ex.type, r)}</div>}
               </div>
             </Link>

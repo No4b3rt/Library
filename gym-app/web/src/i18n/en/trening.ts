@@ -46,6 +46,9 @@ export const slownik: Record<string, string> = {
   'celuj w {n} powt.': 'aim for {n} reps',
   'Dołóż najmniejszy krok, jaki masz. Jeśli następny ciężar jest dużo większy, zostań przy obecnym i najpierw zrób kilka powtórzeń ponad zakres.':
     'Add the smallest step you have. If the next weight is much heavier, stay at this one and first do a few reps above the range.',
+  'Nowy rekord!': 'New record!',
+  'było {n}': 'was {n}',
+  'Także: {lista}': 'Also: {lista}',
   'Zapisać zmiany w rutynie?': 'Save changes to the routine?',
   'Ten trening różni się od rutyny „{nazwa}”. Chcesz, żeby tak było też następnym razem?':
     'This workout differs from your “{nazwa}” routine. Do you want it this way next time too?',

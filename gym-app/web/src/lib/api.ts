@@ -478,6 +478,7 @@ export const api = {
   createExercise: (e: ExerciseInput) => request<ExerciseDetail>('POST', '/exercises', e),
   updateExercise: (id: string, e: ExerciseInput) => request<ExerciseDetail>('PUT', `/exercises/${id}`, e),
   deleteExercise: (id: string) => request<{ ok: true }>('DELETE', `/exercises/${id}`),
+  bestValues: (ids: string[]) => request<Record<string, Partial<Record<RecordKind, number>>>>('GET', `/exercises/records?ids=${ids.join(',')}`),
   previous: (ids: string[]) => request<Record<string, SetValues[]>>('GET', `/exercises/previous?ids=${ids.join(',')}`),
 
   routines: () => request<Routine[]>('GET', '/routines'),

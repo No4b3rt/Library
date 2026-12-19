@@ -20,6 +20,8 @@ export interface ActiveSet {
 export interface ActiveExercise {
   key: string;
   exerciseId: string;
+  /** exercise the routine planned here (stays when it is replaced); missing for exercises added during the workout */
+  plannedId?: string;
   name: string;
   type: ExerciseType;
   muscleGroup: string;
@@ -37,6 +39,8 @@ export interface ActiveWorkout {
   name: string;
   notes: string;
   routineId: string | null;
+  /** Started from the routine itself (not a repeated workout): changes can be saved back to it. */
+  fromRoutine?: boolean;
   startedAt: string;
   /** Set when editing an already saved workout. */
   editingWorkoutId?: string;
@@ -141,21 +145,23 @@ export const workoutActions = {
   },
 
   startFromRoutine(r: Routine) {
-    workoutActions.startFromTemplate(r.name, r.id, r.exercises);
+    workoutActions.startFromTemplate(r.name, r.id, r.exercises, true);
   },
 
   /** Starts a workout pre-filled from a routine or a past workout ("repeat"). */
-  startFromTemplate(name: string, routineId: string | null, exercises: RoutineExercise[]) {
+  startFromTemplate(name: string, routineId: string | null, exercises: RoutineExercise[], fromRoutine = false) {
     set({
       rest: null,
       workout: {
         name,
         notes: '',
         routineId,
+        fromRoutine,
         startedAt: new Date().toISOString(),
         exercises: exercises.map((e) => ({
           key: uid(),
           exerciseId: e.exerciseId,
+          plannedId: e.exerciseId,
           name: e.name,
           type: e.type,
           ...lookOf(e),

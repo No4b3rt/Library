@@ -333,6 +333,7 @@ textarea.input { resize: vertical; min-height: 80px; font: inherit; }
 .progress-hint.down { border-color: rgba(247, 224, 79, 0.4); background: rgba(247, 224, 79, 0.1); color: var(--warn); }
 .progress-hint.reps { border-color: var(--border); background: var(--surface-2); color: var(--text-primary); }
 .progress-hint.reps svg { color: var(--success); }
+.routine-changes { margin: 0; padding: 10px 12px 10px 28px; display: grid; gap: 6px; background: var(--surface-2); border-radius: 10px; font-size: .92rem; }
 .set-cell { position: relative; display: inline-block; width: 100%; max-width: 76px; }
 .set-arrow { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; pointer-events: none; color: var(--success); }
 .set-cell:has(.set-arrow) .set-input { padding-right: 17px; }

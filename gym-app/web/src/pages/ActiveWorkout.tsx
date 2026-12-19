@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, type SetType, type SetValues } from '../lib/api';
+import { api, type Routine, type SetType, type SetValues } from '../lib/api';
 import {
   getActiveWorkout, setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
   type ActiveExercise, type ActiveSet, type ActiveWorkout as AW,
@@ -16,6 +16,7 @@ import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconLink, Ic
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { BodyMap } from '../lib/figure/BodyMap';
 import { adviseSets, alignPrevious, fillFor, type SetAdvice } from '../lib/progression';
+import { routineChanges, updatedRoutine, type RoutineChange, type SessionExercise } from '../lib/routineChanges';
 import { t } from '../lib/i18n';
 import { nextAfterFinished, supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
@@ -57,6 +58,10 @@ export function ActiveWorkout() {
   const [discarding, setDiscarding] = useState(false);
   const ids = useMemo(() => [...new Set(workout?.exercises.map((e) => e.exerciseId) ?? [])].sort(), [workout?.exercises]);
   const previous = useQuery({ queryKey: ['previous', ids], queryFn: () => api.previous(ids), enabled: ids.length > 0, staleTime: Infinity });
+
+  // loaded up front, so that finishing can tell at once whether the plan was changed on the way
+  const routineId = workout?.fromRoutine && !workout.editingWorkoutId ? workout.routineId : null;
+  const routine = useQuery({ queryKey: ['routine', routineId], queryFn: () => api.routine(routineId!), enabled: Boolean(routineId) });
 
   if (!workout) return justSaved ? null : <Navigate to="/" replace />;
   justSaved = false;
@@ -131,7 +136,7 @@ export function ActiveWorkout() {
           onClose={() => setDiscarding(false)}
         />
       )}
-      {finishing && <FinishSheet workout={workout} onClose={() => setFinishing(false)} />}
+      {finishing && <FinishSheet workout={workout} routine={routineId ? routine.data : undefined} defaultRest={defaultRest} onClose={() => setFinishing(false)} />}
     </div>
   );
 }
@@ -371,7 +376,23 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
 
 const toLocalInput = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
-function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void }) {
+const toSession = (w: AW): SessionExercise[] =>
+  w.exercises.map((e) => ({ ...e, sets: e.sets.map((s) => ({ type: s.type, target: s.target, weightKg: toSetValues(e.type, s).weightKg })) }));
+
+function changeText(c: RoutineChange): string {
+  switch (c.kind) {
+    case 'added': return t('Dodane: {nazwa}', { nazwa: c.name });
+    case 'removed': return t('Usunięte: {nazwa}', { nazwa: c.name });
+    case 'replaced': return t('Zamienione: {a} → {b}', { a: c.from, b: c.to });
+    case 'sets': return t('{nazwa}: serie {a} → {b}', { nazwa: c.name, a: c.from, b: c.to });
+    case 'setTypes': return t('{nazwa}: inny rodzaj serii', { nazwa: c.name });
+    case 'rest': return t('{nazwa}: przerwa {a} → {b}', { nazwa: c.name, a: c.from ? fmtClock(c.from) : t('wył.'), b: c.to ? fmtClock(c.to) : t('wył.') });
+    case 'order': return t('Zmieniona kolejność ćwiczeń');
+    case 'supersets': return t('Zmienione superserie');
+  }
+}
+
+function FinishSheet({ workout, routine, defaultRest, onClose }: { workout: AW; routine?: Routine; defaultRest: number; onClose: () => void }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const editing = workout.editingWorkoutId;
@@ -388,9 +409,24 @@ function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void })
   const skipped = workout.exercises.reduce((n, e) => n + e.sets.filter((s) => !s.completed && setHasData(e.type, s)).length, 0);
   const totals = liveTotals(workout);
 
+  const changes = useMemo(() => (routine ? routineChanges(toSession(workout), routine.exercises, defaultRest) : []), [workout, routine, defaultRest]);
+  const [asking, setAsking] = useState(false);
+
+  /** In the background, after the workout itself is safely saved. */
+  const updateRoutine = (r: Routine) =>
+    api.updateRoutine(r.id, updatedRoutine(toSession(workout), r, defaultRest)).then(
+      (fresh) => {
+        qc.setQueryData(['routine', r.id], fresh);
+        qc.invalidateQueries({ queryKey: ['routines'] });
+        toast(t('Rutyna zaktualizowana'));
+      },
+      () => toast(t('Trening zapisany, ale rutyny nie udało się zaktualizować')),
+    );
+
   const save = useMutation({
-    mutationFn: () => (editing ? api.updateWorkout(editing, input) : api.createWorkout(input)),
-    onSuccess: (saved) => {
+    mutationFn: (_: { withRoutine: boolean }) => (editing ? api.updateWorkout(editing, input) : api.createWorkout(input)),
+    onSuccess: (saved, { withRoutine }) => {
+      if (withRoutine && routine) void updateRoutine(routine);
       ['workouts', 'stats', 'exercises', 'previous', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
       qc.setQueryData(['workout', saved.id], saved);
       // the router navigates in a transition, so this screen may still render once with no workout:
@@ -401,9 +437,26 @@ function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void })
     },
   });
 
+  const saveError = save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes(t('Brak połączenia z serwerem')) ? t(' — trening jest zachowany na telefonie, spróbuj ponownie.') : ''}</p>;
+
+  if (asking && routine) {
+    return (
+      <Sheet title={t('Zapisać zmiany w rutynie?')} onClose={() => setAsking(false)}>
+        <div className="stack" style={{ gap: 12 }}>
+          <p style={{ margin: 0 }}>{t('Ten trening różni się od rutyny „{nazwa}”. Chcesz, żeby tak było też następnym razem?', { nazwa: routine.name })}</p>
+          <ul className="routine-changes">{changes.map((c, i) => <li key={i}>{changeText(c)}</li>)}</ul>
+          {saveError}
+          <button className="btn primary block" disabled={save.isPending} onClick={() => save.mutate({ withRoutine: true })}>{t('Tak, zaktualizuj rutynę')}</button>
+          <button className="btn block" disabled={save.isPending} onClick={() => save.mutate({ withRoutine: false })}>{t('Nie, tylko ten trening')}</button>
+          <p className="small muted center" style={{ margin: 0 }}>{t('Trening zapisze się w obu przypadkach.')}</p>
+        </div>
+      </Sheet>
+    );
+  }
+
   return (
     <Sheet title={editing ? t('Zapisz zmiany') : t('Zakończ trening')} onClose={onClose}>
-      <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+      <form className="stack" style={{ gap: 14 }} onSubmit={(e) => { e.preventDefault(); if (changes.length) setAsking(true); else save.mutate({ withRoutine: false }); }}>
         <div className="stats-row">
           <div className="stat"><div className="label">{t('Czas')}</div><div className="value">{fmtDuration(Number(minutes) * 60)}</div></div>
           <div className="stat"><div className="label">{t('Objętość')}</div><div className="value">{fmtVolume(totals.volume)}</div></div>
@@ -429,7 +482,7 @@ function FinishSheet({ workout, onClose }: { workout: AW; onClose: () => void })
         </div>
         {skipped > 0 && <p className="small" style={{ color: 'var(--warn)', margin: 0 }}><span aria-hidden>⚠ </span>{t('{n} niezaliczonych serii z wpisanymi wartościami zostanie pominiętych.', { n: skipped })}</p>}
         {input.exercises.length === 0 && <p className="error" style={{ margin: 0 }}>{t('Zalicz co najmniej jedną serię (✓), aby zapisać trening.')}</p>}
-        {save.error && <p className="error" style={{ margin: 0 }}>{save.error.message}{save.error.message.includes(t('Brak połączenia z serwerem')) ? t(' — trening jest zachowany na telefonie, spróbuj ponownie.') : ''}</p>}
+        {saveError}
         <button className="btn primary block" disabled={save.isPending || input.exercises.length === 0}>{save.isPending ? t('Zapisywanie…') : editing ? t('Zapisz zmiany') : t('Zapisz trening')}</button>
       </form>
     </Sheet>

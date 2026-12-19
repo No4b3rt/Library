@@ -55,7 +55,9 @@ function judge(type: ExerciseType, target: SetValues, weightKg: number | null, r
   if (reps >= min) return { weight: 'same', reps: 'up', goal: reps + 1, weightHint: null, from, today };
   // nothing to take off: without added weight the only way is more reps
   if (load <= 0) return { weight: 'same', reps: 'up', goal: min, weightHint: null, from, today };
-  return { weight: 'down', reps: 'up', goal: min, weightHint: loadForReps(load, reps, min) || null, from, today };
+  // fatigue goes on building up within a workout, so the sets left today aim for the middle of the range
+  const aim = today ? Math.round((min + max) / 2) : min;
+  return { weight: 'down', reps: 'up', goal: min, weightHint: loadForReps(load, reps, aim) || null, from, today };
 }
 
 /** Advice for every set; null where there is nothing to say (warm-ups, drop sets, no history, no target). */

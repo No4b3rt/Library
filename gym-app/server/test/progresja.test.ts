@@ -30,6 +30,7 @@ test('progresja: dzisiejsza seria zmienia radę dla następnych', () => {
   const dzis = (w: number, r: number): PlannedSet[] => [{ ...plan(1)[0], done: s(w, r) }, ...plan(2)];
   const bylo = [s(50, 10), s(50, 10), s(50, 9)];
   assert.deepEqual(skrot(adviseSets('weight_reps', dzis(50, 6), bylo)), [null, 'down/up/8', 'down/up/8']);
+  assert.equal(adviseSets('weight_reps', dzis(50, 6), bylo)[1]?.weightHint, 45); // środek zakresu: ok. −10 %
   assert.deepEqual(skrot(adviseSets('weight_reps', dzis(50, 14), bylo)), [null, 'up/down/8', 'up/down/8']);
   assert.deepEqual(skrot(adviseSets('weight_reps', dzis(50, 10), bylo)), [null, 'same/up/11', 'same/up/10']);
   // za ciężko po dołożeniu: kolejne serie zostają przy poprzednim ciężarze

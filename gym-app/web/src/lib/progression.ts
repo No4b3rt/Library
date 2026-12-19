@@ -28,7 +28,7 @@ export function suggestProgression(targets: (SetValues | null | undefined)[], pr
 
 /**
  * Values used when a set is ticked with empty inputs (and shown greyed-out as hints):
- * the routine target, completed with last session's numbers and the progression suggestion.
+ * last session's weight, the routine's rep target and the progression suggestion.
  */
 export function fillFor(target: SetValues | null | undefined, prev: SetValues | undefined, suggestion: ProgressionHint | null): SetValues | null {
   if (!target) return prev ?? null;
@@ -40,8 +40,8 @@ export function fillFor(target: SetValues | null | undefined, prev: SetValues | 
   } else if (reps === null) reps = prev?.reps ?? null;
   return {
     type: target.type,
-    // no automatic heavier load: the previous weight stays as the hint, the lifter types the new one
-    weightKg: target.weightKg ?? prev?.weightKg ?? null,
+    // last session's weight wins over the one saved in the routine, which goes out of date
+    weightKg: prev?.weightKg ?? target.weightKg ?? null,
     reps,
     repsMax: target.repsMax ?? null,
     durationS: target.durationS ?? prev?.durationS ?? null,

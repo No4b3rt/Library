@@ -6,7 +6,7 @@ import {
   getActiveWorkout, setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
   type ActiveExercise, type ActiveSet, type ActiveWorkout as AW,
 } from '../lib/activeWorkout';
-import { clockToInput, fmtClock, fmtDuration, fmtSet, fmtVolume, numToInput } from '../lib/format';
+import { clockToInput, fmtClock, fmtDuration, fmtSet, fmtVolume, numToInput, parseNum } from '../lib/format';
 import { toast, useMe, useNow } from '../lib/hooks';
 import { columnsFor, setLabels } from '../components/SetsTable';
 import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
@@ -15,7 +15,7 @@ import { RestTimerBar } from '../components/RestTimer';
 import { IconArrowDown, IconArrowUp, IconBack, IconCheck, IconDots, IconLink, IconNote, IconPlus, IconSwap, IconTimer, IconTrash } from '../components/Icons';
 import { ExerciseThumb } from '../components/ExerciseThumb';
 import { BodyMap } from '../lib/figure/BodyMap';
-import { fillFor, suggestProgression } from '../lib/progression';
+import { adviseSets, alignPrevious, fillFor, type SetAdvice } from '../lib/progression';
 import { t } from '../lib/i18n';
 import { nextAfterFinished, supersetColor, supersetInfo } from '../lib/superset';
 import type { CSSProperties } from 'react';
@@ -99,6 +99,7 @@ export function ActiveWorkout() {
             last={i === workout.exercises.length - 1}
             previous={previous.data?.[ex.exerciseId] ?? []}
             defaultRest={defaultRest}
+            editing={editing}
             onReplace={() => setPicker({ replaceKey: ex.key })}
           />
         ))}
@@ -154,7 +155,51 @@ function WorkoutMuscles({ workout }: { workout: AW }) {
   );
 }
 
-function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; onReplace: () => void }) {
+/** Arrow beside the weight or the reps of a set: which way to go compared with last time. */
+function AdviceArrow({ advice, column, typedWeight }: { advice: SetAdvice | null; column: string; typedWeight: number | null }) {
+  if (!advice) return null;
+  const dir = column === 'weight' ? advice.weight : column === 'reps' ? advice.reps : 'same';
+  if (dir === 'same') return null;
+  // already followed: the weight typed in went the suggested way
+  const from = advice.from.weightKg ?? 0;
+  if (column === 'weight' && typedWeight !== null && (dir === 'up' ? typedWeight > from : typedWeight < from)) return null;
+  const label = column === 'weight'
+    ? dir === 'up' ? t('Dołóż ciężaru') : t('Zejdź z ciężaru')
+    : dir === 'up' ? t('Zrób więcej powtórzeń') : t('Powtórzeń może być mniej');
+  // reps going down only follow from the heavier load, so that arrow stays in the background
+  const tone = column === 'weight' ? dir : dir === 'up' ? 'up' : 'muted';
+  const Icon = dir === 'up' ? IconArrowUp : IconArrowDown;
+  return <span className={`set-arrow ${tone}`} role="img" aria-label={label} title={label}><Icon width={14} height={14} strokeWidth={3} /></span>;
+}
+
+const kg = (n: number | null) => `${numToInput(n)} kg`;
+
+/** One sentence per set: what it is based on and what to do now. */
+function adviceText(a: SetAdvice): string {
+  const base = `${a.today ? t('dziś') : t('ostatnio')} ${a.from.weightKg ? `${kg(a.from.weightKg)} × ` : ''}${a.from.reps}`;
+  const todo =
+    a.weight === 'up' ? t('dołóż ciężaru, celuj w {n} powt.', { n: a.goal })
+    : a.weight === 'down' ? a.weightHint ? t('zejdź do ok. {kg}, celuj w {n} powt.', { kg: kg(a.weightHint), n: a.goal }) : t('zejdź z ciężaru, celuj w {n} powt.', { n: a.goal })
+    : a.from.weightKg ? t('ten sam ciężar, celuj w {n} powt.', { n: a.goal }) : t('celuj w {n} powt.', { n: a.goal });
+  return `${base} → ${todo}`;
+}
+
+/** Headline above the sets: weight changes first, extra reps when the weight stays. */
+function adviceSummary(advice: (SetAdvice | null)[], labels: string[]): { kind: 'up' | 'down' | 'reps'; title: string } | null {
+  const all = advice.filter((a) => a !== null).length;
+  if (!all) return null;
+  const which = (dir: SetAdvice['weight']) => labels.filter((_, i) => advice[i]?.weight === dir);
+  const up = which('up');
+  const down = which('down');
+  const parts = [
+    up.length === all ? t('Czas dołożyć ciężaru') : up.length ? t('Dołóż ciężaru: seria {n}', { n: up.join(', ') }) : '',
+    down.length === all ? t('Zejdź z ciężaru') : down.length ? t('Zejdź z ciężaru: seria {n}', { n: down.join(', ') }) : '',
+  ].filter(Boolean);
+  if (!parts.length) return { kind: 'reps', title: t('Ten sam ciężar, więcej powtórzeń') };
+  return { kind: up.length ? 'up' : 'down', title: parts.join(' · ') };
+}
+
+function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRest, editing, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; editing: boolean; onReplace: () => void }) {
   const [menu, setMenu] = useState(false);
   const [restMenu, setRestMenu] = useState(false);
   const [setOptions, setSetOptions] = useState<ActiveSet | null>(null);
@@ -163,14 +208,19 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
   const labels = setLabels(ex.sets.map((s) => s.type));
   const rest = ex.restSeconds ?? defaultRest;
 
-  const suggestion = ex.type === 'weight_reps' || ex.type === 'weighted_bodyweight' ? suggestProgression(ex.sets.map((s) => s.target), previous) : null;
+  const previous = alignPrevious(ex.sets.map((s) => s.type), lastSets);
+  const advice = editing ? ex.sets.map(() => null) : adviseSets(ex.type, ex.sets.map((s) => {
+    const v = toSetValues(ex.type, s);
+    return { type: s.type, target: s.target, weightKg: v.weightKg, done: s.completed ? v : null };
+  }), lastSets);
+  const hint = adviceSummary(advice, labels);
   const [hintOpen, setHintOpen] = useState(false);
-  /** What to show greyed-out (and fill on tick): routine target completed with last time's numbers. */
-  const placeholderFor = (s: ActiveSet, i: number): SetValues | null => fillFor(s.target, previous[i], suggestion);
-  const placeholderText = (p: SetValues | null, key: string) => {
+  /** What to show greyed-out (and fill on tick): last time's weight and the routine's rep target. */
+  const placeholderFor = (s: ActiveSet, i: number): SetValues | null => fillFor(s.target, previous[i], parseNum(s.weight));
+  const placeholderText = (p: SetValues | null, key: string, target?: SetValues | null) => {
     if (!p) return '';
     if (key === 'weight') return numToInput(p.weightKg);
-    if (key === 'reps') return p.repsMax && p.reps !== null && p.repsMax > p.reps ? `${p.reps}-${p.repsMax}` : numToInput(p.reps);
+    if (key === 'reps') return target?.repsMax && target.reps !== null && target.repsMax > target.reps ? `${target.reps}-${target.repsMax}` : numToInput(p.reps);
     if (key === 'duration') return clockToInput(p.durationS);
     return p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
   };
@@ -181,7 +231,7 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
       const merged = { ...s };
       if (p) {
         merged.weight ||= numToInput(p.weightKg);
-        merged.reps ||= numToInput(p.reps); // a rep range fills with its lower end or last time's reps
+        merged.reps ||= numToInput(p.reps); // the same weight fills last time's reps, a heavier one the bottom of the range
         merged.duration ||= clockToInput(p.durationS);
         merged.distance ||= p.distanceM === null ? '' : numToInput(p.distanceM / 1000);
       }
@@ -210,7 +260,7 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
         <Link to={`/exercises/${ex.exerciseId}`} className="row grow" style={{ gap: 10, minWidth: 0 }}>
           <ExerciseThumb ex={ex} size={40} />
           <span className="ex-name ellipsis">{ex.name}</span>
-          {suggestion && <span className="up-badge" title={t('Czas dołożyć ciężaru')} aria-label={t('Czas dołożyć ciężaru')}><IconArrowUp width={14} height={14} /></span>}
+          {hint?.kind === 'up' && <span className="up-badge" title={t('Czas dołożyć ciężaru')} aria-label={t('Czas dołożyć ciężaru')}><IconArrowUp width={14} height={14} /></span>}
         </Link>
         <button className="icon-btn" onClick={() => setMenu(true)} aria-label={t('Opcje ćwiczenia')}><IconDots /></button>
       </div>
@@ -221,15 +271,13 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
       {showNotes && (
         <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder={t('Notatka do ćwiczenia…')} value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
       )}
-      {suggestion && (
-        <button className={`progress-hint${hintOpen ? ' open' : ''}`} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
-          <span className="row" style={{ gap: 6 }}><IconArrowUp width={16} height={16} /> {t('Czas dołożyć ciężaru')}</span>
+      {hint && (
+        <button className={`progress-hint ${hint.kind}${hintOpen ? ' open' : ''}`} onClick={() => setHintOpen(!hintOpen)} aria-expanded={hintOpen}>
+          <span className="row" style={{ gap: 6 }}>{hint.kind === 'down' ? <IconArrowDown width={16} height={16} /> : <IconArrowUp width={16} height={16} />} {hint.title}</span>
           {hintOpen && (
             <span className="progress-hint-more">
-              {t('W ostatnim treningu wszystkie serie doszły do górnej granicy zakresu ({n} powt.).', { n: suggestion.repsMax })}{' '}
-              {suggestion.repsMin
-                ? t('Zwiększ ciężar, a powtórzenia zacznij od dolnej granicy zakresu ({n}).', { n: suggestion.repsMin })
-                : t('Zwiększ ciężar, a powtórzenia zacznij od nowa.')}
+              {advice.map((a, i) => a && <span key={ex.sets[i].id}>{t('Seria {n}', { n: labels[i] })}: {adviceText(a)}</span>)}
+              {advice.some((a) => a?.weight === 'up') && <span>{t('Dołóż najmniejszy krok, jaki masz. Jeśli następny ciężar jest dużo większy, zostań przy obecnym i najpierw zrób kilka powtórzeń ponad zakres.')}</span>}
             </span>
           )}
         </button>
@@ -260,15 +308,18 @@ function ExerciseCard({ ex, superset, first, last, previous, defaultRest, onRepl
                 </td>
                 {cols.map((c) => (
                   <td key={c.key}>
+                    <span className="set-cell">
                     <input
                       className="set-input"
                       inputMode={c.inputMode}
                       value={s[c.key]}
-                      placeholder={placeholderText(ph, c.key) || c.placeholder || '0'}
+                      placeholder={placeholderText(ph, c.key, s.target) || c.placeholder || '0'}
                       onChange={(e) => workoutActions.updateSet(ex.key, s.id, { [c.key]: e.target.value })}
                       onFocus={(e) => e.target.select()}
                       aria-label={c.label}
                     />
+                    <AdviceArrow advice={advice[i]} column={c.key} typedWeight={parseNum(s.weight)} />
+                    </span>
                   </td>
                 ))}
                 <td><button className={`check${s.completed ? ' on' : ''}`} onClick={() => onCheck(s, i)} aria-label={s.completed ? t('Odznacz serię') : t('Zalicz serię')}><IconCheck width={18} height={18} /></button></td>

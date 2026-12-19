@@ -1,42 +1,101 @@
-import type { SetValues } from './api';
+import type { ExerciseType, SetValues } from './api';
 
-const working = (sets: SetValues[]) => sets.filter((s) => s.type !== 'warmup');
+/**
+ * What to change compared with last session, judged separately for every working set
+ * (the rule the Built With Science app documents; the background is double progression):
+ *   at or above the top of the rep range → more weight, reps restart at the bottom
+ *   inside the range                     → same weight, one rep more
+ *   below the range                      → less weight, so that the reps fit the range again
+ * Later sets are often weaker, so judging each set alone lets the first one be heavier than the last.
+ */
+export interface SetAdvice {
+  weight: 'up' | 'down' | 'same';
+  reps: 'up' | 'down';
+  /** reps to aim for in this set */
+  goal: number;
+  /** rough load that should bring the reps back into the range (only with weight: 'down') */
+  weightHint: number | null;
+  /** the set the advice comes from, and whether it was done today or in the last session */
+  from: { weightKg: number | null; reps: number };
+  today: boolean;
+}
 
-export interface ProgressionHint {
-  /** top of the routine's rep range that was reached in every working set */
-  repsMax: number;
-  /** bottom of the range — where reps restart after adding weight */
-  repsMin: number | null;
+/** A set as the workout screen knows it; `done` are the values logged today once it is ticked. */
+export interface PlannedSet {
+  type: SetValues['type'];
+  target?: SetValues | null;
+  /** weight typed in today, if any */
+  weightKg?: number | null;
+  done?: SetValues | null;
+}
+
+/** Last session's sets lined up with today's: warm-ups with warm-ups, the n-th working set with the n-th one. */
+export function alignPrevious(types: SetValues['type'][], previous: SetValues[]): (SetValues | undefined)[] {
+  const warmups = previous.filter((s) => s.type === 'warmup');
+  const working = previous.filter((s) => s.type !== 'warmup');
+  let w = 0;
+  let n = 0;
+  return types.map((type) => (type === 'warmup' ? warmups[w++] : working[n++]));
+}
+
+/** Load for `reps` reps, predicted from a set done with another number of reps (Epley), rounded down to 0.5 kg. */
+export function loadForReps(weightKg: number, done: number, reps: number): number {
+  return Math.floor(((weightKg * (1 + done / 30)) / (1 + reps / 30)) * 2) / 2;
+}
+
+function judge(type: ExerciseType, target: SetValues, weightKg: number | null, reps: number, today: boolean): SetAdvice | null {
+  const min = target.reps;
+  if (min === null || min <= 0) return null;
+  const max = target.repsMax ?? min;
+  const from = { weightKg, reps };
+  if (type === 'reps_only') return reps < max ? { weight: 'same', reps: 'up', goal: Math.max(min, reps + 1), weightHint: null, from, today } : null;
+  const load = weightKg ?? 0;
+  if (load <= 0 && type !== 'weighted_bodyweight') return null;
+  if (reps >= max) return { weight: 'up', reps: 'down', goal: min, weightHint: null, from, today };
+  if (reps >= min) return { weight: 'same', reps: 'up', goal: reps + 1, weightHint: null, from, today };
+  // nothing to take off: without added weight the only way is more reps
+  if (load <= 0) return { weight: 'same', reps: 'up', goal: min, weightHint: null, from, today };
+  return { weight: 'down', reps: 'up', goal: min, weightHint: loadForReps(load, reps, min) || null, from, today };
+}
+
+/** Advice for every set; null where there is nothing to say (warm-ups, drop sets, no history, no target). */
+export function adviseSets(type: ExerciseType, sets: PlannedSet[], previous: SetValues[]): (SetAdvice | null)[] {
+  if (type !== 'weight_reps' && type !== 'weighted_bodyweight' && type !== 'reps_only') return sets.map(() => null);
+  const prev = alignPrevious(sets.map((s) => s.type), previous);
+  let last: SetValues | null = null; // the latest working set done today
+  return sets.map((s, i) => {
+    if (s.type === 'warmup' || s.type === 'drop') return null;
+    if (s.done) {
+      last = s.done;
+      return null;
+    }
+    if (!s.target) return null;
+    const min = s.target.reps;
+    const max = s.target.repsMax ?? min;
+    // today's result beats last session's: a set that missed the range (or ran past it) changes the next ones
+    if (type !== 'reps_only' && min !== null && max !== null && last?.weightKg && last.reps !== null) {
+      const planned = s.weightKg ?? prev[i]?.weightKg ?? s.target.weightKg ?? last.weightKg;
+      if ((last.reps < min && planned >= last.weightKg) || (last.reps > max && planned <= last.weightKg)) return judge(type, s.target, last.weightKg, last.reps, true);
+    }
+    const p = prev[i];
+    const a = p && p.reps !== null ? judge(type, s.target, p.weightKg, p.reps, false) : null;
+    // the heavier load turned out to be too much today: stay at last session's weight
+    if (a?.weight === 'up' && min !== null && last?.weightKg && last.reps !== null && last.reps < min) return { ...a, weight: 'same', reps: 'up', goal: a.from.reps + 1 };
+    return a;
+  });
 }
 
 /**
- * Double progression (the rule Hevy Trainer, StrongLifts and Boostcamp use): when every working set of the
- * last session reached the top of the rep range at the working weight, it is time to add weight.
- * Like Hevy, we only signal the direction — the lifter picks the new load.
+ * Values used when a set is ticked with empty inputs (and shown greyed-out as hints): last session's weight
+ * and the routine's rep target. `typedWeight` is the weight already entered for this set today.
  */
-export function suggestProgression(targets: (SetValues | null | undefined)[], previous: SetValues[]): ProgressionHint | null {
-  const range = targets.find((t) => t && t.type !== 'warmup' && t.repsMax);
-  if (!range?.repsMax) return null;
-  const prev = working(previous).filter((s) => s.reps !== null);
-  if (prev.length === 0) return null;
-  const top = Math.max(...prev.map((s) => s.weightKg ?? 0));
-  if (top <= 0) return null;
-  const atTop = prev.filter((s) => (s.weightKg ?? 0) >= top);
-  if (!atTop.every((s) => (s.reps ?? 0) >= range.repsMax!)) return null;
-  return { repsMax: range.repsMax, repsMin: range.reps };
-}
-
-/**
- * Values used when a set is ticked with empty inputs (and shown greyed-out as hints):
- * last session's weight, the routine's rep target and the progression suggestion.
- */
-export function fillFor(target: SetValues | null | undefined, prev: SetValues | undefined, suggestion: ProgressionHint | null): SetValues | null {
+export function fillFor(target: SetValues | null | undefined, prev: SetValues | undefined, typedWeight: number | null = null): SetValues | null {
   if (!target) return prev ?? null;
-  const isWorking = target.type !== 'warmup';
-  const bump = isWorking && suggestion;
   let reps = target.reps;
-  if (target.repsMax && target.reps !== null) {
-    reps = bump || prev?.reps == null ? target.reps : Math.min(target.repsMax, Math.max(target.reps, prev.reps));
+  if (target.repsMax && target.reps !== null && prev?.reps != null) {
+    const change = typedWeight === null || prev.weightKg === null ? 0 : typedWeight - prev.weightKg;
+    if (change === 0) reps = prev.reps; // the same weight: the same reps as last time
+    else if (change < 0) reps = Math.min(target.repsMax, Math.max(target.reps, prev.reps));
   } else if (reps === null) reps = prev?.reps ?? null;
   return {
     type: target.type,

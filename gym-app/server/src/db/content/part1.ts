@@ -214,7 +214,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
       'Zapominanie o ustawieniu ograniczników — brak zabezpieczenia przy upadku mięśniowym.',
     ],
     tips: [
-      'Ustaw ograniczniki tuż nad klatką, aby bezpiecznie trenować do upadku.',
+      'Ustaw ograniczniki tuż poniżej najniższej pozycji sztangi, aby bezpiecznie trenować do upadku.',
       'Suwnica stabilizuje ruch, więc możesz skupić się na czuciu klatki.',
     ],
   },

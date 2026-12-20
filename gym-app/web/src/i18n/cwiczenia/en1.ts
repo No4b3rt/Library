@@ -249,7 +249,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
         'Forgetting to set the safety stops — no protection if you reach muscular failure.',
       ],
       tips: [
-        'Set the safety stops just above your chest so you can safely train to failure.',
+        'Set the safety stops just below the lowest position of the bar so you can safely train to failure.',
         'The Smith machine stabilizes the movement, so you can focus on feeling your chest work.',
       ],
     },

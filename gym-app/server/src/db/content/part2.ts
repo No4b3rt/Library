@@ -3,11 +3,11 @@ import type { ExerciseContent } from './types.js';
 export const contentPart2: Record<string, ExerciseContent> = {
   'shoulder-press-machine': {
     steps: [
-      'Ustaw wysokość siedziska tak, aby uchwyty znalazły się na wysokości barków lub nieco niżej.',
+      'Ustaw wysokość siedziska tak, aby uchwyty znalazły się między wysokością barków a uszu.',
       'Usiądź, oprzyj plecy i głowę o oparcie, a stopy postaw płasko na podłodze.',
       'Chwyć uchwyty, łokcie trzymaj lekko z przodu tułowia, nie w jednej linii z barkami.',
       'Z wydechem wypchnij uchwyty w górę, aż ramiona prawie się wyprostują.',
-      'Z wdechem powoli opuść uchwyty do wysokości barków, zachowując napięcie mięśni.',
+      'Z wdechem powoli opuść uchwyty do pozycji wyjściowej, zachowując napięcie mięśni.',
     ],
     mistakes: [
       'Odrywanie pleców od oparcia — zamienia ruch w wyciskanie skośne i obciąża odcinek lędźwiowy.',

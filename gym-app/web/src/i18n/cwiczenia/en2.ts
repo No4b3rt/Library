@@ -5,11 +5,11 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Shoulder Press (Machine)',
     content: {
       steps: [
-        'Set the seat height so the handles are at shoulder level or slightly below.',
+        'Set the seat height so the handles are between shoulder and ear height.',
         'Sit down, rest your back and head against the pad, and plant your feet flat on the floor.',
         'Grip the handles and keep your elbows slightly in front of your torso, not in line with your shoulders.',
         'Exhale and press the handles up until your arms are almost straight.',
-        'Inhale and slowly lower the handles to shoulder height, keeping your muscles under tension.',
+        'Inhale and slowly lower the handles to the starting position, keeping your muscles under tension.',
       ],
       mistakes: [
         'Lifting your back off the pad — turns the movement into an incline press and loads the lower back.',

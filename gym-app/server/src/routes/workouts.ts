@@ -2,14 +2,15 @@ import type { FastifyInstance } from 'fastify';
 import { BIG_BODY } from '../lib/limity.js';
 import { z } from 'zod';
 import { and, asc, desc, eq, inArray, lt } from 'drizzle-orm';
-import { exercises, workoutExercises, workouts, workoutSets } from '../db/schema.js';
+import { exercises, users, workoutExercises, workouts, workoutSets } from '../db/schema.js';
 import { HttpError, parse, uuidParam } from '../lib/http.js';
-import { assertExercisesVisible, loadUserSets } from '../lib/queries.js';
-import { computeRecords, setVolume, type RecordKind } from '../lib/records.js';
+import { assertExercisesVisible, loadUserSets, saveBodyweight } from '../lib/queries.js';
+import { bodyLoad, computeRecords, setVolume, type RecordKind } from '../lib/records.js';
 import type { DB } from '../db/index.js';
 
 const num = z.number().finite().min(0).max(100000).nullable().default(null);
 const setTypes = ['normal', 'warmup', 'drop', 'failure'] as const;
+export const bodyweight = z.number().min(25, 'waga ciała: od 25 do 350 kg').max(350, 'waga ciała: od 25 do 350 kg').nullable();
 
 export const workoutBody = z
   .object({
@@ -18,6 +19,8 @@ export const workoutBody = z
     routineId: z.uuid().nullable().default(null),
     startedAt: z.coerce.date(),
     endedAt: z.coerce.date(),
+    /** body weight given during this workout; without it the one from the profile is used */
+    bodyweightKg: bodyweight.optional(),
     exercises: z
       .array(
         z.object({
@@ -51,19 +54,23 @@ export async function saveWorkout(db: DB, userId: string, body: z.infer<typeof w
   await assertExercisesVisible(db, userId, body.exercises.map((e) => e.exerciseId));
   return db.transaction(async (tx) => {
     const values = { name: body.name, notes: body.notes, routineId: body.routineId, startedAt: body.startedAt, endedAt: body.endedAt };
+    const given = body.bodyweightKg ?? null;
+    const [user] = await tx.select({ bodyweightKg: users.bodyweightKg }).from(users).where(eq(users.id, userId)).limit(1);
     let workoutId = id;
     if (workoutId) {
       const updated = await tx
         .update(workouts)
-        .set(values)
+        .set(given === null ? values : { ...values, bodyweightKg: given })
         .where(and(eq(workouts.id, workoutId), eq(workouts.userId, userId)))
         .returning({ id: workouts.id });
       if (updated.length === 0) throw new HttpError(404, 'Nie znaleziono treningu');
       await tx.delete(workoutExercises).where(eq(workoutExercises.workoutId, workoutId));
     } else {
-      const [created] = await tx.insert(workouts).values({ ...values, userId }).returning({ id: workouts.id });
+      const [created] = await tx.insert(workouts).values({ ...values, userId, bodyweightKg: given ?? user?.bodyweightKg ?? null }).returning({ id: workouts.id });
       workoutId = created.id;
     }
+    // typed in without a connection: the profile learns it together with the workout (correcting an old workout does not change it)
+    if (given !== null && (id ? !user?.bodyweightKg : given !== user?.bodyweightKg)) await saveBodyweight(tx, userId, given);
     const inserted = await tx
       .insert(workoutExercises)
       .values(body.exercises.map((e, position) => ({ workoutId: workoutId!, exerciseId: e.exerciseId, notes: e.notes, supersetGroup: e.supersetGroup, position })))
@@ -110,13 +117,14 @@ async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
     const exs = wes
       .filter((we) => we.workoutId === w.id)
       .map((we) => {
+        const bodyKg = bodyLoad(we.type, we.slug, w.bodyweightKg);
         const exSets = sets
           .filter((s) => s.workoutExerciseId === we.id)
           .map((s) => {
             const rec: RecordKind[] = records.get(s.id) ?? [];
             if (s.completed) {
               setCount++;
-              if (s.type !== 'warmup') volumeKg += setVolume({ exerciseType: we.type, ...s });
+              if (s.type !== 'warmup') volumeKg += setVolume({ exerciseType: we.type, bodyKg, ...s });
             }
             prCount += rec.length;
             return { id: s.id, type: s.type, weightKg: s.weightKg, reps: s.reps, durationS: s.durationS, distanceM: s.distanceM, rpe: s.rpe, completed: s.completed, records: rec };
@@ -143,6 +151,7 @@ async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
       endedAt: w.endedAt,
       durationS: Math.round((w.endedAt.getTime() - w.startedAt.getTime()) / 1000),
       volumeKg: Math.round(volumeKg * 10) / 10,
+      bodyweightKg: w.bodyweightKg,
       setCount,
       prCount,
       exercises: exs,

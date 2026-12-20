@@ -6,14 +6,22 @@ export type BestValues = Partial<Record<RecordKind, number>>;
 /** Most interesting first: this one is the headline when a set breaks several records at once. */
 const ORDER: RecordKind[] = ['weight', 'e1rm', 'set_volume', 'reps', 'distance', 'duration'];
 
-/** Same values as recordValues in server/src/lib/records.ts (checked by server/test/rekordy.test.ts). */
-export function recordValues(type: ExerciseType, s: SetValues): BestValues {
+/**
+ * Same values as recordValues in server/src/lib/records.ts (checked by server/test/rekordy.test.ts).
+ * `bodyKg`: body weight moved in every rep, see lib/bodyweight.ts.
+ */
+export function recordValues(type: ExerciseType, s: SetValues, bodyKg: number | null = null): BestValues {
   const w = s.weightKg ?? 0;
   const r = s.reps ?? 0;
+  const load = w + (type === 'weighted_bodyweight' ? (bodyKg ?? 0) : 0);
   switch (type) {
     case 'weight_reps':
     case 'weighted_bodyweight':
-      return w > 0 && r > 0 ? { reps: r, weight: w, e1rm: r === 1 ? w : w * (1 + Math.min(r, 15) / 30), set_volume: w * r } : { reps: r };
+      return {
+        reps: r,
+        ...(w > 0 && r > 0 ? { weight: w } : {}),
+        ...(load > 0 && r > 0 ? { e1rm: r === 1 ? load : load * (1 + Math.min(r, 15) / 30), set_volume: load * r } : {}),
+      };
     case 'reps_only':
       return { reps: r };
     case 'duration':
@@ -29,14 +37,14 @@ const beats = (value: number | undefined, than: number | undefined): value is nu
  * Records standing in today's workout, by set id — marked like the server marks them once the workout is saved:
  * only against earlier workouts, only the best set of each kind, never a warm-up or a first-ever session.
  */
-export function todaysRecords(type: ExerciseType, done: { id: string; values: SetValues }[], best: BestValues | undefined): Map<string, RecordKind[]> {
+export function todaysRecords(type: ExerciseType, done: { id: string; values: SetValues }[], best: BestValues | undefined, bodyKg: number | null = null): Map<string, RecordKind[]> {
   const out = new Map<string, RecordKind[]>();
   if (!best) return out;
   for (const kind of ORDER) {
     let top: { id: string; value: number } | null = null;
     for (const s of done) {
       if (s.values.type === 'warmup') continue;
-      const value = recordValues(type, s.values)[kind];
+      const value = recordValues(type, s.values, bodyKg)[kind];
       if (beats(value, top?.value ?? best[kind])) top = { id: s.id, value };
     }
     if (top) out.set(top.id, [...(out.get(top.id) ?? []), kind]);
@@ -52,10 +60,10 @@ export interface NewRecord {
 }
 
 /** What the set just ticked has beaten: earlier workouts and everything done so far today. */
-export function newRecords(type: ExerciseType, set: SetValues, doneBefore: SetValues[], best: BestValues | undefined): NewRecord[] {
+export function newRecords(type: ExerciseType, set: SetValues, doneBefore: SetValues[], best: BestValues | undefined, bodyKg: number | null = null): NewRecord[] {
   if (!best || set.type === 'warmup') return [];
-  const values = recordValues(type, set);
-  const today = doneBefore.filter((s) => s.type !== 'warmup').map((s) => recordValues(type, s));
+  const values = recordValues(type, set, bodyKg);
+  const today = doneBefore.filter((s) => s.type !== 'warmup').map((s) => recordValues(type, s, bodyKg));
   return ORDER.flatMap((kind) => {
     if (best[kind] === undefined) return [];
     const before = Math.max(best[kind], ...today.map((t) => t[kind] ?? 0));

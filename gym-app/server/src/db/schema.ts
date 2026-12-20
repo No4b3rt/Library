@@ -38,6 +38,9 @@ export const users = pgTable(
     passwordHash: text('password_hash').notNull(),
     displayName: text('display_name').notNull(),
     defaultRestSeconds: integer('default_rest_seconds').notNull().default(90),
+    /** Current body weight: part of the load in pull-ups, dips… (null = not given yet) */
+    bodyweightKg: real('bodyweight_kg'),
+    bodyweightAt: timestamp('bodyweight_at', { withTimezone: true }),
     /** Answers from the onboarding questionnaire; null until completed or skipped. */
     profile: jsonb('profile').$type<TrainingProfile>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -193,6 +196,8 @@ export const workouts = pgTable(
     notes: text('notes').notNull().default(''),
     startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
     endedAt: timestamp('ended_at', { withTimezone: true }).notNull(),
+    /** Body weight on that day, so that later changes do not rewrite old results. */
+    bodyweightKg: real('bodyweight_kg'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('workouts_user_started_idx').on(t.userId, t.startedAt)],

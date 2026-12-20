@@ -12,6 +12,9 @@ export interface User {
   email: string;
   displayName: string;
   defaultRestSeconds: number;
+  /** missing in a copy of the user remembered by an older version */
+  bodyweightKg?: number | null;
+  bodyweightAt?: string | null;
   createdAt: string;
   profile: TrainingProfile | null;
 }
@@ -134,6 +137,8 @@ export interface Workout {
   endedAt: string;
   durationS: number;
   volumeKg: number;
+  /** body weight on that day, counted in pull-ups and dips */
+  bodyweightKg: number | null;
   setCount: number;
   prCount: number;
   exercises: {
@@ -156,6 +161,7 @@ export interface WorkoutInput {
   routineId: string | null;
   startedAt: string;
   endedAt: string;
+  bodyweightKg?: number;
   exercises: { exerciseId: string; notes: string; supersetGroup: number | null; sets: (SetValues & { rpe: number | null; completed: boolean })[] }[];
 }
 
@@ -469,7 +475,7 @@ export const api = {
   sessions: () => request<Sesja[]>('GET', '/auth/sesje'),
   deleteSession: (id: string) => request<unknown>('DELETE', `/auth/sesje/${encodeURIComponent(id)}`),
   deleteAccount: (password: string) => request<unknown>('DELETE', '/me', { password }),
-  updateMe: (patch: Partial<Pick<User, 'displayName' | 'defaultRestSeconds'>>) => request<User>('PATCH', '/me', patch),
+  updateMe: (patch: Partial<Pick<User, 'displayName' | 'defaultRestSeconds' | 'bodyweightKg'>>) => request<User>('PATCH', '/me', patch),
 
   // serwer sortuje po polskiej nazwie — po angielsku lista ma być alfabetyczna według angielskich nazw
   exercises: () =>

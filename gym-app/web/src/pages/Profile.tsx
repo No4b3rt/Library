@@ -1,7 +1,8 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Me, type Sesja, type Stats, type WhoopAktywnosc } from '../lib/api';
-import { fmtClock, fmtDuration, fmtNum, fmtShortDate, fmtVolume, plural } from '../lib/format';
+import { fmtClock, fmtDuration, fmtNum, fmtShortDate, fmtVolume, numToInput, parseNum, plural } from '../lib/format';
+import { validBodyweight } from '../lib/bodyweight';
 import { muscle } from '../lib/labels';
 import { toast, useMe } from '../lib/hooks';
 import { BarChart } from '../components/Charts';
@@ -208,9 +209,14 @@ function Settings() {
   const qc = useQueryClient();
   const [name, setName] = useState(me?.displayName ?? '');
   const [rest, setRest] = useState(me?.defaultRestSeconds ?? 90);
+  const [weight, setWeight] = useState(numToInput(me?.bodyweightKg));
+  const kg = parseNum(weight);
+  const weightOk = weight.trim() === '' || validBodyweight(kg);
+  const weightChanged = kg !== (me?.bodyweightKg ?? null);
   const save = useMutation({
-    mutationFn: () => api.updateMe({ displayName: name, defaultRestSeconds: rest }),
+    mutationFn: () => api.updateMe({ displayName: name, defaultRestSeconds: rest, ...(weightChanged ? { bodyweightKg: kg } : {}) }),
     onSuccess: (u) => {
+      if (weightChanged) ['workouts', 'workout', 'stats', 'records', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
       qc.setQueryData<Me>(['me'], (old) => ({ ...old, ...u }));
       toast(t('Zapisano ustawienia'));
     },
@@ -228,8 +234,14 @@ function Settings() {
           {[0, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300].map((s) => <option key={s} value={s}>{s ? fmtClock(s) : t('Wyłączony')}</option>)}
         </select>
       </div>
+      <div className="field">
+        <label htmlFor="s-weight">{t('Waga ciała (kg)')}</label>
+        <input id="s-weight" className="input" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} autoComplete="off" />
+        <span className="tiny muted">{t('Doliczana do ciężaru w podciąganiu, dipach i wyprostach tułowia.')}</span>
+      </div>
+      {!weightOk && <p className="error" style={{ margin: 0 }}>{t('Wpisz wagę od 25 do 350 kg.')}</p>}
       {save.error && <p className="error">{save.error.message}</p>}
-      <button className="btn block" disabled={save.isPending || !name.trim()}>{t('Zapisz ustawienia')}</button>
+      <button className="btn block" disabled={save.isPending || !name.trim() || !weightOk}>{t('Zapisz ustawienia')}</button>
     </form>
   );
 }

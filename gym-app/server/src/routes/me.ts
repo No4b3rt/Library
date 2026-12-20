@@ -5,7 +5,9 @@ import { users } from '../db/schema.js';
 import { HttpError, parse } from '../lib/http.js';
 import { AKCJE, accountFailure, lockedFor, zapiszDziennik } from '../lib/auth.js';
 import { clientIp } from '../lib/limity.js';
+import { saveBodyweight } from '../lib/queries.js';
 import { AUTH_BODY, publicUser } from './auth.js';
+import { bodyweight } from './workouts.js';
 
 export async function meRoutes(app: FastifyInstance) {
   const { db, auth, limits, config } = app;
@@ -14,10 +16,18 @@ export async function meRoutes(app: FastifyInstance) {
       z.object({
         displayName: z.string().trim().min(1).max(60).optional(),
         defaultRestSeconds: z.number().int().min(0).max(900).optional(),
+        bodyweightKg: bodyweight.optional(),
       }),
       req.body,
     );
-    const [user] = await db.update(users).set(body).where(eq(users.id, req.userId)).returning();
+    const { bodyweightKg, ...rest } = body;
+    const user = await db.transaction(async (tx) => {
+      if (bodyweightKg) await saveBodyweight(tx, req.userId, bodyweightKg);
+      else if (bodyweightKg === null) await tx.update(users).set({ bodyweightKg: null, bodyweightAt: null }).where(eq(users.id, req.userId));
+      if (Object.keys(rest).length) await tx.update(users).set(rest).where(eq(users.id, req.userId));
+      return (await tx.select().from(users).where(eq(users.id, req.userId)).limit(1))[0];
+    });
+    if (!user) throw new HttpError(401, 'Nie zalogowano');
     return publicUser(user);
   });
 

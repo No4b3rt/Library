@@ -38,12 +38,15 @@ export function alignPrevious(types: SetValues['type'][], previous: SetValues[])
   return types.map((type) => (type === 'warmup' ? warmups[w++] : working[n++]));
 }
 
-/** Load for `reps` reps, predicted from a set done with another number of reps (Epley), rounded down to 0.5 kg. */
-export function loadForReps(weightKg: number, done: number, reps: number): number {
-  return Math.floor(((weightKg * (1 + done / 30)) / (1 + reps / 30)) * 2) / 2;
+/**
+ * Load for `reps` reps, predicted from a set done with another number of reps (Epley), rounded down to 0.5 kg.
+ * `bodyKg` is lifted too (pull-ups, dips), but only the added weight can change.
+ */
+export function loadForReps(weightKg: number, done: number, reps: number, bodyKg = 0): number {
+  return Math.max(0, Math.floor((((weightKg + bodyKg) * (1 + done / 30)) / (1 + reps / 30) - bodyKg) * 2) / 2);
 }
 
-function judge(type: ExerciseType, target: SetValues, weightKg: number | null, reps: number, today: boolean): SetAdvice | null {
+function judge(type: ExerciseType, target: SetValues, weightKg: number | null, reps: number, today: boolean, bodyKg: number): SetAdvice | null {
   const min = target.reps;
   if (min === null || min <= 0) return null;
   const max = target.repsMax ?? min;
@@ -57,11 +60,11 @@ function judge(type: ExerciseType, target: SetValues, weightKg: number | null, r
   if (load <= 0) return { weight: 'same', reps: 'up', goal: min, weightHint: null, from, today };
   // fatigue goes on building up within a workout, so the sets left today aim for the middle of the range
   const aim = today ? Math.round((min + max) / 2) : min;
-  return { weight: 'down', reps: 'up', goal: min, weightHint: loadForReps(load, reps, aim) || null, from, today };
+  return { weight: 'down', reps: 'up', goal: min, weightHint: loadForReps(load, reps, aim, bodyKg) || null, from, today };
 }
 
 /** Advice for every set; null where there is nothing to say (warm-ups, drop sets, no history, no target). */
-export function adviseSets(type: ExerciseType, sets: PlannedSet[], previous: SetValues[]): (SetAdvice | null)[] {
+export function adviseSets(type: ExerciseType, sets: PlannedSet[], previous: SetValues[], bodyKg = 0): (SetAdvice | null)[] {
   if (type !== 'weight_reps' && type !== 'weighted_bodyweight' && type !== 'reps_only') return sets.map(() => null);
   const prev = alignPrevious(sets.map((s) => s.type), previous);
   let last: SetValues | null = null; // the latest working set done today
@@ -77,10 +80,10 @@ export function adviseSets(type: ExerciseType, sets: PlannedSet[], previous: Set
     // today's result beats last session's: a set that missed the range (or ran past it) changes the next ones
     if (type !== 'reps_only' && min !== null && max !== null && last?.weightKg && last.reps !== null) {
       const planned = s.weightKg ?? prev[i]?.weightKg ?? s.target.weightKg ?? last.weightKg;
-      if ((last.reps < min && planned >= last.weightKg) || (last.reps > max && planned <= last.weightKg)) return judge(type, s.target, last.weightKg, last.reps, true);
+      if ((last.reps < min && planned >= last.weightKg) || (last.reps > max && planned <= last.weightKg)) return judge(type, s.target, last.weightKg, last.reps, true, bodyKg);
     }
     const p = prev[i];
-    const a = p && p.reps !== null ? judge(type, s.target, p.weightKg, p.reps, false) : null;
+    const a = p && p.reps !== null ? judge(type, s.target, p.weightKg, p.reps, false, bodyKg) : null;
     // the heavier load turned out to be too much today: stay at last session's weight
     if (a?.weight === 'up' && min !== null && last?.weightKg && last.reps !== null && last.reps < min) return { ...a, weight: 'same', reps: 'up', goal: a.from.reps + 1 };
     return a;

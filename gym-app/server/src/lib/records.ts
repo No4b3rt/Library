@@ -9,11 +9,26 @@ export interface SetLike {
   exerciseType: ExerciseType;
   type: SetType;
   weightKg: number | null;
+  /** body weight moved in every rep (weighted_bodyweight only); missing = unknown, only the added weight counts */
+  bodyKg?: number | null;
   reps: number | null;
   durationS: number | null;
   distanceM: number | null;
   completed: boolean;
 }
+
+/** Exercises where only a part of the body goes up: the trunk, arms and head are about 2/3 of the body weight. */
+const BODY_SHARE: Record<string, number> = { 'back-extension': 0.67 };
+
+/** How much of the body weight one rep lifts. Same as bodyLoad in web/src/lib/bodyweight.ts (checked by server/test/masa-ciala.test.ts). */
+export function bodyLoad(type: ExerciseType, slug: string | null | undefined, bodyweightKg: number | null | undefined): number | null {
+  if (type !== 'weighted_bodyweight' || !bodyweightKg) return null;
+  return Math.round(bodyweightKg * (BODY_SHARE[slug ?? ''] ?? 1) * 10) / 10;
+}
+
+/** The whole weight lifted in one rep: what was put on plus, in pull-ups and dips, the body itself. */
+export const totalLoad = (set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'bodyKg'>): number =>
+  (set.weightKg ?? 0) + (set.exerciseType === 'weighted_bodyweight' ? (set.bodyKg ?? 0) : 0);
 
 /** Epley formula. Only meaningful for reps in 1..15; returns the weight for 1 rep. */
 export function estimate1RM(weightKg: number, reps: number): number {
@@ -23,17 +38,19 @@ export function estimate1RM(weightKg: number, reps: number): number {
 }
 
 /** Which record kinds count for a given exercise type, and the value of a set for each kind. */
-export function recordValues(set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'reps' | 'durationS' | 'distanceM'>): Partial<Record<RecordKind, number>> {
+export function recordValues(set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'bodyKg' | 'reps' | 'durationS' | 'distanceM'>): Partial<Record<RecordKind, number>> {
   const w = set.weightKg ?? 0;
   const r = set.reps ?? 0;
   switch (set.exerciseType) {
     case 'weight_reps':
     case 'weighted_bodyweight': {
       const out: Partial<Record<RecordKind, number>> = { reps: r };
-      if (w > 0 && r > 0) {
-        out.weight = w;
-        out.e1rm = estimate1RM(w, r);
-        out.set_volume = w * r;
+      const load = totalLoad(set);
+      // the heaviest weight stays the added one ("+10 kg"); 1RM and volume take the whole load
+      if (w > 0 && r > 0) out.weight = w;
+      if (load > 0 && r > 0) {
+        out.e1rm = estimate1RM(load, r);
+        out.set_volume = load * r;
       }
       return out;
     }
@@ -46,10 +63,10 @@ export function recordValues(set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'r
   }
 }
 
-/** Volume (kg) contributed by a set: weight × reps for weighted exercises. */
-export function setVolume(set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'reps' | 'type'>): number {
+/** Volume (kg) contributed by a set: the whole load × reps for weighted exercises. */
+export function setVolume(set: Pick<SetLike, 'exerciseType' | 'weightKg' | 'bodyKg' | 'reps' | 'type'>): number {
   if (set.exerciseType !== 'weight_reps' && set.exerciseType !== 'weighted_bodyweight') return 0;
-  return (set.weightKg ?? 0) * (set.reps ?? 0);
+  return totalLoad(set) * (set.reps ?? 0);
 }
 
 /**

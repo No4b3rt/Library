@@ -155,6 +155,20 @@ export const slownik: Record<string, string> = {
   'W Stravie: otwórz aktywność, wybierz edycję i dodaj ten obraz jako zdjęcie.': 'In Strava: open the activity, choose edit and add this image as a photo.',
   'Podniesiony ciężar': 'Volume lifted',
   'Zapisane w TANQ': 'Logged with TANQ',
+
+  // masa ciała w podciąganiu i dipach
+  'Ile ważysz?': 'What do you weigh?',
+  'Ile teraz ważysz?': 'What do you weigh now?',
+  'W podciąganiu i dipach podnosisz też siebie. Podaj swoją wagę, a doliczę ją do dołożonych kilogramów.': 'In pull-ups and dips you lift yourself too. Enter your body weight and it will be counted together with the added weight.',
+  'Waga ciała (kg)': 'Body weight (kg)',
+  'Wpisz wagę od 25 do 350 kg.': 'Enter a weight from 25 to 350 kg.',
+  'Zapisz wagę': 'Save weight',
+  'Nie teraz': 'Not now',
+  'Twoja waga: {kg}': 'Body weight: {kg}',
+  'Podaj swoją wagę': 'Add your body weight',
+  'Objętość razem z wagą ciała ({kg}).': 'Volume includes your body weight ({kg}).',
+  '1RM i objętość razem z wagą ciała, jeśli jest podana.': '1RM and volume include your body weight when it is known.',
+  'Doliczana do ciężaru w podciąganiu, dipach i wyprostach tułowia.': 'Added to the load in pull-ups, dips and back extensions.',
 };
 
 /** Wzory dla tekstów ze zmienną częścią (np. komunikaty serwera): [wyrażenie, zamiana z $1…]. */

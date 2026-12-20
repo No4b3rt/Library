@@ -1,8 +1,8 @@
 import { and, asc, eq, inArray, isNull, or } from 'drizzle-orm';
 import type { DB } from '../db/index.js';
-import { exercises, workoutExercises, workouts, workoutSets } from '../db/schema.js';
+import { exercises, users, workoutExercises, workouts, workoutSets } from '../db/schema.js';
 import { HttpError } from './http.js';
-import type { SetLike } from './records.js';
+import { bodyLoad, type SetLike } from './records.js';
 
 export const visibleExercises = (userId: string) => or(isNull(exercises.userId), eq(exercises.userId, userId));
 
@@ -40,6 +40,8 @@ export async function loadUserSets(db: DB, userId: string, exerciseIds?: string[
       exerciseId: workoutExercises.exerciseId,
       exercisePosition: workoutExercises.position,
       exerciseType: exercises.type,
+      slug: exercises.slug,
+      bodyweightKg: workouts.bodyweightKg,
       position: workoutSets.position,
       type: workoutSets.type,
       weightKg: workoutSets.weightKg,
@@ -55,5 +57,14 @@ export async function loadUserSets(db: DB, userId: string, exerciseIds?: string[
     .innerJoin(exercises, eq(workoutExercises.exerciseId, exercises.id))
     .where(where)
     .orderBy(asc(workouts.startedAt), asc(workouts.id), asc(workoutExercises.position), asc(workoutSets.position));
-  return rows;
+  return rows.map(({ slug, bodyweightKg, ...s }) => ({ ...s, bodyKg: bodyLoad(s.exerciseType, slug, bodyweightKg) }));
+}
+
+/**
+ * Saves the current body weight. Workouts from before it was known get it too, so that old and new
+ * pull-ups are measured the same way; workouts that already have a weight keep it.
+ */
+export async function saveBodyweight(db: Pick<DB, 'update'>, userId: string, bodyweightKg: number): Promise<void> {
+  await db.update(users).set({ bodyweightKg, bodyweightAt: new Date() }).where(eq(users.id, userId));
+  await db.update(workouts).set({ bodyweightKg }).where(and(eq(workouts.userId, userId), isNull(workouts.bodyweightKg)));
 }

@@ -126,7 +126,7 @@ export function ExerciseDetail() {
           <div className="chips">
             {RANGES.map((r, i) => <button key={r.label} className={`chip${i === range ? ' active' : ''}`} onClick={() => setRange(i)}>{r.label}</button>)}
           </div>
-          <p className="tiny muted" style={{ margin: 0 }}>{t('Rodzaj zapisu: {typ}. Szacowany 1RM wg wzoru Epleya, liczony z serii roboczych.', { typ: exerciseTypeLabels[ex.type] })}</p>
+          <p className="tiny muted" style={{ margin: 0 }}>{t('Rodzaj zapisu: {typ}. Szacowany 1RM wg wzoru Epleya, liczony z serii roboczych.', { typ: exerciseTypeLabels[ex.type] })}{ex.type === 'weighted_bodyweight' && ` ${t('1RM i objętość razem z wagą ciała, jeśli jest podana.')}`}</p>
         </div>
       )}
 

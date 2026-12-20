@@ -11,6 +11,8 @@ export const publicUser = (u: typeof users.$inferSelect) => ({
   email: u.email,
   displayName: u.displayName,
   defaultRestSeconds: u.defaultRestSeconds,
+  bodyweightKg: u.bodyweightKg,
+  bodyweightAt: u.bodyweightAt,
   profile: u.profile,
   createdAt: u.createdAt,
 });

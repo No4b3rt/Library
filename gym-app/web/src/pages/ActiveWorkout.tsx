@@ -1,13 +1,15 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api, type Routine, type SetType, type SetValues } from '../lib/api';
+import { api, type Me, type Routine, type SetType, type SetValues } from '../lib/api';
 import {
   getActiveWorkout, setHasData, toSetValues, toWorkoutInput, useActiveWorkout, workoutActions,
   type ActiveExercise, type ActiveSet, type ActiveWorkout as AW,
 } from '../lib/activeWorkout';
 import { clockToInput, fmtClock, fmtDuration, fmtSet, fmtVolume, numToInput, parseNum } from '../lib/format';
 import { toast, useMe, useNow } from '../lib/hooks';
+import { bodyLoad, bodyweightOutdated } from '../lib/bodyweight';
+import { BodyweightSheet } from '../components/BodyweightSheet';
 import { columnsFor, setLabels } from '../components/SetsTable';
 import { ActionSheet, Confirm, Sheet } from '../components/Sheet';
 import { ExercisePicker } from '../components/ExercisePicker';
@@ -37,15 +39,17 @@ function scrollToExercise(key: string) {
   }, 400);
 }
 
-export function liveTotals(w: AW) {
+/** `bodyweightKg` counts as lifted in pull-ups, dips… */
+export function liveTotals(w: AW, bodyweightKg: number | null) {
   let volume = 0;
   let sets = 0;
   for (const e of w.exercises) {
+    const body = bodyLoad(e.type, e.slug, bodyweightKg) ?? 0;
     for (const s of e.sets) {
       if (!s.completed) continue;
       sets++;
       const v = toSetValues(e.type, s);
-      if (s.type !== 'warmup' && (e.type === 'weight_reps' || e.type === 'weighted_bodyweight')) volume += (v.weightKg ?? 0) * (v.reps ?? 0);
+      if (s.type !== 'warmup' && (e.type === 'weight_reps' || e.type === 'weighted_bodyweight')) volume += ((v.weightKg ?? 0) + body) * (v.reps ?? 0);
     }
   }
   return { volume, sets };
@@ -58,6 +62,8 @@ export function ActiveWorkout() {
   const [picker, setPicker] = useState<null | { replaceKey?: string }>(null);
   const [finishing, setFinishing] = useState(false);
   const [discarding, setDiscarding] = useState(false);
+  const [askWeight, setAskWeight] = useState<null | 'chip' | 'auto'>(null);
+  const qc = useQueryClient();
   const ids = useMemo(() => [...new Set(workout?.exercises.map((e) => e.exerciseId) ?? [])].sort(), [workout?.exercises]);
   const previous = useQuery({ queryKey: ['previous', ids], queryFn: () => api.previous(ids), enabled: ids.length > 0, staleTime: Infinity });
 
@@ -75,7 +81,23 @@ export function ActiveWorkout() {
   const elapsed = editing
     ? (new Date(workout.editingEndedAt!).getTime() - new Date(workout.startedAt).getTime()) / 1000
     : (now - new Date(workout.startedAt).getTime()) / 1000;
-  const totals = liveTotals(workout);
+  // a saved workout shows the weight it was saved with; a running one the weight given today or the last known one
+  const bodyweight = workout.bodyweightKg ?? me?.bodyweightKg ?? null;
+  const totals = liveTotals(workout, bodyweight);
+  const wantsWeight = !editing && !workout.bodyweightKg && !workout.bodyweightSkipped && me !== undefined && bodyweightOutdated(me);
+
+  const saveWeight = (kg: number) => {
+    setAskWeight(null);
+    workoutActions.setBodyweight(kg);
+    if (editing) return;
+    // without a connection the weight reaches the profile together with the workout
+    api.updateMe({ bodyweightKg: kg }).then(async (u) => {
+      // past workouts may have just got this weight: take the new bests before comparing today's sets with them
+      await qc.invalidateQueries({ queryKey: ['records'] });
+      qc.setQueryData<Me>(['me'], (old) => (old ? { ...old, ...u } : old));
+      ['workouts', 'workout', 'stats', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+    }, () => {});
+  };
 
   return (
     <div style={{ paddingBottom: 90 }}>
@@ -112,6 +134,11 @@ export function ActiveWorkout() {
             editing={editing}
             best={editing ? undefined : best.data?.[ex.exerciseId]}
             onRecord={setRecord}
+            bodyweight={bodyweight}
+            // until the server knows the weight, its best results are without it
+            recordsWithBody={Boolean(me?.bodyweightKg)}
+            onBodyweight={() => setAskWeight('chip')}
+            onBodySetDone={() => wantsWeight && setAskWeight('auto')}
             onReplace={() => setPicker({ replaceKey: ex.key })}
           />
         ))}
@@ -144,7 +171,15 @@ export function ActiveWorkout() {
           onClose={() => setDiscarding(false)}
         />
       )}
-      {finishing && <FinishSheet workout={workout} routine={routineId ? routine.data : undefined} defaultRest={defaultRest} onClose={() => setFinishing(false)} />}
+      {askWeight && (
+        <BodyweightSheet
+          current={bodyweight}
+          onSave={saveWeight}
+          onSkip={askWeight === 'auto' ? () => { workoutActions.skipBodyweight(); setAskWeight(null); } : undefined}
+          onClose={() => { if (askWeight === 'auto') workoutActions.skipBodyweight(); setAskWeight(null); }}
+        />
+      )}
+      {finishing && <FinishSheet workout={workout} bodyweight={bodyweight} routine={routineId ? routine.data : undefined} defaultRest={defaultRest} onClose={() => setFinishing(false)} />}
     </div>
   );
 }
@@ -240,7 +275,7 @@ function adviceSummary(advice: (SetAdvice | null)[], labels: string[]): { kind: 
   return { kind: up.length ? 'up' : 'down', title: parts.join(' · ') };
 }
 
-function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRest, editing, best, onRecord, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; editing: boolean; best: BestValues | undefined; onRecord: (r: RecordNews) => void; onReplace: () => void }) {
+function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRest, editing, best, onRecord, bodyweight, recordsWithBody, onBodyweight, onBodySetDone, onReplace }: { ex: ActiveExercise; superset: ReturnType<typeof supersetInfo>; first: boolean; last: boolean; previous: SetValues[]; defaultRest: number; editing: boolean; best: BestValues | undefined; onRecord: (r: RecordNews) => void; bodyweight: number | null; recordsWithBody: boolean; onBodyweight: () => void; onBodySetDone: () => void; onReplace: () => void }) {
   const [menu, setMenu] = useState(false);
   const [restMenu, setRestMenu] = useState(false);
   const [setOptions, setSetOptions] = useState<ActiveSet | null>(null);
@@ -249,11 +284,13 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
   const labels = setLabels(ex.sets.map((s) => s.type));
   const rest = ex.restSeconds ?? defaultRest;
 
+  const bodyKg = bodyLoad(ex.type, ex.slug, bodyweight);
+  const recordBody = recordsWithBody ? bodyKg : null;
   const previous = alignPrevious(ex.sets.map((s) => s.type), lastSets);
   const advice = editing ? ex.sets.map(() => null) : adviseSets(ex.type, ex.sets.map((s) => {
     const v = toSetValues(ex.type, s);
     return { type: s.type, target: s.target, weightKg: v.weightKg, done: s.completed ? v : null };
-  }), lastSets);
+  }), lastSets, bodyKg ?? 0);
   const hint = adviceSummary(advice, labels);
   const [hintOpen, setHintOpen] = useState(false);
   /** What to show greyed-out (and fill on tick): last time's weight and the routine's rep target. */
@@ -268,7 +305,7 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
 
   // the same exercise can be in the workout twice: its sets compete with each other
   const doneToday = (w: AW | null) => (w?.exercises ?? []).filter((e) => e.exerciseId === ex.exerciseId).flatMap((e) => e.sets.filter((s) => s.completed && setHasData(e.type, s)).map((s) => ({ id: s.id, values: toSetValues(e.type, s) })));
-  const records = todaysRecords(ex.type, doneToday(getActiveWorkout()), best);
+  const records = todaysRecords(ex.type, doneToday(getActiveWorkout()), best, recordBody);
 
   const onCheck = (s: ActiveSet, i: number) => {
     const p = placeholderFor(s, i);
@@ -288,8 +325,9 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
     const completed = workoutActions.toggleSet(ex.key, s.id, p);
     if (completed) {
       const done = doneToday(getActiveWorkout());
-      const broken = newRecords(ex.type, done.find((d) => d.id === s.id)!.values, done.filter((d) => d.id !== s.id).map((d) => d.values), best);
+      const broken = newRecords(ex.type, done.find((d) => d.id === s.id)!.values, done.filter((d) => d.id !== s.id).map((d) => d.values), best, recordBody);
       if (broken.length) onRecord({ setId: s.id, exercise: ex.name, records: broken });
+      if (ex.type === 'weighted_bodyweight') onBodySetDone();
       navigator.vibrate?.(broken.length ? [60, 50, 160] : 30);
       // in a superset the exercises go back to back: the rest comes only after the last one
       if (superset && !superset.last) toast(t('Superseria: przejdź do następnego ćwiczenia'));
@@ -315,6 +353,9 @@ function ExerciseCard({ ex, superset, first, last, previous: lastSets, defaultRe
       <div className="chip-wrap" style={{ marginTop: 8 }}>
         <button className="chip" onClick={() => setRestMenu(true)}><IconTimer width={14} height={14} /> {t('Przerwa')} {rest ? fmtClock(rest) : t('wył.')}</button>
         <button className={`chip${showNotes ? ' active' : ''}`} onClick={() => setShowNotes(!showNotes)}><IconNote width={14} height={14} /> {t('Notatka')}</button>
+        {ex.type === 'weighted_bodyweight' && (
+          <button className={`chip${bodyweight ? '' : ' active'}`} onClick={onBodyweight}>{bodyweight ? t('Twoja waga: {kg}', { kg: kg(bodyweight) }) : t('Podaj swoją wagę')}</button>
+        )}
       </div>
       {showNotes && (
         <textarea className="input" style={{ minHeight: 44, marginTop: 8 }} placeholder={t('Notatka do ćwiczenia…')} value={ex.notes} onChange={(e) => workoutActions.setExerciseNotes(ex.key, e.target.value)} />
@@ -442,7 +483,7 @@ function changeText(c: RoutineChange): string {
   }
 }
 
-function FinishSheet({ workout, routine, defaultRest, onClose }: { workout: AW; routine?: Routine; defaultRest: number; onClose: () => void }) {
+function FinishSheet({ workout, bodyweight, routine, defaultRest, onClose }: { workout: AW; bodyweight: number | null; routine?: Routine; defaultRest: number; onClose: () => void }) {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const editing = workout.editingWorkoutId;
@@ -457,7 +498,7 @@ function FinishSheet({ workout, routine, defaultRest, onClose }: { workout: AW; 
   }, [workout, start, minutes]);
 
   const skipped = workout.exercises.reduce((n, e) => n + e.sets.filter((s) => !s.completed && setHasData(e.type, s)).length, 0);
-  const totals = liveTotals(workout);
+  const totals = liveTotals(workout, bodyweight);
 
   const changes = useMemo(() => (routine ? routineChanges(toSession(workout), routine.exercises, defaultRest) : []), [workout, routine, defaultRest]);
   const [asking, setAsking] = useState(false);
@@ -477,7 +518,7 @@ function FinishSheet({ workout, routine, defaultRest, onClose }: { workout: AW; 
     mutationFn: (_: { withRoutine: boolean }) => (editing ? api.updateWorkout(editing, input) : api.createWorkout(input)),
     onSuccess: (saved, { withRoutine }) => {
       if (withRoutine && routine) void updateRoutine(routine);
-      ['workouts', 'stats', 'exercises', 'previous', 'records', 'exercise'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
+      ['workouts', 'stats', 'exercises', 'previous', 'records', 'exercise', ...(input.bodyweightKg ? ['me'] : [])].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
       qc.setQueryData(['workout', saved.id], saved);
       // the router navigates in a transition, so this screen may still render once with no workout:
       // the flag stops it from redirecting to the start page in the meantime

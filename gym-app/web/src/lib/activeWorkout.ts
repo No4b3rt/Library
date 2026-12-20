@@ -45,6 +45,10 @@ export interface ActiveWorkout {
   /** Set when editing an already saved workout. */
   editingWorkoutId?: string;
   editingEndedAt?: string;
+  /** Body weight given during this workout (or the one saved with the workout being edited). */
+  bodyweightKg?: number;
+  /** "Not now" was tapped: do not ask again today. */
+  bodyweightSkipped?: boolean;
   exercises: ActiveExercise[];
 }
 
@@ -185,6 +189,7 @@ export const workoutActions = {
         startedAt: w.startedAt,
         editingWorkoutId: w.id,
         editingEndedAt: w.endedAt,
+        bodyweightKg: w.bodyweightKg ?? undefined,
         exercises: w.exercises.map((e) => ({
           key: uid(),
           exerciseId: e.exerciseId,
@@ -215,6 +220,9 @@ export const workoutActions = {
 
   rename: (name: string) => update((w) => void (w.name = name)),
   setNotes: (notes: string) => update((w) => void (w.notes = notes)),
+
+  setBodyweight: (kg: number) => update((w) => void (w.bodyweightKg = kg)),
+  skipBodyweight: () => update((w) => void (w.bodyweightSkipped = true)),
 
   addExercises(list: Exercise[], defaultRest: number) {
     update((w) => {
@@ -367,6 +375,7 @@ export function toWorkoutInput(w: ActiveWorkout, endedAt: Date): WorkoutInput {
     routineId: w.routineId,
     startedAt: w.startedAt,
     endedAt: endedAt.toISOString(),
+    ...(w.bodyweightKg ? { bodyweightKg: w.bodyweightKg } : {}),
     exercises: w.exercises
       .map((e) => ({
         exerciseId: e.exerciseId,

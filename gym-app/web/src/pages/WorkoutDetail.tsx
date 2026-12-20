@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type Workout } from '../lib/api';
 import { useActiveWorkout, workoutActions } from '../lib/activeWorkout';
-import { fmtDate, fmtSet, fmtTime } from '../lib/format';
+import { fmtDate, fmtKg, fmtSet, fmtTime } from '../lib/format';
 import { recordLabels, shortRecord } from '../lib/labels';
 import { toast } from '../lib/hooks';
 import { t } from '../lib/i18n';
@@ -77,6 +77,7 @@ export function WorkoutDetail() {
 
       <div className="small muted" style={{ textTransform: 'capitalize' }}>{fmtDate(w.startedAt)}, {fmtTime(w.startedAt)}–{fmtTime(w.endedAt)}</div>
       <WorkoutStats w={w} />
+      {w.bodyweightKg && w.exercises.some((e) => e.type === 'weighted_bodyweight') && <p className="tiny muted" style={{ margin: 0 }}>{t('Objętość razem z wagą ciała ({kg}).', { kg: fmtKg(w.bodyweightKg) })}</p>}
       <button className="btn block" onClick={() => setGrafika(true)}><IconShare width={18} height={18} /> {t('Udostępnij grafikę')}</button>
       {w.notes && <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{w.notes}</p>}
       <TreningIntegracje id={w.id} />

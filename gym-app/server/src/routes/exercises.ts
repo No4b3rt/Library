@@ -4,7 +4,7 @@ import { and, asc, desc, eq, inArray } from 'drizzle-orm';
 import { exercises, workoutExercises, workouts, workoutSets } from '../db/schema.js';
 import { HttpError, parse, uuidParam } from '../lib/http.js';
 import { visibleExercises, loadUserSets } from '../lib/queries.js';
-import { computeRecords, estimate1RM, recordValues, setVolume, type RecordKind } from '../lib/records.js';
+import { computeRecords, estimate1RM, recordValues, setVolume, totalLoad, type RecordKind } from '../lib/records.js';
 
 const exerciseTypes = ['weight_reps', 'reps_only', 'weighted_bodyweight', 'duration', 'distance_duration'] as const;
 
@@ -164,7 +164,7 @@ export async function exerciseRoutes(app: FastifyInstance) {
       session.sets.push({ id: s.id, type: s.type, weightKg: s.weightKg, reps: s.reps, durationS: s.durationS, distanceM: s.distanceM, rpe: s.rpe, records: prs.get(s.id) ?? [] });
       if (s.type === 'warmup') continue;
       session.maxWeight = Math.max(session.maxWeight, s.weightKg ?? 0);
-      session.e1rm = Math.max(session.e1rm, estimate1RM(s.weightKg ?? 0, s.reps ?? 0));
+      session.e1rm = Math.max(session.e1rm, estimate1RM(totalLoad(s), s.reps ?? 0));
       session.volume += setVolume(s);
       session.totalReps += s.reps ?? 0;
       session.bestDuration = Math.max(session.bestDuration, s.durationS ?? 0);

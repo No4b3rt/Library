@@ -205,8 +205,8 @@ export const contentPart2: Record<string, ExerciseContent> = {
   'skullcrusher': {
     steps: [
       'Połóż się na ławce płaskiej i chwyć sztangę (najlepiej łamaną) nachwytem na szerokość barków.',
-      'Wyprostuj ramiona nad klatką, lekko odchylając je w stronę głowy.',
-      'Z wdechem uginaj łokcie, opuszczając sztangę w kierunku czoła lub tuż za głowę.',
+      'Wyprostuj ramiona i odchyl je lekko w stronę głowy, tak by sztanga była nad oczami, nie nad klatką.',
+      'Z wdechem uginaj łokcie, opuszczając sztangę tuż za głowę, a nie na czoło.',
       'Utrzymuj łokcie skierowane do sufitu i nie rozchylaj ich na boki.',
       'Z wydechem wyprostuj ramiona, wracając do pozycji wyjściowej.',
     ],

@@ -240,8 +240,8 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     content: {
       steps: [
         'Lie on a flat bench and grip the barbell (preferably an EZ bar) overhand at shoulder width.',
-        'Straighten your arms over your chest, angling them slightly back toward your head.',
-        'Inhale and bend your elbows, lowering the bar toward your forehead or just behind your head.',
+        'Straighten your arms and angle them slightly back toward your head, so the bar is over your eyes, not your chest.',
+        'Inhale and bend your elbows, lowering the bar just behind your head, not onto your forehead.',
         'Keep your elbows pointing at the ceiling and don’t let them flare out.',
         'Exhale and straighten your arms, returning to the starting position.',
       ],

@@ -40,47 +40,14 @@ ${punkty.map((t) => `          <Trackpoint><Time>${iso(start + t * 1000)}</Time>
 }
 
 /**
- * Ten sam trening w formacie FitnessSyncer API (.fsapi = JSON, https://www.fitnesssyncer.com/developers/item-types).
- * Z TCX FitnessSyncer bierze tylko czas: typ wychodzi „Other”, bez nazwy i opisu. Tu podajemy je wprost.
- * Sprawdzone 2026-12-20: plik bez „gps” (okrążenie z punktami) jest po cichu pomijany, lista i { items } też.
+ * Treningi jako jeden plik CSV dla FitnessSyncer (źródło „DropBox (CSV)”): czas w ms, typ, nazwa, opis, długość w s.
+ * Sprawdzone 2026-12-20: z TCX i .fsapi FitnessSyncer bierze tylko datę, typ i długość; nazwę (kolumna Description)
+ * i opis (kolumna Comment) czyta tylko z CSV. Kolejność kolumn jest ustawiona w źródle, więc jej nie zmieniaj.
  */
-export function fsapiTreningu(w: ApiWorkout): string {
-  const start = Math.floor(new Date(w.startedAt).getTime() / 1000) * 1000;
-  const czas = Math.max(60, w.durationS);
-  const id = iso(start);
-  const opis = opisTreningu(w);
-  return JSON.stringify({
-    type: 'Activity',
-    providerType: 'FitnessSyncer',
-    apiVersion: '2026-11-29',
-    itemId: id,
-    date: start,
-    activity: 'Strength',
-    title: w.name,
-    comment: opis,
-    duration: czas,
-    distanceKM: 0,
-    calories: 0,
-    gps: {
-      id,
-      title: w.name,
-      sport: 'Strength',
-      date: start,
-      lap: [
-        {
-          start,
-          millis: czas * 1000,
-          totalMovingTimeMillis: czas * 1000,
-          dist: 0,
-          calories: 0,
-          sport: 'Strength',
-          notes: opis,
-          points: [
-            { time: start, distance: 0 },
-            { time: start + czas * 1000, distance: 0 },
-          ],
-        },
-      ],
-    },
-  });
+export function csvTreningow(lista: ApiWorkout[]): string {
+  const pole = (s: string) => `"${s.replace(/\r/g, '').replace(/"/g, '""')}"`;
+  const wiersze = lista.map((w) =>
+    [Math.floor(new Date(w.startedAt).getTime() / 1000) * 1000, 'Strength', pole(w.name), pole(opisTreningu(w)), Math.max(60, w.durationS)].join(','),
+  );
+  return ['Time,Activity,Description,Comment,Seconds', ...wiersze, ''].join('\n');
 }

@@ -1,16 +1,16 @@
 import crypto from 'node:crypto';
-import { and, eq, lt, or } from 'drizzle-orm';
+import { and, desc, eq, lt, or } from 'drizzle-orm';
 import type { DB } from '../../db/index.js';
 import type { Config } from '../../config.js';
 import { integrations, oauthStates, workoutExports, workouts, type IntegrationSettings, type Provider } from '../../db/schema.js';
 import { HttpError } from '../http.js';
 import { zapiszDziennik } from '../auth.js';
-import { loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
+import { buildWorkouts, loadWorkout, type ApiWorkout } from '../../routes/workouts.js';
 import { loadUserSets } from '../queries.js';
 import { aktywnosc, bezDubli, type Aktywnosc } from './aktywnosci.js';
 import { analizuj, poranekPo, poranekPrzed, type Analiza, type Dzien, type Poranek } from './analiza.js';
 import { BladUslugi, DOSTAWCY, DROPBOX_API, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
-import { fsapiTreningu, tcxTreningu } from './plik.js';
+import { csvTreningow, tcxTreningu } from './plik.js';
 import { Szyfr } from './szyfr.js';
 import { BladSieci, wybierzTransport, type Transport } from './siec.js';
 
@@ -334,7 +334,7 @@ export class Integracje {
    * (tapiriik.com, folder synchronizacji = folder aplikacji) wysyła go do Stravy jako „Weight Training” — typ bierze
    * z nazwy folderu „strength”, nazwę aktywności z pierwszej linii Notes. Nazwa pliku bez nazwy treningu, żeby
    * żadne słowo (np. „row”, „run”) nie zmieniło typu. Ponowne wysłanie nadpisuje ten sam plik.
-   * Obok, w /fitnesssyncer/, ten sam trening jako .fsapi dla FitnessSyncer (Dropbox → Strava raz na dobę).
+   * Obok /fitnesssyncer/treningi.csv: ostatnie wysłane treningi dla FitnessSyncer (Dropbox → Strava raz na dobę).
    */
   async wyslijDoDropboxa(userId: string, workoutId: string): Promise<{ status: string; path: string }> {
     const w = await loadWorkout(this.db, userId, workoutId);
@@ -351,7 +351,7 @@ export class Integracje {
     try {
       const pliki = [
         [path, tcxTreningu(w).content],
-        [path.replace('/strength/', '/fitnesssyncer/').replace(/\.tcx$/, '.fsapi'), fsapiTreningu(w)],
+        ['/fitnesssyncer/treningi.csv', csvTreningow(await this.ostatnieDoDropboxa(userId))],
       ];
       for (const [sciezka, body] of pliki) {
         await this.api(userId, 'dropbox', {
@@ -368,6 +368,18 @@ export class Integracje {
       await this.db.update(workoutExports).set({ status: 'error', error: msg.slice(0, 300) }).where(gdzie);
       throw e;
     }
+  }
+
+  /** Ostatnie treningi przeznaczone do Dropboxa (najnowsze pierwsze): pominięta doba w FitnessSyncer nic nie gubi. */
+  private async ostatnieDoDropboxa(userId: string) {
+    const wiersze = await this.db
+      .select({ w: workouts })
+      .from(workouts)
+      .innerJoin(workoutExports, and(eq(workoutExports.workoutId, workouts.id), eq(workoutExports.provider, 'dropbox')))
+      .where(eq(workouts.userId, userId))
+      .orderBy(desc(workouts.startedAt))
+      .limit(30);
+    return buildWorkouts(this.db, userId, wiersze.map((x) => x.w));
   }
 
   async eksport(workoutId: string, p: Provider) {

@@ -82,7 +82,7 @@ export async function saveWorkout(db: DB, userId: string, body: z.infer<typeof w
 }
 
 
-async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
+export async function buildWorkouts(db: DB, userId: string, rows: WorkoutRow[]) {
   if (rows.length === 0) return [];
   const ids = rows.map((w) => w.id);
   const wes = await db

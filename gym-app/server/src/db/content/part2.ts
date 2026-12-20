@@ -278,7 +278,7 @@ export const contentPart2: Record<string, ExerciseContent> = {
     steps: [
       'Chwyć poręcze, wyprostuj ramiona i unieś ciało, trzymając tułów możliwie pionowo.',
       'Ściągnij łopatki w dół, a łokcie skieruj do tyłu.',
-      'Z wdechem uginaj łokcie, opuszczając ciało do kąta ok. 90 stopni w łokciach.',
+      'Z wdechem uginaj łokcie, opuszczając ciało, aż barki znajdą się na wysokości łokci lub tuż poniżej.',
       'Z wydechem wypchnij się w górę do wyprostu ramion.',
       'Przy wersji z obciążeniem zawieś ciężar na pasie i utrzymuj go stabilnie.',
     ],

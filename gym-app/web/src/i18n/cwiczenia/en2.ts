@@ -325,7 +325,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       steps: [
         'Grip the parallel bars, straighten your arms and lift your body, keeping your torso as upright as possible.',
         'Pull your shoulder blades down and point your elbows back.',
-        'Inhale and bend your elbows, lowering your body until your elbows reach about 90 degrees.',
+        'Inhale and bend your elbows, lowering your body until your shoulders are level with your elbows or just below them.',
         'Exhale and push yourself up until your arms are straight.',
         'For the weighted version, hang the weight from a dip belt and keep it steady.',
       ],

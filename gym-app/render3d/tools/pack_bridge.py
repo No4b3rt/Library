@@ -58,7 +58,10 @@ if '--install' in sys.argv:
     p = os.path.join(WEB, 'src', 'lib', 'exerciseAnims.json')
     s = sorted(set(json.load(open(p))) | {slug})
     open(p, 'w', newline='\n').write('[\n' + ',\n'.join(f'"{x}"' for x in s) + '\n]')
-    if '--thumb' in sys.argv:  # the drawn thumbnail shows the exercise wrongly: use the peak frame instead
+    tj = os.path.join(WEB, 'src', 'lib', 'exerciseThumbs.json')
+    thumbs = set(json.load(open(tj)))
+    # no drawn thumbnail yet, or (--thumb) the drawn one shows the exercise wrongly: use the peak frame
+    if '--thumb' in sys.argv or slug not in thumbs:
         im = Image.open(os.path.join(src, f'f{count - 1 if slug not in CYCLE else 0:03d}.png'))
         l, t, r, b = im.getbbox()
         n = int(max(r - l, b - t) * 1.08)
@@ -66,4 +69,6 @@ if '--install' in sys.argv:
         c = Image.new('RGBA', (n, n), (31, 33, 35, 255))
         c.alpha_composite(im.crop((x, y, x + n, y + n)))
         c.convert('RGB').resize((256, 256), Image.LANCZOS).save(os.path.join(WEB, 'public', 'exercises', slug + '.webp'), quality=88)
+        if slug not in thumbs:
+            open(tj, 'w', newline='\n').write(json.dumps(sorted(thumbs | {slug}), indent=1) + '\n')
     print('installed', slug, len(s), 'loops')

@@ -11,7 +11,7 @@ npm run build --workspace web >"$b" 2>&1 & p2=$!
 wait $p1 || { tail -30 "$t"; echo "TESTS FAILED"; exit 1; }
 wait $p2 || { tail -30 "$b"; echo "BUILD FAILED"; exit 1; }
 grep -aE "^ℹ (pass|fail)" "$t"
-git add web/public/anim web/public/exercises web/src/lib/exerciseAnims.json web/src/i18n/cwiczenia server/src/db/content render3d 2>/dev/null
+git add web/public/anim web/public/exercises web/src/lib/exerciseAnims.json web/src/lib/exerciseThumbs.json web/src/i18n/cwiczenia server/src/db/content render3d 2>/dev/null
 git diff --cached --name-only
 git commit -q -m "TANQ: 3D loops: $*
 

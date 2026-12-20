@@ -595,7 +595,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
     name: 'Arnold Press',
     content: {
       steps: [
-        'Sit on a bench with back support and hold the dumbbells in front of you at shoulder height, palms facing you.',
+        'Sit on a bench with back support and hold the dumbbells in front of you at shoulder height, palms facing your face, elbows in front of your torso.',
         'Breathe out and press the dumbbells up while rotating your palms outward.',
         'At the top, your palms should face forward with your arms almost straight.',
         'Breathe in and lower the dumbbells, rotating in the opposite direction back to the starting position.',

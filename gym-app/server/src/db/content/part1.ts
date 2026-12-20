@@ -509,7 +509,7 @@ export const contentPart1: Record<string, ExerciseContent> = {
   },
   'arnold-press': {
     steps: [
-      'Usiądź na ławce z oparciem i trzymaj hantle przed sobą na wysokości barków, dłonie zwrócone do siebie.',
+      'Usiądź na ławce z oparciem i trzymaj hantle przed sobą na wysokości barków, dłonie zwrócone do twarzy, łokcie przed tułowiem.',
       'Z wydechem wyciskaj hantle w górę, jednocześnie obracając dłonie na zewnątrz.',
       'Na górze dłonie powinny być zwrócone do przodu, a ręce prawie wyprostowane.',
       'Z wdechem opuść hantle, wykonując obrót w przeciwną stronę do pozycji wyjściowej.',

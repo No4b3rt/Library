@@ -388,6 +388,7 @@ test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odśw
   assert.match(tcx, /<TotalTimeSeconds>3300<\/TotalTimeSeconds>/);
   const fs = JSON.parse(stan.pliki.get(fsapi)!);
   assert.deepEqual([fs.type, fs.activity, fs.title, fs.duration, fs.date], ['Activity', 'Strength', 'Row & Run', 3300, Date.parse('2026-12-18T14:24:00Z')]);
+  assert.equal(fs.gps.lap[0].points[1].time - fs.gps.lap[0].points[0].time, 3300_000); // bez gps FitnessSyncer pomija plik
   assert.match(fs.comment, /^Zapisane w TANQ\n55 min/);
   const up = zapytania.find((z) => z.url === 'https://content.dropboxapi.com/2/files/upload')!;
   assert.equal(up.headers!.authorization, 'Bearer a-dbx-1');

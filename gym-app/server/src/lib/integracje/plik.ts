@@ -42,17 +42,45 @@ ${punkty.map((t) => `          <Trackpoint><Time>${iso(start + t * 1000)}</Time>
 /**
  * Ten sam trening w formacie FitnessSyncer API (.fsapi = JSON, https://www.fitnesssyncer.com/developers/item-types).
  * Z TCX FitnessSyncer bierze tylko czas: typ wychodzi „Other”, bez nazwy i opisu. Tu podajemy je wprost.
+ * Sprawdzone 2026-12-20: plik bez „gps” (okrążenie z punktami) jest po cichu pomijany, lista i { items } też.
  */
-export function fsapiTreningu(w: ApiWorkout, id: string): string {
+export function fsapiTreningu(w: ApiWorkout): string {
+  const start = Math.floor(new Date(w.startedAt).getTime() / 1000) * 1000;
+  const czas = Math.max(60, w.durationS);
+  const id = iso(start);
+  const opis = opisTreningu(w);
   return JSON.stringify({
     type: 'Activity',
-    itemId: `tanq-${id}`,
-    date: Math.floor(new Date(w.startedAt).getTime() / 1000) * 1000,
+    providerType: 'FitnessSyncer',
+    apiVersion: '2026-11-29',
+    itemId: id,
+    date: start,
     activity: 'Strength',
     title: w.name,
-    comment: opisTreningu(w),
-    duration: Math.max(60, w.durationS),
+    comment: opis,
+    duration: czas,
     distanceKM: 0,
     calories: 0,
+    gps: {
+      id,
+      title: w.name,
+      sport: 'Strength',
+      date: start,
+      lap: [
+        {
+          start,
+          millis: czas * 1000,
+          totalMovingTimeMillis: czas * 1000,
+          dist: 0,
+          calories: 0,
+          sport: 'Strength',
+          notes: opis,
+          points: [
+            { time: start, distance: 0 },
+            { time: start + czas * 1000, distance: 0 },
+          ],
+        },
+      ],
+    },
   });
 }

@@ -351,7 +351,7 @@ export class Integracje {
     try {
       const pliki = [
         [path, tcxTreningu(w).content],
-        [path.replace('/strength/', '/fitnesssyncer/').replace(/\.tcx$/, '.fsapi'), fsapiTreningu(w, workoutId)],
+        [path.replace('/strength/', '/fitnesssyncer/').replace(/\.tcx$/, '.fsapi'), fsapiTreningu(w)],
       ];
       for (const [sciezka, body] of pliki) {
         await this.api(userId, 'dropbox', {

@@ -38,3 +38,21 @@ ${punkty.map((t) => `          <Trackpoint><Time>${iso(start + t * 1000)}</Time>
   const nazwa = w.name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'trening';
   return { fileName: `TANQ-${dzien}-${nazwa}.tcx`, content };
 }
+
+/**
+ * Ten sam trening w formacie FitnessSyncer API (.fsapi = JSON, https://www.fitnesssyncer.com/developers/item-types).
+ * Z TCX FitnessSyncer bierze tylko czas: typ wychodzi „Other”, bez nazwy i opisu. Tu podajemy je wprost.
+ */
+export function fsapiTreningu(w: ApiWorkout, id: string): string {
+  return JSON.stringify({
+    type: 'Activity',
+    itemId: `tanq-${id}`,
+    date: Math.floor(new Date(w.startedAt).getTime() / 1000) * 1000,
+    activity: 'Strength',
+    title: w.name,
+    comment: opisTreningu(w),
+    duration: Math.max(60, w.durationS),
+    distanceKM: 0,
+    calories: 0,
+  });
+}

@@ -10,7 +10,7 @@ import { loadUserSets } from '../queries.js';
 import { aktywnosc, bezDubli, type Aktywnosc } from './aktywnosci.js';
 import { analizuj, poranekPo, poranekPrzed, type Analiza, type Dzien, type Poranek } from './analiza.js';
 import { BladUslugi, DOSTAWCY, DROPBOX_API, DROPBOX_PLIKI, WHOOP_API, json, type Tokeny } from './dostawcy.js';
-import { tcxTreningu } from './plik.js';
+import { fsapiTreningu, tcxTreningu } from './plik.js';
 import { Szyfr } from './szyfr.js';
 import { BladSieci, wybierzTransport, type Transport } from './siec.js';
 
@@ -334,6 +334,7 @@ export class Integracje {
    * (tapiriik.com, folder synchronizacji = folder aplikacji) wysyła go do Stravy jako „Weight Training” — typ bierze
    * z nazwy folderu „strength”, nazwę aktywności z pierwszej linii Notes. Nazwa pliku bez nazwy treningu, żeby
    * żadne słowo (np. „row”, „run”) nie zmieniło typu. Ponowne wysłanie nadpisuje ten sam plik.
+   * Obok, w /fitnesssyncer/, ten sam trening jako .fsapi dla FitnessSyncer (Dropbox → Strava raz na dobę).
    */
   async wyslijDoDropboxa(userId: string, workoutId: string): Promise<{ status: string; path: string }> {
     const w = await loadWorkout(this.db, userId, workoutId);
@@ -348,12 +349,18 @@ export class Integracje {
       .onConflictDoUpdate({ target: [workoutExports.workoutId, workoutExports.provider], set: { status: 'pending', error: null, createdAt: new Date() } });
     const gdzie = and(eq(workoutExports.workoutId, workoutId), eq(workoutExports.provider, 'dropbox'));
     try {
-      await this.api(userId, 'dropbox', {
-        url: `${DROPBOX_PLIKI}/2/files/upload`,
-        method: 'POST',
-        body: tcxTreningu(w).content,
-        headers: { 'content-type': 'application/octet-stream', 'dropbox-api-arg': JSON.stringify({ path, mode: 'overwrite', autorename: false, mute: true }) },
-      });
+      const pliki = [
+        [path, tcxTreningu(w).content],
+        [path.replace('/strength/', '/fitnesssyncer/').replace(/\.tcx$/, '.fsapi'), fsapiTreningu(w, workoutId)],
+      ];
+      for (const [sciezka, body] of pliki) {
+        await this.api(userId, 'dropbox', {
+          url: `${DROPBOX_PLIKI}/2/files/upload`,
+          method: 'POST',
+          body,
+          headers: { 'content-type': 'application/octet-stream', 'dropbox-api-arg': JSON.stringify({ path: sciezka, mode: 'overwrite', autorename: false, mute: true }) },
+        });
+      }
       await this.db.update(workoutExports).set({ status: 'ok', externalId: path, error: null }).where(gdzie);
       return { status: 'ok', path };
     } catch (e) {

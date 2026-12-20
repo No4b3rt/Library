@@ -380,11 +380,15 @@ test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odśw
   await Promise.all([...app.integracje.wTle]);
   const sciezka = `/strength/TANQ-2026-12-18_14-24-${wk.body.id.slice(0, 8)}.tcx`;
   // tapiriik bierze typ z nazwy folderu/pliku: tylko „strength”, bez nazwy treningu („Row”, „Run” zmieniłyby typ)
-  assert.deepEqual([...stan.pliki.keys()], ['/strength/', sciezka]);
+  const fsapi = sciezka.replace('/strength/', '/fitnesssyncer/').replace('.tcx', '.fsapi');
+  assert.deepEqual([...stan.pliki.keys()], ['/strength/', sciezka, fsapi]);
   assert.doesNotMatch(sciezka.replace('strength', ''), /run|row|cycl|bik|gym|workout|swim|walk|hik|ski/i);
   const tcx = stan.pliki.get(sciezka)!;
   assert.match(tcx, /<Notes>Row &amp; Run\n\nZapisane w TANQ\n55 min/);
   assert.match(tcx, /<TotalTimeSeconds>3300<\/TotalTimeSeconds>/);
+  const fs = JSON.parse(stan.pliki.get(fsapi)!);
+  assert.deepEqual([fs.type, fs.activity, fs.title, fs.duration, fs.date], ['Activity', 'Strength', 'Row & Run', 3300, Date.parse('2026-12-18T14:24:00Z')]);
+  assert.match(fs.comment, /^Zapisane w TANQ\n55 min/);
   const up = zapytania.find((z) => z.url === 'https://content.dropboxapi.com/2/files/upload')!;
   assert.equal(up.headers!.authorization, 'Bearer a-dbx-1');
   assert.equal(up.headers!['content-type'], 'application/octet-stream');
@@ -398,13 +402,13 @@ test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odśw
   const again = await c.call('POST', `/api/workouts/${wk.body.id}/dropbox`, {});
   assert.equal(again.status, 200);
   assert.equal(again.body.path, sciezka);
-  assert.equal(stan.pliki.size, 2);
+  assert.equal(stan.pliki.size, 3);
 
   // wyłączone automatyczne wysyłanie
   assert.equal((await c.call('PATCH', '/api/integrations/dropbox', { autoUpload: false })).body.settings.autoUpload, false);
   const wk2 = await c.call('POST', '/api/workouts', { name: 'B', startedAt: '2026-12-19T10:00:00Z', endedAt: '2026-12-19T11:00:00Z', exercises: [{ exerciseId: ex[0].id, sets: [{ weightKg: 10, reps: 5 }] }] });
   await Promise.all([...app.integracje.wTle]);
-  assert.equal(stan.pliki.size, 2);
+  assert.equal(stan.pliki.size, 3);
   assert.equal((await c.call('GET', `/api/workouts/${wk2.body.id}/integrations`)).body.dropbox.status, null);
 
   assert.equal((await c.call('DELETE', '/api/integrations/dropbox')).status, 200);

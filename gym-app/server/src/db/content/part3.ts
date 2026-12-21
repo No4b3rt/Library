@@ -354,7 +354,7 @@ export const contentPart3: Record<string, ExerciseContent> = {
     steps: [
       'Połóż się na brzuchu, wyciągnij ręce przed siebie i nogi prosto do tyłu.',
       'Ustaw głowę neutralnie, wzrok kieruj w podłogę.',
-      'Napnij pośladki i z wydechem unieś jednocześnie ręce, klatkę piersiową i nogi nad podłogę.',
+      'Napnij pośladki i z wydechem unieś jednocześnie ręce, klatkę piersiową i nogi ok. 15 cm nad podłogę.',
       'Przytrzymaj górną pozycję 2–3 sekundy.',
       'Z wdechem powoli opuść ręce i nogi na podłogę.',
     ],

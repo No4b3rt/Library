@@ -413,7 +413,7 @@ export const cwiczenia: Record<string, CwiczenieEn> = {
       steps: [
         'Lie on your stomach, stretch your arms out in front of you and your legs straight back.',
         'Keep your head neutral, with your eyes on the floor.',
-        'Squeeze your glutes and, as you exhale, lift your arms, chest and legs off the floor at the same time.',
+        'Squeeze your glutes and, as you exhale, lift your arms, chest and legs about 15 cm (6 in) off the floor at the same time.',
         'Hold the top position for 2–3 seconds.',
         'As you inhale, slowly lower your arms and legs to the floor.',
       ],

@@ -5,7 +5,7 @@ Reads out/bridge/frames/<slug>/f000..f023.png (RGBA, made in Blender; not change
 (an exercise in CYCLE has any number of frames: one full cycle that only plays forward, never backwards)
 out/bridge/enc/<slug>.* and out/bridge/sheet_<slug>.png. --install copies the loop to the app and lists the slug.
 """
-import json
+import hashlib, json
 import os
 import re
 import shutil
@@ -71,4 +71,14 @@ if '--install' in sys.argv:
         c.convert('RGB').resize((256, 256), Image.LANCZOS).save(os.path.join(WEB, 'public', 'exercises', slug + '.webp'), quality=88)
         if slug not in thumbs:
             open(tj, 'w', newline='\n').write(json.dumps(sorted(thumbs | {slug}), indent=1) + '\n')
+    vp = os.path.join(WEB, 'src', 'lib', 'animVersions.json')
+    vers = json.load(open(vp)) if os.path.exists(vp) else {}
+    h = hashlib.sha1()
+    for f in (os.path.join(WEB, 'public', 'anim', slug + e) for e in ('.webm', '.mp4', '_poster.webp')):
+        h.update(open(f, 'rb').read())
+    th = os.path.join(WEB, 'public', 'exercises', slug + '.webp')
+    if os.path.exists(th):
+        h.update(open(th, 'rb').read())
+    vers[slug] = h.hexdigest()[:8]  # new URL for a re-rendered loop: the CDN caches /anim for a day
+    open(vp, 'w', newline='\n').write(json.dumps(vers, indent=1, sort_keys=True) + '\n')
     print('installed', slug, len(s), 'loops')

@@ -10,9 +10,12 @@ import { Sheet } from './Sheet';
 import { HowTo } from './HowTo';
 import { t } from '../lib/i18n';
 import animSlugs from '../lib/exerciseAnims.json';
+import animVersions from '../lib/animVersions.json';
 
 // slugs with a rendered 3D loop in public/anim/<slug>.{webm,mp4} + _poster.webp (render3d/render_exercise.py)
 const ANIMS = new Set<string>(animSlugs as string[]);
+// content hash per slug: a re-rendered loop gets a new URL, so the CDN and browser cache (1 day) never show the old one
+const VERS = animVersions as Record<string, string>;
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Quick look at an exercise from the picker: animation, muscles and how-to, without leaving the workout. */
@@ -40,6 +43,7 @@ export function ExerciseHero({ e }: { e: Pick<Exercise, 'slug' | 'muscleGroup' |
   if (e.slug && ANIMS.has(e.slug) && !failed) {
     const base = `/anim/${e.slug}`;
     const still = reducedMotion();
+    const v = VERS[e.slug] ? `?v=${VERS[e.slug]}` : '';
     return (
       <div className="hero-figure hero-video">
         <video
@@ -49,12 +53,12 @@ export function ExerciseHero({ e }: { e: Pick<Exercise, 'slug' | 'muscleGroup' |
           muted
           playsInline
           preload="auto"
-          poster={`${base}_poster.webp`}
+          poster={`${base}_poster.webp${v}`}
           aria-hidden
           onError={() => setFailed(true)}
         >
-          <source src={`${base}.webm`} type="video/webm" />
-          <source src={`${base}.mp4`} type="video/mp4" onError={() => setFailed(true)} />
+          <source src={`${base}.webm${v}`} type="video/webm" />
+          <source src={`${base}.mp4${v}`} type="video/mp4" onError={() => setFailed(true)} />
         </video>
       </div>
     );

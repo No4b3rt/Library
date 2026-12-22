@@ -187,7 +187,7 @@ test('integracje: Strava — połączenie, automatyczne wysłanie, bez duplikat�
   assert.equal(f.get('sport_type'), 'WeightTraining');
   assert.equal(f.get('start_date_local'), '2026-12-18T17:00:00+01:00');
   assert.equal(f.get('elapsed_time'), '4200');
-  assert.match(f.get('description')!, /^Zapisane w TANQ\n[\s\S]*\nSeria 1: 32,5 kg × 12\nSeria 2: 32,5 kg × 9$/);
+  assert.match(f.get('description')!, /^Zapisane w TANQ · [^\n]*\n• [^\n]*: 32,5 kg × 12, 9$/);
   assert.equal(post.headers!.authorization, 'Bearer a-strava-1');
 
   const s1 = await c.call('GET', `/api/workouts/${wk.body.id}/integrations`);
@@ -337,7 +337,16 @@ test('integracje: opis treningu', () => {
         sets: [{ id: '1', type: 'warmup', weightKg: 0, reps: 5, durationS: null, distanceM: null, rpe: null, completed: true, records: [] }, { id: '2', type: 'normal', weightKg: 10, reps: 8, durationS: null, distanceM: null, rpe: null, completed: true, records: [] }, { id: '3', type: 'normal', weightKg: 10, reps: 8, durationS: null, distanceM: null, rpe: null, completed: false, records: [] }] },
     ],
   });
-  assert.equal(opis, 'Zapisane w TANQ\n1 h 13 min · 1234,5 kg · serie: 3 · rekordy: 1\n\nPodciąganie\nRozgrzewka: 5 powt.\nSeria 1: +10 kg × 8');
+  assert.equal(opis, 'Zapisane w TANQ · 1 h 13 min · 1234,5 kg · 3 serie · 1 rekord\n• Podciąganie: rozgrzewka 5 powt.; +10 kg × 8');
+  const seria = (id: string, weightKg: number, reps: number) => ({ id, type: 'normal' as const, weightKg, reps, durationS: null, distanceM: null, rpe: null, completed: true, records: [] });
+  const opis2 = opisTreningu({
+    id: 'y', name: 'Upper', notes: '', routineId: null, startedAt: new Date(), endedAt: new Date(), durationS: 4260, volumeKg: 7402.8, setCount: 18, prCount: 14,
+    exercises: [
+      { exerciseId: 'm', name: 'Wyciskanie na maszynie', slug: null, muscleGroup: 'chest', secondaryMuscles: [], equipment: 'machine', type: 'weight_reps', notes: '', supersetGroup: null,
+        sets: [seria('a', 93, 11), seria('b', 93, 8), seria('c', 86, 8)] },
+    ],
+  });
+  assert.equal(opis2, 'Zapisane w TANQ · 1 h 11 min · 7402,8 kg · 18 serii · 14 rekordów\n• Wyciskanie na maszynie: 93 kg × 11, 8; 86 kg × 8');
 });
 
 test('integracje: plik TCX dla Stravy bez kluczy API', async () => {
@@ -384,10 +393,10 @@ test('integracje: Dropbox — plik treningu dla tapiriik (Strava bez API), odśw
   assert.deepEqual([...stan.pliki.keys()], ['/strength/', sciezka, csv]);
   assert.doesNotMatch(sciezka.replace('strength', ''), /run|row|cycl|bik|gym|workout|swim|walk|hik|ski/i);
   const tcx = stan.pliki.get(sciezka)!;
-  assert.match(tcx, /<Notes>Row &amp; Run\n\nZapisane w TANQ\n55 min/);
+  assert.match(tcx, /<Notes>Row &amp; Run\n\nZapisane w TANQ · 55 min/);
   assert.match(tcx, /<TotalTimeSeconds>3300<\/TotalTimeSeconds>/);
   const tabela = stan.pliki.get(csv)!;
-  assert.ok(tabela.startsWith(`Time,Activity,Description,Comment,Seconds\n${Date.parse('2026-12-18T14:24:00Z')},Strength,"Row & Run","Zapisane w TANQ\n55 min`));
+  assert.ok(tabela.startsWith(`Time,Activity,Description,Comment,Seconds\n${Date.parse('2026-12-18T14:24:00Z')},Strength,"Row & Run","Zapisane w TANQ · 55 min`));
   assert.ok(tabela.endsWith('",3300\n'));
   const up = zapytania.find((z) => z.url === 'https://content.dropboxapi.com/2/files/upload')!;
   assert.equal(up.headers!.authorization, 'Bearer a-dbx-1');

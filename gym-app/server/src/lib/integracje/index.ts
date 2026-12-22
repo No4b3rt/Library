@@ -59,25 +59,54 @@ function czasTrwania(s: number): string {
   return h ? `${h} h ${m} min` : `${m} min`;
 }
 
-/** Opis aktywności w Stravie: skąd jest wpis, podsumowanie i ćwiczenia — każda wykonana seria w osobnej linii. */
+/** Polska odmiana liczebnika: 1 seria, 2–4 serie, 5+ serii (12–14 serii, 22–24 serie). */
+function odmiana(n: number, jeden: string, kilka: string, wiele: string): string {
+  if (n === 1) return `1 ${jeden}`;
+  const j = n % 10;
+  const d = n % 100;
+  return `${n} ${j >= 2 && j <= 4 && (d < 12 || d > 14) ? kilka : wiele}`;
+}
+
+/**
+ * Opis aktywności w Stravie: podsumowanie, potem jedno ćwiczenie w linii, serie o tym samym ciężarze zebrane razem
+ * („36 kg × 12, 10, 8”). FitnessSyncer gubi znaki nowej linii, więc każde ćwiczenie zaczyna się od „•” — po sklejeniu
+ * w jeden akapit opis nadal da się czytać.
+ */
 export function opisTreningu(w: ApiWorkout): string {
-  const linie = ['Zapisane w TANQ', `${czasTrwania(w.durationS)} · ${liczba(w.volumeKg)} kg · serie: ${w.setCount}${w.prCount ? ` · rekordy: ${w.prCount}` : ''}`];
+  const naglowek = [
+    'Zapisane w TANQ',
+    czasTrwania(w.durationS),
+    `${liczba(w.volumeKg)} kg`,
+    odmiana(w.setCount, 'seria', 'serie', 'serii'),
+    ...(w.prCount ? [odmiana(w.prCount, 'rekord', 'rekordy', 'rekordów')] : []),
+  ].join(' · ');
+  const linie = [naglowek];
   for (const e of w.exercises) {
-    let nr = 0;
-    const serie = e.sets
-      .filter((s) => s.completed)
-      .map((s) => {
+    const grupy: { klucz: string; wartosci: string[]; koniec: string }[] = [];
+    for (const s of e.sets.filter((x) => x.completed)) {
+      let klucz: string;
+      let wartosc: string;
+      let koniec = '';
+      if (s.durationS !== null && (e.type === 'duration' || e.type === 'distance_duration')) {
+        klucz = '';
+        wartosc = [s.distanceM ? `${liczba(s.distanceM)} m` : '', `${s.durationS} s`].filter(Boolean).join(' ');
+      } else {
+        if (s.reps === null) continue;
         const ciezar = s.weightKg !== null && s.weightKg > 0 ? `${e.type === 'weighted_bodyweight' ? '+' : ''}${liczba(s.weightKg)} kg` : '';
-        let t: string;
-        if (s.durationS !== null && (e.type === 'duration' || e.type === 'distance_duration')) {
-          t = [s.distanceM ? `${liczba(s.distanceM)} m` : '', `${s.durationS} s`].filter(Boolean).join(' · ');
-        } else t = [ciezar, s.reps !== null ? `${ciezar ? '× ' : ''}${s.reps}${ciezar ? '' : ' powt.'}` : ''].filter(Boolean).join(' ');
-        if (!t) return '';
-        return `${s.type === 'warmup' ? 'Rozgrzewka' : `Seria ${++nr}`}: ${t}`;
-      })
-      .filter(Boolean);
-    if (!serie.length) continue;
-    linie.push('', e.name, ...serie);
+        klucz = ciezar ? `${ciezar} × ` : '';
+        wartosc = String(s.reps);
+        if (!ciezar) koniec = ' powt.';
+      }
+      if (s.type === 'warmup') klucz = `rozgrzewka ${klucz}`;
+      const ost = grupy[grupy.length - 1];
+      if (ost && ost.klucz === klucz) ost.wartosci.push(wartosc);
+      else grupy.push({ klucz, wartosci: [wartosc], koniec });
+    }
+    if (!grupy.length) continue;
+    const tekst = grupy
+      .map((g) => `${g.klucz}${g.wartosci.join(', ')}${g.koniec}`)
+      .join('; ');
+    linie.push(`• ${e.name}: ${tekst}`);
   }
   return linie.join('\n').slice(0, 3800);
 }
